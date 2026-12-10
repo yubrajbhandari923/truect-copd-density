@@ -152,6 +152,14 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#generalisation-to-other-truect-cohorts" id="toc-generalisation-to-other-truect-cohorts" class="nav-link" data-scroll-target="#generalisation-to-other-truect-cohorts">3. Generalisation to other TrueCT cohorts</a>
   <ul class="collapse">
   <li><a href="#cohort-audit" id="toc-cohort-audit" class="nav-link" data-scroll-target="#cohort-audit">Cohort audit</a></li>
+  <li><a href="#registration" id="toc-registration" class="nav-link" data-scroll-target="#registration">Registration</a></li>
+  <li><a href="#results-median-over-val-subjects-models-trained-on-copd-only" id="toc-results-median-over-val-subjects-models-trained-on-copd-only" class="nav-link" data-scroll-target="#results-median-over-val-subjects-models-trained-on-copd-only">Results (median over VAL subjects; models trained on COPD only)</a>
+  <ul class="collapse">
+  <li><a href="#what-generalises-and-what-does-not" id="toc-what-generalises-and-what-does-not" class="nav-link" data-scroll-target="#what-generalises-and-what-does-not">What generalises and what does not</a></li>
+  </ul></li>
+  <li><a href="#controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" id="toc-controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" class="nav-link" data-scroll-target="#controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth">Controlled test: HU calibration and noise (official COPD VAL CT, known truth)</a></li>
+  <li><a href="#examples-synthetic-phantoms-official-recons" id="toc-examples-synthetic-phantoms-official-recons" class="nav-link" data-scroll-target="#examples-synthetic-phantoms-official-recons">Examples (synthetic phantoms, official recons)</a></li>
+  <li><a href="#limitations-of-part-3" id="toc-limitations-of-part-3" class="nav-link" data-scroll-target="#limitations-of-part-3">Limitations of part 3</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -603,7 +611,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <ol type="1">
 <li><strong>HU calibration differs between TrueCT and clinical CT (observed).</strong> Clinical CT is 40–80 HU brighter in unenhanced soft tissue: liver about 80 vs 0 HU, muscle about 45 vs 10 HU. It is also brighter in bone: spine about 200 vs 130 HU. E00 found TrueCT stored values to be about 4820·μ₇₀ − 963, against about 5185·μ − 1000 for calibrated HU. That is a −35 HU offset at soft tissue and about −47 HU at the spine. The calibration difference therefore explains most of the soft-tissue HU gap. Iodine adds the rest in aorta and heart.</li>
-<li><strong>Predicted soft-tissue and bone density is lower on real CT although real HU is higher (observed, not yet explained).</strong> Muscle is 0.99 vs 1.048, spine 0.95 vs 1.00, heart 1.035 vs 1.051. A monotone mapping from intensity to density would do the opposite. Some of it is classification: 7% of the real autochthon is called fat, and real spine voxels are partly called rib cortex or muscle. Real paraspinal muscle also contains fat that phantoms do not have (biology, not model error). A controlled test is running (job 212822): the TrueCT validation CT is re-scaled to calibrated HU, given 40 HU more in soft tissue, or given extra noise, and then scored against known truth. If the soft-tissue density drops under these changes, the cause is calibration and acquisition shift; if not, it is anatomy and texture.</li>
+<li><strong>Predicted soft-tissue and bone density is lower on real CT although real HU is higher (observed; the cause is not HU calibration).</strong> Muscle is 0.99 vs 1.048, spine 0.95 vs 1.00, heart 1.035 vs 1.051. A monotone mapping from intensity to density would do the opposite. Some of it is classification: 7% of the real autochthon is called fat, and real spine voxels are partly called rib cortex or muscle. Real paraspinal muscle also contains fat that phantoms do not have (biology, not model error).
+<ul>
+<li>The controlled stress test in part 3 rules out a global HU offset or white noise as the cause. When the TrueCT validation CT is converted to calibrated HU, the 3D wide model’s predicted densities move by ≤0.003 g/cm³.</li>
+<li>That leaves differences in anatomy, contrast and reconstruction texture (kernel, resolution), which this data cannot separate further.</li>
+</ul></li>
 <li><strong>Contrast enhancement does not raise predicted density (observed).</strong> Mean aorta HU ranges from 125 to 370 HU across cases while predicted aorta density stays at 1.03–1.055 with no upward trend. That is the physically right direction: iodine at clinical concentrations changes mass density by well under 1%. But the absolute level is about 0.015 below the training phantoms, and 21% of the enhanced aorta is called muscle.</li>
 <li><strong>Lung extrapolation (observed).</strong> Real lungs average about −850 HU, while TrueCT training lungs average about −700 HU. The phantoms’ lungs are denser than these clinical scans. Real-CT lung predictions follow HU (r 0.85) but sit about 0.05 g/cm³ above 1 + HU/1000 at the low end, toward the training range. This is the same shrinkage toward the population seen for emphysema in part 1.
 <ul>
@@ -611,12 +623,12 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 <li><strong>Pathology and anatomy not in training.</strong> Air in the esophagus, intramuscular fat, cortical bone that is denser than the phantom’s (real rib and scapula HU tails up to 1000+ HU) and contrast.</li>
 </ol>
-<p><strong>What this does and does not show:</strong> - <strong>Does:</strong> the 3D models produce anatomically sensible, mostly training-range densities on real CT. - <strong>Does not:</strong> that those densities are right. The deviations above are either expected real differences (fat infiltration, contrast) or domain-shift artefacts, and without ground truth they cannot be told apart. The controlled tests in part 3 are designed to separate them.</p>
+<p><strong>What this does and does not show:</strong> - <strong>Does:</strong> the 3D models produce anatomically sensible, mostly training-range densities on real CT. - <strong>Does not:</strong> that those densities are right. The deviations above are either expected real differences (fat infiltration, contrast) or domain-shift artefacts, and without ground truth they cannot be told apart. Part 3 tests the shifts that can be tested with known truth.</p>
 </section>
 </section>
 <section id="generalisation-to-other-truect-cohorts" class="level1">
 <h1>3. Generalisation to other TrueCT cohorts</h1>
-<p><em>This section is being filled in as the computations finish (cohort registration, zero-shot evaluation, the reconstruction-shift test with challenge entries, and the calibration stress test).</em></p>
+<p>Only official TrueCT pairs are used: phantom ground truth plus the challenge-supplied reconstructions in <code>recons/</code>. No model was retrained or tuned; this is zero-shot evaluation of the COPD-trained models.</p>
 <section id="cohort-audit" class="level2">
 <h2 class="anchored" data-anchor-id="cohort-audit">Cohort audit</h2>
 <p>The audit details are in <code>reports/e05/cohort_audit/audit.md</code>.</p>
@@ -681,6 +693,305 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Splits were frozen before any model output on these cohorts (<code>configs/splits_{lunglesions,liverlesions}.json</code>): 45 TRAIN, 10 VAL and 11 TEST per cohort, stratified by texture batch (and sex for liver). 12403 is excluded because it has no material table. Zero-shot evaluation uses the VAL subjects only.</p>
+</section>
+<section id="registration" class="level2">
+<h2 class="anchored" data-anchor-id="registration">Registration</h2>
+<p>The reconstructions carry no geometry, so each validation case was registered to its phantom with the E00 recipe. The code made cohort-aware is on branch <code>experiment/e05-cohorts</code> (jobs 212808, 212813, 212818 and 212831); the per-case fits are in <code>reports/e05/cohorts/registration.tsv</code>.</p>
+<ul>
+<li><strong>LungLesions, 10/10:</strong> r 0.969–0.988, scale 1.000 ± 0.005, the same orientation as every COPD case.</li>
+<li><strong>LiverLesions, 9/10:</strong> r 0.992–0.995. The slice-axis scale is 1.99–2.01 in every case, so the liver reconstructions have <strong>~1.2 mm slices</strong>, not ~0.6 mm.
+<ul>
+<li>Only a slab of about 120–160 reconstructed slices holds data; the rest of the volume is −1000 padding. The fit and the targets use that slab only.</li>
+<li>Two small phantoms (pt543, pt150) needed a lower overlap threshold in the coarse search.</li>
+<li><strong>pt93 is excluded.</strong> Its fit converged to a wrong orientation (flips (0,1,1), slice scale 0.78, r 0.906). It was excluded from the fit statistics alone, before any model output was looked at.</li>
+</ul></li>
+</ul>
+<p>For prediction, liver CT is resampled to 0.6 mm along z (linear), as for real CT. The predictions are mapped back to the 1.2 mm target grid.</p>
+</section>
+<section id="results-median-over-val-subjects-models-trained-on-copd-only" class="level2">
+<h2 class="anchored" data-anchor-id="results-median-over-val-subjects-models-trained-on-copd-only">Results (median over VAL subjects; models trained on COPD only)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/e05/cohorts_shared_organs.png" class="img-fluid figure-img"></p>
+<figcaption>3D wide U-Net on shared organs: COPD VAL (reference, same code), LungLesions VAL, LiverLesions VAL.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ (3D wide)</th>
+<th>COPD Dice / MAE / bias</th>
+<th>LungLesions</th>
+<th>LiverLesions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lungs</td>
+<td>0.994 / 0.037 / −0.009</td>
+<td>0.993 / 0.038 / −0.013</td>
+<td>0.987 / 0.048 / −0.041</td>
+</tr>
+<tr class="even">
+<td>pulmonary vessels</td>
+<td>0.914 / 0.073 / −0.046</td>
+<td>0.884 / 0.084 / −0.052</td>
+<td>0.712 / 0.114 / −0.073</td>
+</tr>
+<tr class="odd">
+<td>airways</td>
+<td>0.903 / 0.061 / +0.032</td>
+<td>0.910 / 0.050 / +0.028</td>
+<td>0.448 / 0.119 / +0.098</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>0.965 / 0.008 / +0.001</td>
+<td>0.957 / 0.010 / +0.004</td>
+<td><strong>0.064</strong> / 0.019 / −0.019</td>
+</tr>
+<tr class="odd">
+<td>esophagus</td>
+<td>0.876 / 0.010 / +0.000</td>
+<td>0.905 / 0.011 / +0.003</td>
+<td>0.425 / 0.009 / +0.000</td>
+</tr>
+<tr class="even">
+<td>soft tissue/muscle</td>
+<td>0.980 / 0.010 / +0.000</td>
+<td>0.979 / 0.011 / −0.006</td>
+<td>0.527¹ / 0.018 / −0.010</td>
+</tr>
+<tr class="odd">
+<td>body fat</td>
+<td>0.977 / 0.010 / −0.001</td>
+<td>0.979 / 0.012 / −0.005</td>
+<td>0.972 / 0.013 / −0.003</td>
+</tr>
+<tr class="even">
+<td>skin</td>
+<td>0.905 / 0.062 / −0.028</td>
+<td>0.897 / 0.064 / −0.016</td>
+<td>0.943 / 0.043 / −0.005</td>
+</tr>
+<tr class="odd">
+<td>spine</td>
+<td>0.981 / 0.036 / −0.006</td>
+<td>0.983 / 0.035 / −0.003</td>
+<td>0.903 / 0.040 / −0.014</td>
+</tr>
+<tr class="even">
+<td>ribs</td>
+<td>0.969 / 0.028 / −0.004</td>
+<td>0.967 / 0.027 / +0.000</td>
+<td>0.851 / 0.034 / +0.020</td>
+</tr>
+<tr class="odd">
+<td>all organs, voxel-weighted MAE</td>
+<td>0.020</td>
+<td>0.021</td>
+<td>0.017²</td>
+</tr>
+</tbody>
+</table>
+<p>¹ A definition effect: every abdominal organ the model has no class for is predicted “muscle” (see below), and those voxels count as false positives for muscle. ² Not comparable: an abdominal slab is dominated by homogeneous soft tissue. Sternum and scapulae are omitted for the liver cohort; only about 1.5k voxels of sternum and almost no scapula lie in the abdominal slab.</p>
+<p>Tissues the models have no class for (3D wide; density on the true tissue mask; “called” = the model’s majority class):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th>Tissue</th>
+<th>true / predicted mean (g/cm³)</th>
+<th>MAE</th>
+<th>bias</th>
+<th>called</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LungLesions</td>
+<td>lung lesion</td>
+<td>0.983 / 0.927</td>
+<td>0.099</td>
+<td>−0.058</td>
+<td>vessel 84%, parenchyma 15%</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>liver</td>
+<td>1.058 / 1.055</td>
+<td>0.008</td>
+<td>−0.008</td>
+<td>muscle 99%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>spleen</td>
+<td>1.062 / 1.053</td>
+<td>0.007</td>
+<td>−0.004</td>
+<td>muscle 99%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>pancreas</td>
+<td>1.043 / 1.048</td>
+<td>0.011</td>
+<td>+0.007</td>
+<td>muscle 98%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>gall bladder</td>
+<td>1.045 / 1.038</td>
+<td>0.017</td>
+<td>−0.012</td>
+<td>muscle 93%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>stomach</td>
+<td>1.048 / 1.046</td>
+<td>0.012</td>
+<td>−0.001</td>
+<td>muscle 98%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>small intestine</td>
+<td>1.030 / 1.046</td>
+<td>0.018</td>
+<td>+0.013</td>
+<td>muscle 98%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>kidney</td>
+<td>1.057 / 1.032</td>
+<td>0.023</td>
+<td>−0.020</td>
+<td>muscle 91%, scapula trabecular 6%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>liver lesion</td>
+<td>1.059 / 1.040</td>
+<td>0.017</td>
+<td>−0.017</td>
+<td>muscle 94%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>costal cartilage</td>
+<td>1.105 / 1.046</td>
+<td>0.062</td>
+<td>−0.061</td>
+<td>muscle 83%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>bronchi wall</td>
+<td>0.869 / 0.735</td>
+<td>0.168</td>
+<td>−0.135</td>
+<td>parenchyma 50%, vessel 44%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>aorta (iodinated)</td>
+<td>1.066 / 1.048</td>
+<td>0.019</td>
+<td>−0.019</td>
+<td><strong>muscle 93%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Full tables (all models, including the lookup table and 2D) are in <code>reports/e05/cohorts/cohort_organs.csv</code>.</p>
+<section id="what-generalises-and-what-does-not" class="level3">
+<h3 class="anchored" data-anchor-id="what-generalises-and-what-does-not">What generalises and what does not</h3>
+<ol type="1">
+<li><strong>New subjects with the same anatomy, scanner and reconstruction: generalisation holds.</strong> LungLesions are different COPDGene patients without emphysema. On every shared organ the 3D model matches its COPD validation performance (Dice within 0.03; MAE within 0.011, overall 0.021 vs 0.020). The 2D model and the lookup table also keep their COPD numbers. The models did not memorise the 46 training anatomies.</li>
+<li><strong>Lung nodules are a new tissue.</strong> They are dense structures inside the lung, which the model has only seen as vessels. It labels them vessel (84%) and under-estimates their density (−0.058 g/cm³, MAE 0.099), as it does for small vessels (partial volume, H1). Density is still far closer than lung (truth 0.98, predicted 0.93).</li>
+<li><strong>Abdominal anatomy: density holds, organ labels collapse.</strong> Soft-tissue density of organs never seen as separate classes (liver, spleen, pancreas, stomach, bowel) is predicted to within 0.007–0.018 g/cm³. That matches muscle in COPD, because the COPD phantom gave heart and liver the “muscle” label and density. But:
+<ul>
+<li>The abdominal aorta is called muscle in 93% of voxels; it is only recognised in its thoracic context.</li>
+<li>Costal cartilage (1.105 g/cm³) is predicted as muscle (1.046), a tissue absent from the COPD ontology.</li>
+<li>Kidney is 0.020 too light.</li>
+<li>Thin lung-base structures (vessels, airways, bronchi wall) degrade most. Untextured lung at the lung base is predicted 0.041 too light.</li>
+</ul></li>
+<li><strong>Acquisition and reconstruction differ in the liver cohort as well.</strong> Slices are 1.2 mm (resampled for prediction). Calibration is different: CT vs μ₇₀ slope about 5080 HU/cm⁻¹ vs about 4820 for COPD, and pure muscle is 28 vs 12 HU. There is iodine contrast: liver 88, spleen 118, kidney 132 HU.
+<ul>
+<li>Contrast is the likeliest reason the kidney, which has the most iodine and the highest HU, is the soft-tissue organ with the largest error and 6% bone-like labels.</li>
+<li>Iodine raises HU without a matching density change. The model does <em>not</em> push enhanced organs to higher density; it under-predicts them slightly.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" class="level2">
+<h2 class="anchored" data-anchor-id="controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth">Controlled test: HU calibration and noise (official COPD VAL CT, known truth)</h2>
+<p>The anatomy cohorts change several things at once. This test changes one thing at a time on the COPD validation CT, with the truth unchanged (<code>experiments/e05/calib_stress.py</code>, job 212822):</p>
+<ul>
+<li><strong>calib:</strong> TrueCT values converted to calibrated 70 keV HU, (HU + 963)·5185/4820 − 1000. That is about +35 HU in soft tissue and +47 HU in bone, roughly the gap between TrueCT and both clinical CT and the liver cohort.</li>
+<li><strong>offset40:</strong> +40 HU above −500 HU.</li>
+<li><strong>noise:</strong> white noise with SD 20 HU.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/e05/calib_stress.png" class="img-fluid figure-img"></p>
+<figcaption>Change in mean predicted density per organ (transformed − original CT), median over 10 VAL subjects.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>3D wide: essentially insensitive.</strong> Under calib, mean predicted density moves by ≤0.003 g/cm³ in every organ (≤0.0015 except skin −0.0026 and airways −0.0018). Organ MAE changes by ≤0.001 and Dice by ≤0.0013. Under offset40 it moves ≤0.005, except pulmonary vessels (+0.008); MAE changes by ≤0.0034. Noise changes nothing measurable (<code>reports/e05/calib/calib_stress_summary.json</code>).</li>
+<li><strong>2D U-Net:</strong> shifts by +0.003 to +0.006 under calib.</li>
+<li><strong>Lookup table:</strong> moves directly with HU (fat +0.024 g/cm³ and fat Dice −0.12; lungs −0.018).</li>
+</ul>
+<p><strong>Conclusion.</strong> A global HU offset of the size seen between TrueCT and other data does not change the 3D model’s output. Its density estimate comes from 3D context and tissue identity, not from absolute HU. So:</p>
+<ul>
+<li>In the liver cohort, the errors come from anatomy (organ identity, context) and from contrast, not from calibration.</li>
+<li>On real CT, the lower soft-tissue and bone densities (part 2) are not a calibration artefact. They point to differences in anatomy, texture and reconstruction (kernel, resolution) that this data cannot test further with ground truth.</li>
+</ul>
+</section>
+<section id="examples-synthetic-phantoms-official-recons" class="level2">
+<h2 class="anchored" data-anchor-id="examples-synthetic-phantoms-official-recons">Examples (synthetic phantoms, official recons)</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">LungLesions 22405: largest nodule section</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p><img src="../figures/e05/cohort_lunglesions_22405_axial.jpg" class="img-fluid"> ## LiverLesions pt89: mid-slab axial <img src="../figures/e05/cohort_liverlesions_pt89_axial.jpg" class="img-fluid"> ## LiverLesions pt89: coronal through the aorta <img src="../figures/e05/cohort_liverlesions_pt89_coronal.jpg" class="img-fluid"></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>LungLesions 22405:</strong> the lung, nodule and mediastinum have small errors. The nodule is labelled vessel (2D) or muscle (3D).</li>
+<li><strong>LiverLesions pt89:</strong> soft-tissue density is close to the truth everywhere (in-plane MAE 0.017–0.018). Kidneys are under-predicted (blue). The class maps show the collapse: liver, spleen, kidneys, bowel and the aorta all become “muscle”.</li>
+<li>Outside the body, network outputs are noise; that region is never in the loss or the metrics.</li>
+</ul>
+</section>
+<section id="limitations-of-part-3" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-of-part-3">Limitations of part 3</h2>
+<ul>
+<li>10 + 9 validation subjects; no repeat seeds.</li>
+<li>Liver targets exist only inside the reconstructed slab.</li>
+<li>Liver predictions used z-resampling; native 1.2 mm inference was not tested.</li>
+<li>The liver cohort changes anatomy, contrast, slice thickness and calibration together. Only calibration and noise were isolated (controlled test).</li>
+<li>Separating contrast from anatomy would need a non-contrast abdominal cohort, which TrueCT does not provide.</li>
+<li>TEST splits of the new cohorts are untouched and remain available if fine-tuning is ever studied.</li>
+</ul>
 
 
 </section>

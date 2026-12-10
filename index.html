@@ -189,6 +189,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>A 3D U-Net recovers density to about 0.020 g/cm³ MAE with 0.96 material Dice.</strong> An intensity lookup table manages 0.053 and 0.35.</li>
 <li><strong>Organ by organ, errors sit at boundaries and in texture finer than a voxel.</strong> Each subject’s own density offset is largely not recovered: soft tissue comes out near the population mean, and emphysema density is only about one-third recovered.</li>
+<li><strong>Other TrueCT cohorts (official recons, zero-shot):</strong> new COPDGene patients (LungLesions) match COPD performance. Abdominal XCAT phantoms (LiverLesions) keep soft-tissue density within about 0.01–0.02 g/cm³, but organ labels collapse (abdominal aorta, kidneys, cartilage). A controlled test shows the 3D model is insensitive to global HU calibration offsets.</li>
 <li><strong>On real contrast-enhanced chest CT, the 3D models give anatomically sensible output.</strong> Densities are mostly within the training range, with systematic shifts traced partly to HU calibration differences. Nothing on real CT has been validated against true density.</li>
 </ul>
 
