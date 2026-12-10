@@ -231,7 +231,7 @@ def real(rank, out):
     for m, (pd, pc) in preds.items():
         save_nii(pc[sl], A, d / f"pred_class_{m}.nii.gz")
     save_nii(preds["u5a_wide"][0][sl], A, d / "pred_density_u5a_wide.nii.gz")
-    sp = np.abs(np.diag(ctT.affine)[:3])
+    sp = nib.affines.voxel_sizes(ctT.affine)  # affine is permuted after to_train: diagonal has zeros
     from organ_dist import TS_ORGANS
     summ = dict(case=aid, selected_as=why, reference="TotalSegmentator (agreement, not accuracy)", voxel_mm=sp.tolist(), organs={})
     for o, m in REAL_SEG:
