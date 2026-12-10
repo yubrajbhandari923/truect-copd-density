@@ -23,10 +23,14 @@ ARR = ("ct", "density", "cls", "purity", "organ_pt", "valid")
 H_EDGES = np.linspace(-1100, 2000, 621)
 # pt93: fit converged to flips (0,1,1), slice scale 0.78 (all other liver cases 1.99-2.01 with flips (1,0,0)), r 0.906
 EXCLUDED = {"pt93": "registration failed (wrong orientation/scale), job 212818"}
-# TRUTH=centre (E05 correction): truth class of a voxel = class of the organ at its centre (organ_pt), the same point
-# eval_mask uses. Default 'majority' = box-majority cls (as first reported): body-surface voxels centred in skin but
-# mostly outside air were 'air' (airway truth), see reports/e05/airway_check.
-TRUTH = os.environ.get("TRUTH", "majority")
+# SHELL=exclude (E05 correction): eval_mask is meant to exclude outside air but tests the organ at the voxel centre,
+# while truth cls is the box majority. Body-surface voxels centred in skin but mostly outside air are therefore class
+# 'air' and were scored as airway (reports/e05/airway_check). 'exclude' drops voxels whose class is air but whose centre
+# organ is not an airway organ (no airway ID: outside air dominates). Truth stays the box majority (= training target;
+# scoring against the centre class instead lowered thin-structure Dice, smoke test 2026-12-10). Default 'include' =
+# as first reported.
+SHELL = os.environ.get("SHELL_VOXELS", "include")
+AIR = CLASSES.index("air")
 CLASS_DENS = WORK / "results/e05/class_density_copd_train.json"
 D2_EDGES = np.linspace(0.9, 1.2, 151)  # pure-voxel true vs predicted density histogram (soft-tissue range)
 
@@ -139,19 +143,19 @@ def metrics_one(args):
     pc = np.load(out / "pred" / m / f"{sid}_cls.npy", mmap_mode="r")
     acc, hct = {}, np.zeros((Ct, len(H_EDGES) - 1), np.int64)
     a, b = meta.get("valid_slices", [0, t["valid"].shape[0] - 1])
-    lut = truth_lut(t, a, b) if TRUTH == "centre" else None
+    air_ids = np.nonzero(truth_lut(t, a, b) == AIR)[0] if SHELL == "exclude" else None
     dl = class_density()
     nb = len(D2_EDGES) - 1
-    lab = dict(ae_label=np.zeros(Ct), e_label=np.zeros(Ct), n_lut_fallback=0, h2=np.zeros((Ct, nb, nb), np.int64))
+    lab = dict(ae_label=np.zeros(Ct), e_label=np.zeros(Ct), n_shell=0, h2=np.zeros((Ct, nb, nb), np.int64))
     for i in range(t["valid"].shape[0]):
         msk = eval_mask(t, i)
         if not msk.any():
             continue
+        if air_ids is not None:
+            shell = (np.asarray(t["cls"][i]) == AIR) & ~np.isin(np.asarray(t["organ_pt"][i]), air_ids)
+            lab["n_shell"] += int((shell & msk).sum())
+            msk &= ~shell
         cls = np.asarray(t["cls"][i])[msk].astype(np.int64)
-        if lut is not None:  # centre class; organ IDs without any pure voxel keep the majority class (counted)
-            cc = lut[np.asarray(t["organ_pt"][i])[msk]]
-            lab["n_lut_fallback"] += int((cc < 0).sum())
-            cls = np.where(cc >= 0, cc, cls)
         assert (cls < Ct).all(), (sid, "unknown class inside the evaluation region")
         pure = np.asarray(t["purity"][i])[msk] == 255
         td, pdv, pcv = np.asarray(t["density"][i], np.float64)[msk], np.asarray(pd[i], np.float64)[msk], np.asarray(pc[i])[msk].astype(np.int64)
@@ -167,9 +171,8 @@ def metrics_one(args):
             hct += np.bincount(cls[pure] * (len(H_EDGES) - 1) + b, minlength=hct.size).reshape(hct.shape)
     extra = {names[k]: [k] for k in range(C, Ct) if acc["n"][k] > 0}
     np.savez_compressed(out / "acc" / f"{m}__{sid}.npz", **acc, **({"h_ct": hct} if m == MODELS[0] else {}),
-                        ae_label=lab["ae_label"], e_label=lab["e_label"], h2=lab["h2"], n_lut_fallback=lab["n_lut_fallback"])
-    if lab["n_lut_fallback"]:
-        print(f"{m} {sid}: {lab['n_lut_fallback']} voxels kept the majority class (organ ID without pure voxels)", flush=True)
+                        ae_label=lab["ae_label"], e_label=lab["e_label"], h2=lab["h2"], n_shell=lab["n_shell"])
+    print(f"{m} {sid}: shell={SHELL} n_shell={lab['n_shell']} airway IDs={air_ids.tolist() if air_ids is not None else None}", flush=True)
     return m, sid, organ_table(acc, extra=extra, names=names)
 
 
