@@ -20,3 +20,5 @@ for r in 0 1 2 3; do gpu $r & done; wait
 python organ_eval.py metrics $OUT/organ_eval
 for r in $(seq 0 11); do python organ_dist.py copd $OUT/dist $TSC $r 12 > $OUT/dist_copd_$r.log 2>&1 & done; wait
 ls $OUT/dist/real/cases | wc -l; ls $OUT/dist/copd/cases | wc -l
+python summarize.py $OUT $OUT/summary > $OUT/summary.log 2>&1 || echo "SUMMARY FAILED"
+python figs_maps.py $OUT $OUT/maps > $OUT/maps.log 2>&1 || echo "MAPS FAILED"
