@@ -23,6 +23,12 @@ ARR = ("ct", "density", "cls", "purity", "organ_pt", "valid")
 H_EDGES = np.linspace(-1100, 2000, 621)
 # pt93: fit converged to flips (0,1,1), slice scale 0.78 (all other liver cases 1.99-2.01 with flips (1,0,0)), r 0.906
 EXCLUDED = {"pt93": "registration failed (wrong orientation/scale), job 212818"}
+# TRUTH=centre (E05 correction): truth class of a voxel = class of the organ at its centre (organ_pt), the same point
+# eval_mask uses. Default 'majority' = box-majority cls (as first reported): body-surface voxels centred in skin but
+# mostly outside air were 'air' (airway truth), see reports/e05/airway_check.
+TRUTH = os.environ.get("TRUTH", "majority")
+CLASS_DENS = WORK / "results/e05/class_density_copd_train.json"
+D2_EDGES = np.linspace(0.9, 1.2, 151)  # pure-voxel true vs predicted density histogram (soft-tissue range)
 
 
 def subjects(cohort):
@@ -94,6 +100,36 @@ def predict(cohort, out, rank, world):
         print(f"pred {cohort} {m} {sid} {time.time() - t0:.0f}s", flush=True)
 
 
+def truth_lut(t, lo, hi):
+    """organ ID -> class, from pure voxels (purity 255: the whole box is one class, so it is the organ's class)."""
+    cnt = np.zeros(256 * 256, np.int64)
+    for i in range(lo, hi + 1, 2):
+        ev = eval_mask(t, i) & (np.asarray(t["purity"][i]) == 255)
+        cnt += np.bincount(np.asarray(t["organ_pt"][i])[ev].astype(np.int64) * 256 + np.asarray(t["cls"][i])[ev], minlength=cnt.size)
+    cnt = cnt.reshape(256, 256)
+    lut = np.where(cnt.sum(1) > 0, cnt.argmax(1), -1)
+    return lut
+
+
+def class_density():
+    """Mean phantom density per class over pure voxels of the COPD TRAIN subjects (every 4th slice); the density a
+    voxel 'should' get if density followed the predicted class label alone."""
+    if CLASS_DENS.exists():
+        return np.array(json.load(open(CLASS_DENS))["mean"])
+    s, n = np.zeros(C), np.zeros(C)
+    for sid in split()["train"]:
+        t, _ = load_copd(sid)
+        for i in range(0, t["valid"].shape[0], 4):
+            ev = eval_mask(t, i) & (np.asarray(t["purity"][i]) == 255)
+            c = np.asarray(t["cls"][i])[ev].astype(np.int64)
+            s += np.bincount(c, np.asarray(t["density"][i], np.float64)[ev], minlength=C); n += np.bincount(c, minlength=C)
+    assert (n > 0).all(), dict(zip(CLASSES, n))
+    mean = s / n
+    json.dump(dict(classes=CLASSES, mean=mean.tolist(), n=n.tolist(), subjects="COPD TRAIN, pure voxels, every 4th slice"),
+              open(CLASS_DENS, "w"), indent=1)
+    return mean
+
+
 def metrics_one(args):
     cohort, out, m, sid = args
     t, meta = load(cohort, sid)
@@ -101,26 +137,44 @@ def metrics_one(args):
     pd = np.load(out / "pred" / m / f"{sid}_density.npy", mmap_mode="r")
     pc = np.load(out / "pred" / m / f"{sid}_cls.npy", mmap_mode="r")
     acc, hct = {}, np.zeros((Ct, len(H_EDGES) - 1), np.int64)
+    a, b = meta.get("valid_slices", [0, t["valid"].shape[0] - 1])
+    lut = truth_lut(t, a, b) if TRUTH == "centre" else None
+    dl = class_density()
+    nb = len(D2_EDGES) - 1
+    lab = dict(ae_label=np.zeros(Ct), e_label=np.zeros(Ct), n_lut_fallback=0, h2=np.zeros((Ct, nb, nb), np.int64))
     for i in range(t["valid"].shape[0]):
         msk = eval_mask(t, i)
         if not msk.any():
             continue
         cls = np.asarray(t["cls"][i])[msk].astype(np.int64)
+        if lut is not None:  # centre class; organ IDs without any pure voxel keep the majority class (counted)
+            cc = lut[np.asarray(t["organ_pt"][i])[msk]]
+            lab["n_lut_fallback"] += int((cc < 0).sum())
+            cls = np.where(cc >= 0, cc, cls)
         assert (cls < Ct).all(), (sid, "unknown class inside the evaluation region")
         pure = np.asarray(t["purity"][i])[msk] == 255
-        accumulate(acc, cls, np.asarray(t["density"][i], np.float64)[msk], np.asarray(pd[i], np.float64)[msk], pure,
-                   np.asarray(pc[i])[msk].astype(np.int64), n_true=Ct)
+        td, pdv, pcv = np.asarray(t["density"][i], np.float64)[msk], np.asarray(pd[i], np.float64)[msk], np.asarray(pc[i])[msk].astype(np.int64)
+        accumulate(acc, cls, td, pdv, pure, pcv, n_true=Ct)
+        el = dl[pcv] - td  # label-implied density error
+        lab["ae_label"] += np.bincount(cls, np.abs(el), minlength=Ct); lab["e_label"] += np.bincount(cls, el, minlength=Ct)
+        ib = [np.clip(np.searchsorted(D2_EDGES, x[pure], side="right") - 1, -1, nb) for x in (td, pdv)]
+        ok = (ib[0] >= 0) & (ib[0] < nb) & (ib[1] >= 0) & (ib[1] < nb)
+        lab["h2"] += np.bincount((cls[pure][ok] * nb + ib[0][ok]) * nb + ib[1][ok], minlength=lab["h2"].size).reshape(lab["h2"].shape)
         if m == MODELS[0]:
             ct = np.clip(np.asarray(t["ct"][i], np.float64)[msk][pure], H_EDGES[0], H_EDGES[-1] - 1e-6)
             b = np.searchsorted(H_EDGES, ct, side="right") - 1
             hct += np.bincount(cls[pure] * (len(H_EDGES) - 1) + b, minlength=hct.size).reshape(hct.shape)
     extra = {names[k]: [k] for k in range(C, Ct) if acc["n"][k] > 0}
-    np.savez_compressed(out / "acc" / f"{m}__{sid}.npz", **acc, **({"h_ct": hct} if m == MODELS[0] else {}))
+    np.savez_compressed(out / "acc" / f"{m}__{sid}.npz", **acc, **({"h_ct": hct} if m == MODELS[0] else {}),
+                        ae_label=lab["ae_label"], e_label=lab["e_label"], h2=lab["h2"], n_lut_fallback=lab["n_lut_fallback"])
+    if lab["n_lut_fallback"]:
+        print(f"{m} {sid}: {lab['n_lut_fallback']} voxels kept the majority class (organ ID without pure voxels)", flush=True)
     return m, sid, organ_table(acc, extra=extra, names=names)
 
 
 def metrics(cohort, out):
     (out / "acc").mkdir(exist_ok=True)
+    class_density()  # build once before the pool
     jobs = [(cohort, out, m, s) for m in MODELS for s in subjects(cohort)]
     with Pool(min(len(jobs), int(os.environ.get("SLURM_CPUS_PER_TASK", 8)))) as p:
         res = p.map(metrics_one, jobs)
