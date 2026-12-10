@@ -225,7 +225,7 @@ trachea).
    that phantoms do not have (biology, not model error).
    - The controlled stress test in part 3 rules out a global HU offset or white noise as the cause. When the
      TrueCT validation CT is converted to calibrated HU, the 3D wide model's predicted densities move by
-     ≤0.0015 g/cm³.
+     ≤0.003 g/cm³.
    - That leaves differences in anatomy, contrast and reconstruction texture (kernel, resolution), which this data
      cannot separate further.
 3. **Contrast enhancement does not raise predicted density (observed).** Mean aorta HU ranges from 125 to 370 HU
@@ -369,9 +369,10 @@ CT, with the truth unchanged (`experiments/e05/calib_stress.py`, job 212822):
 
 ![Change in mean predicted density per organ (transformed − original CT), median over 10 VAL subjects.](../figures/e05/calib_stress.png)
 
-- **3D wide: essentially insensitive.** Under calib, mean predicted density moves by ≤0.0015 g/cm³ in every
-  organ. Under offset40 it moves ≤0.005, except pulmonary vessels (+0.008). Noise changes nothing measurable. MAE
-  and Dice are unchanged to the third decimal (`reports/e05/calib/calib_stress_summary.json`).
+- **3D wide: essentially insensitive.** Under calib, mean predicted density moves by ≤0.003 g/cm³ in every organ
+  (≤0.0015 except skin −0.0026 and airways −0.0018). Organ MAE changes by ≤0.001 and Dice by ≤0.0013. Under
+  offset40 it moves ≤0.005, except pulmonary vessels (+0.008); MAE changes by ≤0.0034. Noise changes nothing
+  measurable (`reports/e05/calib/calib_stress_summary.json`).
 - **2D U-Net:** shifts by +0.003 to +0.006 under calib.
 - **Lookup table:** moves directly with HU (fat +0.024 g/cm³ and fat Dice −0.12; lungs −0.018).
 
