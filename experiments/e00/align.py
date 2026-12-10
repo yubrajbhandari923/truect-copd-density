@@ -48,7 +48,7 @@ class NCC:
         self.B = B - B.mean()
         self.cache = {}
 
-    def __call__(self, A, min_frac=0.6):
+    def __call__(self, A, min_frac=float(os.environ.get("ALIGN_MIN_FRAC", 0.6))):  # liver: small phantom in a wide recon FOV
         B = self.B
         shp = tuple(sfft.next_fast_len(a + b - 1, real=True) for a, b in zip(A.shape, B.shape))
         if (A.shape, shp) not in self.cache:
