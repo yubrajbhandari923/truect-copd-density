@@ -1,0 +1,16 @@
+{
+ "_note": "Mapping of phantom organ IDs to the 19 model classes. exact = same organ ID, name and composition (to 4 decimals) as COPD; approx = same label but different physics/content; none = no model class. Source: audit 2026-12-10, organ_ids_per_cohort.json.",
+ "LungLesions": {
+  "exact": {"air":[0,70],"aorta":[25],"body":[1],"emphysema":[60],"esophagus":[13],"fissure":[120],"lung":[6,106,107,108,109,110],"lung_parenchyma":[26,27,28,29,30,31,32,33,34,35,36,37,38],"muscle":[4],"ribs_cortical":[44],"ribs_trabecular":[45,46,47,48,49],"scapulas":[8],"scapulas_trabecular":[50,51,52,53,54],"skin":[24],"spine_cortical":[9],"spine_trabecular":[39,40,41,42,43],"sternum":[3],"sternum_trabecular":[55,56,57,58,59],"vessel":[68]},
+  "none": {"lung_lesion":[61,62,63,64,65,66]},
+  "caveats": ["emphysema (60) is in every table but found in 0/67 phantoms (5-slice survey)", "12403 has no xlsx, no material_lac, no pairing row"]
+ },
+ "LiverLesions": {
+  "exact": {"air":[0,70],"body":[1],"esophagus":[13],"ribs_cortical":[44],"ribs_trabecular":[45,46,47,48,49],"scapulas":[8],"scapulas_trabecular":[50,51,52,53,54],"skin":[24],"spine_cortical":[9],"spine_trabecular":[39,40,41,42,43],"sternum":[3],"sternum_trabecular":[55,56,57,58,59],"vessel":[68]},
+  "approx": {"aorta":[25,105,106,107,108],"muscle":[4],"lung":[6]},
+  "approx_notes": {"aorta":"iodinated (I mass frac 0.0047); 105-108 are aorta ONLY in highvasc tables (pt142, pt269, pt476); in standard tables 106-108 = lung","muscle":"trace iodine 4.2e-5","lung":"single homogeneous label 6, no parenchyma bins/fissure/lobes; corresponds to our lung+lung_parenchyma union", "esophagus":"trace iodine 4.2e-5 (negligible)"},
+  "absent_in_phantoms": {"emphysema":[60],"fissure":[120],"lung_parenchyma":[26,27,28,29,30,31,32,33,34,35,36,37,38],"lung_lobes":[109,110],"lung_lesion":[61,62,63,64,65,66]},
+  "none": {"cartilage":[2],"liver":[10],"pancreas":[11],"stomach":[12],"spleen":[14],"gall_bladder":[15],"kidney":[16],"small_intestine":[17],"bronchi_wall":[69],"liver_lesion":[90,91,92,93,94,95]},
+  "caveats": ["MC IDs are renumbered vs COPD (e.g. muscle 4->5, lung 5->6, aorta 9->11, vessel 9->12); do not reuse MC IDs across cohorts"]
+ }
+}

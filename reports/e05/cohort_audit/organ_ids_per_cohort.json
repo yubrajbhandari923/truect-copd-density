@@ -1,0 +1,2071 @@
+{
+ "COPD": {
+  "0": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 67
+  },
+  "1": {
+   "name": [
+    "body"
+   ],
+   "mc": [
+    2
+   ],
+   "density_min": 0.904796893872625,
+   "density_max": 0.9353015212249314,
+   "n_tables": 67
+  },
+  "3": {
+   "name": [
+    "sternum"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.166795304761484,
+   "density_max": 1.192553530601379,
+   "n_tables": 67
+  },
+  "4": {
+   "name": [
+    "muscle"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.036609959593909,
+   "density_max": 1.064583313445537,
+   "n_tables": 67
+  },
+  "6": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843601505594335,
+   "density_max": 0.3156208453172992,
+   "n_tables": 67
+  },
+  "8": {
+   "name": [
+    "scapulas"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9503422051442044,
+   "density_max": 0.970384651639351,
+   "n_tables": 67
+  },
+  "9": {
+   "name": [
+    "spine_cortical"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.36414243652486,
+   "density_max": 1.395789820232406,
+   "n_tables": 67
+  },
+  "13": {
+   "name": [
+    "esophagus"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.03507924649728,
+   "density_max": 1.064057750486517,
+   "n_tables": 67
+  },
+  "24": {
+   "name": [
+    "skin"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.07436532924045,
+   "density_max": 1.105374711389763,
+   "n_tables": 67
+  },
+  "25": {
+   "name": [
+    "aorta"
+   ],
+   "mc": [
+    9
+   ],
+   "density_min": 1.045385866361035,
+   "density_max": 1.073947337188478,
+   "n_tables": 67
+  },
+  "26": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.09653019655125078,
+   "density_max": 0.1034746445793155,
+   "n_tables": 67
+  },
+  "27": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.1447952948268761,
+   "density_max": 0.1552119668689733,
+   "n_tables": 67
+  },
+  "28": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2027134127576266,
+   "density_max": 0.2172967536165626,
+   "n_tables": 67
+  },
+  "29": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2606315306883771,
+   "density_max": 0.2793815403641519,
+   "n_tables": 67
+  },
+  "30": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.3185496486191275,
+   "density_max": 0.3414663271117412,
+   "n_tables": 67
+  },
+  "31": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.376467766549878,
+   "density_max": 0.4035511138593306,
+   "n_tables": 67
+  },
+  "32": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.4343858844806285,
+   "density_max": 0.4656359006069198,
+   "n_tables": 67
+  },
+  "33": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.511610041721629,
+   "density_max": 0.5484156162703723,
+   "n_tables": 67
+  },
+  "34": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.5888341989626297,
+   "density_max": 0.6311953319338247,
+   "n_tables": 67
+  },
+  "35": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.6660583562036303,
+   "density_max": 0.713975047597277,
+   "n_tables": 67
+  },
+  "36": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.7432825134446309,
+   "density_max": 0.7967547632607296,
+   "n_tables": 67
+  },
+  "37": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.8205066706856315,
+   "density_max": 0.8795344789241819,
+   "n_tables": 67
+  },
+  "38": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.8880778082715071,
+   "density_max": 0.9519667301297029,
+   "n_tables": 67
+  },
+  "39": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9193133811363187,
+   "density_max": 0.9406409658087953,
+   "n_tables": 67
+  },
+  "40": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9836653178158609,
+   "density_max": 1.006485833415411,
+   "n_tables": 67
+  },
+  "41": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.048017254495403,
+   "density_max": 1.072330701022027,
+   "n_tables": 67
+  },
+  "42": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.112369191174945,
+   "density_max": 1.138175568628642,
+   "n_tables": 67
+  },
+  "43": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.176721127854488,
+   "density_max": 1.204020436235258,
+   "n_tables": 67
+  },
+  "44": {
+   "name": [
+    "ribs_cortical"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9498249489277275,
+   "density_max": 0.9703804582869641,
+   "n_tables": 67
+  },
+  "45": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.860778859965753,
+   "density_max": 0.8794072903225613,
+   "n_tables": 67
+  },
+  "46": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.920142919273736,
+   "density_max": 0.9400560689654965,
+   "n_tables": 67
+  },
+  "47": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.979506978581719,
+   "density_max": 1.000704847608432,
+   "n_tables": 67
+  },
+  "48": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.038871037889702,
+   "density_max": 1.061353626251367,
+   "n_tables": 67
+  },
+  "49": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.098235097197685,
+   "density_max": 1.122002404894302,
+   "n_tables": 67
+  },
+  "50": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.8612476234119353,
+   "density_max": 0.8794110905481618,
+   "n_tables": 67
+  },
+  "51": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9206440112334481,
+   "density_max": 0.9400601312756213,
+   "n_tables": 67
+  },
+  "52": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9800403990549608,
+   "density_max": 1.000709172003081,
+   "n_tables": 67
+  },
+  "53": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.039436786876474,
+   "density_max": 1.06135821273054,
+   "n_tables": 67
+  },
+  "54": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.098833174697986,
+   "density_max": 1.122007253458,
+   "n_tables": 67
+  },
+  "55": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.8306000474573277,
+   "density_max": 0.8489364116145413,
+   "n_tables": 67
+  },
+  "56": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.8899286222757083,
+   "density_max": 0.9095747267298657,
+   "n_tables": 67
+  },
+  "57": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.9492571970940888,
+   "density_max": 0.97021304184519,
+   "n_tables": 67
+  },
+  "58": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.008585771912469,
+   "density_max": 1.030851356960514,
+   "n_tables": 67
+  },
+  "59": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.058026250927787,
+   "density_max": 1.081383286223285,
+   "n_tables": 67
+  },
+  "60": {
+   "name": [
+    "emphysema"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.02259410434258368,
+   "density_max": 0.08339505818696609,
+   "n_tables": 67
+  },
+  "68": {
+   "name": [
+    "vessel"
+   ],
+   "mc": [
+    9
+   ],
+   "density_min": 1.045750566442635,
+   "density_max": 1.074690405987786,
+   "n_tables": 67
+  },
+  "70": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 67
+  },
+  "106": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843446565200725,
+   "density_max": 0.3153838106443693,
+   "n_tables": 67
+  },
+  "107": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843446565200725,
+   "density_max": 0.3153838106443693,
+   "n_tables": 67
+  },
+  "108": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843446565200725,
+   "density_max": 0.3153838106443693,
+   "n_tables": 67
+  },
+  "109": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843446565200725,
+   "density_max": 0.3153838106443693,
+   "n_tables": 67
+  },
+  "110": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2843446565200725,
+   "density_max": 0.3153838106443693,
+   "n_tables": 67
+  },
+  "120": {
+   "name": [
+    "fissure"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.03500493141311,
+   "density_max": 1.064900440174847,
+   "n_tables": 67
+  }
+ },
+ "LungLesions": {
+  "0": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 66
+  },
+  "1": {
+   "name": [
+    "body"
+   ],
+   "mc": [
+    2
+   ],
+   "density_min": 0.9053232499540361,
+   "density_max": 0.9351553339052204,
+   "n_tables": 66
+  },
+  "3": {
+   "name": [
+    "sternum"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.167699109408422,
+   "density_max": 1.193237980747827,
+   "n_tables": 66
+  },
+  "4": {
+   "name": [
+    "muscle"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.035356316469305,
+   "density_max": 1.06476915078011,
+   "n_tables": 66
+  },
+  "6": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.285097128252633,
+   "density_max": 0.3146845219407303,
+   "n_tables": 66
+  },
+  "8": {
+   "name": [
+    "scapulas"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.949600133211865,
+   "density_max": 0.9704615651302321,
+   "n_tables": 66
+  },
+  "9": {
+   "name": [
+    "spine_cortical"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.364806446203061,
+   "density_max": 1.395896741538987,
+   "n_tables": 66
+  },
+  "13": {
+   "name": [
+    "esophagus"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.035050757915957,
+   "density_max": 1.064567053056726,
+   "n_tables": 66
+  },
+  "24": {
+   "name": [
+    "skin"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.076972373227152,
+   "density_max": 1.105010759974367,
+   "n_tables": 66
+  },
+  "25": {
+   "name": [
+    "aorta"
+   ],
+   "mc": [
+    9
+   ],
+   "density_min": 1.045130555791181,
+   "density_max": 1.074733685476398,
+   "n_tables": 66
+  },
+  "26": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.09710458367233443,
+   "density_max": 0.1032133377097267,
+   "n_tables": 66
+  },
+  "27": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.1456568755085016,
+   "density_max": 0.15482000656459,
+   "n_tables": 66
+  },
+  "28": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2039196257119023,
+   "density_max": 0.2167480091904261,
+   "n_tables": 66
+  },
+  "29": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.262182375915303,
+   "density_max": 0.2786760118162621,
+   "n_tables": 66
+  },
+  "30": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.3204451261187036,
+   "density_max": 0.3406040144420981,
+   "n_tables": 66
+  },
+  "31": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.3787078763221042,
+   "density_max": 0.4025320170679341,
+   "n_tables": 66
+  },
+  "32": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.4369706265255049,
+   "density_max": 0.4644600196937702,
+   "n_tables": 66
+  },
+  "33": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.5146542934633724,
+   "density_max": 0.5470306898615515,
+   "n_tables": 66
+  },
+  "34": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.59233796040124,
+   "density_max": 0.6296013600293329,
+   "n_tables": 66
+  },
+  "35": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.6700216273391074,
+   "density_max": 0.7121720301971142,
+   "n_tables": 66
+  },
+  "36": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.7477052942769751,
+   "density_max": 0.7947427003648956,
+   "n_tables": 66
+  },
+  "37": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.8253889612148425,
+   "density_max": 0.8773133705326769,
+   "n_tables": 66
+  },
+  "38": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.8933621697854767,
+   "density_max": 0.9495627069294856,
+   "n_tables": 66
+  },
+  "39": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9197608659194542,
+   "density_max": 0.9407130214719263,
+   "n_tables": 66
+  },
+  "40": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9841441265338159,
+   "density_max": 1.006562932974961,
+   "n_tables": 66
+  },
+  "41": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.048527387148178,
+   "density_max": 1.072412844477996,
+   "n_tables": 66
+  },
+  "42": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.112910647762539,
+   "density_max": 1.138262755981031,
+   "n_tables": 66
+  },
+  "43": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.177293908376901,
+   "density_max": 1.204112667484065,
+   "n_tables": 66
+  },
+  "44": {
+   "name": [
+    "ribs_cortical"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9495055805530888,
+   "density_max": 0.9698222278291335,
+   "n_tables": 66
+  },
+  "45": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.8604894323762368,
+   "density_max": 0.8789013939701523,
+   "n_tables": 66
+  },
+  "46": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9198335311608048,
+   "density_max": 0.9395152832094732,
+   "n_tables": 66
+  },
+  "47": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9791776299453728,
+   "density_max": 1.000129172448794,
+   "n_tables": 66
+  },
+  "48": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.038521728729941,
+   "density_max": 1.060743061688115,
+   "n_tables": 66
+  },
+  "49": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.097865827514509,
+   "density_max": 1.121356950927436,
+   "n_tables": 66
+  },
+  "50": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.8605751207232526,
+   "density_max": 0.8794807933992729,
+   "n_tables": 66
+  },
+  "51": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9199251290489943,
+   "density_max": 0.9401346412199124,
+   "n_tables": 66
+  },
+  "52": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.9792751373747357,
+   "density_max": 1.000788489040552,
+   "n_tables": 66
+  },
+  "53": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.038625145700477,
+   "density_max": 1.061442336861191,
+   "n_tables": 66
+  },
+  "54": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 1.097975154026219,
+   "density_max": 1.122096184681831,
+   "n_tables": 66
+  },
+  "55": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.831243433816165,
+   "density_max": 0.8494236473120125,
+   "n_tables": 66
+  },
+  "56": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.8906179648030339,
+   "density_max": 0.9100967649771562,
+   "n_tables": 66
+  },
+  "57": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 0.9499924957899027,
+   "density_max": 0.9707698826422999,
+   "n_tables": 66
+  },
+  "58": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.009367026776772,
+   "density_max": 1.031443000307444,
+   "n_tables": 66
+  },
+  "59": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.058845802599163,
+   "density_max": 1.082003931695064,
+   "n_tables": 66
+  },
+  "60": {
+   "name": [
+    "emphysema"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.02255975694582389,
+   "density_max": 0.08445263232135009,
+   "n_tables": 66
+  },
+  "61": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.045828148917016,
+   "density_max": 1.074297165928574,
+   "n_tables": 66
+  },
+  "62": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.045147224080321,
+   "density_max": 1.074710941431584,
+   "n_tables": 66
+  },
+  "63": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.045526366188616,
+   "density_max": 1.074310674601673,
+   "n_tables": 66
+  },
+  "64": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.045077775445583,
+   "density_max": 1.074531786313003,
+   "n_tables": 66
+  },
+  "65": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.046282549659846,
+   "density_max": 1.074527654551601,
+   "n_tables": 66
+  },
+  "66": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.046370415548909,
+   "density_max": 1.074596732493738,
+   "n_tables": 66
+  },
+  "68": {
+   "name": [
+    "vessel"
+   ],
+   "mc": [
+    9
+   ],
+   "density_min": 1.045201048614315,
+   "density_max": 1.074292119247383,
+   "n_tables": 66
+  },
+  "70": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 66
+  },
+  "106": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2850317162963689,
+   "density_max": 0.3153653013002504,
+   "n_tables": 66
+  },
+  "107": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2850317162963689,
+   "density_max": 0.3153653013002504,
+   "n_tables": 66
+  },
+  "108": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2850317162963689,
+   "density_max": 0.3153653013002504,
+   "n_tables": 66
+  },
+  "109": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2850317162963689,
+   "density_max": 0.3153653013002504,
+   "n_tables": 66
+  },
+  "110": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 0.2850317162963689,
+   "density_max": 0.3153653013002504,
+   "n_tables": 66
+  },
+  "120": {
+   "name": [
+    "fissure"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.035573678613927,
+   "density_max": 1.065031064266426,
+   "n_tables": 66
+  }
+ },
+ "LiverLesions": {
+  "0": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 69
+  },
+  "1": {
+   "name": [
+    "body"
+   ],
+   "mc": [
+    2
+   ],
+   "density_min": 0.9053511474842231,
+   "density_max": 0.9354245196242582,
+   "n_tables": 69
+  },
+  "2": {
+   "name": [
+    "cartilage"
+   ],
+   "mc": [
+    3
+   ],
+   "density_min": 1.085137440064506,
+   "density_max": 1.112711972212123,
+   "n_tables": 69
+  },
+  "3": {
+   "name": [
+    "sternum"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.166762271248995,
+   "density_max": 1.192723614462385,
+   "n_tables": 69
+  },
+  "4": {
+   "name": [
+    "muscle"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.036603667353373,
+   "density_max": 1.065040002675033,
+   "n_tables": 69
+  },
+  "6": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.2846401460207355,
+   "density_max": 0.3149830107314557,
+   "n_tables": 69
+  },
+  "8": {
+   "name": [
+    "scapulas"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9496754678815851,
+   "density_max": 0.9697135838212263,
+   "n_tables": 69
+  },
+  "9": {
+   "name": [
+    "spine_cortical"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.364964009288395,
+   "density_max": 1.395813917487301,
+   "n_tables": 69
+  },
+  "10": {
+   "name": [
+    "liver"
+   ],
+   "mc": [
+    9
+   ],
+   "density_min": 1.050793627128625,
+   "density_max": 1.076740659102663,
+   "n_tables": 69
+  },
+  "11": {
+   "name": [
+    "pancreas"
+   ],
+   "mc": [
+    14
+   ],
+   "density_min": 1.029842926488054,
+   "density_max": 1.056929705310844,
+   "n_tables": 69
+  },
+  "12": {
+   "name": [
+    "stomach"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.035164229667467,
+   "density_max": 1.065097337436397,
+   "n_tables": 69
+  },
+  "13": {
+   "name": [
+    "esophagus"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.035069118135017,
+   "density_max": 1.064313663215859,
+   "n_tables": 69
+  },
+  "14": {
+   "name": [
+    "spleen"
+   ],
+   "mc": [
+    15
+   ],
+   "density_min": 1.052599452041271,
+   "density_max": 1.077031675557097,
+   "n_tables": 69
+  },
+  "15": {
+   "name": [
+    "gall_bladder"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.035912156220313,
+   "density_max": 1.064519057657108,
+   "n_tables": 69
+  },
+  "16": {
+   "name": [
+    "kidney"
+   ],
+   "mc": [
+    16
+   ],
+   "density_min": 1.041833789193106,
+   "density_max": 1.068182639826299,
+   "n_tables": 69
+  },
+  "17": {
+   "name": [
+    "small_intestine"
+   ],
+   "mc": [
+    17
+   ],
+   "density_min": 1.015038023120354,
+   "density_max": 1.044894564781382,
+   "n_tables": 69
+  },
+  "24": {
+   "name": [
+    "skin"
+   ],
+   "mc": [
+    10
+   ],
+   "density_min": 1.074954328737563,
+   "density_max": 1.105739204247017,
+   "n_tables": 69
+  },
+  "25": {
+   "name": [
+    "aorta"
+   ],
+   "mc": [
+    11
+   ],
+   "density_min": 1.052304849716024,
+   "density_max": 1.077733492775612,
+   "n_tables": 69
+  },
+  "26": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.09656860315051415,
+   "density_max": 0.103455046039035,
+   "n_tables": 69
+  },
+  "27": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.1448529047257712,
+   "density_max": 0.1551825690585525,
+   "n_tables": 69
+  },
+  "28": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.2027940666160797,
+   "density_max": 0.2172555966819736,
+   "n_tables": 69
+  },
+  "29": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.2607352285063882,
+   "density_max": 0.2793286243053946,
+   "n_tables": 69
+  },
+  "30": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.3186763903966967,
+   "density_max": 0.3414016519288157,
+   "n_tables": 69
+  },
+  "31": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.3766175522870052,
+   "density_max": 0.4034746795522366,
+   "n_tables": 69
+  },
+  "32": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.4345587141773137,
+   "density_max": 0.4655477071756577,
+   "n_tables": 69
+  },
+  "33": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.511813596697725,
+   "density_max": 0.5483117440068858,
+   "n_tables": 69
+  },
+  "34": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.5890684792181362,
+   "density_max": 0.6310757808381137,
+   "n_tables": 69
+  },
+  "35": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.6663233617385476,
+   "density_max": 0.7138398176693417,
+   "n_tables": 69
+  },
+  "36": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.7435782442589589,
+   "density_max": 0.7966038545005698,
+   "n_tables": 69
+  },
+  "37": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.8208331267793701,
+   "density_max": 0.8793678913317978,
+   "n_tables": 69
+  },
+  "38": {
+   "name": [
+    "lung_parenchyma"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.8884311489847302,
+   "density_max": 0.9517864235591224,
+   "n_tables": 69
+  },
+  "39": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 0.9198670497378314,
+   "density_max": 0.9406572052631812,
+   "n_tables": 69
+  },
+  "40": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 0.9842577432194796,
+   "density_max": 1.006503209631604,
+   "n_tables": 69
+  },
+  "41": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.048648436701128,
+   "density_max": 1.072349214000027,
+   "n_tables": 69
+  },
+  "42": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.113039130182776,
+   "density_max": 1.138195218368449,
+   "n_tables": 69
+  },
+  "43": {
+   "name": [
+    "spine_trabecular"
+   ],
+   "mc": [
+    8
+   ],
+   "density_min": 1.177429823664424,
+   "density_max": 1.204041222736872,
+   "n_tables": 69
+  },
+  "44": {
+   "name": [
+    "ribs_cortical"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9497464171010265,
+   "density_max": 0.9703245675928396,
+   "n_tables": 69
+  },
+  "45": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.8607076904978053,
+   "density_max": 0.8793566393810109,
+   "n_tables": 69
+  },
+  "46": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9200668415666194,
+   "density_max": 0.9400019248555634,
+   "n_tables": 69
+  },
+  "47": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9794259926354335,
+   "density_max": 1.000647210330116,
+   "n_tables": 69
+  },
+  "48": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.038785143704248,
+   "density_max": 1.061292495804668,
+   "n_tables": 69
+  },
+  "49": {
+   "name": [
+    "ribs_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.098144294773062,
+   "density_max": 1.121937781279221,
+   "n_tables": 69
+  },
+  "50": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.8606433927676865,
+   "density_max": 0.8788029353379864,
+   "n_tables": 69
+  },
+  "51": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9199981095102856,
+   "density_max": 0.9394100343268131,
+   "n_tables": 69
+  },
+  "52": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 0.9793528262528847,
+   "density_max": 1.00001713331564,
+   "n_tables": 69
+  },
+  "53": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.038707542995484,
+   "density_max": 1.060624232304466,
+   "n_tables": 69
+  },
+  "54": {
+   "name": [
+    "scapulas_trabecular"
+   ],
+   "mc": [
+    7
+   ],
+   "density_min": 1.098062259738083,
+   "density_max": 1.121231331293293,
+   "n_tables": 69
+  },
+  "55": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 0.8305765320755556,
+   "density_max": 0.8490574882613589,
+   "n_tables": 69
+  },
+  "56": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 0.8899034272238097,
+   "density_max": 0.9097044517085988,
+   "n_tables": 69
+  },
+  "57": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 0.9492303223720636,
+   "density_max": 0.9703514151558387,
+   "n_tables": 69
+  },
+  "58": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.008557217520318,
+   "density_max": 1.030998378603079,
+   "n_tables": 69
+  },
+  "59": {
+   "name": [
+    "sternum_trabecular"
+   ],
+   "mc": [
+    4
+   ],
+   "density_min": 1.057996296810529,
+   "density_max": 1.081537514809112,
+   "n_tables": 69
+  },
+  "60": {
+   "name": [
+    "emphysema"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.02329028002457098,
+   "density_max": 0.0842325818387167,
+   "n_tables": 69
+  },
+  "61": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045176356170454,
+   "density_max": 1.074272310493402,
+   "n_tables": 69
+  },
+  "62": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045381569172213,
+   "density_max": 1.074229068736273,
+   "n_tables": 69
+  },
+  "63": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045759657092296,
+   "density_max": 1.074826344325709,
+   "n_tables": 69
+  },
+  "64": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045046541202775,
+   "density_max": 1.074581444117072,
+   "n_tables": 69
+  },
+  "65": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045268876163574,
+   "density_max": 1.07494237425662,
+   "n_tables": 69
+  },
+  "66": {
+   "name": [
+    "lung_lesion"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045298735768727,
+   "density_max": 1.074776052657846,
+   "n_tables": 69
+  },
+  "68": {
+   "name": [
+    "vessel"
+   ],
+   "mc": [
+    12
+   ],
+   "density_min": 1.045008180272279,
+   "density_max": 1.074583574120239,
+   "n_tables": 69
+  },
+  "69": {
+   "name": [
+    "bronchi_wall"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.035475186818305,
+   "density_max": 1.063898661338153,
+   "n_tables": 69
+  },
+  "70": {
+   "name": [
+    "air"
+   ],
+   "mc": [
+    1
+   ],
+   "density_min": 0.001205,
+   "density_max": 0.001205,
+   "n_tables": 69
+  },
+  "90": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.046588351111535,
+   "density_max": 1.075446149777422,
+   "n_tables": 69
+  },
+  "91": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.046637800759867,
+   "density_max": 1.074940050527378,
+   "n_tables": 69
+  },
+  "92": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.046491501142809,
+   "density_max": 1.075738277466586,
+   "n_tables": 69
+  },
+  "93": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.046935024988868,
+   "density_max": 1.075403588958787,
+   "n_tables": 69
+  },
+  "94": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.046548009947867,
+   "density_max": 1.075313885334807,
+   "n_tables": 69
+  },
+  "95": {
+   "name": [
+    "liver_lesion"
+   ],
+   "mc": [
+    13
+   ],
+   "density_min": 1.04656568413147,
+   "density_max": 1.075561127583313,
+   "n_tables": 69
+  },
+  "105": {
+   "name": [
+    "aorta"
+   ],
+   "mc": [
+    11
+   ],
+   "density_min": 1.052447245979616,
+   "density_max": 1.055298799786526,
+   "n_tables": 3
+  },
+  "106": {
+   "name": [
+    "aorta",
+    "lung"
+   ],
+   "mc": [
+    6,
+    11
+   ],
+   "density_min": 0.2843375356078963,
+   "density_max": 1.055298799786526,
+   "n_tables": 69
+  },
+  "107": {
+   "name": [
+    "aorta",
+    "lung"
+   ],
+   "mc": [
+    6,
+    11
+   ],
+   "density_min": 0.2843375356078963,
+   "density_max": 1.055298799786526,
+   "n_tables": 69
+  },
+  "108": {
+   "name": [
+    "aorta",
+    "lung"
+   ],
+   "mc": [
+    6,
+    11
+   ],
+   "density_min": 0.2843375356078963,
+   "density_max": 1.055298799786526,
+   "n_tables": 69
+  },
+  "109": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.2843375356078963,
+   "density_max": 0.3151588761860444,
+   "n_tables": 69
+  },
+  "110": {
+   "name": [
+    "lung"
+   ],
+   "mc": [
+    6
+   ],
+   "density_min": 0.2843375356078963,
+   "density_max": 0.3151588761860444,
+   "n_tables": 69
+  },
+  "120": {
+   "name": [
+    "fissure"
+   ],
+   "mc": [
+    5
+   ],
+   "density_min": 1.035033616591047,
+   "density_max": 1.064875859801701,
+   "n_tables": 69
+  }
+ }
+}
