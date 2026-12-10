@@ -161,6 +161,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#examples-synthetic-phantoms-official-recons" id="toc-examples-synthetic-phantoms-official-recons" class="nav-link" data-scroll-target="#examples-synthetic-phantoms-official-recons">Examples (synthetic phantoms, official recons)</a></li>
   <li><a href="#limitations-of-part-3" id="toc-limitations-of-part-3" class="nav-link" data-scroll-target="#limitations-of-part-3">Limitations of part 3</a></li>
   </ul></li>
+  <li><a href="#failure-modes-in-3d-worst-organs" id="toc-failure-modes-in-3d-worst-organs" class="nav-link" data-scroll-target="#failure-modes-in-3d-worst-organs">4. Failure modes in 3D (worst organs)</a>
+  <ul class="collapse">
+  <li><a href="#phantom-cohorts-official-truect-pairs-known-truth" id="toc-phantom-cohorts-official-truect-pairs-known-truth" class="nav-link" data-scroll-target="#phantom-cohorts-official-truect-pairs-known-truth">Phantom cohorts (official TrueCT pairs, known truth)</a></li>
+  <li><a href="#real-ct-agreement-with-totalsegmentator-not-accuracy" id="toc-real-ct-agreement-with-totalsegmentator-not-accuracy" class="nav-link" data-scroll-target="#real-ct-agreement-with-totalsegmentator-not-accuracy">Real CT (agreement with TotalSegmentator, not accuracy)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -359,6 +364,19 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Poor:</strong> pulmonary vessels, airways and skin (MAE 0.06–0.07) and the esophagus (lowest Dice, 0.88).</li>
 <li><strong>Model ranking is the same in every organ.</strong> The lookup table cannot name any structure that shares an intensity range with another; its Dice is 0 for aorta, esophagus, skin, spine, ribs and sternum. The 3D models beat the 2D models most on pulmonary vessels (MAE 0.073 vs 0.145), airways and thin bone.</li>
 </ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction: the “airways” truth includes a body-surface shell (found later, in the 3D renders)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The truth class is the box-majority class, but the evaluation region keeps a voxel by the organ at its centre. A voxel centred in skin whose box is mostly outside air is therefore labelled “air”. These voxels are 7.5% of the airway truth in COPD validation. With airway truth taken from the centre organ (ID 70) and 5 slices at each phantom end removed, the 3D wide model’s airway error falls from MAE 0.060 / bias +0.036 to 0.051 / +0.024 (pooled over voxels; the table above uses subject means). Dice is unchanged (0.904 → 0.905); the 2D model’s airway Dice rises from 0.882 to 0.908. Airways remain one of the worst organs and the model ranking does not change. The table is left as computed; the corrected numbers are in <code>reports/e05/airway_check/</code>.</p>
+</div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../figures/e05/organ_subjects.png" class="img-fluid figure-img"></p>
@@ -387,7 +405,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Subject-level recovery of mean density (pure voxels); dotted line = identity.</figcaption>
 </figure>
 </div>
-<p>Hypothesis H3 (organs sharing an intensity range get confused) holds for the lookup table only. The networks’ largest confusions are esophagus → muscle (11.5% of esophagus voxels), pulmonary vessel → lung parenchyma (10%), aorta → muscle (4%), and airways → skin/muscle (about 4% each). The airway → skin confusion is unexpected and not explained yet.</p>
+<p>Hypothesis H3 (organs sharing an intensity range get confused) holds for the lookup table only. The networks’ largest confusions are esophagus → muscle (11.5% of esophagus voxels), pulmonary vessel → lung parenchyma (10%), aorta → muscle (4%), and airways → skin/muscle (about 4% each). The airway → skin confusion is mostly the body-surface shell described in the correction above: those “airway” voxels are skin.</p>
 </section>
 <section id="examples" class="level2">
 <h2 class="anchored" data-anchor-id="examples">Examples</h2>
@@ -912,7 +930,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td></td>
-<td>aorta (iodinated)</td>
+<td>“aorta” label (ID 25, iodinated; see part 4)</td>
 <td>1.066 / 1.048</td>
 <td>0.019</td>
 <td>−0.019</td>
@@ -928,7 +946,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Lung nodules are a new tissue.</strong> They are dense structures inside the lung, which the model has only seen as vessels. It labels them vessel (84%) and under-estimates their density (−0.058 g/cm³, MAE 0.099), as it does for small vessels (partial volume, H1). Density is still far closer than lung (truth 0.98, predicted 0.93).</li>
 <li><strong>Abdominal anatomy: density holds, organ labels collapse.</strong> Soft-tissue density of organs never seen as separate classes (liver, spleen, pancreas, stomach, bowel) is predicted to within 0.007–0.018 g/cm³. That matches muscle in COPD, because the COPD phantom gave heart and liver the “muscle” label and density. But:
 <ul>
-<li>The abdominal aorta is called muscle in 93% of voxels; it is only recognised in its thoracic context.</li>
+<li>The voxels labelled “aorta” are called muscle in 93% of cases. In the liver phantoms, organ ID 25 (named “aorta” in the TrueCT material table) is not just the aorta. As the 3D renders in part 4 show, it covers a whole blood-pool tree: the aorta, the IVC, hepatic, portal and renal branches, and a large cranial blood pool, apparently the heart chambers. The low Dice therefore mixes a label-definition mismatch with a real miss: the aortic trunk itself is also called muscle.</li>
 <li>Costal cartilage (1.105 g/cm³) is predicted as muscle (1.046), a tissue absent from the COPD ontology.</li>
 <li>Kidney is 0.020 too light.</li>
 <li>Thin lung-base structures (vessels, airways, bronchi wall) degrade most. Untextured lung at the lung base is predicted 0.041 too light.</li>
@@ -992,6 +1010,128 @@ ul.task-list li input[type="checkbox"] {
 <li>Separating contrast from anatomy would need a non-contrast abdominal cohort, which TrueCT does not provide.</li>
 <li>TEST splits of the new cohorts are untouched and remain available if fine-tuning is ever studied.</li>
 </ul>
+</section>
+</section>
+<section id="failure-modes-in-3d-worst-organs" class="level1">
+<h1>4. Failure modes in 3D (worst organs)</h1>
+<p>The Dice and MAE tables say <em>how much</em> an organ fails; these renders show <em>where</em> and <em>how</em>. They show the organs that failed worst in parts 2 and 3, for the 3D wide model (and the 2D model for the real-CT aorta). For each case the cluster holds NIfTI volumes of CT, truth/predicted class, truth/predicted density, signed error and one failure label map per organ (1 both, 2 missed, 3 false positive). Paths, case selection and label conventions are in <code>reports/e05/failure3d/README.md</code>; open the volumes in 3D Slicer or ITK-SNAP. Segmentation renders: grey = both, red = missed, blue = false positive. Density renders: the truth surface coloured by the local mean signed error inside the organ (±0.1 g/cm³).</p>
+<section id="phantom-cohorts-official-truect-pairs-known-truth" class="level2">
+<h2 class="anchored" data-anchor-id="phantom-cohorts-official-truect-pairs-known-truth">Phantom cohorts (official TrueCT pairs, known truth)</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">LiverLesions pt152: “aorta” label</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<p><img src="../figures/e05/failure3d/liverlesions_pt152__seg_aorta.png" class="img-fluid"> ## pt89: “aorta” label, density <img src="../figures/e05/failure3d/liverlesions_pt89__density_aorta.png" class="img-fluid"> ## pt152: cartilage <img src="../figures/e05/failure3d/liverlesions_pt152__density_cartilage.png" class="img-fluid"> ## pt152: kidney <img src="../figures/e05/failure3d/liverlesions_pt152__density_kidney.png" class="img-fluid"> ## LungLesions 18430: vessels (segmentation) <img src="../figures/e05/failure3d/lunglesions_18430__seg_pulmonary_vessels.png" class="img-fluid"> ## 18430: vessels (density) <img src="../figures/e05/failure3d/lunglesions_18430__density_pulmonary_vessels.png" class="img-fluid"> ## 18430: lung lesions <img src="../figures/e05/failure3d/lunglesions_18430__density_lung_lesion.png" class="img-fluid"> ## 18515: airways <img src="../figures/e05/failure3d/lunglesions_18515__seg_airways.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+<p>What the renders show:</p>
+<ul>
+<li><strong>Liver “aorta” (ID 25) is a blood-pool tree, not the aorta.</strong> It covers about 0.5 million voxels: the aorta and IVC, the intrahepatic and renal vessels, and a cranial block that looks like the heart chambers.
+<ul>
+<li>Almost all of it is missed (Dice 0.004 in pt152 and 0.026 in pt89).</li>
+<li>Its density is nevertheless close to the truth (bias −0.009 to −0.020). The model calls blood “muscle” but gives it blood-like density.</li>
+<li>Errors concentrate in the heart block and the thin peripheral branches.</li>
+<li>Part of the low Dice is therefore a definition mismatch with the COPD “aorta” class. Part is a real miss: the aortic trunk is also called muscle.</li>
+</ul></li>
+<li><strong>“Cartilage” includes the intervertebral discs as well as costal cartilage.</strong> Both are predicted too light (bias −0.061 / −0.079), over the whole surface, not just at the edges. Cartilage voxels are called muscle (67–83%) or spine trabecular bone (15–30%, presumably the discs). Neither tissue exists in the COPD ontology, so this is a missing-class error, not partial volume.</li>
+<li><strong>Kidney:</strong> the under-estimate is patchy, strongest at the lower poles; much of the surface is close to the truth.</li>
+<li><strong>Pulmonary vessels and lung lesions:</strong>
+<ul>
+<li>Large central vessels are about right; the peripheral small vessels are uniformly too light. This is the partial-volume mechanism (H1) seen across the whole tree.</li>
+<li>The spiculated nodules are too light mainly at their margins and spicules; the smooth parts of their surface are close to the truth.</li>
+<li>Most vessel false positives lie inside lung parenchyma, at vessel edges.</li>
+</ul></li>
+<li><strong>Airways (18515):</strong> the red speckle over the whole torso surface and the blue disc at the phantom’s caudal end are not airways. They are the body-surface shell in the truth class and the phantom end cap (see the correction in part 1). The actual tree is well segmented down to segmental bronchi; misses are at the thin peripheral branches.</li>
+</ul>
+</section>
+<section id="real-ct-agreement-with-totalsegmentator-not-accuracy" class="level2">
+<h2 class="anchored" data-anchor-id="real-ct-agreement-with-totalsegmentator-not-accuracy">Real CT (agreement with TotalSegmentator, not accuracy)</h2>
+<p>Three cases: the worst sternum + scapula agreement, the worst esophagus agreement, and the case closest to the median on all four Dice. The renders and volumes stay in the cluster’s private folder, because they are derived from patient images. Numbers: <code>reports/e05/failure3d/realct_summaries/</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>case</th>
+<th>organ</th>
+<th>Dice vs TS</th>
+<th>TS voxels the model calls …</th>
+<th>model’s voxels lie on (TS label)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RealCT-P26-s04</td>
+<td>sternum</td>
+<td>0.05</td>
+<td>fat 66%, muscle 27%</td>
+<td>scapulae 31%, clavicle 10%, none 12%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>scapula</td>
+<td>0.10</td>
+<td>muscle 28%, fat 27%, skin 13%</td>
+<td><strong>kidneys 65%</strong>, humerus 12%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>aorta (2D model)</td>
+<td>0.15</td>
+<td>muscle 46%, scapula/spine bone 40%</td>
+<td>none 41%, IVC 20%, heart 13%</td>
+</tr>
+<tr class="even">
+<td>RealCT-P34-s06</td>
+<td>esophagus</td>
+<td>0.00</td>
+<td>fat 44%, lung 16%, muscle 14%</td>
+<td>none 70%, lung 23%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>aorta (3D / 2D)</td>
+<td>0.69 / 0.01</td>
+<td>muscle 75% / 76%</td>
+<td>heart 63% (3D)</td>
+</tr>
+<tr class="even">
+<td>RealCT-P51-s04 (typical)</td>
+<td>sternum</td>
+<td>0.24</td>
+<td>fat 40%, muscle 35%</td>
+<td>none 14%, humerus 9%, scapulae 18%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>scapula</td>
+<td>0.21</td>
+<td>muscle 28%, fat 22%, skin 14%</td>
+<td>vertebrae T11–T12 30%, none 17%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>aorta (3D)</td>
+<td>0.75</td>
+<td>muscle 85%</td>
+<td>none 62%, heart 35%</td>
+</tr>
+</tbody>
+</table>
+<p>Failure modes seen in the private renders:</p>
+<ol type="1">
+<li><strong>Bone-class labels follow brightness, not anatomy, outside the thorax.</strong> In P26 the “scapula” prediction sits on the two contrast-enhanced kidneys and on scattered bright spots in the abdomen, while the real scapulae are called muscle, fat or skin. This scan reaches the upper abdomen, which the thorax-only training phantoms never included. The thin-bone classes (scapula, sternum) become a catch-all for “dense, not spine or rib”.</li>
+<li><strong>The sternum is missed as a whole, not at its edges.</strong> Its predicted density is 0.93–0.97 g/cm³, i.e. marrow-like soft tissue, and “sternum” labels appear scattered over clavicles, scapulae and ribs. In these patients the sternum’s real CT appearance (thin cortex, fatty marrow) is not the phantom’s.</li>
+<li><strong>Esophagus:</strong> in P34 the whole tube is missed, called fat or lung. The real esophagus (collapsed, sometimes air-filled, surrounded by mediastinal fat) does not look like the phantom esophagus.</li>
+<li><strong>Aorta:</strong> the 3D model’s aorta agrees reasonably with TotalSegmentator, and its false positives are mostly the adjacent heart. The 2D model calls the enhanced aorta muscle or bone (Dice 0.01–0.15), consistent with part 2.</li>
+</ol>
+<p>These are visual readings of three cases; they explain the low Dice in part 2 but are not separately quantified across all 54 scans.</p>
 
 
 </section>
@@ -1071,7 +1211,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/yubrajbhandari923\.github\.io\/truect-copd-density\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
