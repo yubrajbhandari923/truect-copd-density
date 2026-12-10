@@ -34,34 +34,38 @@ ORGAN_IDX = {k: [ci(c) for c in v] for k, v in ORGANS.items()}
 MC = np.array(MC_OF_CLASS)
 
 
-def accumulate(acc, cls, td, pd, pure, pc, nbins=300, hmax=3.0):
-    """Add one slice (already restricted to the evaluation region) to per-class accumulators."""
+def accumulate(acc, cls, td, pd, pure, pc, nbins=300, hmax=3.0, n_true=C):
+    """Add one slice (already restricted to the evaluation region) to per-class accumulators.
+    n_true > C allows truth classes beyond the 19 model classes (other cohorts: liver, lesions, ...)."""
+    Ct = n_true
     if not acc:
-        z = lambda: np.zeros(C)
+        z = lambda: np.zeros(Ct)
         acc.update(n=z(), n_pure=z(), st=z(), sp=z(), ae=z(), ae_pure=z(), err=z(), st_pure=z(), sp_pure=z(),
-                   conf=np.zeros((C, C), np.int64), h_true=np.zeros((C, nbins), np.int64),
-                   h_pred=np.zeros((C, nbins), np.int64))
-    acc["n"] += np.bincount(cls, minlength=C)
-    acc["n_pure"] += np.bincount(cls[pure], minlength=C)
+                   conf=np.zeros((Ct, C), np.int64), h_true=np.zeros((Ct, nbins), np.int64),
+                   h_pred=np.zeros((Ct, nbins), np.int64))
+    acc["n"] += np.bincount(cls, minlength=Ct)
+    acc["n_pure"] += np.bincount(cls[pure], minlength=Ct)
     if pd is not None:
         e = pd - td
-        acc["st"] += np.bincount(cls, td, C); acc["sp"] += np.bincount(cls, pd, C)
-        acc["ae"] += np.bincount(cls, np.abs(e), C); acc["err"] += np.bincount(cls, e, C)
-        acc["ae_pure"] += np.bincount(cls[pure], np.abs(e[pure]), C)
-        acc["st_pure"] += np.bincount(cls[pure], td[pure], C); acc["sp_pure"] += np.bincount(cls[pure], pd[pure], C)
+        acc["st"] += np.bincount(cls, td, Ct); acc["sp"] += np.bincount(cls, pd, Ct)
+        acc["ae"] += np.bincount(cls, np.abs(e), Ct); acc["err"] += np.bincount(cls, e, Ct)
+        acc["ae_pure"] += np.bincount(cls[pure], np.abs(e[pure]), Ct)
+        acc["st_pure"] += np.bincount(cls[pure], td[pure], Ct); acc["sp_pure"] += np.bincount(cls[pure], pd[pure], Ct)
         b = lambda x: np.clip((x * nbins / hmax).astype(np.int64), 0, nbins - 1)
-        acc["h_true"] += np.bincount(cls * nbins + b(td), minlength=C * nbins).reshape(C, nbins)
-        acc["h_pred"] += np.bincount(cls * nbins + b(pd), minlength=C * nbins).reshape(C, nbins)
+        acc["h_true"] += np.bincount(cls * nbins + b(td), minlength=Ct * nbins).reshape(Ct, nbins)
+        acc["h_pred"] += np.bincount(cls * nbins + b(pd), minlength=Ct * nbins).reshape(Ct, nbins)
     if pc is not None:
-        acc["conf"] += np.bincount(cls * C + np.minimum(pc, C - 1), minlength=C * C).reshape(C, C)
+        acc["conf"] += np.bincount(cls * C + np.minimum(pc, C - 1), minlength=Ct * C).reshape(Ct, C)
     return acc
 
 
-def organ_table(acc, has_density=True, has_cls=True):
-    """Organ-level metrics from accumulators. Density on the TRUE organ mask; Dice from the class confusion."""
+def organ_table(acc, has_density=True, has_cls=True, extra=None, names=CLASSES):
+    """Organ-level metrics from accumulators. Density on the TRUE organ mask; Dice from the class confusion.
+    extra: {organ: [truth class index >= C]} for tissues the models have no class for (no Dice; 'confused_with'
+    then says what the model calls them). names: truth class names (CLASSES + extended)."""
     out = {}
     conf = acc["conf"]
-    for org, idx in ORGAN_IDX.items():
+    for org, idx in {**ORGAN_IDX, **(extra or {})}.items():
         n = acc["n"][idx].sum()
         if n == 0:
             continue
@@ -76,15 +80,17 @@ def organ_table(acc, has_density=True, has_cls=True):
                      true_mean_pure=acc["st_pure"][idx].sum() / npu, pred_mean_pure=acc["sp_pure"][idx].sum() / npu)
             r["rel_bias"] = r["bias"] / r["true_mean"]
         if has_cls:
-            tp = conf[np.ix_(idx, idx)].sum()
-            r["organ_dice"] = 2 * tp / (conf[idx, :].sum() + conf[:, idx].sum())
-            # material accuracy inside the true organ: predicted DukeSim material == true material
-            same_mat = MC[None, :] == MC[idx][:, None]
-            r["material_recall_in_organ"] = conf[idx][same_mat].sum() / n
-            # where the organ's misclassified voxels go (top 3 predicted organs/classes)
+            known = [i for i in idx if i < C]
+            if known:
+                tp = conf[np.ix_(idx, known)].sum()
+                r["organ_dice"] = 2 * tp / (conf[idx, :].sum() + conf[:, known].sum())
+                # material accuracy inside the true organ: predicted DukeSim material == true material
+                same_mat = MC[None, :] == MC[known][:, None]
+                r["material_recall_in_organ"] = conf[known][same_mat].sum() / n
+            # where the organ's voxels go (top 3 predicted classes other than the organ's own)
             row = conf[idx].sum(0).astype(float)
-            row[idx] = 0
-            top = np.argsort(row)[::-1][:3]
+            row[known] = 0
+            top = np.argsort(row)[::-1][:3 if known else 4]
             r["confused_with"] = {CLASSES[j]: row[j] / n for j in top if row[j] > 0}
         out[org] = {k: (float(v) if isinstance(v, (np.floating, float)) else v) for k, v in r.items()}
     if has_cls:
@@ -93,7 +99,7 @@ def organ_table(acc, has_density=True, has_cls=True):
             ids = np.flatnonzero(MC == k)
             tp = conf[np.ix_(ids, ids)].sum()
             mats[MATERIALS[int(k)]] = dict(dice=float(2 * tp / max(conf[ids, :].sum() + conf[:, ids].sum(), 1)),
-                                           organs={CLASSES[i]: float(acc["n"][i] / max(acc["n"][ids].sum(), 1)) for i in ids})
+                                           organs={names[i]: float(acc["n"][i] / max(acc["n"][ids].sum(), 1)) for i in ids})
         out["_materials"] = mats
     return out
 
