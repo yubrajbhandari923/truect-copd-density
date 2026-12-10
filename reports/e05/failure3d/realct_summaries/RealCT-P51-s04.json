@@ -1,0 +1,117 @@
+{
+ "case": "RealCT-P51-s04",
+ "selected_as": "typical",
+ "reference": "TotalSegmentator (agreement, not accuracy)",
+ "voxel_mm": [
+  0.6,
+  0.6,
+  0.6
+ ],
+ "organs": {
+  "sternum__u5a_wide": {
+   "model": "u5a_wide",
+   "dice_vs_ts": 0.2442159998697157,
+   "n_ts": 425529,
+   "n_pred": 618342,
+   "n_missed": 298064,
+   "n_false_pos": 490877,
+   "missed_predicted_as": {
+    "body": 0.397,
+    "muscle": 0.353,
+    "lung_parenchyma": 0.09,
+    "vessel": 0.064
+   },
+   "false_pos_ts_label": {
+    "background": 0.137,
+    "humerus_right": 0.093,
+    "scapula_left": 0.088,
+    "scapula_right": 0.088
+   },
+   "pred_density_median_in_ts": 0.9384765625
+  },
+  "esophagus__u5a_wide": {
+   "model": "u5a_wide",
+   "dice_vs_ts": 0.3747836884914797,
+   "n_ts": 151946,
+   "n_pred": 48575,
+   "n_missed": 114370,
+   "n_false_pos": 10999,
+   "missed_predicted_as": {
+    "muscle": 0.583,
+    "body": 0.409,
+    "emphysema": 0.002,
+    "lung_parenchyma": 0.002
+   },
+   "false_pos_ts_label": {
+    "background": 0.862,
+    "aorta": 0.033,
+    "lung_upper_lobe_right": 0.031,
+    "lung_middle_lobe_right": 0.023
+   },
+   "pred_density_median_in_ts": 1.0166015625
+  },
+  "scapula__u5a_wide": {
+   "model": "u5a_wide",
+   "dice_vs_ts": 0.2139390160928964,
+   "n_ts": 1073340,
+   "n_pred": 331752,
+   "n_missed": 923038,
+   "n_false_pos": 181450,
+   "missed_predicted_as": {
+    "muscle": 0.277,
+    "body": 0.217,
+    "skin": 0.141,
+    "lung_parenchyma": 0.11
+   },
+   "false_pos_ts_label": {
+    "vertebrae_T12": 0.169,
+    "background": 0.165,
+    "vertebrae_T11": 0.126,
+    "humerus_right": 0.08
+   },
+   "pred_density_median_in_ts": 0.98876953125
+  },
+  "aorta__u5a_wide": {
+   "model": "u5a_wide",
+   "dice_vs_ts": 0.7537120966300435,
+   "n_ts": 944620,
+   "n_pred": 661009,
+   "n_missed": 339529,
+   "n_false_pos": 55918,
+   "missed_predicted_as": {
+    "muscle": 0.85,
+    "body": 0.14,
+    "lung_parenchyma": 0.005,
+    "spine_trabecular": 0.002
+   },
+   "false_pos_ts_label": {
+    "background": 0.62,
+    "heart": 0.347,
+    "vertebrae_T12": 0.009,
+    "vertebrae_T10": 0.004
+   },
+   "pred_density_median_in_ts": 1.041015625
+  },
+  "aorta__u3_s11": {
+   "model": "u3_s11",
+   "dice_vs_ts": 0.06878051289395103,
+   "n_ts": 944620,
+   "n_pred": 46969,
+   "n_missed": 910519,
+   "n_false_pos": 12868,
+   "missed_predicted_as": {
+    "muscle": 0.738,
+    "body": 0.092,
+    "scapulas_trabecular": 0.087,
+    "spine_trabecular": 0.04
+   },
+   "false_pos_ts_label": {
+    "background": 0.356,
+    "heart": 0.321,
+    "pulmonary_vein": 0.085,
+    "esophagus": 0.061
+   },
+   "pred_density_median_in_ts": 1.046875
+  }
+ }
+}

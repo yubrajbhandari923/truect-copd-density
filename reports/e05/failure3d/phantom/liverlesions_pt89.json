@@ -1,0 +1,126 @@
+{
+ "cohort": "liverlesions",
+ "subject": "pt89",
+ "model": "u5a_wide",
+ "voxel_mm_zyx": [
+  1.1944182206724265,
+  0.6,
+  0.6
+ ],
+ "slices": [
+  143,
+  304
+ ],
+ "classes_truth": [
+  "air",
+  "aorta",
+  "body",
+  "emphysema",
+  "esophagus",
+  "fissure",
+  "lung",
+  "lung_parenchyma",
+  "muscle",
+  "ribs_cortical",
+  "ribs_trabecular",
+  "scapulas",
+  "scapulas_trabecular",
+  "skin",
+  "spine_cortical",
+  "spine_trabecular",
+  "sternum",
+  "sternum_trabecular",
+  "vessel",
+  "lung_lesion",
+  "liver",
+  "liver_lesion",
+  "pancreas",
+  "stomach",
+  "spleen",
+  "gall_bladder",
+  "kidney",
+  "small_intestine",
+  "bronchi_wall",
+  "cartilage"
+ ],
+ "classes_pred": [
+  "air",
+  "aorta",
+  "body",
+  "emphysema",
+  "esophagus",
+  "fissure",
+  "lung",
+  "lung_parenchyma",
+  "muscle",
+  "ribs_cortical",
+  "ribs_trabecular",
+  "scapulas",
+  "scapulas_trabecular",
+  "skin",
+  "spine_cortical",
+  "spine_trabecular",
+  "sternum",
+  "sternum_trabecular",
+  "vessel"
+ ],
+ "organs": {
+  "aorta": {
+   "n_truth": 560580,
+   "true_mean": 1.0581748485565186,
+   "pred_mean": 1.0490872859954834,
+   "bias": -0.009087346494197845,
+   "predicted_as": {
+    "muscle": 0.936,
+    "ribs_trabecular": 0.018,
+    "aorta": 0.013,
+    "body": 0.01
+   },
+   "dice": 0.026026466519043712,
+   "n_pred": 7534,
+   "n_missed": 553187,
+   "n_false_pos": 141,
+   "false_pos_truth": {
+    "small_intestine": 0.837,
+    "kidney": 0.085,
+    "lung": 0.043,
+    "body": 0.035
+   }
+  },
+  "cartilage": {
+   "n_truth": 232604,
+   "true_mean": 1.1051573753356934,
+   "pred_mean": 1.0436830520629883,
+   "bias": -0.06147441267967224,
+   "predicted_as": {
+    "muscle": 0.826,
+    "spine_trabecular": 0.147,
+    "body": 0.012,
+    "spine_cortical": 0.007
+   }
+  },
+  "kidney": {
+   "n_truth": 611680,
+   "true_mean": 1.0524214506149292,
+   "pred_mean": 1.0315996408462524,
+   "bias": -0.020821750164031982,
+   "predicted_as": {
+    "muscle": 0.905,
+    "scapulas_trabecular": 0.055,
+    "body": 0.011,
+    "spine_trabecular": 0.01
+   }
+  },
+  "liver_lesion": {
+   "n_truth": 3567,
+   "true_mean": 1.0617210865020752,
+   "pred_mean": 1.031633973121643,
+   "bias": -0.03008713200688362,
+   "predicted_as": {
+    "muscle": 0.914,
+    "body": 0.07,
+    "scapulas_trabecular": 0.016
+   }
+  }
+ }
+}

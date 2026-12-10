@@ -1,0 +1,124 @@
+{
+ "cohort": "lunglesions",
+ "subject": "18430",
+ "model": "u5a_wide",
+ "voxel_mm_zyx": [
+  0.6,
+  0.6,
+  0.6
+ ],
+ "slices": [
+  0,
+  447
+ ],
+ "classes_truth": [
+  "air",
+  "aorta",
+  "body",
+  "emphysema",
+  "esophagus",
+  "fissure",
+  "lung",
+  "lung_parenchyma",
+  "muscle",
+  "ribs_cortical",
+  "ribs_trabecular",
+  "scapulas",
+  "scapulas_trabecular",
+  "skin",
+  "spine_cortical",
+  "spine_trabecular",
+  "sternum",
+  "sternum_trabecular",
+  "vessel",
+  "lung_lesion",
+  "liver",
+  "liver_lesion",
+  "pancreas",
+  "stomach",
+  "spleen",
+  "gall_bladder",
+  "kidney",
+  "small_intestine",
+  "bronchi_wall",
+  "cartilage"
+ ],
+ "classes_pred": [
+  "air",
+  "aorta",
+  "body",
+  "emphysema",
+  "esophagus",
+  "fissure",
+  "lung",
+  "lung_parenchyma",
+  "muscle",
+  "ribs_cortical",
+  "ribs_trabecular",
+  "scapulas",
+  "scapulas_trabecular",
+  "skin",
+  "spine_cortical",
+  "spine_trabecular",
+  "sternum",
+  "sternum_trabecular",
+  "vessel"
+ ],
+ "organs": {
+  "airways": {
+   "n_truth": 337891,
+   "true_mean": 0.09445568919181824,
+   "pred_mean": 0.1347622275352478,
+   "bias": 0.04030653461813927,
+   "predicted_as": {
+    "air": 0.877,
+    "skin": 0.063,
+    "muscle": 0.046,
+    "lung_parenchyma": 0.009
+   },
+   "dice": 0.8653695407508616,
+   "n_pred": 347162,
+   "n_missed": 41479,
+   "n_false_pos": 50750,
+   "false_pos_truth": {
+    "skin": 0.361,
+    "muscle": 0.351,
+    "body": 0.279,
+    "lung_parenchyma": 0.004
+   }
+  },
+  "lung_lesion": {
+   "n_truth": 4374,
+   "true_mean": 0.9940115809440613,
+   "pred_mean": 0.9191721081733704,
+   "bias": -0.07483948022127151,
+   "predicted_as": {
+    "vessel": 0.842,
+    "lung_parenchyma": 0.151,
+    "muscle": 0.007
+   }
+  },
+  "pulmonary_vessels": {
+   "n_truth": 472335,
+   "true_mean": 0.9833666086196899,
+   "pred_mean": 0.9140165448188782,
+   "bias": -0.06935010105371475,
+   "predicted_as": {
+    "vessel": 0.868,
+    "lung_parenchyma": 0.131,
+    "muscle": 0.001,
+    "air": 0.0
+   },
+   "dice": 0.8813491918477548,
+   "n_pred": 458059,
+   "n_missed": 62334,
+   "n_false_pos": 48058,
+   "false_pos_truth": {
+    "lung_parenchyma": 0.734,
+    "body": 0.091,
+    "lung_lesion": 0.077,
+    "skin": 0.041
+   }
+  }
+ }
+}
