@@ -112,20 +112,21 @@ def truth_lut(t, lo, hi):
 
 
 def class_density():
-    """Mean phantom density per class over pure voxels of the COPD TRAIN subjects (every 4th slice); the density a
-    voxel 'should' get if density followed the predicted class label alone."""
+    """Mean phantom density per class over all eval voxels of the COPD TRAIN subjects (every 4th slice): the density a
+    voxel would get if density followed the predicted class label alone. All voxels, not pure ones: thin classes
+    (fissure, cortical spine/scapula/sternum) have no pure voxel at 0.6 mm."""
     if CLASS_DENS.exists():
         return np.array(json.load(open(CLASS_DENS))["mean"])
     s, n = np.zeros(C), np.zeros(C)
     for sid in split()["train"]:
         t, _ = load_copd(sid)
         for i in range(0, t["valid"].shape[0], 4):
-            ev = eval_mask(t, i) & (np.asarray(t["purity"][i]) == 255)
+            ev = eval_mask(t, i)
             c = np.asarray(t["cls"][i])[ev].astype(np.int64)
             s += np.bincount(c, np.asarray(t["density"][i], np.float64)[ev], minlength=C); n += np.bincount(c, minlength=C)
     assert (n > 0).all(), dict(zip(CLASSES, n))
     mean = s / n
-    json.dump(dict(classes=CLASSES, mean=mean.tolist(), n=n.tolist(), subjects="COPD TRAIN, pure voxels, every 4th slice"),
+    json.dump(dict(classes=CLASSES, mean=mean.tolist(), n=n.tolist(), subjects="COPD TRAIN, all eval voxels, every 4th slice"),
               open(CLASS_DENS, "w"), indent=1)
     return mean
 
