@@ -25,7 +25,7 @@ import scipy.fft as sfft
 from scipy.ndimage import map_coordinates
 from scipy.optimize import minimize
 
-from common import OUT, PH, SRC, phantom_file, xlsx_table
+from common import OUT, PH, SRC, recon_dir, phantom_file, xlsx_table
 
 D = OUT / "alignment"
 VR, VP = 0.6, 0.25           # assumed recon / phantom voxel sizes (mm); only their ratio is fitted
@@ -97,7 +97,7 @@ def coarse_A(cand, P3shape, s, block=3.0):
 
 # ---------------------------------------------------------------- data
 def load_recon(sid):
-    d = SRC / f"recons/dcm_recons_copd/dcm_recon_{sid}"
+    d = recon_dir(sid)
     files = sorted((f for f in os.listdir(d) if f.endswith(".dcm")), key=lambda f: int(f[6:-4]))
     rec = np.stack([pydicom.dcmread(d / f).pixel_array for f in files])
     assert rec.dtype == np.int16 and rec.ndim == 3, rec.shape

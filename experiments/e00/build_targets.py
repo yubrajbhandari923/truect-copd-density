@@ -21,7 +21,7 @@ import pydicom
 from numpy.lib.format import open_memmap
 from scipy import sparse
 
-from common import OUT, PH, SRC, pairing, phantom_file, xlsx_table
+from common import CLASSES_EXT, COHORT, OUT, PH, SRC, conv_table, pairing, phantom_file, recon_dir, xlsx_path, xlsx_table
 
 VR, VP = 0.6, 0.25  # assumed voxel sizes, mm (only the ratio is constrained by the fit)
 
@@ -56,14 +56,14 @@ def main(sid, fit_key):
     vol = np.memmap(pf, dtype=np.uint8, mode="r").reshape(pshape)
 
     tab, _ = xlsx_table(sid)
-    classes = sorted({v["name"] for v in tab.values()})
+    classes = sorted({v["name"] for v in tab.values()}) if COHORT == "copd" else CLASSES_EXT  # unknown name -> ValueError below
     cls_lut = np.full(256, 255, np.uint8)
     dens_lut = np.full(256, np.nan, np.float32)
     for k, v in tab.items():
         cls_lut[k], dens_lut[k] = classes.index(v["name"]), v["density"]
     mu_lut = np.pad(np.fromfile(PH / f"material_lac/{sid}/lin_att_120kV_121materials.bin", np.float32).reshape(121, 120)[:, 69], (0, 135))  # 70 keV, cm^-1
 
-    d = SRC / f"recons/dcm_recons_copd/dcm_recon_{sid}"
+    d = recon_dir(sid)
     files = sorted(f for f in os.listdir(d) if f.endswith(".dcm"))
     rshape = (len(files), 768, 768)
     assert list(rshape) == al["recon"]["shape"]
@@ -130,6 +130,13 @@ def main(sid, fit_key):
                                            ct_sd=float(np.sqrt(max(acc["ct2"][c] / n[c] - (acc["ct"][c] / n[c]) ** 2, 0))),
                                            density_mean=acc["rho"][c] / n[c], mu70_mean=acc["mu"][c] / n[c])
                           for c in range(C) if acc["n"][c] > 0})
+    if COHORT != "copd":
+        conv = conv_table(sid)
+        meta.update(cohort=COHORT, xlsx=xlsx_path(sid).name,
+                    xlsx_vs_conv_table_max_abs_density_diff=max(abs(tab[k]["density"] - conv[k][2]) for k in tab if k in conv),
+                    xlsx_ids_missing_in_conv_table=sorted(k for k in tab if k not in conv),
+                    iodine_mass_fraction={v["name"]: v["fractions"].get("53", 0.0) for v in tab.values() if v["fractions"].get("53", 0.0) > 0},
+                    iodine_note="iodinated contrast: these classes' HU rise without a matching mass-density change")
     json.dump(meta, open(dst / "meta.tmp", "w"), indent=1)
     os.rename(dst / "meta.tmp", dst / "meta.json")
     print("done", sid, "valid", meta["valid_fraction"], meta["ct_vs_mu70"])
