@@ -40,6 +40,30 @@ def load(cohort, sid):
     return {n: np.load(d / f"{n}.npy", mmap_mode="r") for n in ARR}, meta
 
 
+def predict_resampled(fn, ct, meta):
+    """Models were trained on ~0.6 mm slices. If the fitted slice-axis scale says otherwise (liver recons: s_z ~2,
+    i.e. ~1.2 mm slices), resample the CT to 0.6 mm along z (linear), predict, and bring predictions back to the
+    target grid (density: linear, class: nearest). In-plane scales are ~1 in every cohort and are left alone."""
+    from scipy.ndimage import map_coordinates
+    s = float(meta.get("scale", [1, 1, 1])[0])
+    a, b = meta["valid_slices"]
+    if abs(s - 1) < 0.1:
+        return fn(ct, (a, b))
+    lo, hi = max(a - 4, 0), min(b + 5, ct.shape[0])
+    sub = np.asarray(ct[lo:hi], np.float32)
+    nf = int(round(len(sub) * s))
+    zf = (np.arange(nf) + 0.5) / s - 0.5   # fine-slice centres in coarse index units
+    fine = np.stack([map_coordinates(sub, [np.full(sub.shape[1:], z), *np.mgrid[:sub.shape[1], :sub.shape[2]]], order=1, mode="nearest") for z in zf])
+    pdf, pcf = fn(fine, (0, nf - 1))
+    zc = (np.arange(len(sub)) + 0.5) * s - 0.5  # coarse-slice centres in fine index units
+    pd, pc = np.zeros(ct.shape, np.float16), np.zeros(ct.shape, np.uint8)
+    i0 = np.clip(np.floor(zc).astype(int), 0, nf - 1); i1 = np.clip(i0 + 1, 0, nf - 1); w = np.clip(zc - i0, 0, 1)[:, None, None]
+    pd[lo:hi] = (pdf[i0].astype(np.float32) * (1 - w) + pdf[i1].astype(np.float32) * w).astype(np.float16)
+    pc[lo:hi] = pcf[np.clip(np.rint(zc).astype(int), 0, nf - 1)]
+    print(f"  z-resampled: s_z={s:.3f}, {len(sub)} -> {nf} slices", flush=True)
+    return pd, pc
+
+
 def predict(cohort, out, rank, world):
     import torch
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "realct"))
@@ -56,12 +80,13 @@ def predict(cohort, out, rank, world):
         t, meta = load(cohort, sid)
         t0 = time.time()
         if m == "B3B4":
-            pd, pc = baseline(t)
+            pd, pc = predict_resampled(lambda ct, zr: baseline(dict(ct=ct)), t["ct"], meta)
         else:
             if m not in cache:
                 cache.clear(); cache.update(load_models(dev, [m]))
             net, cfg, is3d, _ = cache[m]
-            pd, pc = (t3d if is3d else t2d).predict_volume(net, t["ct"], cfg, norm, meta["valid_slices"])
+            pd, pc = predict_resampled(lambda ct, zr: (t3d if is3d else t2d).predict_volume(net, ct, cfg, norm, zr),
+                                       t["ct"], meta)
         np.save(d / f"{sid}_density.npy", pd.astype(np.float16)); np.save(d / f"{sid}_cls.npy", pc)
         print(f"pred {cohort} {m} {sid} {time.time() - t0:.0f}s", flush=True)
 
