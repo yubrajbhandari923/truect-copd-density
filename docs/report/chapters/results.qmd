@@ -1,6 +1,50 @@
 ---
-title: 'Evaluation results'
+title: 'Evaluation results (validation)'
 ---
 
-Results will be generated from saved, versioned experiment metrics after
-subject-level evaluation. No placeholder figures or results are supplied.
+**Plan:** `plans/plan-001.yaml`. All numbers on this page are from the **10 COPD validation subjects**, which were
+also used to select models and look at training curves, so they are development estimates and slightly optimistic.
+The 11 test subjects are still blinded and will be used once, in E04. Each number links to the file it comes from.
+
+## Task and evaluation region
+
+Input: a reconstructed TrueCT COPD chest CT (768×768, assumed 0.6 mm). Outputs per voxel: mass density (g/cm³) and
+one of 19 anatomical classes. The classes collapse to 9 DukeSim materials; material Dice is the primary
+segmentation metric. Targets are exact volume averages of the 0.25 mm phantom over each CT voxel. All metrics use
+the same region: the voxel lies fully inside the phantom, is not outside-body air, and is inside the reconstruction
+disc. See [Dataset and geometry](e00.qmd).
+
+## Main comparison
+
+Median over 10 validation subjects; the range is in brackets where it was recorded.
+
+| Model | density MAE (g/cm³) | boundary-voxel MAE | material Dice | 19-class Dice | Evidence |
+|---|---|---|---|---|---|
+| B0 1 + HU/1000 | 0.084 (0.074–0.101) | 0.149 | – | – | `reports/e01/validation.json` |
+| B3 isotonic lookup table on smoothed CT | 0.053 (0.037–0.065) | 0.145 | – | – | same |
+| B4 per-bin majority material | – | – | 0.345 (0.284–0.385) | – | same |
+| U3 2D U-Net, joint heads | 0.0233 | 0.076 | 0.934 | 0.745 | `reports/e02/validation_compare.json` |
+| U4 2.5D U-Net (5 slices, fov loss) | 0.0228 | 0.072 | 0.933 | 0.758 | same |
+| U5 3D U-Net (150k steps) | 0.0207 | 0.052 | 0.958 | 0.839 | same |
+| **U5a-wide 3D U-Net (filters ×1.5, 75k)** | **0.0201** | – | **0.961** | **0.845** | same |
+| D1b conditional diffusion, mean of 4 samples, DDIM 100 steps ¹ | 0.0258 | – | – | – | `reports/e03/d1b_eval_80000.json` |
+
+¹ Scored on a 64-slice slab per subject, which is a different region from the full-volume rows. On that slab
+U5 scores 0.0232, and U5 is better than D1b in 9 of 10 subjects.
+
+- **CT intensity alone does not determine density or material.** The best intensity baseline has 2.5 times the
+  error of the U-Nets, and its material Dice is 0.35 against 0.93–0.96. Blood, skin, spine and sternum are
+  indistinguishable by intensity alone (E01).
+- **3D context and network capacity are the levers.** 3D helps most at boundaries and in thin structures: fissure
+  Dice +0.38 and spine cortical Dice +0.33 over 2D. A 3D model the size of the 2D one gains in segmentation but not
+  in overall density, so the density gain also needs the larger network. Widening the 3D network gave a further
+  improvement in all 10 subjects (E02).
+- **Changes that did not help:** a loss over the whole field of view (−0.024 material Dice, worse in all 10
+  subjects), Dice loss, classification-loss weight 0.3, 160³ patches, learning rate 3e-4, and residual blocks
+  (E02).
+- **Diffusion:** the first configuration (epsilon prediction, linear noise schedule) failed systematically
+  (MAE 0.37). Switching to v-prediction with a zero-terminal-SNR schedule fixed it (MAE 0.026), but it is still
+  behind the deterministic 3D U-Net (E03).
+
+The organ-level breakdown, real patient CT and other TrueCT cohorts are in
+[Anatomy and generalisation](anatomy.qmd).

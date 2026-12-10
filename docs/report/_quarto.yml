@@ -13,6 +13,8 @@ website:
         text: Literature
       - href: chapters/results.qmd
         text: Results
+      - href: chapters/anatomy.qmd
+        text: Anatomy & generalisation
       - href: chapters/limitations.qmd
         text: Limitations
 format:

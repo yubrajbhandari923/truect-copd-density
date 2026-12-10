@@ -1,0 +1,2408 @@
+{
+ "COPD": {
+  "10313": [
+   {
+    "file": "phantom_10313_1308_1802_1340_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1308,
+     1802,
+     1340
+    ],
+    "size_ok": true,
+    "size": 3158401440
+   }
+  ],
+  "10368": [
+   {
+    "file": "phantom_10368_1348_1822_1196_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1348,
+     1822,
+     1196
+    ],
+    "size_ok": true,
+    "size": 2937442976
+   }
+  ],
+  "10379": [
+   {
+    "file": "phantom_10379_1368_1752_1196_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1368,
+     1752,
+     1196
+    ],
+    "size_ok": true,
+    "size": 2866496256
+   }
+  ],
+  "10785": [
+   {
+    "file": "phantom_10785_1118_1416_1152_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1118,
+     1416,
+     1152
+    ],
+    "size_ok": true,
+    "size": 1823717376
+   }
+  ],
+  "10997": [
+   {
+    "file": "phantom_10997_1206_1532_1290_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1206,
+     1532,
+     1290
+    ],
+    "size_ok": true,
+    "size": 2383393680
+   }
+  ],
+  "11006": [
+   {
+    "file": "phantom_11006_1124_1736_1252_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1124,
+     1736,
+     1252
+    ],
+    "size_ok": true,
+    "size": 2442982528
+   }
+  ],
+  "11028": [
+   {
+    "file": "phantom_11028_1444_2000_1140_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1444,
+     2000,
+     1140
+    ],
+    "size_ok": true,
+    "size": 3292320000
+   }
+  ],
+  "11065": [
+   {
+    "file": "phantom_11065_1182_1728_1348_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1182,
+     1728,
+     1348
+    ],
+    "size_ok": true,
+    "size": 2753284608
+   }
+  ],
+  "11746": [
+   {
+    "file": "phantom_11746_1246_1708_1536_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1246,
+     1708,
+     1536
+    ],
+    "size_ok": true,
+    "size": 3268866048
+   }
+  ],
+  "11829": [
+   {
+    "file": "phantom_11829_1364_1842_1256_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1364,
+     1842,
+     1256
+    ],
+    "size_ok": true,
+    "size": 3155684928
+   }
+  ],
+  "11989": [
+   {
+    "file": "phantom_11989_1370_2166_1540_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1370,
+     2166,
+     1540
+    ],
+    "size_ok": true,
+    "size": 4569826800
+   }
+  ],
+  "12960": [
+   {
+    "file": "phantom_12960_1364_1706_1504_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1364,
+     1706,
+     1504
+    ],
+    "size_ok": true,
+    "size": 3499783936
+   }
+  ],
+  "13060": [
+   {
+    "file": "phantom_13060_1242_1928_1432_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1242,
+     1928,
+     1432
+    ],
+    "size_ok": true,
+    "size": 3429032832
+   }
+  ],
+  "13799": [
+   {
+    "file": "phantom_13799_1390_1726_1246_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1390,
+     1726,
+     1246
+    ],
+    "size_ok": true,
+    "size": 2989328440
+   }
+  ],
+  "13981": [
+   {
+    "file": "phantom_13981_1126_1700_1436_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1126,
+     1700,
+     1436
+    ],
+    "size_ok": true,
+    "size": 2748791200
+   }
+  ],
+  "14023": [
+   {
+    "file": "phantom_14023_1142_1712_1500_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1142,
+     1712,
+     1500
+    ],
+    "size_ok": true,
+    "size": 2932656000
+   }
+  ],
+  "14402": [
+   {
+    "file": "phantom_14402_1174_1746_1432_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1174,
+     1746,
+     1432
+    ],
+    "size_ok": true,
+    "size": 2935319328
+   }
+  ],
+  "14449": [
+   {
+    "file": "phantom_14449_1268_1744_1228_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1268,
+     1744,
+     1228
+    ],
+    "size_ok": true,
+    "size": 2715589376
+   }
+  ],
+  "14603": [
+   {
+    "file": "phantom_14603_1080_1718_1380_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1080,
+     1718,
+     1380
+    ],
+    "size_ok": true,
+    "size": 2560507200
+   }
+  ],
+  "14827": [
+   {
+    "file": "phantom_14827_1272_1656_1106_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1272,
+     1656,
+     1106
+    ],
+    "size_ok": true,
+    "size": 2329713792
+   }
+  ],
+  "15679": [
+   {
+    "file": "phantom_15679_1416_1902_1368_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1416,
+     1902,
+     1368
+    ],
+    "size_ok": true,
+    "size": 3684341376
+   }
+  ],
+  "16217": [
+   {
+    "file": "phantom_16217_934_1494_1416_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     934,
+     1494,
+     1416
+    ],
+    "size_ok": true,
+    "size": 1975880736
+   }
+  ],
+  "16390": [
+   {
+    "file": "phantom_16390_1024_1574_1440_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1024,
+     1574,
+     1440
+    ],
+    "size_ok": true,
+    "size": 2320957440
+   }
+  ],
+  "16747": [
+   {
+    "file": "phantom_16747_1050_1750_1340_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1050,
+     1750,
+     1340
+    ],
+    "size_ok": true,
+    "size": 2462250000
+   }
+  ],
+  "16783": [
+   {
+    "file": "phantom_16783_1164_1744_1396_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1164,
+     1744,
+     1396
+    ],
+    "size_ok": true,
+    "size": 2833902336
+   }
+  ],
+  "17205": [
+   {
+    "file": "phantom_17205_1080_1648_1376_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1080,
+     1648,
+     1376
+    ],
+    "size_ok": true,
+    "size": 2449059840
+   }
+  ],
+  "18058": [
+   {
+    "file": "phantom_18058_1404_1814_1148_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1404,
+     1814,
+     1148
+    ],
+    "size_ok": true,
+    "size": 2923790688
+   }
+  ],
+  "18096": [
+   {
+    "file": "phantom_18096_1148_1768_1350_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1148,
+     1768,
+     1350
+    ],
+    "size_ok": true,
+    "size": 2740046400
+   }
+  ],
+  "18216": [
+   {
+    "file": "phantom_18216_1090_1602_1244_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1090,
+     1602,
+     1244
+    ],
+    "size_ok": true,
+    "size": 2172247920
+   }
+  ],
+  "18314": [
+   {
+    "file": "phantom_18314_1208_1650_1416_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1208,
+     1650,
+     1416
+    ],
+    "size_ok": true,
+    "size": 2822371200
+   }
+  ],
+  "18501": [
+   {
+    "file": "phantom_18501_1040_1594_1240_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1040,
+     1594,
+     1240
+    ],
+    "size_ok": true,
+    "size": 2055622400
+   }
+  ],
+  "18518": [
+   {
+    "file": "phantom_18518_984_1528_1440_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     984,
+     1528,
+     1440
+    ],
+    "size_ok": true,
+    "size": 2165114880
+   }
+  ],
+  "18641": [
+   {
+    "file": "phantom_18641_1226_1690_1130_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1226,
+     1690,
+     1130
+    ],
+    "size_ok": true,
+    "size": 2341292200
+   }
+  ],
+  "18762": [
+   {
+    "file": "phantom_18762_1624_2070_1376_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1624,
+     2070,
+     1376
+    ],
+    "size_ok": true,
+    "size": 4625671680
+   }
+  ],
+  "18763": [
+   {
+    "file": "phantom_18763_1286_1820_1472_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1286,
+     1820,
+     1472
+    ],
+    "size_ok": true,
+    "size": 3445245440
+   }
+  ],
+  "18877": [
+   {
+    "file": "phantom_18877_1152_1744_1484_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1152,
+     1744,
+     1484
+    ],
+    "size_ok": true,
+    "size": 2981486592
+   }
+  ],
+  "18956": [
+   {
+    "file": "phantom_18956_1172_1724_1472_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1172,
+     1724,
+     1472
+    ],
+    "size_ok": true,
+    "size": 2974217216
+   }
+  ],
+  "18965": [
+   {
+    "file": "phantom_18965_1028_1586_1376_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1028,
+     1586,
+     1376
+    ],
+    "size_ok": true,
+    "size": 2243441408
+   }
+  ],
+  "19156": [
+   {
+    "file": "phantom_19156_1014_1544_1148_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1014,
+     1544,
+     1148
+    ],
+    "size_ok": true,
+    "size": 1797327168
+   }
+  ],
+  "19161": [
+   {
+    "file": "phantom_19161_1120_1628_1356_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1120,
+     1628,
+     1356
+    ],
+    "size_ok": true,
+    "size": 2472476160
+   }
+  ],
+  "19215": [
+   {
+    "file": "phantom_19215_1258_1550_996_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1258,
+     1550,
+     996
+    ],
+    "size_ok": true,
+    "size": 1942100400
+   }
+  ],
+  "19228": [
+   {
+    "file": "phantom_19228_1456_1982_1120_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1456,
+     1982,
+     1120
+    ],
+    "size_ok": true,
+    "size": 3232087040
+   }
+  ],
+  "19318": [
+   {
+    "file": "phantom_19318_1394_1736_1280_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1394,
+     1736,
+     1280
+    ],
+    "size_ok": true,
+    "size": 3097579520
+   }
+  ],
+  "19444": [
+   {
+    "file": "phantom_19444_1184_1600_1126_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1184,
+     1600,
+     1126
+    ],
+    "size_ok": true,
+    "size": 2133094400
+   }
+  ],
+  "19453": [
+   {
+    "file": "phantom_19453_1138_1504_1212_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1138,
+     1504,
+     1212
+    ],
+    "size_ok": true,
+    "size": 2074401024
+   }
+  ],
+  "19988": [
+   {
+    "file": "phantom_19988_1114_1784_1460_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1114,
+     1784,
+     1460
+    ],
+    "size_ok": true,
+    "size": 2901568960
+   }
+  ],
+  "20168": [
+   {
+    "file": "phantom_20168_1076_1672_1168_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1076,
+     1672,
+     1168
+    ],
+    "size_ok": true,
+    "size": 2101316096
+   }
+  ],
+  "20391": [
+   {
+    "file": "phantom_20391_1336_1794_1354_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1336,
+     1794,
+     1354
+    ],
+    "size_ok": true,
+    "size": 3245245536
+   }
+  ],
+  "20891": [
+   {
+    "file": "phantom_20891_1314_1668_1308_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1314,
+     1668,
+     1308
+    ],
+    "size_ok": true,
+    "size": 2866811616
+   }
+  ],
+  "21043": [
+   {
+    "file": "phantom_21043_1184_1706_1512_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1184,
+     1706,
+     1512
+    ],
+    "size_ok": true,
+    "size": 3054094848
+   }
+  ],
+  "21067": [
+   {
+    "file": "phantom_21067_1196_1716_1268_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1196,
+     1716,
+     1268
+    ],
+    "size_ok": true,
+    "size": 2602362048
+   }
+  ],
+  "21161": [
+   {
+    "file": "phantom_21161_1110_1948_1392_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1110,
+     1948,
+     1392
+    ],
+    "size_ok": true,
+    "size": 3009893760
+   }
+  ],
+  "21400": [
+   {
+    "file": "phantom_21400_1088_1442_1356_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1088,
+     1442,
+     1356
+    ],
+    "size_ok": true,
+    "size": 2127422976
+   }
+  ],
+  "21535": [
+   {
+    "file": "phantom_21535_872_1594_1252_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     872,
+     1594,
+     1252
+    ],
+    "size_ok": true,
+    "size": 1740239936
+   }
+  ],
+  "21608": [
+   {
+    "file": "phantom_21608_1468_1874_1396_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1468,
+     1874,
+     1396
+    ],
+    "size_ok": true,
+    "size": 3840440672
+   }
+  ],
+  "21899": [
+   {
+    "file": "phantom_21899_1294_1716_1316_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1294,
+     1716,
+     1316
+    ],
+    "size_ok": true,
+    "size": 2922183264
+   }
+  ],
+  "22437": [
+   {
+    "file": "phantom_22437_1112_1536_1180_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1112,
+     1536,
+     1180
+    ],
+    "size_ok": true,
+    "size": 2015477760
+   }
+  ],
+  "22728": [
+   {
+    "file": "phantom_22728_1048_1438_1084_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1048,
+     1438,
+     1084
+    ],
+    "size_ok": true,
+    "size": 1633614016
+   }
+  ],
+  "22841": [
+   {
+    "file": "phantom_22841_1090_1452_1172_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1090,
+     1452,
+     1172
+    ],
+    "size_ok": true,
+    "size": 1854900960
+   }
+  ],
+  "23043": [
+   {
+    "file": "phantom_23043_1320_1670_1308_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1320,
+     1670,
+     1308
+    ],
+    "size_ok": true,
+    "size": 2883355200
+   }
+  ],
+  "23235": [
+   {
+    "file": "phantom_23235_1412_1868_1446_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1412,
+     1868,
+     1446
+    ],
+    "size_ok": true,
+    "size": 3813992736
+   }
+  ],
+  "23342": [
+   {
+    "file": "phantom_23342_1222_1714_1364_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1222,
+     1714,
+     1364
+    ],
+    "size_ok": true,
+    "size": 2856908912
+   }
+  ],
+  "24080": [
+   {
+    "file": "phantom_24080_1250_1750_1416_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1250,
+     1750,
+     1416
+    ],
+    "size_ok": true,
+    "size": 3097500000
+   }
+  ],
+  "24701": [
+   {
+    "file": "phantom_24701_1518_1944_1280_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1518,
+     1944,
+     1280
+    ],
+    "size_ok": true,
+    "size": 3777269760
+   }
+  ],
+  "24803": [
+   {
+    "file": "phantom_24803_1274_1844_1120_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1274,
+     1844,
+     1120
+    ],
+    "size_ok": true,
+    "size": 2631166720
+   }
+  ],
+  "25816": [
+   {
+    "file": "phantom_25816_956_1604_1190_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     956,
+     1604,
+     1190
+    ],
+    "size_ok": true,
+    "size": 1824774560
+   }
+  ],
+  "25950": [
+   {
+    "file": "phantom_25950_1436_1766_1200_8bit_textured_copd_eroded_flipped.bin",
+    "dims": [
+     1436,
+     1766,
+     1200
+    ],
+    "size_ok": true,
+    "size": 3043171200
+   }
+  ]
+ },
+ "LungLesions": {
+  "10211": [
+   {
+    "file": "phantom_10211_1544_1852_1360_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1544,
+     1852,
+     1360
+    ],
+    "size_ok": true,
+    "size": 3888903680
+   }
+  ],
+  "10452": [
+   {
+    "file": "phantom_10452_1242_1806_1310_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1242,
+     1806,
+     1310
+    ],
+    "size_ok": true,
+    "size": 2938398120
+   }
+  ],
+  "11222": [
+   {
+    "file": "phantom_11222_1014_1500_1384_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1014,
+     1500,
+     1384
+    ],
+    "size_ok": true,
+    "size": 2105064000
+   }
+  ],
+  "11687": [
+   {
+    "file": "phantom_11687_1312_1784_1200_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1312,
+     1784,
+     1200
+    ],
+    "size_ok": true,
+    "size": 2808729600
+   }
+  ],
+  "11919": [
+   {
+    "file": "phantom_11919_1318_1844_1106_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1318,
+     1844,
+     1106
+    ],
+    "size_ok": true,
+    "size": 2688013552
+   }
+  ],
+  "11926": [
+   {
+    "file": "phantom_11926_1486_1984_1016_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1486,
+     1984,
+     1016
+    ],
+    "size_ok": true,
+    "size": 2995395584
+   }
+  ],
+  "12403": [
+   {
+    "file": "phantom_12403_1076_1336_1370_8bit_textured_1_lung_lesions_flipped_lesion_fixed.bin",
+    "dims": [
+     1076,
+     1336,
+     1370
+    ],
+    "size_ok": true,
+    "size": 1969424320
+   }
+  ],
+  "12504": [
+   {
+    "file": "phantom_12504_1268_1852_1164_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1268,
+     1852,
+     1164
+    ],
+    "size_ok": true,
+    "size": 2733463104
+   }
+  ],
+  "12752": [
+   {
+    "file": "phantom_12752_1012_1444_1300_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1012,
+     1444,
+     1300
+    ],
+    "size_ok": true,
+    "size": 1899726400
+   }
+  ],
+  "12756": [
+   {
+    "file": "phantom_12756_1176_1606_1190_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1176,
+     1606,
+     1190
+    ],
+    "size_ok": true,
+    "size": 2247500640
+   }
+  ],
+  "12895": [
+   {
+    "file": "phantom_12895_1104_1656_1268_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1104,
+     1656,
+     1268
+    ],
+    "size_ok": true,
+    "size": 2318188032
+   }
+  ],
+  "13672": [
+   {
+    "file": "phantom_13672_938_1386_1272_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     938,
+     1386,
+     1272
+    ],
+    "size_ok": true,
+    "size": 1653686496
+   }
+  ],
+  "13817": [
+   {
+    "file": "phantom_13817_1080_1572_1156_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1080,
+     1572,
+     1156
+    ],
+    "size_ok": true,
+    "size": 1962610560
+   }
+  ],
+  "14019": [
+   {
+    "file": "phantom_14019_1156_1688_1272_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1156,
+     1688,
+     1272
+    ],
+    "size_ok": true,
+    "size": 2482089216
+   }
+  ],
+  "14457": [
+   {
+    "file": "phantom_14457_1304_1786_1396_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1304,
+     1786,
+     1396
+    ],
+    "size_ok": true,
+    "size": 3251205824
+   }
+  ],
+  "14981": [
+   {
+    "file": "phantom_14981_1098_1778_1280_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1098,
+     1778,
+     1280
+    ],
+    "size_ok": true,
+    "size": 2498872320
+   }
+  ],
+  "15051": [
+   {
+    "file": "phantom_15051_1058_1670_1236_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1058,
+     1670,
+     1236
+    ],
+    "size_ok": true,
+    "size": 2183838960
+   }
+  ],
+  "15221": [
+   {
+    "file": "phantom_15221_1156_1658_1468_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1156,
+     1658,
+     1468
+    ],
+    "size_ok": true,
+    "size": 2813639264
+   }
+  ],
+  "15347": [
+   {
+    "file": "phantom_15347_1016_1802_1522_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1016,
+     1802,
+     1522
+    ],
+    "size_ok": true,
+    "size": 2786526304
+   }
+  ],
+  "15475": [
+   {
+    "file": "phantom_15475_1136_1630_1112_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1136,
+     1630,
+     1112
+    ],
+    "size_ok": true,
+    "size": 2059068160
+   }
+  ],
+  "15507": [
+   {
+    "file": "phantom_15507_1386_1738_1336_8bit_textured_1_lung_lesions_flipped.bin",
+    "dims": [
+     1386,
+     1738,
+     1336
+    ],
+    "size_ok": true,
+    "size": 3218247648
+   }
+  ],
+  "17036": [
+   {
+    "file": "phantom_17036_1468_1940_1464_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1468,
+     1940,
+     1464
+    ],
+    "size_ok": true,
+    "size": 4169354880
+   }
+  ],
+  "17041": [
+   {
+    "file": "phantom_17041_1006_1712_1340_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1006,
+     1712,
+     1340
+    ],
+    "size_ok": true,
+    "size": 2307844480
+   }
+  ],
+  "17401": [
+   {
+    "file": "phantom_17401_998_1350_1616_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     998,
+     1350,
+     1616
+    ],
+    "size_ok": true,
+    "size": 2177236800
+   }
+  ],
+  "17871": [
+   {
+    "file": "phantom_17871_1044_1568_1156_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1044,
+     1568,
+     1156
+    ],
+    "size_ok": true,
+    "size": 1892362752
+   }
+  ],
+  "17888": [
+   {
+    "file": "phantom_17888_1124_1634_1196_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1124,
+     1634,
+     1196
+    ],
+    "size_ok": true,
+    "size": 2196592736
+   }
+  ],
+  "18309": [
+   {
+    "file": "phantom_18309_1320_1866_1190_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1320,
+     1866,
+     1190
+    ],
+    "size_ok": true,
+    "size": 2931112800
+   }
+  ],
+  "18398": [
+   {
+    "file": "phantom_18398_1326_1858_1196_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1326,
+     1858,
+     1196
+    ],
+    "size_ok": true,
+    "size": 2946594768
+   }
+  ],
+  "18430": [
+   {
+    "file": "phantom_18430_1096_1548_1340_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1096,
+     1548,
+     1340
+    ],
+    "size_ok": true,
+    "size": 2273454720
+   }
+  ],
+  "18460": [
+   {
+    "file": "phantom_18460_970_1310_1240_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     970,
+     1310,
+     1240
+    ],
+    "size_ok": true,
+    "size": 1575668000
+   }
+  ],
+  "18488": [
+   {
+    "file": "phantom_18488_1154_1710_1200_8bit_textured_2_lung_lesions_flipped.bin",
+    "dims": [
+     1154,
+     1710,
+     1200
+    ],
+    "size_ok": true,
+    "size": 2368008000
+   }
+  ],
+  "18515": [
+   {
+    "file": "phantom_18515_1074_1530_1200_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1074,
+     1530,
+     1200
+    ],
+    "size_ok": true,
+    "size": 1971864000
+   }
+  ],
+  "18682": [
+   {
+    "file": "phantom_18682_1150_1586_1106_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1150,
+     1586,
+     1106
+    ],
+    "size_ok": true,
+    "size": 2017233400
+   }
+  ],
+  "18734": [
+   {
+    "file": "phantom_18734_1204_1608_1120_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1204,
+     1608,
+     1120
+    ],
+    "size_ok": true,
+    "size": 2168355840
+   }
+  ],
+  "18747": [
+   {
+    "file": "phantom_18747_1242_1674_1216_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1242,
+     1674,
+     1216
+    ],
+    "size_ok": true,
+    "size": 2528195328
+   }
+  ],
+  "18749": [
+   {
+    "file": "phantom_18749_1326_1762_1214_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1326,
+     1762,
+     1214
+    ],
+    "size_ok": true,
+    "size": 2836404168
+   }
+  ],
+  "18750": [
+   {
+    "file": "phantom_18750_1464_2056_1200_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1464,
+     2056,
+     1200
+    ],
+    "size_ok": true,
+    "size": 3611980800
+   }
+  ],
+  "18757": [
+   {
+    "file": "phantom_18757_1050_1524_1146_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1050,
+     1524,
+     1146
+    ],
+    "size_ok": true,
+    "size": 1833829200
+   }
+  ],
+  "18927": [
+   {
+    "file": "phantom_18927_1218_1646_1176_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1218,
+     1646,
+     1176
+    ],
+    "size_ok": true,
+    "size": 2357677728
+   }
+  ],
+  "19020": [
+   {
+    "file": "phantom_19020_1086_1516_1348_8bit_textured_3_lung_lesions_flipped.bin",
+    "dims": [
+     1086,
+     1516,
+     1348
+    ],
+    "size_ok": true,
+    "size": 2219314848
+   }
+  ],
+  "19045": [
+   {
+    "file": "phantom_19045_1150_1984_1494_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1150,
+     1984,
+     1494
+    ],
+    "size_ok": true,
+    "size": 3408710400
+   }
+  ],
+  "19218": [
+   {
+    "file": "phantom_19218_1182_1838_1382_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1182,
+     1838,
+     1382
+    ],
+    "size_ok": true,
+    "size": 3002417112
+   }
+  ],
+  "19250": [
+   {
+    "file": "phantom_19250_1486_2010_1246_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1486,
+     2010,
+     1246
+    ],
+    "size_ok": true,
+    "size": 3721627560
+   }
+  ],
+  "19457": [
+   {
+    "file": "phantom_19457_1214_1668_1292_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1214,
+     1668,
+     1292
+    ],
+    "size_ok": true,
+    "size": 2616237984
+   }
+  ],
+  "19626": [
+   {
+    "file": "phantom_19626_966_1692_1386_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     966,
+     1692,
+     1386
+    ],
+    "size_ok": true,
+    "size": 2265378192
+   }
+  ],
+  "19957": [
+   {
+    "file": "phantom_19957_1110_1714_1164_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1110,
+     1714,
+     1164
+    ],
+    "size_ok": true,
+    "size": 2214556560
+   }
+  ],
+  "20055": [
+   {
+    "file": "phantom_20055_1040_1706_1080_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1040,
+     1706,
+     1080
+    ],
+    "size_ok": true,
+    "size": 1916179200
+   }
+  ],
+  "20222": [
+   {
+    "file": "phantom_20222_1198_1840_1220_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1198,
+     1840,
+     1220
+    ],
+    "size_ok": true,
+    "size": 2689270400
+   }
+  ],
+  "20902": [
+   {
+    "file": "phantom_20902_1258_1754_1308_8bit_textured_4_lung_lesions_flipped.bin",
+    "dims": [
+     1258,
+     1754,
+     1308
+    ],
+    "size_ok": true,
+    "size": 2886143856
+   }
+  ],
+  "21189": [
+   {
+    "file": "phantom_21189_1400_1846_1206_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1400,
+     1846,
+     1206
+    ],
+    "size_ok": true,
+    "size": 3116786400
+   }
+  ],
+  "21605": [
+   {
+    "file": "phantom_21605_1398_1802_1232_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1398,
+     1802,
+     1232
+    ],
+    "size_ok": true,
+    "size": 3103649472
+   }
+  ],
+  "21795": [
+   {
+    "file": "phantom_21795_1260_1680_1330_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1260,
+     1680,
+     1330
+    ],
+    "size_ok": true,
+    "size": 2815344000
+   }
+  ],
+  "22044": [
+   {
+    "file": "phantom_22044_1190_1774_1424_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1190,
+     1774,
+     1424
+    ],
+    "size_ok": true,
+    "size": 3006149440
+   }
+  ],
+  "22162": [
+   {
+    "file": "phantom_22162_1100_1572_1360_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1100,
+     1572,
+     1360
+    ],
+    "size_ok": true,
+    "size": 2351712000
+   }
+  ],
+  "22405": [
+   {
+    "file": "phantom_22405_1128_1520_1164_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1128,
+     1520,
+     1164
+    ],
+    "size_ok": true,
+    "size": 1995747840
+   }
+  ],
+  "22493": [
+   {
+    "file": "phantom_22493_1056_1370_1324_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1056,
+     1370,
+     1324
+    ],
+    "size_ok": true,
+    "size": 1915457280
+   }
+  ],
+  "22663": [
+   {
+    "file": "phantom_22663_1008_1640_1146_8bit_textured_5_lung_lesions_flipped.bin",
+    "dims": [
+     1008,
+     1640,
+     1146
+    ],
+    "size_ok": true,
+    "size": 1894475520
+   }
+  ],
+  "22679": [
+   {
+    "file": "phantom_22679_1096_1786_1420_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1096,
+     1786,
+     1420
+    ],
+    "size_ok": true,
+    "size": 2779587520
+   }
+  ],
+  "23293": [
+   {
+    "file": "phantom_23293_976_1414_1288_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     976,
+     1414,
+     1288
+    ],
+    "size_ok": true,
+    "size": 1777522432
+   }
+  ],
+  "24472": [
+   {
+    "file": "phantom_24472_1280_1744_1310_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1280,
+     1744,
+     1310
+    ],
+    "size_ok": true,
+    "size": 2924339200
+   }
+  ],
+  "24677": [
+   {
+    "file": "phantom_24677_1370_1842_1188_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1370,
+     1842,
+     1188
+    ],
+    "size_ok": true,
+    "size": 2997965520
+   }
+  ],
+  "24809": [
+   {
+    "file": "phantom_24809_1090_1558_964_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1090,
+     1558,
+     964
+    ],
+    "size_ok": true,
+    "size": 1637084080
+   }
+  ],
+  "25305": [
+   {
+    "file": "phantom_25305_1108_1454_1136_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1108,
+     1454,
+     1136
+    ],
+    "size_ok": true,
+    "size": 1830132352
+   }
+  ],
+  "25394": [
+   {
+    "file": "phantom_25394_1322_1784_1226_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1322,
+     1784,
+     1226
+    ],
+    "size_ok": true,
+    "size": 2891457248
+   }
+  ],
+  "25486": [
+   {
+    "file": "phantom_25486_1058_1654_1448_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1058,
+     1654,
+     1448
+    ],
+    "size_ok": true,
+    "size": 2533901536
+   }
+  ],
+  "25807": [
+   {
+    "file": "phantom_25807_1186_1674_1116_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1186,
+     1674,
+     1116
+    ],
+    "size_ok": true,
+    "size": 2215666224
+   }
+  ],
+  "26079": [
+   {
+    "file": "phantom_26079_1460_2244_1296_8bit_textured_6_lung_lesions_flipped.bin",
+    "dims": [
+     1460,
+     2244,
+     1296
+    ],
+    "size_ok": true,
+    "size": 4246007040
+   }
+  ]
+ },
+ "LiverLesions": {
+  "pt106": [
+   {
+    "file": "female_pt106_1920_1384_840_textured_liver_1_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1920,
+     1384,
+     840
+    ],
+    "size_ok": true,
+    "size": 2232115200
+   }
+  ],
+  "pt117": [
+   {
+    "file": "female_pt117_1735_1318_870_textured_liver_1_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1735,
+     1318,
+     870
+    ],
+    "size_ok": true,
+    "size": 1989455100
+   }
+  ],
+  "pt140": [
+   {
+    "file": "female_pt140_1982_1392_770_textured_liver_1_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1982,
+     1392,
+     770
+    ],
+    "size_ok": true,
+    "size": 2124386880
+   }
+  ],
+  "pt142": [
+   {
+    "file": "female_pt142_1892_1456_782_textured_liver_1_liver_lesions_flipped.bin",
+    "dims": [
+     1892,
+     1456,
+     782
+    ],
+    "size_ok": true,
+    "size": 2154216064
+   }
+  ],
+  "pt143": [
+   {
+    "file": "female_pt143_1460_984_682_textured_liver_1_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1460,
+     984,
+     682
+    ],
+    "size_ok": true,
+    "size": 979788480
+   }
+  ],
+  "pt147": [
+   {
+    "file": "female_pt147_1890_1572_870_textured_liver_1_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1890,
+     1572,
+     870
+    ],
+    "size_ok": true,
+    "size": 2584839600
+   }
+  ],
+  "pt149": [
+   {
+    "file": "female_pt149_1902_1402_726_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1902,
+     1402,
+     726
+    ],
+    "size_ok": true,
+    "size": 1935954504
+   }
+  ],
+  "pt151": [
+   {
+    "file": "female_pt151_1838_1242_642_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1838,
+     1242,
+     642
+    ],
+    "size_ok": true,
+    "size": 1465555032
+   }
+  ],
+  "pt152": [
+   {
+    "file": "female_pt152_1876_1302_820_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1876,
+     1302,
+     820
+    ],
+    "size_ok": true,
+    "size": 2002892640
+   }
+  ],
+  "pt153": [
+   {
+    "file": "female_pt153_1872_1302_858_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1872,
+     1302,
+     858
+    ],
+    "size_ok": true,
+    "size": 2091241152
+   }
+  ],
+  "pt162": [
+   {
+    "file": "female_pt162_1546_1146_794_textured_liver_2_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1546,
+     1146,
+     794
+    ],
+    "size_ok": true,
+    "size": 1406742504
+   }
+  ],
+  "pt166": [
+   {
+    "file": "female_pt166_1514_1008_750_textured_liver_2_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1514,
+     1008,
+     750
+    ],
+    "size_ok": true,
+    "size": 1144584000
+   }
+  ],
+  "pt170": [
+   {
+    "file": "female_pt170_1380_1106_670_textured_liver_2_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1380,
+     1106,
+     670
+    ],
+    "size_ok": true,
+    "size": 1022607600
+   }
+  ],
+  "pt175": [
+   {
+    "file": "female_pt175_1862_1346_650_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1862,
+     1346,
+     650
+    ],
+    "size_ok": true,
+    "size": 1629063800
+   }
+  ],
+  "pt176": [
+   {
+    "file": "female_pt176_1582_1266_968_textured_liver_2_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1582,
+     1266,
+     968
+    ],
+    "size_ok": true,
+    "size": 1938722016
+   }
+  ],
+  "pt182": [
+   {
+    "file": "female_pt182_1998_1510_776_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1998,
+     1510,
+     776
+    ],
+    "size_ok": true,
+    "size": 2341176480
+   }
+  ],
+  "pt252": [
+   {
+    "file": "female_pt252_1870_1300_720_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1870,
+     1300,
+     720
+    ],
+    "size_ok": true,
+    "size": 1750320000
+   }
+  ],
+  "pt261": [
+   {
+    "file": "female_pt261_1788_1426_792_textured_liver_2_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1788,
+     1426,
+     792
+    ],
+    "size_ok": true,
+    "size": 2019352896
+   }
+  ],
+  "pt279": [
+   {
+    "file": "female_pt279_1234_880_676_textured_liver_3_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1234,
+     880,
+     676
+    ],
+    "size_ok": true,
+    "size": 734081920
+   }
+  ],
+  "pt300": [
+   {
+    "file": "female_pt300_1898_1338_794_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1898,
+     1338,
+     794
+    ],
+    "size_ok": true,
+    "size": 2016382056
+   }
+  ],
+  "pt532": [
+   {
+    "file": "female_pt532_1248_916_720_textured_liver_3_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1248,
+     916,
+     720
+    ],
+    "size_ok": true,
+    "size": 823080960
+   }
+  ],
+  "pt543": [
+   {
+    "file": "female_pt543_1330_884_668_textured_liver_3_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1330,
+     884,
+     668
+    ],
+    "size_ok": true,
+    "size": 785380960
+   }
+  ],
+  "pt71": [
+   {
+    "file": "female_pt71_1906_1336_744_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1906,
+     1336,
+     744
+    ],
+    "size_ok": true,
+    "size": 1894533504
+   }
+  ],
+  "pt76": [
+   {
+    "file": "female_pt76_1872_1284_726_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1872,
+     1284,
+     726
+    ],
+    "size_ok": true,
+    "size": 1745048448
+   }
+  ],
+  "pt86": [
+   {
+    "file": "female_pt86_1830_1138_870_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1830,
+     1138,
+     870
+    ],
+    "size_ok": true,
+    "size": 1811809800
+   }
+  ],
+  "pt89": [
+   {
+    "file": "female_pt89_1876_1376_836_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1876,
+     1376,
+     836
+    ],
+    "size_ok": true,
+    "size": 2158030336
+   }
+  ],
+  "pt98": [
+   {
+    "file": "female_pt98_2040_1446_800_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2040,
+     1446,
+     800
+    ],
+    "size_ok": true,
+    "size": 2359872000
+   }
+  ],
+  "pt99": [
+   {
+    "file": "female_pt99_1930_1446_868_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1930,
+     1446,
+     868
+    ],
+    "size_ok": true,
+    "size": 2422397040
+   }
+  ],
+  "vf50": [
+   {
+    "file": "female_vf50_1756_1232_778_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1756,
+     1232,
+     778
+    ],
+    "size_ok": true,
+    "size": 1683118976
+   }
+  ],
+  "pt108": [
+   {
+    "file": "male_pt108_2012_1486_880_textured_liver_3_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2012,
+     1486,
+     880
+    ],
+    "size_ok": true,
+    "size": 2631052160
+   }
+  ],
+  "pt118": [
+   {
+    "file": "male_pt118_1922_1408_718_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1922,
+     1408,
+     718
+    ],
+    "size_ok": true,
+    "size": 1943034368
+   }
+  ],
+  "pt128": [
+   {
+    "file": "male_pt128_1584_1350_724_textured_liver_4_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1584,
+     1350,
+     724
+    ],
+    "size_ok": true,
+    "size": 1548201600
+   }
+  ],
+  "pt139": [
+   {
+    "file": "male_pt139_1964_1426_878_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1964,
+     1426,
+     878
+    ],
+    "size_ok": true,
+    "size": 2458982992
+   }
+  ],
+  "pt141": [
+   {
+    "file": "male_pt141_1950_1476_726_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1950,
+     1476,
+     726
+    ],
+    "size_ok": true,
+    "size": 2089573200
+   }
+  ],
+  "pt144": [
+   {
+    "file": "male_pt144_1972_1476_832_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1972,
+     1476,
+     832
+    ],
+    "size_ok": true,
+    "size": 2421679104
+   }
+  ],
+  "pt145": [
+   {
+    "file": "male_pt145_1876_1486_744_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1876,
+     1486,
+     744
+    ],
+    "size_ok": true,
+    "size": 2074075584
+   }
+  ],
+  "pt146": [
+   {
+    "file": "male_pt146_1806_1214_676_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1806,
+     1214,
+     676
+    ],
+    "size_ok": true,
+    "size": 1482119184
+   }
+  ],
+  "pt148": [
+   {
+    "file": "male_pt148_1850_1370_924_textured_liver_4_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1850,
+     1370,
+     924
+    ],
+    "size_ok": true,
+    "size": 2341878000
+   }
+  ],
+  "pt150": [
+   {
+    "file": "male_pt150_1400_1092_840_textured_liver_4_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1400,
+     1092,
+     840
+    ],
+    "size_ok": true,
+    "size": 1284192000
+   }
+  ],
+  "pt154": [
+   {
+    "file": "male_pt154_1860_1346_702_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1860,
+     1346,
+     702
+    ],
+    "size_ok": true,
+    "size": 1757499120
+   }
+  ],
+  "pt155": [
+   {
+    "file": "male_pt155_1866_1396_736_textured_liver_4_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1866,
+     1396,
+     736
+    ],
+    "size_ok": true,
+    "size": 1917232896
+   }
+  ],
+  "pt157": [
+   {
+    "file": "male_pt157_1452_1192_626_textured_liver_4_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1452,
+     1192,
+     626
+    ],
+    "size_ok": true,
+    "size": 1083470784
+   }
+  ],
+  "pt159": [
+   {
+    "file": "male_pt159_1992_1382_830_textured_liver_5_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1992,
+     1382,
+     830
+    ],
+    "size_ok": true,
+    "size": 2284943520
+   }
+  ],
+  "pt163": [
+   {
+    "file": "male_pt163_1690_1330_924_textured_liver_5_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1690,
+     1330,
+     924
+    ],
+    "size_ok": true,
+    "size": 2076874800
+   }
+  ],
+  "pt164": [
+   {
+    "file": "male_pt164_1864_1456_832_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1864,
+     1456,
+     832
+    ],
+    "size_ok": true,
+    "size": 2258034688
+   }
+  ],
+  "pt167": [
+   {
+    "file": "male_pt167_1974_1398_796_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1974,
+     1398,
+     796
+    ],
+    "size_ok": true,
+    "size": 2196682992
+   }
+  ],
+  "pt168": [
+   {
+    "file": "male_pt168_2146_1528_742_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2146,
+     1528,
+     742
+    ],
+    "size_ok": true,
+    "size": 2433083296
+   }
+  ],
+  "pt169": [
+   {
+    "file": "male_pt169_2126_1574_914_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2126,
+     1574,
+     914
+    ],
+    "size_ok": true,
+    "size": 3058540136
+   }
+  ],
+  "pt171": [
+   {
+    "file": "male_pt171_2010_1416_770_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2010,
+     1416,
+     770
+    ],
+    "size_ok": true,
+    "size": 2191543200
+   }
+  ],
+  "pt173": [
+   {
+    "file": "male_pt173_1924_1380_754_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1924,
+     1380,
+     754
+    ],
+    "size_ok": true,
+    "size": 2001960480
+   }
+  ],
+  "pt178": [
+   {
+    "file": "male_pt178_1690_1223_762_textured_liver_5_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1690,
+     1223,
+     762
+    ],
+    "size_ok": true,
+    "size": 1574954940
+   }
+  ],
+  "pt180": [
+   {
+    "file": "male_pt180_1946_1512_680_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1946,
+     1512,
+     680
+    ],
+    "size_ok": true,
+    "size": 2000799360
+   }
+  ],
+  "pt184": [
+   {
+    "file": "male_pt184_2016_1584_888_textured_liver_5_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     2016,
+     1584,
+     888
+    ],
+    "size_ok": true,
+    "size": 2835689472
+   }
+  ],
+  "pt196": [
+   {
+    "file": "male_pt196_1956_1492_858_textured_liver_5_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1956,
+     1492,
+     858
+    ],
+    "size_ok": true,
+    "size": 2503946016
+   }
+  ],
+  "pt200": [
+   {
+    "file": "male_pt200_1620_1308_762_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1620,
+     1308,
+     762
+    ],
+    "size_ok": true,
+    "size": 1614647520
+   }
+  ],
+  "pt201": [
+   {
+    "file": "male_pt201_1492_1174_758_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1492,
+     1174,
+     758
+    ],
+    "size_ok": true,
+    "size": 1327718864
+   }
+  ],
+  "pt269": [
+   {
+    "file": "male_pt269_1290_876_786_textured_liver_6_liver_lesions_flipped.bin",
+    "dims": [
+     1290,
+     876,
+     786
+    ],
+    "size_ok": true,
+    "size": 888211440
+   }
+  ],
+  "pt469": [
+   {
+    "file": "male_pt469_1940_1346_684_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1940,
+     1346,
+     684
+    ],
+    "size_ok": true,
+    "size": 1786088160
+   }
+  ],
+  "pt476": [
+   {
+    "file": "male_pt476_1320_762_856_textured_liver_6_liver_lesions_flipped.bin",
+    "dims": [
+     1320,
+     762,
+     856
+    ],
+    "size_ok": true,
+    "size": 860999040
+   }
+  ],
+  "pt519": [
+   {
+    "file": "male_pt519_2102_1508_850_textured_liver_6_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     2102,
+     1508,
+     850
+    ],
+    "size_ok": true,
+    "size": 2694343600
+   }
+  ],
+  "pt77": [
+   {
+    "file": "male_pt77_1484_1040_884_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1484,
+     1040,
+     884
+    ],
+    "size_ok": true,
+    "size": 1364330240
+   }
+  ],
+  "pt80": [
+   {
+    "file": "male_pt80_1400_1046_812_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1400,
+     1046,
+     812
+    ],
+    "size_ok": true,
+    "size": 1189092800
+   }
+  ],
+  "pt92": [
+   {
+    "file": "male_pt92_1894_1416_786_textured_liver_6_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1894,
+     1416,
+     786
+    ],
+    "size_ok": true,
+    "size": 2107976544
+   }
+  ],
+  "pt93": [
+   {
+    "file": "male_pt93_1543_1118_778_textured_liver_6_liver_lesions_ribs_fixed_cropped_flipped.bin",
+    "dims": [
+     1543,
+     1118,
+     778
+    ],
+    "size_ok": true,
+    "size": 1342107572
+   }
+  ],
+  "pt96": [
+   {
+    "file": "male_pt96_1968_1396_862_textured_liver_6_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1968,
+     1396,
+     862
+    ],
+    "size_ok": true,
+    "size": 2368196736
+   }
+  ],
+  "vm50": [
+   {
+    "file": "male_vm50_1838_1172_870_textured_liver_6_liver_lesions_ribs_fixed_flipped.bin",
+    "dims": [
+     1838,
+     1172,
+     870
+    ],
+    "size_ok": true,
+    "size": 1874098320
+   }
+  ]
+ }
+}

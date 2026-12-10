@@ -1,0 +1,270 @@
+---
+title: 'Anatomy and generalisation (E05)'
+---
+
+**Status:** exploratory study E05, requested by the owner on 2026-12-10; it is outside plan-001's confirmatory
+study. The analysis plan was written before any results and is in `state/experiments/e05.md`. Code is in
+`experiments/e05/` on branch `experiment/e05-anatomy`. Small evidence files are in `reports/e05/`. Only TRAIN and
+VAL COPD subjects are used; the 11 COPD test subjects are still blinded.
+
+Three questions:
+
+1. Which anatomical structures do the models get right, and why do the bad ones fail?
+2. How do the models behave on real patient CT, where no density ground truth exists?
+3. Do they generalise to other TrueCT phantom cohorts?
+
+# 1. Organ-wise performance on COPD phantoms
+
+## What an "organ" is in this phantom
+
+The COPD phantoms have 19 name-level classes but **no heart, liver or other visceral label**. Everything that is
+soft tissue and not aorta, esophagus or skin is organ ID 4 "muscle". On the training CT, 99.9% of the voxels that
+TotalSegmentator calls heart and 99.9% of those it calls liver carry the phantom label "muscle"
+(`reports/e05/realct/dist_extra.json`). "Vessel" is the pulmonary vessel tree. Inside the evaluation region,
+"air" means internal air only (trachea and bronchi).
+
+The organs scored here are unions of classes: lungs (parenchyma, emphysema, "lung" and fissure), emphysema,
+pulmonary vessels, airways, aorta, esophagus, soft tissue/muscle (which includes heart and liver), body fat, skin,
+spine, ribs, scapulae and sternum. Each validation subject is scored with five models on the shared evaluation
+region (`experiments/e05/organ_eval.py`, job 212807):
+
+- the frozen E01 intensity lookup tables (B3 for density, B4 for class);
+- the 2D U-Net (u3_s11);
+- the 2.5D U-Net (u4f_s11);
+- the 3D U-Net (u5_s11);
+- the wider 3D U-Net (u5a_wide).
+
+## Material labels do not identify organs
+
+The 9 DukeSim materials are shared across organs. In the validation phantoms:
+
+- "blood" is 53% aorta and 47% pulmonary vessels;
+- "rib/scapula bone" is ribs plus scapulae;
+- "soft tissue" is muscle (which includes heart and liver) plus esophagus plus fissure;
+- "lung" is parenchyma plus emphysema.
+
+So material Dice does not measure organ segmentation. Two measures are therefore reported for each organ: **organ
+Dice** from the 19-class prediction, and **material recall inside the organ**, the share of the organ's voxels
+given the right material.
+
+The two can differ. For the esophagus, the 3D model gets the material right in 97.7% of voxels but reaches only
+0.88 organ Dice, because 11.5% of the esophagus is labelled muscle, which is the same material. Aorta voxels
+labelled "vessel" count as correct material but wrong organ.
+
+![Organ-wise Dice, density MAE and signed bias; median over 10 validation subjects. Source: `reports/e05/organ/organ_summary.csv`.](../figures/e05/organ_heatmap.png)
+
+## Results
+
+Median over 10 validation subjects for the wide 3D U-Net; the 2D U-Net and the intensity lookup tables are in
+the figure above.
+
+| Organ | Dice | MAE (g/cm³) | signed bias | pure / boundary MAE | boundary fraction |
+|---|---|---|---|---|---|
+| lungs | 0.994 | 0.037 | −0.009 | 0.033 / 0.078 | 0.09 |
+| emphysema | 0.961 | 0.020 | **+0.016** | 0.015 / 0.049 | 0.16 |
+| pulmonary vessels | 0.914 | **0.073** | **−0.046** | 0.024 / 0.133 | 0.46 |
+| airways | 0.903 | 0.061 | +0.032 | 0.021 / 0.151 | 0.30 |
+| aorta | 0.965 | 0.008 | +0.001 | 0.007 / 0.017 | 0.06 |
+| esophagus | 0.876 | 0.010 | +0.000 | 0.009 / 0.016 | 0.12 |
+| soft tissue/muscle | 0.980 | 0.010 | +0.000 | 0.008 / 0.037 | 0.07 |
+| body fat | 0.977 | 0.010 | −0.001 | 0.008 / 0.032 | 0.10 |
+| skin | 0.905 | 0.062 | −0.028 | 0.031 / 0.062 | 0.69 |
+| spine | 0.981 | 0.036 | −0.006 | 0.033 / 0.060 | 0.10 |
+| ribs | 0.969 | 0.028 | −0.004 | 0.030 / 0.024 | 0.43 |
+| scapulae | 0.974 | 0.032 | −0.003 | 0.032 / 0.031 | 0.19 |
+| sternum | 0.988 | 0.037 | −0.009 | 0.031 / 0.057 | 0.19 |
+
+- **Good:** aorta, esophagus, soft tissue and fat are predicted to ≤0.010 g/cm³ (about 1%). Lungs, spine,
+  sternum, aorta, ribs and scapulae are segmented with Dice ≥ 0.965.
+- **Poor:** pulmonary vessels, airways and skin (MAE 0.06–0.07) and the esophagus (lowest Dice, 0.88).
+- **Model ranking is the same in every organ.** The lookup table cannot name any structure that shares an
+  intensity range with another; its Dice is 0 for aorta, esophagus, skin, spine, ribs and sternum. The 3D models
+  beat the 2D models most on pulmonary vessels (MAE 0.073 vs 0.145), airways and thin bone.
+
+![Per-subject spread (each dot = one validation subject).](../figures/e05/organ_subjects.png)
+
+Subjects vary little in the large organs (lung Dice 0.99 in all 10) and much more in thin structures. Esophagus,
+airway and skin Dice span about 0.1 across subjects. Emphysema MAE depends on how much emphysema a subject has.
+
+## Why organs fail: three mechanisms
+
+![Left: organ MAE against the fraction of its voxels that are mixed. Middle: MAE in pure vs boundary voxels (3D wide). Right: organ Dice against material recall.](../figures/e05/organ_explain.png)
+
+1. **Partial volume at boundaries (hypothesis H1, supported).** Across organs, MAE rises with the share of mixed
+   voxels. In skin 69% of voxels are mixed, in pulmonary vessels 46%, airways 30%, ribs 43%. In mixed voxels the
+   3D model's error is 2–7 times its error in pure voxels; ribs and scapulae are the exception. The signed biases
+   follow from this. Thin dense vessels in lung are predicted too light (−0.046) and thin air-filled airways too
+   dense (+0.032): the prediction is pulled toward the surrounding tissue.
+2. **Texture finer than a voxel in lung and trabecular bone.** Lungs, spine, sternum, ribs and scapulae keep an
+   error of about 0.03 g/cm³ even in *pure* voxels. These tissues are built from density bins at the 0.25 mm
+   phantom resolution (13 lung parenchyma bins, 5 trabecular bins per bone), and that texture is not resolved in
+   0.6 mm CT. Predicted densities in bone are much *narrower* than the truth
+   (`organ_hist_val.png`; also the green curves in the next section): the model predicts the local mean, not the
+   texture.
+3. **Each subject's density offset is not recovered (hypothesis H2, supported).** Phantom densities carry a scale
+   factor for each subject and tissue group: about ±1% for soft tissue and bone, and a coefficient of variation of
+   0.47 for emphysema, 0.023–0.083 g/cm³ (E00). Across the 10 validation subjects, the 3D model's mean predicted
+   density in pure voxels follows the truth with slope 0.06 (aorta), 0.21 (muscle), 0.23 (fat), 0.30 (spine) and
+   0.35 (emphysema). It predicts close to the population mean. Whole-lung density follows well (slope 0.88), because
+   it is driven by how much emphysema and parenchyma a lung contains.
+
+   For emphysema this matters most clinically, because emphysema density is the subject-specific quantity. In the
+   emphysema region of the 42 training subjects that have enough of it, mean CT correlates only r = 0.69 with that
+   subject's emphysema density, at 0.42 g/cm³ per 1000 HU instead of the ideal 1. CT at 0.6 mm therefore carries
+   only part of this information. Low-density emphysema is overestimated (bias +0.016), so very low emphysema
+   densities are not reached. The intensity lookup table cannot use this information at all: it maps emphysema to
+   air (≈0.003 g/cm³).
+
+![Subject-level recovery of mean density (pure voxels); dotted line = identity.](../figures/e05/organ_recovery.png)
+
+Hypothesis H3 (organs sharing an intensity range get confused) holds for the lookup table only. The networks'
+largest confusions are esophagus → muscle (11.5% of esophagus voxels), pulmonary vessel → lung parenchyma (10%),
+aorta → muscle (4%), and airways → skin/muscle (about 4% each). The airway → skin confusion is unexpected and not
+explained yet.
+
+## Examples
+
+The figures below are synthetic validation phantoms only. Columns: density, signed error (±0.3 g/cm³) and class,
+for truth, the lookup table, the 2D U-Net and the 3D wide U-Net. Outside the evaluation region the networks'
+class output is noise; that region is never in the loss (E02).
+
+::: {.panel-tabset}
+## Highest-MAE subject (14023), mid-lung
+![](../figures/e05/maps_14023_axial.jpg)
+## Lowest-MAE subject (19228), lower thorax
+![](../figures/e05/maps_19228_axial_low.jpg)
+## Most emphysema (21400, 61% of lung), coronal
+![](../figures/e05/maps_21400_coronal.jpg)
+:::
+
+In all three subjects, the lookup table's error is spread over soft tissue (a −0.03 to −0.04 offset) and bone. The
+2D and 3D networks' errors concentrate on the vessel tree, the fissures and the outer edge of the body. All maps,
+including the other planes, are in `reports/e05/figures/maps_*.jpg`.
+
+![Validation subject 24803: 3D wide prediction vs phantom truth vs TotalSegmentator, with surface and density renders (made for the real-CT showcase; job 206110, `experiments/realct/showcase`).](../figures/e05/render_24803_oblique.jpg)
+
+# 2. Real patient CT (no density ground truth)
+
+54 thin-slice chest CT series from Duke University Health System (DUHS): 53 patients, mostly contrast-enhanced,
+Siemens and GE scanners. Series are identified by anonymous ID only. The predictions were made earlier for the
+real-CT plausibility test (jobs 206080 and 206110). **Nothing in this section measures density accuracy.** It
+measures agreement with TotalSegmentator (itself a model) and with the training phantoms' statistics.
+
+## Method: one organ definition for both domains
+
+TotalSegmentator ("total" task) was run on the TrueCT CT of all 56 TRAIN and VAL subjects as well as on the real
+CT. Masks were eroded by 2 voxels (1.2 mm) to organ cores. This gives the same organ definition, including heart
+and liver (which the phantom calls "muscle"), in both domains. Three reference curves come from it: phantom
+ground-truth density in each organ core (46 TRAIN phantoms), the model's validation predictions in the same cores
+(how close the model gets when ground truth is known), and the model's predictions on real CT
+(`experiments/e05/organ_dist.py`).
+
+## Anatomical agreement, with its ceiling
+
+On synthetic CT, the same Dice measures how far TotalSegmentator's own organ definitions differ from the
+phantom's (`dist_extra.json`). That is the best real-CT agreement one can expect.
+
+| Organ | TS vs phantom (synthetic) | 3D wide vs TS (synthetic VAL) | 3D wide vs TS (**real**) | 2D vs TS (real) |
+|---|---|---|---|---|
+| lungs | 0.965 | 0.971 | 0.926 | 0.944 |
+| aorta | 0.807 | 0.875 | 0.758 | 0.114 |
+| spine | 0.723 | 0.654 | 0.691 | 0.237 |
+| ribs | 0.655 | 0.647 | 0.666 | 0.496 |
+| sternum | 0.919 | 0.922 | **0.349** | 0.178 |
+| esophagus | 0.782 | 0.789 | **0.369** | 0.044 |
+| scapula | 0.585 | 0.540 | **0.212** | 0.048 |
+| trachea | 0.360 | 0.368 | 0.240 | 0.207 |
+
+- **At the ceiling:** spine and ribs. Their low absolute Dice is most likely a difference in how the two label sets define the
+  bones, not a model error.
+- **Somewhat below the ceiling:** lungs and aorta. On contrast CT, 21% of the aorta is called muscle.
+- **Clear failures on real CT:** sternum, esophagus and scapula.
+  - Real esophagus voxels are called esophagus 30%, muscle 33%, fat 26%; the real esophagus often contains air.
+  - The real sternum is 55% sternum trabecular, the rest muscle, fat or cortex.
+- **2D models do not transfer:** they call contrast-enhanced blood bone (aorta Dice 0.11), as found in the first
+  real-CT test.
+
+## Organ density distributions
+
+![Density in TotalSegmentator organ cores: training phantom truth (black), 3D wide predictions on TrueCT VAL (green), 3D wide and 2D on real CT (orange).](../figures/e05/dist_density_ts_organs.png)
+
+![CT value in the same organ cores: TrueCT training CT vs real CT.](../figures/e05/dist_hu_ts_organs.png)
+
+Mean (case-mean 5th–95th percentile), 3D wide, from `reports/e05/realct/dist_summary.csv`:
+
+| Organ (TS core) | Training phantom truth | Real CT prediction | Real cases outside the training range |
+|---|---|---|---|
+| lungs | 0.270 (0.166–0.315) | 0.287 (0.224–0.491) | 20% (all denser) |
+| aorta | 1.060 (1.049–1.069) | 1.045 (1.030–1.055) | 38% |
+| heart | 1.051 (1.039–1.063) | 1.035 (1.016–1.047) | 48% |
+| liver | 1.050 (1.038–1.063) | 1.042 (1.035–1.049) | 7% |
+| autochthon muscle | 1.048 (1.036–1.062) | **0.991** (0.958–1.016) | 100% |
+| esophagus | 1.048 (1.036–1.063) | **0.934** (0.820–1.011) | 100% |
+| spine | 1.003 (0.994–1.013) | **0.954** (0.896–0.981) | 100% |
+| ribs | 0.939 (0.932–0.949) | 0.908 (0.884–0.945) | 89% |
+| sternum | 0.911 (0.900–0.922) | 0.927 (0.915–0.948) | 66% |
+| scapula | 0.942 (0.931–0.953) | 0.955 (0.926–0.982) | 72% |
+
+"Outside the training range" means outside the range of the 46 training-phantom case means. On validation,
+predictions sit inside the training range for almost every organ (the range was not computed for some, such as
+trachea).
+
+## Systematic deviations and candidate causes
+
+![Real-CT covariates: contrast level (mean aorta and heart HU) vs predicted density; mean lung HU vs predicted lung density (colour: LAA-950).](../figures/e05/realct_covariates.png)
+
+1. **HU calibration differs between TrueCT and clinical CT (observed).** Clinical CT is 40–80 HU brighter in
+   unenhanced soft tissue: liver about 80 vs 0 HU, muscle about 45 vs 10 HU. It is also brighter in bone: spine
+   about 200 vs 130 HU. E00 found TrueCT stored values to be about 4820·μ₇₀ − 963, against about 5185·μ − 1000
+   for calibrated HU. That is a −35 HU offset at soft tissue and about −47 HU at the spine. The calibration
+   difference therefore explains most of the soft-tissue HU gap. Iodine adds the rest in aorta and heart.
+2. **Predicted soft-tissue and bone density is lower on real CT although real HU is higher (observed, not yet
+   explained).** Muscle is 0.99 vs 1.048, spine 0.95 vs 1.00, heart 1.035 vs 1.051. A monotone mapping from
+   intensity to density would do the opposite. Some of it is classification: 7% of the real autochthon is called
+   fat, and real spine voxels are partly called rib cortex or muscle. Real paraspinal muscle also contains fat that
+   phantoms do not have (biology, not model error). A controlled test is running (job 212822): the TrueCT
+   validation CT is re-scaled to calibrated HU, given 40 HU more in soft tissue, or given extra noise, and then
+   scored against known truth. If the soft-tissue density drops under these changes, the cause is calibration and
+   acquisition shift; if not, it is anatomy and texture.
+3. **Contrast enhancement does not raise predicted density (observed).** Mean aorta HU ranges from 125 to 370 HU
+   across cases while predicted aorta density stays at 1.03–1.055 with no upward trend. That is the physically
+   right direction: iodine at clinical concentrations changes mass density by well under 1%. But the absolute
+   level is about 0.015 below the training phantoms, and 21% of the enhanced aorta is called muscle.
+4. **Lung extrapolation (observed).** Real lungs average about −850 HU, while TrueCT training lungs average about
+   −700 HU. The phantoms' lungs are denser than these clinical scans. Real-CT lung predictions follow HU (r 0.85)
+   but sit about 0.05 g/cm³ above 1 + HU/1000 at the low end, toward the training range. This is the same
+   shrinkage toward the population seen for emphysema in part 1.
+   - Dense real lungs (20% of cases, case means up to 0.49) are probably consolidation or atelectasis. That
+     pathology is absent from training. The predictions there are plausible in direction, but nothing checks
+     their values.
+5. **Pathology and anatomy not in training.** Air in the esophagus, intramuscular fat, cortical bone that is denser
+   than the phantom's (real rib and scapula HU tails up to 1000+ HU) and contrast.
+
+**What this does and does not show:**
+- **Does:** the 3D models produce anatomically sensible, mostly training-range densities on real CT.
+- **Does not:** that those densities are right. The deviations above are either expected real differences (fat
+  infiltration, contrast) or domain-shift artefacts, and without ground truth they cannot be told apart. The
+  controlled tests in part 3 are designed to separate them.
+
+# 3. Generalisation to other TrueCT cohorts
+
+*This section is being filled in as the computations finish (cohort registration, zero-shot evaluation, the
+reconstruction-shift test with challenge entries, and the calibration stress test).*
+
+## Cohort audit
+
+The audit details are in `reports/e05/cohort_audit/audit.md`.
+
+| | COPD (training) | LungLesions | LiverLesions |
+|---|---|---|---|
+| Phantoms | 67, COPDGene | 67, a separate set of COPDGene patients | 66, XCAT library (29 female, 37 male) |
+| Overlap with COPD | – | none (no shared IDs; the two closest-size pairs differ in anatomy) | none |
+| Ontology | 53 organ IDs | the same 53 plus lung lesion (61–66) | shared IDs plus liver, pancreas, stomach, spleen, gall bladder, kidney, small intestine, bronchi wall, cartilage, liver lesions; material IDs renumbered |
+| Emphysema | yes (0–77% of lung) | none | none; lung is a single untextured label |
+| Contrast | none | none | iodine in aorta, liver, spleen, pancreas and kidney |
+| Recon | 768², no geometry tags, ~0.6 mm | same | same format, but **~1.2 mm slices** (fitted scale 1.99) and only a partial slab of the abdomen |
+| Density units | g/cm³ (xlsx) | same | same; 3 cases need their separate high-vascular-contrast ("highvasc") material table |
+
+Splits were frozen before any model output on these cohorts (`configs/splits_{lunglesions,liverlesions}.json`):
+45 TRAIN, 10 VAL and 11 TEST per cohort, stratified by texture batch (and sex for liver). 12403 is excluded
+because it has no material table. Zero-shot evaluation uses the VAL subjects only.
