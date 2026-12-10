@@ -21,6 +21,10 @@ Main points so far (all on validation, which is development data; the test split
 - **Organ by organ, errors sit at boundaries and in texture finer than a voxel.** Each subject's own density offset
   is largely not recovered: soft tissue comes out near the population mean, and emphysema density is only about
   one-third recovered.
+- **Other TrueCT cohorts (official recons, zero-shot):** new COPDGene patients (LungLesions) match COPD
+  performance. Abdominal XCAT phantoms (LiverLesions) keep soft-tissue density within about 0.01–0.02 g/cm³, but
+  organ labels collapse (abdominal aorta, kidneys, cartilage). A controlled test shows the 3D model is insensitive
+  to global HU calibration offsets.
 - **On real contrast-enhanced chest CT, the 3D models give anatomically sensible output.** Densities are mostly
   within the training range, with systematic shifts traced partly to HU calibration differences. Nothing on real
   CT has been validated against true density.

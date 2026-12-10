@@ -4,7 +4,7 @@
 
 ## Current phase
 
-**E05 — anatomy & generalisation (exploratory, owner request 2026-12-10)** running; E00-E02 done, E03 D1b done (eval metrics pending), E04 not started.
+**E05 — anatomy & generalisation (exploratory, owner request 2026-12-10)** done (no jobs running); E00-E02 done, E03 D1b done (eval metrics pending), E04 not started.
 
 ## Established (evidence in `reports/e00/`, details in `experiments/e00.md`)
 
@@ -33,7 +33,7 @@
 | E02 U-Net | Core runs training | [e02](experiments/e02.md) |
 | E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); diversity/boundary metrics pending | [e03](experiments/e03.md) |
 | E04 held-out evaluation | Not started | [e04](experiments/e04.md) |
-| E05 anatomy/generalisation (exploratory) | Parts 1-2 done (organ-wise VAL, real-CT organ distributions); part 3 running: cohort targets 212818, recon shift 212810, calib stress 212822 | [e05](experiments/e05.md) |
+| E05 anatomy/generalisation (exploratory) | Done (exploratory): organ-wise VAL, real-CT organ distributions, LungLesions/LiverLesions zero-shot, calibration stress; challenge-participant recons dropped (owner) | [e05](experiments/e05.md) |
 
 ## Open owner questions
 
