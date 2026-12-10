@@ -157,6 +157,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#what-generalises-and-what-does-not" id="toc-what-generalises-and-what-does-not" class="nav-link" data-scroll-target="#what-generalises-and-what-does-not">What generalises and what does not</a></li>
   </ul></li>
+  <li><a href="#does-density-depend-on-the-labels-liverlesions" id="toc-does-density-depend-on-the-labels-liverlesions" class="nav-link" data-scroll-target="#does-density-depend-on-the-labels-liverlesions">Does density depend on the labels? (LiverLesions)</a></li>
   <li><a href="#controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" id="toc-controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" class="nav-link" data-scroll-target="#controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth">Controlled test: HU calibration and noise (official COPD VAL CT, known truth)</a></li>
   <li><a href="#examples-synthetic-phantoms-official-recons" id="toc-examples-synthetic-phantoms-official-recons" class="nav-link" data-scroll-target="#examples-synthetic-phantoms-official-recons">Examples (synthetic phantoms, official recons)</a></li>
   <li><a href="#limitations-of-part-3" id="toc-limitations-of-part-3" class="nav-link" data-scroll-target="#limitations-of-part-3">Limitations of part 3</a></li>
@@ -279,11 +280,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>airways</td>
-<td>0.903</td>
-<td>0.061</td>
-<td>+0.032</td>
-<td>0.021 / 0.151</td>
-<td>0.30</td>
+<td>0.929</td>
+<td>0.047</td>
+<td>+0.025</td>
+<td>0.021 / 0.145</td>
+<td>0.22</td>
 </tr>
 <tr class="odd">
 <td>aorta</td>
@@ -319,7 +320,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>skin</td>
-<td>0.905</td>
+<td>0.910</td>
 <td>0.062</td>
 <td>−0.028</td>
 <td>0.031 / 0.062</td>
@@ -370,11 +371,13 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction: the “airways” truth includes a body-surface shell (found later, in the 3D renders)
+<span class="screen-reader-only">Note</span>Correction (applied): body-surface voxels were scored as “airway”
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The truth class is the box-majority class, but the evaluation region keeps a voxel by the organ at its centre. A voxel centred in skin whose box is mostly outside air is therefore labelled “air”. These voxels are 7.5% of the airway truth in COPD validation. With airway truth taken from the centre organ (ID 70) and 5 slices at each phantom end removed, the 3D wide model’s airway error falls from MAE 0.060 / bias +0.036 to 0.051 / +0.024 (pooled over voxels; the table above uses subject means). Dice is unchanged (0.904 → 0.905); the 2D model’s airway Dice rises from 0.882 to 0.908. Airways remain one of the worst organs and the model ranking does not change. The table is left as computed; the corrected numbers are in <code>reports/e05/airway_check/</code>.</p>
+<p>The truth class is the box-majority class, but the evaluation region keeps a voxel by the organ at its centre. A voxel centred in skin whose box is mostly outside air was therefore class “air” and scored as airway: 7.5% of the airway truth in COPD validation. Found in the 3D renders (part 4).</p>
+<p>Fix: such voxels (class air, centre organ not an airway) are dropped from the evaluation region, like all other outside air. Truth stays the box majority, which is also the training target. Scoring against the centre organ instead was tried and rejected: it lowered thin-structure Dice only because the models were trained on the majority class.</p>
+<p>Effect (all cohorts and models rerun, job 212867): only airways change, plus skin Dice by ≤0.01. For the 3D wide model on COPD, airway Dice 0.903 → 0.929, MAE 0.061 → 0.047, bias +0.032 → +0.025; for the 2D model, MAE 0.090 → 0.063. The table above uses the corrected values. The heat-map and spread figures still show the uncorrected airway values. Before/after for every organ and model: <code>reports/e05/quickfix/</code>.</p>
 </div>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -513,6 +516,45 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p><strong>Restricted to the thorax</strong> (slices containing TotalSegmentator lung). The training phantoms cover only the thorax, but in 50 of 54 real scans more than 10% of the body lies outside it (median 21%). Real-CT agreement, 3D wide whole-body → thorax only (<code>realct_thorax.py</code>, job 212867):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>lungs</th>
+<th>aorta</th>
+<th>spine</th>
+<th>ribs</th>
+<th>sternum</th>
+<th>esophagus</th>
+<th>scapula</th>
+<th>trachea¹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.926 → 0.940</td>
+<td>0.758 → 0.767</td>
+<td>0.691 → 0.730</td>
+<td>0.666 → 0.695</td>
+<td>0.349 → 0.402</td>
+<td>0.369 → 0.363</td>
+<td>0.212 → 0.245</td>
+<td>0.240 → 0.327</td>
+</tr>
+</tbody>
+</table>
+<p>¹ Cropping also removes the cervical trachea above the lung apex, so the trachea values are not comparable.</p>
+<p>In the thorax, spine and ribs exceed their ceiling, and the lungs and aorta move closer to it. Sternum, scapula and esophagus remain far below their ceilings. The abdomen explains only a small part of those failures (for example the kidney “scapula” in part 4); the rest happens inside the thorax.</p>
 <ul>
 <li><strong>At the ceiling:</strong> spine and ribs. Their low absolute Dice is most likely a difference in how the two label sets define the bones, not a model error.</li>
 <li><strong>Somewhat below the ceiling:</strong> lungs and aorta. On contrast CT, 21% of the aorta is called muscle.</li>
@@ -764,9 +806,9 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>airways</td>
-<td>0.903 / 0.061 / +0.032</td>
-<td>0.910 / 0.050 / +0.028</td>
-<td>0.448 / 0.119 / +0.098</td>
+<td>0.929 / 0.047 / +0.025</td>
+<td>0.920 / 0.043 / +0.020</td>
+<td>—³</td>
 </tr>
 <tr class="even">
 <td>aorta</td>
@@ -794,9 +836,9 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>skin</td>
-<td>0.905 / 0.062 / −0.028</td>
-<td>0.897 / 0.064 / −0.016</td>
-<td>0.943 / 0.043 / −0.005</td>
+<td>0.910 / 0.062 / −0.028</td>
+<td>0.900 / 0.064 / −0.016</td>
+<td>0.946 / 0.043 / −0.005</td>
 </tr>
 <tr class="odd">
 <td>spine</td>
@@ -818,7 +860,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>¹ A definition effect: every abdominal organ the model has no class for is predicted “muscle” (see below), and those voxels count as false positives for muscle. ² Not comparable: an abdominal slab is dominated by homogeneous soft tissue. Sternum and scapulae are omitted for the liver cohort; only about 1.5k voxels of sternum and almost no scapula lie in the abdominal slab.</p>
+<p>¹ A definition effect: every abdominal organ the model has no class for is predicted “muscle” (see below), and those voxels count as false positives for muscle. ² Not comparable: an abdominal slab is dominated by homogeneous soft tissue. Sternum and scapulae are omitted for the liver cohort; only about 1.5k voxels of sternum and almost no scapula lie in the abdominal slab. ³ After the shell correction, no liver voxel is an airway: the lung-base airways have no pure-air voxel at 1.2 mm. The first-reported liver airway result (0.448 / 0.119 / +0.098) was essentially all body-surface shell.</p>
 <p>Tissues the models have no class for (3D wide; density on the true tissue mask; “called” = the model’s majority class):</p>
 <table class="caption-top table">
 <colgroup>
@@ -946,10 +988,10 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Lung nodules are a new tissue.</strong> They are dense structures inside the lung, which the model has only seen as vessels. It labels them vessel (84%) and under-estimates their density (−0.058 g/cm³, MAE 0.099), as it does for small vessels (partial volume, H1). Density is still far closer than lung (truth 0.98, predicted 0.93).</li>
 <li><strong>Abdominal anatomy: density holds, organ labels collapse.</strong> Soft-tissue density of organs never seen as separate classes (liver, spleen, pancreas, stomach, bowel) is predicted to within 0.007–0.018 g/cm³. That matches muscle in COPD, because the COPD phantom gave heart and liver the “muscle” label and density. But:
 <ul>
-<li>The voxels labelled “aorta” are called muscle in 93% of cases. In the liver phantoms, organ ID 25 (named “aorta” in the TrueCT material table) is not just the aorta. As the 3D renders in part 4 show, it covers a whole blood-pool tree: the aorta, the IVC, hepatic, portal and renal branches, and a large cranial blood pool, apparently the heart chambers. The low Dice therefore mixes a label-definition mismatch with a real miss: the aortic trunk itself is also called muscle.</li>
+<li>The voxels labelled “aorta” are called muscle in 93% of cases. In the liver phantoms, organ ID 25 (named “aorta” in the TrueCT material table) is a whole blood-pool tree (part 4). That is not why its Dice is low: scored against predicted aorta <em>or</em> vessel, Dice is still 0.064, because only 3% of it gets any blood label. The model simply calls abdominal blood muscle.</li>
 <li>Costal cartilage (1.105 g/cm³) is predicted as muscle (1.046), a tissue absent from the COPD ontology.</li>
 <li>Kidney is 0.020 too light.</li>
-<li>Thin lung-base structures (vessels, airways, bronchi wall) degrade most. Untextured lung at the lung base is predicted 0.041 too light.</li>
+<li>Thin lung-base structures (vessels, bronchi wall) degrade most. Untextured lung at the lung base is predicted 0.041 too light.</li>
 </ul></li>
 <li><strong>Acquisition and reconstruction differ in the liver cohort as well.</strong> Slices are 1.2 mm (resampled for prediction). Calibration is different: CT vs μ₇₀ slope about 5080 HU/cm⁻¹ vs about 4820 for COPD, and pure muscle is 28 vs 12 HU. There is iodine contrast: liver 88, spleen 118, kidney 132 HU.
 <ul>
@@ -958,6 +1000,152 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ol>
 </section>
+</section>
+<section id="does-density-depend-on-the-labels-liverlesions" class="level2">
+<h2 class="anchored" data-anchor-id="does-density-depend-on-the-labels-liverlesions">Does density depend on the labels? (LiverLesions)</h2>
+<p>The abdominal organs get the wrong label (muscle) but a good density (MAE 0.007–0.018). Two tests check whether that density carries information beyond the label (<code>experiments/e05/summarize_q.py</code>, <code>reports/e05/quickfix/</code>):</p>
+<ol type="1">
+<li><strong>Against the label’s own density.</strong> Give every voxel the mean COPD-training density of its <em>predicted</em> class (e.g.&nbsp;1.048 for “muscle”). If the network’s density were no better than that, density would just follow the label.</li>
+<li><strong>Across organs.</strong> Organs that all get the same label have different true densities (1.02 to 1.11). Does the predicted organ mean follow the true organ mean (per subject and organ, pure voxels)?</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Truth class (3D wide)</th>
+<th>network MAE</th>
+<th>label-implied MAE</th>
+<th>bias</th>
+<th>called correctly</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>liver</td>
+<td>0.008</td>
+<td>0.013</td>
+<td>−0.008</td>
+<td>0 (no class)</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>0.007</td>
+<td>0.017</td>
+<td>−0.004</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>pancreas</td>
+<td>0.011</td>
+<td>0.010</td>
+<td>+0.007</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>stomach</td>
+<td>0.012</td>
+<td>0.012</td>
+<td>−0.001</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>small intestine</td>
+<td>0.018</td>
+<td>0.019</td>
+<td>+0.013</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>gall bladder</td>
+<td>0.017</td>
+<td>0.015</td>
+<td>−0.012</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>0.023</td>
+<td>0.017</td>
+<td>−0.020</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>liver lesion</td>
+<td>0.017</td>
+<td>0.022</td>
+<td>−0.017</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>cartilage</td>
+<td>0.062</td>
+<td>0.066</td>
+<td>−0.062</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>“aorta” (blood pool)</td>
+<td>0.019</td>
+<td>0.025</td>
+<td>−0.019</td>
+<td>0.03</td>
+</tr>
+<tr class="odd">
+<td><em>COPD VAL, for reference:</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>airways</td>
+<td>0.047</td>
+<td>0.095</td>
+<td>+0.025</td>
+<td>0.96</td>
+</tr>
+<tr class="odd">
+<td>pulmonary vessels</td>
+<td>0.073</td>
+<td>0.127</td>
+<td>−0.046</td>
+<td>0.90</td>
+</tr>
+<tr class="even">
+<td>skin</td>
+<td>0.062</td>
+<td>0.108</td>
+<td>−0.028</td>
+<td>0.86</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>0.010</td>
+<td>0.011</td>
+<td>+0.000</td>
+<td>0.98</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/e05/density_vs_labels.png" class="img-fluid figure-img"></p>
+<figcaption>Left: LiverLesions organ means per subject (pure voxels), predicted vs true; dashed = density of the “muscle” label. Middle/right: pure-voxel true vs predicted density in the soft-tissue range, COPD and LiverLesions (log counts; horizontal stripes are float16 storage of predictions).</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Density does not need the right label, but in soft tissue it adds almost nothing to it.</strong> For the abdominal organs, the network’s error is about the same as just assigning the muscle-label density to everything (liver and spleen a little better, kidney worse).</li>
+<li><strong>Organ means do not follow truth.</strong> Across 98 subject × organ points the slope of predicted on true organ mean is −0.005 (r −0.01). Predictions stay in a band of 1.03–1.06 while the truth spans 1.02–1.11. The “good” abdominal MAE comes from abdominal soft tissues all lying within a few percent of muscle density.</li>
+<li><strong>Cartilage shows the limit:</strong> true 1.105, predicted ≈1.045, the muscle value.</li>
+<li><strong>Where density does beat labels:</strong> in mixed and thin structures. In COPD, airways, vessels and skin are predicted about twice as well as their label density would allow, because there the network outputs a continuous partial-volume value, not a class value.</li>
+<li><strong>The same weakness appears in COPD soft tissue</strong> (part 1, H2: per-subject slopes 0.06–0.30). In the liver cohort, iodine makes it worse: organs that differ in HU because of contrast do not differ in density, so HU cannot guide the model there.</li>
+</ul>
 </section>
 <section id="controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth" class="level2">
 <h2 class="anchored" data-anchor-id="controlled-test-hu-calibration-and-noise-official-copd-val-ct-known-truth">Controlled test: HU calibration and noise (official COPD VAL CT, known truth)</h2>
@@ -1030,9 +1218,9 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Liver “aorta” (ID 25) is a blood-pool tree, not the aorta.</strong> It covers about 0.5 million voxels: the aorta and IVC, the intrahepatic and renal vessels, and a cranial block that looks like the heart chambers.
 <ul>
 <li>Almost all of it is missed (Dice 0.004 in pt152 and 0.026 in pt89).</li>
-<li>Its density is nevertheless close to the truth (bias −0.009 to −0.020). The model calls blood “muscle” but gives it blood-like density.</li>
+<li>Its density is close to the truth (bias −0.009 to −0.020), but only because blood (1.066) and muscle (1.048) differ by 0.02: the prediction is the muscle density, not blood density (see “Does density depend on the labels?”).</li>
 <li>Errors concentrate in the heart block and the thin peripheral branches.</li>
-<li>Part of the low Dice is therefore a definition mismatch with the COPD “aorta” class. Part is a real miss: the aortic trunk is also called muscle.</li>
+<li>Scoring it against predicted aorta or vessel does not raise the Dice (0.064): only 3% gets a blood label. The low Dice is a real miss, not a label-definition artefact.</li>
 </ul></li>
 <li><strong>“Cartilage” includes the intervertebral discs as well as costal cartilage.</strong> Both are predicted too light (bias −0.061 / −0.079), over the whole surface, not just at the edges. Cartilage voxels are called muscle (67–83%) or spine trabecular bone (15–30%, presumably the discs). Neither tissue exists in the COPD ontology, so this is a missing-class error, not partial volume.</li>
 <li><strong>Kidney:</strong> the under-estimate is patchy, strongest at the lower poles; much of the surface is close to the truth.</li>
