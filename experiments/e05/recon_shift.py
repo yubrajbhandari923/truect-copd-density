@@ -44,7 +44,7 @@ def candidates(entry, s):
 
 
 def read_zip(path, tmp):
-    d = tmp / path.stem
+    d = tmp / path.parent.name / path.stem  # entries reuse file names (wangwei_data/_data1: copd_NN.zip)
     if not d.exists():
         zipfile.ZipFile(path).extractall(d)
     fs = sorted(glob.glob(str(d / "**/*.dcm"), recursive=True), key=lambda f: int(Path(f).stem))
