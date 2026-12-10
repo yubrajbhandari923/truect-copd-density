@@ -21,7 +21,7 @@ from scipy.ndimage import binary_erosion, find_objects
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "realct"))
 from organs import ORGAN_IDX  # noqa: E402
-from truect.data import CLASSES, WORK, eval_mask, fov, load, split  # noqa: E402
+from truect.data import CLASSES, WORK, eval_mask, load, split  # noqa: E402
 
 DUHS = Path("/scratch/railabs/yb107/Datasets/DUHS_CT_CHEST_thin")
 REAL_TS = WORK / "results/realct/totalseg"
@@ -33,6 +33,9 @@ TRAIN_AX = ("I", "P", "L")
 D_EDGES = np.linspace(0, 2.5, 501)       # g/cm3, 0.005 bins
 H_EDGES = np.linspace(-1100, 2000, 621)  # HU, 5 HU bins
 ERODE = 2
+# organs whose TS definition matches a phantom organ group closely enough for Dice ('muscle' also covers heart, liver
+# and all other soft tissue, so autochthon-vs-muscle Dice would only measure the definition difference)
+DICE_ORGANS = ("lungs", "trachea", "aorta", "esophagus", "spine", "ribs", "sternum", "scapula")
 
 # TS organ -> phantom organ group it should correspond to (None: no phantom label; e.g. heart and liver are 'muscle')
 TS_ORGANS = {
@@ -89,8 +92,8 @@ def copd_case(sid, ts_dir, out):
     lab = to_train(nib.as_closest_canonical(nib.load(ts_dir / sid / "total.nii.gz")))
     lab = np.asarray(lab.dataobj).astype(np.int16)
     assert lab.shape == ct.shape
-    region = (np.asarray(t["valid"]) == 1) & fov(ct.shape)
-    ev = eval_mask(t)
+    ev = eval_mask(t)  # excludes outside-body air, so phantom 'air' = internal airways only
+    region = ev
     rho = np.asarray(t["density"], np.float32)
     cls = np.asarray(t["cls"])
     is_val = sid in split()["val"]
@@ -105,7 +108,7 @@ def copd_case(sid, ts_dir, out):
         grp = TS_ORGANS[k][1]
         mr = m & region
         res["organs"][k] = dict(n=int(mr.sum()))
-        if grp is not None:
+        if k in DICE_ORGANS:
             truth = np.isin(cls, ORGAN_IDX[grp]) & region
             res["dice"][k] = {"ts_vs_phantom": dice(mr, truth)}
             for p, (pd, pc) in preds.items():
@@ -151,7 +154,7 @@ def real_case(series, out):
         m &= body
         grp = TS_ORGANS[k][1]
         res["organs"][k] = dict(n=int(m.sum()))
-        if grp is not None and m.any():
+        if k in DICE_ORGANS and m.any():
             res["dice"][k] = {f"{p}_vs_ts": dice(np.isin(pc, ORGAN_IDX[grp]) & body, m) for p, (_, pc) in preds.items()}
         core = erode(m)
         if not core.any():
