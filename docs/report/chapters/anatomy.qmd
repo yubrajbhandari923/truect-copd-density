@@ -139,7 +139,7 @@ class output is noise; that region is never in the loss (E02).
 
 In all three subjects, the lookup table's error is spread over soft tissue (a −0.03 to −0.04 offset) and bone. The
 2D and 3D networks' errors concentrate on the vessel tree, the fissures and the outer edge of the body. All maps,
-including the other planes, are in `reports/e05/figures/maps_*.png`.
+including the other planes, are in `reports/e05/figures/maps_*.jpg`.
 
 ![Validation subject 24803: 3D wide prediction vs phantom truth vs TotalSegmentator, with surface and density renders (made for the real-CT showcase; job 206110, `experiments/realct/showcase`).](../figures/e05/render_24803_oblique.jpg)
 
