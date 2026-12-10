@@ -1,0 +1,3514 @@
+{
+ "blood_pool_liver": {
+  "B3B4": {
+   "per_subject": {
+    "pt118": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.40487812678652096
+    },
+    "pt147": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.6943014250270211
+    },
+    "pt150": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.09272826587674549
+    },
+    "pt152": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.7431434498570736
+    },
+    "pt175": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.7555066483938406
+    },
+    "pt178": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.6769583133684715
+    },
+    "pt469": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.7971972878580158
+    },
+    "pt543": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.15622931896883416
+    },
+    "pt89": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0,
+     "frac_called_aorta_or_vessel": 0.0,
+     "frac_called_muscle": 0.09675871418887581
+    }
+   },
+   "median": {
+    "dice_aorta_only": 0.0,
+    "dice_aorta_or_vessel": 0.0,
+    "frac_called_aorta_or_vessel": 0.0,
+    "frac_called_muscle": 0.6769583133684715
+   }
+  },
+  "u3_s11": {
+   "per_subject": {
+    "pt118": {
+     "dice_aorta_only": 0.022987400589058272,
+     "dice_aorta_or_vessel": 0.02266571218511783,
+     "frac_called_aorta_or_vessel": 0.011708583696134518,
+     "frac_called_muscle": 0.8620356044887402
+    },
+    "pt147": {
+     "dice_aorta_only": 0.02308372608505827,
+     "dice_aorta_or_vessel": 0.022850547330288233,
+     "frac_called_aorta_or_vessel": 0.011862449247625594,
+     "frac_called_muscle": 0.9167942130156045
+    },
+    "pt150": {
+     "dice_aorta_only": 0.007620629571746432,
+     "dice_aorta_or_vessel": 0.007673123296829369,
+     "frac_called_aorta_or_vessel": 0.003977654396170955,
+     "frac_called_muscle": 0.9252788565348912
+    },
+    "pt152": {
+     "dice_aorta_only": 0.0038531240647757124,
+     "dice_aorta_or_vessel": 0.014718737685209449,
+     "frac_called_aorta_or_vessel": 0.0077957963303179985,
+     "frac_called_muscle": 0.9458405114415337
+    },
+    "pt175": {
+     "dice_aorta_only": 0.02709733592414445,
+     "dice_aorta_or_vessel": 0.02641922226171456,
+     "frac_called_aorta_or_vessel": 0.01406468727380948,
+     "frac_called_muscle": 0.9161299330200499
+    },
+    "pt178": {
+     "dice_aorta_only": 0.00222620105449626,
+     "dice_aorta_or_vessel": 0.0022179716365028843,
+     "frac_called_aorta_or_vessel": 0.0011212266411116435,
+     "frac_called_muscle": 0.9132074748442741
+    },
+    "pt469": {
+     "dice_aorta_only": 0.018695052739926533,
+     "dice_aorta_or_vessel": 0.018460369300631975,
+     "frac_called_aorta_or_vessel": 0.009825001085601207,
+     "frac_called_muscle": 0.944798109192871
+    },
+    "pt543": {
+     "dice_aorta_only": 0.0,
+     "dice_aorta_or_vessel": 0.0006682299569328858,
+     "frac_called_aorta_or_vessel": 0.0003355136590996537,
+     "frac_called_muscle": 0.9508149288187765
+    },
+    "pt89": {
+     "dice_aorta_only": 0.0015941985344001474,
+     "dice_aorta_or_vessel": 0.001562185393219421,
+     "frac_called_aorta_or_vessel": 0.0008027400192657605,
+     "frac_called_muscle": 0.9185932427129045
+    }
+   },
+   "median": {
+    "dice_aorta_only": 0.007620629571746432,
+    "dice_aorta_or_vessel": 0.014718737685209449,
+    "frac_called_aorta_or_vessel": 0.0077957963303179985,
+    "frac_called_muscle": 0.9185932427129045
+   }
+  },
+  "u4f_s11": {
+   "per_subject": {
+    "pt118": {
+     "dice_aorta_only": 0.003324916453754476,
+     "dice_aorta_or_vessel": 0.00327440451549996,
+     "frac_called_aorta_or_vessel": 0.0016680858889328647,
+     "frac_called_muscle": 0.8672267597356649
+    },
+    "pt147": {
+     "dice_aorta_only": 0.012696735576515968,
+     "dice_aorta_or_vessel": 0.013535053693702682,
+     "frac_called_aorta_or_vessel": 0.0069322185910195445,
+     "frac_called_muscle": 0.9089485155649132
+    },
+    "pt150": {
+     "dice_aorta_only": 0.012274012237280616,
+     "dice_aorta_or_vessel": 0.012587824849882993,
+     "frac_called_aorta_or_vessel": 0.006486329219715132,
+     "frac_called_muscle": 0.9277675646457977
+    },
+    "pt152": {
+     "dice_aorta_only": 0.006961493329782542,
+     "dice_aorta_or_vessel": 0.007486083947645554,
+     "frac_called_aorta_or_vessel": 0.003954051631523073,
+     "frac_called_muscle": 0.9353112067485871
+    },
+    "pt175": {
+     "dice_aorta_only": 0.015788614050051723,
+     "dice_aorta_or_vessel": 0.01561139949324622,
+     "frac_called_aorta_or_vessel": 0.008138266016585162,
+     "frac_called_muscle": 0.9347395571166657
+    },
+    "pt178": {
+     "dice_aorta_only": 0.007755295985527519,
+     "dice_aorta_or_vessel": 0.007725442635166732,
+     "frac_called_aorta_or_vessel": 0.003894585529468136,
+     "frac_called_muscle": 0.9075860086248203
+    },
+    "pt469": {
+     "dice_aorta_only": 0.006818936197847765,
+     "dice_aorta_or_vessel": 0.007596778359370743,
+     "frac_called_aorta_or_vessel": 0.0039776428185929365,
+     "frac_called_muscle": 0.9335835385636565
+    },
+    "pt543": {
+     "dice_aorta_only": 1.229229856763991e-05,
+     "dice_aorta_or_vessel": 1.8424349620458396e-05,
+     "frac_called_aorta_or_vessel": 9.23432089265102e-06,
+     "frac_called_muscle": 0.9025409772989611
+    },
+    "pt89": {
+     "dice_aorta_only": 0.0011340770603584962,
+     "dice_aorta_or_vessel": 0.0013103062362930498,
+     "frac_called_aorta_or_vessel": 0.0006725177494737593,
+     "frac_called_muscle": 0.8873042206286347
+    }
+   },
+   "median": {
+    "dice_aorta_only": 0.006961493329782542,
+    "dice_aorta_or_vessel": 0.007596778359370743,
+    "frac_called_aorta_or_vessel": 0.003954051631523073,
+    "frac_called_muscle": 0.9089485155649132
+   }
+  },
+  "u5_s11": {
+   "per_subject": {
+    "pt118": {
+     "dice_aorta_only": 0.06087198355764563,
+     "dice_aorta_or_vessel": 0.05974408971595841,
+     "frac_called_aorta_or_vessel": 0.03140379072268397,
+     "frac_called_muscle": 0.924871170598512
+    },
+    "pt147": {
+     "dice_aorta_only": 0.03631187529001593,
+     "dice_aorta_or_vessel": 0.0377559795290297,
+     "frac_called_aorta_or_vessel": 0.019576554638811736,
+     "frac_called_muscle": 0.9476646881012671
+    },
+    "pt150": {
+     "dice_aorta_only": 0.04118516987555912,
+     "dice_aorta_or_vessel": 0.04036496062402988,
+     "frac_called_aorta_or_vessel": 0.021159010620864928,
+     "frac_called_muscle": 0.9452127667160605
+    },
+    "pt152": {
+     "dice_aorta_only": 0.002543339391926061,
+     "dice_aorta_or_vessel": 0.01972276342265802,
+     "frac_called_aorta_or_vessel": 0.010467853729755616,
+     "frac_called_muscle": 0.9233431019174819
+    },
+    "pt175": {
+     "dice_aorta_only": 0.06845986584704009,
+     "dice_aorta_or_vessel": 0.06812976585024115,
+     "frac_called_aorta_or_vessel": 0.0371604616215541,
+     "frac_called_muscle": 0.8944266655889128
+    },
+    "pt178": {
+     "dice_aorta_only": 0.05431757211489166,
+     "dice_aorta_or_vessel": 0.05492949978859128,
+     "frac_called_aorta_or_vessel": 0.028634403449928125,
+     "frac_called_muscle": 0.9141926209870628
+    },
+    "pt469": {
+     "dice_aorta_only": 0.08187479072827153,
+     "dice_aorta_or_vessel": 0.08197004014939417,
+     "frac_called_aorta_or_vessel": 0.04393521132002903,
+     "frac_called_muscle": 0.9361381132871384
+    },
+    "pt543": {
+     "dice_aorta_only": 0.001771419257418587,
+     "dice_aorta_or_vessel": 0.003106333605495632,
+     "frac_called_aorta_or_vessel": 0.0015575221238938054,
+     "frac_called_muscle": 0.9560661792997307
+    },
+    "pt89": {
+     "dice_aorta_only": 0.0027684418974146382,
+     "dice_aorta_or_vessel": 0.005681916607480035,
+     "frac_called_aorta_or_vessel": 0.002925541403546327,
+     "frac_called_muscle": 0.9464786471154876
+    }
+   },
+   "median": {
+    "dice_aorta_only": 0.04118516987555912,
+    "dice_aorta_or_vessel": 0.04036496062402988,
+    "frac_called_aorta_or_vessel": 0.021159010620864928,
+    "frac_called_muscle": 0.9361381132871384
+   }
+  },
+  "u5a_wide": {
+   "per_subject": {
+    "pt118": {
+     "dice_aorta_only": 0.10098995243825133,
+     "dice_aorta_or_vessel": 0.09930788130682311,
+     "frac_called_aorta_or_vessel": 0.05318185634272419,
+     "frac_called_muscle": 0.9029771685116557
+    },
+    "pt147": {
+     "dice_aorta_only": 0.06438928665874148,
+     "dice_aorta_or_vessel": 0.06372053728596089,
+     "frac_called_aorta_or_vessel": 0.03343715904241864,
+     "frac_called_muscle": 0.9342141909899044
+    },
+    "pt150": {
+     "dice_aorta_only": 0.046240020728189085,
+     "dice_aorta_or_vessel": 0.04520503361508178,
+     "frac_called_aorta_or_vessel": 0.0236719640256886,
+     "frac_called_muscle": 0.9539196796198338
+    },
+    "pt152": {
+     "dice_aorta_only": 0.004400848916153692,
+     "dice_aorta_or_vessel": 0.017512613825959353,
+     "frac_called_aorta_or_vessel": 0.009230358471015276,
+     "frac_called_muscle": 0.930888856397575
+    },
+    "pt175": {
+     "dice_aorta_only": 0.06737260983009924,
+     "dice_aorta_or_vessel": 0.06429495428492298,
+     "frac_called_aorta_or_vessel": 0.03497066182657226,
+     "frac_called_muscle": 0.8913991571475286
+    },
+    "pt178": {
+     "dice_aorta_only": 0.11760567953074609,
+     "dice_aorta_or_vessel": 0.11893695626266237,
+     "frac_called_aorta_or_vessel": 0.06407858169621466,
+     "frac_called_muscle": 0.8714441782462865
+    },
+    "pt469": {
+     "dice_aorta_only": 0.08383541574557313,
+     "dice_aorta_or_vessel": 0.08277919665660552,
+     "frac_called_aorta_or_vessel": 0.044234216909324386,
+     "frac_called_muscle": 0.9330723754815416
+    },
+    "pt543": {
+     "dice_aorta_only": 0.006632674974383517,
+     "dice_aorta_or_vessel": 0.006720660670963315,
+     "frac_called_aorta_or_vessel": 0.003376683339746056,
+     "frac_called_muscle": 0.9474166987302809
+    },
+    "pt89": {
+     "dice_aorta_only": 0.026026466519043712,
+     "dice_aorta_or_vessel": 0.025902628354936015,
+     "frac_called_aorta_or_vessel": 0.013464625923151022,
+     "frac_called_muscle": 0.9356024117877912
+    }
+   },
+   "median": {
+    "dice_aorta_only": 0.06438928665874148,
+    "dice_aorta_or_vessel": 0.06372053728596089,
+    "frac_called_aorta_or_vessel": 0.03343715904241864,
+    "frac_called_muscle": 0.9330723754815416
+   }
+  }
+ },
+ "density_vs_labels": {
+  "label_density": {
+   "air": 0.06189451889544676,
+   "aorta": 1.0595938098739384,
+   "body": 0.9204401435559395,
+   "emphysema": 0.05800421309176609,
+   "esophagus": 1.0461874769231965,
+   "fissure": 0.785399443780299,
+   "lung": 0.376770793465642,
+   "lung_parenchyma": 0.2910995169963309,
+   "muscle": 1.0478422428774334,
+   "ribs_cortical": 0.9598640540879905,
+   "ribs_trabecular": 0.937558603173914,
+   "scapulas": 0.9739721272265244,
+   "scapulas_trabecular": 0.9387133749135593,
+   "skin": 1.0120147916618893,
+   "spine_cortical": 1.2071801723628193,
+   "spine_trabecular": 1.0057623939933695,
+   "sternum": 1.1180885121525692,
+   "sternum_trabecular": 0.9111327031078199,
+   "vessel": 0.9852626424948575
+  },
+  "cohorts": {
+   "copd": {
+    "B3B4": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.09077889883478313,
+       "bias": 0.07409250619875832,
+       "mae_label_implied": 0.6653211989959165,
+       "bias_label_implied": 0.6554345516021931,
+       "label_correct": 0.10906754619109107
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.04112630220213724,
+       "bias": -0.04080383559574357,
+       "mae_label_implied": 0.027661889849647132,
+       "bias_label_implied": -0.026782218993746443,
+       "label_correct": 0.0
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.03285532222950818,
+       "bias": -0.00390174724905946,
+       "mae_label_implied": 0.03337540737728015,
+       "bias_label_implied": 0.008151023845853079,
+       "label_correct": 0.8283925381207725
+      },
+      "emphysema": {
+       "n_subjects": 10,
+       "mae": 0.05583219231870969,
+       "bias": -0.0380262054138596,
+       "mae_label_implied": 0.8085121340512353,
+       "bias_label_implied": 0.8081703905525246,
+       "label_correct": 0.0
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.048005280461315546,
+       "bias": -0.047423394710786576,
+       "mae_label_implied": 0.05160989037017258,
+       "bias_label_implied": -0.038651656448855404,
+       "label_correct": 0.0
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.5441459714892327,
+       "bias": -0.5440580796110417,
+       "mae_label_implied": 0.4778668554455787,
+       "bias_label_implied": -0.3844605836600171,
+       "label_correct": 0.0
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.18283852910738127,
+       "bias": 0.07978664151548387,
+       "mae_label_implied": 0.37093683119661425,
+       "bias_label_implied": 0.3375532581801569,
+       "label_correct": 0.0
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.06105011251557894,
+       "bias": -0.031464490085499265,
+       "mae_label_implied": 0.09855444966584517,
+       "bias_label_implied": 0.05881471971716909,
+       "label_correct": 0.9146394119183003
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.039035072296828434,
+       "bias": -0.03788369194817866,
+       "mae_label_implied": 0.025091855931079245,
+       "bias_label_implied": -0.021741982045214724,
+       "label_correct": 0.8790479886676776
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.07082855885596431,
+       "bias": 0.05150741566904507,
+       "mae_label_implied": 0.057509385416230685,
+       "bias_label_implied": 0.02137801725516579,
+       "label_correct": 0.0
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.0939702593453173,
+       "bias": 0.0881931571473317,
+       "mae_label_implied": 0.04996986278657452,
+       "bias_label_implied": 0.016395352961948648,
+       "label_correct": 0.0
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.06910536975143856,
+       "bias": 0.04099108795066035,
+       "mae_label_implied": 0.05875142995999701,
+       "bias_label_implied": 0.013868489461264517,
+       "label_correct": 0.0
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.10428365726948727,
+       "bias": 0.07583447141824587,
+       "mae_label_implied": 0.06310543685362105,
+       "bias_label_implied": 0.025790456272523195,
+       "label_correct": 0.6026394372040258
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.291941102132094,
+       "bias": -0.2732995763908377,
+       "mae_label_implied": 0.19359248044903932,
+       "bias_label_implied": -0.13646589147633942,
+       "label_correct": 0.0
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.18757817757246237,
+       "bias": -0.18721736652637333,
+       "mae_label_implied": 0.23471696275821802,
+       "bias_label_implied": -0.23280307614167045,
+       "label_correct": 0.0
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.05274599715361616,
+       "bias": 0.01751363351859323,
+       "mae_label_implied": 0.06877661292600745,
+       "bias_label_implied": -0.03403805636772744,
+       "label_correct": 0.0
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.0883726739655077,
+       "bias": -0.08747802799949225,
+       "mae_label_implied": 0.16881690576890562,
+       "bias_label_implied": -0.1682390105384719,
+       "label_correct": 0.0
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.12168420850031657,
+       "bias": 0.12124287147049581,
+       "mae_label_implied": 0.06189306905125426,
+       "bias_label_implied": 0.04572922685136538,
+       "label_correct": 0.0
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.2735072375746016,
+       "bias": -0.2588810542739205,
+       "mae_label_implied": 0.17166224130757335,
+       "bias_label_implied": -0.09746929347786085,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.728725556358139,
+      "intercept": 0.24375540425990286,
+      "r": 0.3053279378438587,
+      "true_range": [
+       1.0351562382098252,
+       1.0742185013328558
+      ],
+      "pred_range": [
+       0.9521874799958316,
+       1.033382302304958
+      ]
+     }
+    },
+    "u3_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.06311316129758855,
+       "bias": 0.03912197573101573,
+       "mae_label_implied": 0.11440974503594487,
+       "bias_label_implied": 0.07971492619712903,
+       "label_correct": 0.9225005746011194
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.007588466043205011,
+       "bias": -1.3416763922633845e-05,
+       "mae_label_implied": 0.008129434311425505,
+       "bias_label_implied": -0.001886356494615352,
+       "label_correct": 0.9332532303247041
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.01300633599988934,
+       "bias": -0.0006230600746496563,
+       "mae_label_implied": 0.015351385844142362,
+       "bias_label_implied": -0.003265070385981292,
+       "label_correct": 0.9564878580085596
+      },
+      "emphysema": {
+       "n_subjects": 10,
+       "mae": 0.026385561429149076,
+       "bias": 0.014988678281280528,
+       "mae_label_implied": 0.04113243756714496,
+       "bias_label_implied": 0.029327524300948676,
+       "label_correct": 0.9061103017217702
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.011821860309134218,
+       "bias": -0.004275046107772318,
+       "mae_label_implied": 0.012767847607106047,
+       "bias_label_implied": -0.0037301261059717135,
+       "label_correct": 0.8187433929800076
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.29475358517194344,
+       "bias": -0.2928468477967403,
+       "mae_label_implied": 0.4571014068091096,
+       "bias_label_implied": -0.44876206078468883,
+       "label_correct": 0.16157108832602696
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.12575174247601323,
+       "bias": 0.07061804430339427,
+       "mae_label_implied": 0.14674317104719256,
+       "bias_label_implied": 0.036298732839598336,
+       "label_correct": 0.2916644793935029
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.0458601201953185,
+       "bias": -0.013165275674439255,
+       "mae_label_implied": 0.05254857603678699,
+       "bias_label_implied": 0.00257499533715041,
+       "label_correct": 0.9838533664868658
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.010057714037011247,
+       "bias": -0.0049988218359311295,
+       "mae_label_implied": 0.012633947059602302,
+       "bias_label_implied": -0.0060200651332798435,
+       "label_correct": 0.9635574977340262
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.028971753680063876,
+       "bias": 0.001903948745424825,
+       "mae_label_implied": 0.03636427659307214,
+       "bias_label_implied": 0.00033418680099872946,
+       "label_correct": 0.6558225505254516
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03375309695188375,
+       "bias": -0.0012339445550967486,
+       "mae_label_implied": 0.03535101345404303,
+       "bias_label_implied": 0.00014115114698350778,
+       "label_correct": 0.884905664182231
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.0355230399219421,
+       "bias": 0.016081144903872066,
+       "mae_label_implied": 0.04831013431445135,
+       "bias_label_implied": 0.018103069082710622,
+       "label_correct": 0.09457170893336732
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03705561167892163,
+       "bias": 0.006215489919707808,
+       "mae_label_implied": 0.039051668922475816,
+       "bias_label_implied": 0.009764240688678042,
+       "label_correct": 0.9371971793479048
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.06576711474185074,
+       "bias": -0.006179177098734283,
+       "mae_label_implied": 0.09695376564646323,
+       "bias_label_implied": -0.011885661319683537,
+       "label_correct": 0.88843181539077
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.14763409232477578,
+       "bias": -0.14736638543153735,
+       "mae_label_implied": 0.17424980585487418,
+       "bias_label_implied": -0.17272768476180816,
+       "label_correct": 0.09781256231639404
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03660651904723844,
+       "bias": -0.008060219409004213,
+       "mae_label_implied": 0.04064925595476353,
+       "bias_label_implied": -0.003109377877475263,
+       "label_correct": 0.9633848654342854
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.07084850686724237,
+       "bias": -0.06679386391963035,
+       "mae_label_implied": 0.08770783620419986,
+       "bias_label_implied": -0.06932269836173194,
+       "label_correct": 0.5433589286476292
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.035629659831730505,
+       "bias": 0.0025901300454430265,
+       "mae_label_implied": 0.0392788967415903,
+       "bias_label_implied": 0.004607471894102535,
+       "label_correct": 0.9680527596401207
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.14455607416761979,
+       "bias": -0.11853453982512813,
+       "mae_label_implied": 0.18843809171790796,
+       "bias_label_implied": -0.14781773934516373,
+       "label_correct": 0.7939756227847041
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.48123180336727317,
+      "intercept": 0.5438359729109885,
+      "r": 0.6737548740495496,
+      "true_range": [
+       1.0351562382098252,
+       1.0742185013328558
+      ],
+      "pred_range": [
+       1.0425094092869707,
+       1.0619356913609719
+      ]
+     }
+    },
+    "u4f_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.059854686739693214,
+       "bias": 0.038253538935600274,
+       "mae_label_implied": 0.11384572093684608,
+       "bias_label_implied": 0.07766401852094112,
+       "label_correct": 0.9244119283358014
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.009300765034160514,
+       "bias": -0.0019532213316532034,
+       "mae_label_implied": 0.008415874794113702,
+       "bias_label_implied": -0.001968080617442335,
+       "label_correct": 0.9369833832348772
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.01294090367174449,
+       "bias": -0.0016932485533394798,
+       "mae_label_implied": 0.015197511088366243,
+       "bias_label_implied": -0.004209803701081689,
+       "label_correct": 0.9639777472741222
+      },
+      "emphysema": {
+       "n_subjects": 10,
+       "mae": 0.024761286555065078,
+       "bias": 0.013525591191268085,
+       "mae_label_implied": 0.038775692249021124,
+       "bias_label_implied": 0.026322598782428888,
+       "label_correct": 0.9265568830011646
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.01156573980862807,
+       "bias": -0.0033362677906550067,
+       "mae_label_implied": 0.011979512818248793,
+       "bias_label_implied": -0.004041605895962326,
+       "label_correct": 0.8297682815512071
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.3050488245940578,
+       "bias": -0.3044207727666123,
+       "mae_label_implied": 0.4533218088601905,
+       "bias_label_implied": -0.447500831135655,
+       "label_correct": 0.1787347323154455
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.10661936825628601,
+       "bias": 0.04494649365574259,
+       "mae_label_implied": 0.13614449353264527,
+       "bias_label_implied": 0.034987727894117054,
+       "label_correct": 0.27182635077953815
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.04475953631716024,
+       "bias": -0.01251646915992918,
+       "mae_label_implied": 0.05207413222332798,
+       "bias_label_implied": 0.002296671705818646,
+       "label_correct": 0.985249044218049
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.008902850122728827,
+       "bias": -0.0034134774503775055,
+       "mae_label_implied": 0.012013760717025139,
+       "bias_label_implied": -0.005376057935869928,
+       "label_correct": 0.9693123763745762
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.026882554728114932,
+       "bias": 0.005648001029327639,
+       "mae_label_implied": 0.031981702266845005,
+       "bias_label_implied": 0.0008320984793594066,
+       "label_correct": 0.697036994011825
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.033793572521872414,
+       "bias": -0.002911458026607956,
+       "mae_label_implied": 0.034837268622506766,
+       "bias_label_implied": -0.00039442211234261434,
+       "label_correct": 0.897259601639643
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.03257745509099425,
+       "bias": 0.018482731087640092,
+       "mae_label_implied": 0.04659816237535527,
+       "bias_label_implied": 0.01709384518097895,
+       "label_correct": 0.12734143577847254
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03699254592939084,
+       "bias": 0.004557567653423765,
+       "mae_label_implied": 0.038231700215756115,
+       "bias_label_implied": 0.008341933897047122,
+       "label_correct": 0.9438871549928058
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.08020238311864328,
+       "bias": -0.05282759587576613,
+       "mae_label_implied": 0.11799087057629898,
+       "bias_label_implied": -0.06590060970807854,
+       "label_correct": 0.8621851658865223
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.1409970385781488,
+       "bias": -0.14075572364637623,
+       "mae_label_implied": 0.1607638716782698,
+       "bias_label_implied": -0.15880120376129325,
+       "label_correct": 0.1892950343397048
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.035978664302162885,
+       "bias": -0.006796199223231109,
+       "mae_label_implied": 0.04059219108698736,
+       "bias_label_implied": -0.0032338045123065894,
+       "label_correct": 0.9702756581479797
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.07066855326439127,
+       "bias": -0.05928558866628514,
+       "mae_label_implied": 0.08544061803648902,
+       "bias_label_implied": -0.06199529509919812,
+       "label_correct": 0.5686765548316056
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03521805111799218,
+       "bias": -0.0010383296097922878,
+       "mae_label_implied": 0.03877818741991233,
+       "bias_label_implied": 0.0035940296568933677,
+       "label_correct": 0.971986551932333
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.13649690777039278,
+       "bias": -0.10869725719255327,
+       "mae_label_implied": 0.17590031896843972,
+       "bias_label_implied": -0.13357645259475187,
+       "label_correct": 0.8114222666608213
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.4271519381150081,
+      "intercept": 0.6013181008034747,
+      "r": 0.6881947571527149,
+      "true_range": [
+       1.0351562382098252,
+       1.0742185013328558
+      ],
+      "pred_range": [
+       1.0419617992545855,
+       1.0623044232911594
+      ]
+     }
+    },
+    "u5_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.047333914906798835,
+       "bias": 0.025059877232100396,
+       "mae_label_implied": 0.093834473258999,
+       "bias_label_implied": 0.05431028541639554,
+       "label_correct": 0.9612570737186765
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.008020212478952286,
+       "bias": -0.0020274754189166942,
+       "mae_label_implied": 0.006583254325528426,
+       "bias_label_implied": -0.0006902987794318129,
+       "label_correct": 0.9522716711402344
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.01056285455079635,
+       "bias": -0.0022307407221388493,
+       "mae_label_implied": 0.015028360442756208,
+       "bias_label_implied": -0.005431438094281888,
+       "label_correct": 0.9777674249636693
+      },
+      "emphysema": {
+       "n_subjects": 10,
+       "mae": 0.019735731218383356,
+       "bias": 0.016314799322975047,
+       "mae_label_implied": 0.03242197696613019,
+       "bias_label_implied": 0.017368452229357373,
+       "label_correct": 0.962160678857084
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.010453414474074278,
+       "bias": 0.0020066798107898276,
+       "mae_label_implied": 0.010764794058161187,
+       "bias_label_implied": -0.001305824430970415,
+       "label_correct": 0.878487065905579
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.13389185478031554,
+       "bias": -0.12236525556702536,
+       "mae_label_implied": 0.2531910571063754,
+       "bias_label_implied": -0.22296216356504944,
+       "label_correct": 0.5892657959631635
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.07611111706811066,
+       "bias": 0.04059736075518182,
+       "mae_label_implied": 0.11066578096238092,
+       "bias_label_implied": 0.003023556600845938,
+       "label_correct": 0.43966733348864045
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.038627650616177865,
+       "bias": -0.012157687214087273,
+       "mae_label_implied": 0.04943215216900048,
+       "bias_label_implied": 0.0005058541326838044,
+       "label_correct": 0.991258171193146
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.009756747158218743,
+       "bias": -0.001177999071207169,
+       "mae_label_implied": 0.010709092274713838,
+       "bias_label_implied": -0.0033843399411214174,
+       "label_correct": 0.9809973349794024
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.020424926113941033,
+       "bias": 0.0014691898970198255,
+       "mae_label_implied": 0.024799998108611984,
+       "bias_label_implied": -0.0007026353266768808,
+       "label_correct": 0.8067530830618423
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03121084054569942,
+       "bias": -0.00419094161846166,
+       "mae_label_implied": 0.034302432679485496,
+       "bias_label_implied": -0.0010981196793729139,
+       "label_correct": 0.9265826308407952
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.02558552159884598,
+       "bias": 0.014068785647942773,
+       "mae_label_implied": 0.0317137931418792,
+       "bias_label_implied": 0.00690466423527978,
+       "label_correct": 0.433743002328104
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03288696374547849,
+       "bias": -0.0013549314986687345,
+       "mae_label_implied": 0.03603047719881905,
+       "bias_label_implied": 0.005485232212577504,
+       "label_correct": 0.9721326539374997
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.06586363998549898,
+       "bias": -0.019777919892517037,
+       "mae_label_implied": 0.11324197159996849,
+       "bias_label_implied": -0.03397416279155728,
+       "label_correct": 0.8677214636080322
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.09310269438877264,
+       "bias": -0.0920801364878672,
+       "mae_label_implied": 0.11758526407500178,
+       "bias_label_implied": -0.11033848414628765,
+       "label_correct": 0.42872569324898413
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.0338575081647073,
+       "bias": -0.005606818677516563,
+       "mae_label_implied": 0.039916875589969536,
+       "bias_label_implied": -0.0033730544856614866,
+       "label_correct": 0.984198709241342
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.05326823303363081,
+       "bias": -0.04900666390541532,
+       "mae_label_implied": 0.05840578473675606,
+       "bias_label_implied": -0.03330038568462017,
+       "label_correct": 0.77569310513956
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03316932977950483,
+       "bias": 0.0011672779252670956,
+       "mae_label_implied": 0.03786907584553326,
+       "bias_label_implied": 0.0021391137495909486,
+       "label_correct": 0.9850015089303195
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.07291888355811954,
+       "bias": -0.04736122710816724,
+       "mae_label_implied": 0.12853447937592555,
+       "bias_label_implied": -0.07831429726487504,
+       "label_correct": 0.8956112686388454
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.3722361231077293,
+      "intercept": 0.6604695733076942,
+      "r": 0.5966112782794487,
+      "true_range": [
+       1.0351562382098252,
+       1.0742185013328558
+      ],
+      "pred_range": [
+       1.044654917756506,
+       1.0635382346652293
+      ]
+     }
+    },
+    "u5a_wide": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.04682101025113062,
+       "bias": 0.025436291131442718,
+       "mae_label_implied": 0.09475758867388456,
+       "bias_label_implied": 0.05450406455273783,
+       "label_correct": 0.960806948881761
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.007529219830754171,
+       "bias": 0.0006842554375913373,
+       "mae_label_implied": 0.006693489527846636,
+       "bias_label_implied": -0.0006287972006558102,
+       "label_correct": 0.9542932066275489
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.009689629312298274,
+       "bias": -0.0010399379693333578,
+       "mae_label_implied": 0.014948861878770283,
+       "bias_label_implied": -0.005256393562257012,
+       "label_correct": 0.9777019789471003
+      },
+      "emphysema": {
+       "n_subjects": 10,
+       "mae": 0.01955351241066424,
+       "bias": 0.01632501067940146,
+       "mae_label_implied": 0.03234681829336951,
+       "bias_label_implied": 0.017374679039337947,
+       "label_correct": 0.9622422408349462
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.009596286231531517,
+       "bias": 0.00011223946839786008,
+       "mae_label_implied": 0.010654715394628374,
+       "bias_label_implied": -0.0014235975374818285,
+       "label_correct": 0.8620876640250512
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.12832635635610298,
+       "bias": -0.11548040592531983,
+       "mae_label_implied": 0.26015388169994824,
+       "bias_label_implied": -0.22825934650139226,
+       "label_correct": 0.575517357076684
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.07319245561433302,
+       "bias": 0.02709658384993126,
+       "mae_label_implied": 0.11297451634621436,
+       "bias_label_implied": 0.010802142943746745,
+       "label_correct": 0.44598374282195175
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.03826288478019278,
+       "bias": -0.010329590408841668,
+       "mae_label_implied": 0.04944614383759102,
+       "bias_label_implied": 0.0006484603480586312,
+       "label_correct": 0.991418230327851
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.010244006114745791,
+       "bias": 0.000319208357080606,
+       "mae_label_implied": 0.010596291720762763,
+       "bias_label_implied": -0.0033088957926273397,
+       "label_correct": 0.9816303352707537
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.02046608486217932,
+       "bias": -0.0005456067595926199,
+       "mae_label_implied": 0.024570293707053166,
+       "bias_label_implied": -0.00025893515273592727,
+       "label_correct": 0.8102899453809438
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03123181189657196,
+       "bias": -0.00525222841987249,
+       "mae_label_implied": 0.034315547462045085,
+       "bias_label_implied": -0.001250343106719921,
+       "label_correct": 0.9313982421471382
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.02546583879811047,
+       "bias": 0.010031991030791314,
+       "mae_label_implied": 0.0315539937922293,
+       "bias_label_implied": 0.006616962623961466,
+       "label_correct": 0.42974244163756264
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03206448393150639,
+       "bias": -0.004330866482967146,
+       "mae_label_implied": 0.036029570644035294,
+       "bias_label_implied": 0.005405979450707515,
+       "label_correct": 0.9738680580645158
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.06243264440729665,
+       "bias": -0.028097685256708707,
+       "mae_label_implied": 0.10776894033947115,
+       "bias_label_implied": -0.039838676866606686,
+       "label_correct": 0.8558040219411904
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.10711185902123108,
+       "bias": -0.10696737197129938,
+       "mae_label_implied": 0.11693871717583337,
+       "bias_label_implied": -0.10890051875572399,
+       "label_correct": 0.4466456793175595
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03409399412710162,
+       "bias": -0.0037918052634091795,
+       "mae_label_implied": 0.039947352316182,
+       "bias_label_implied": -0.0033064412277069902,
+       "label_correct": 0.9822482672687112
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.06363332935666229,
+       "bias": -0.06061301910878053,
+       "mae_label_implied": 0.057339793393831856,
+       "bias_label_implied": -0.033137248229127926,
+       "label_correct": 0.7890550460078674
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03260363193221033,
+       "bias": -0.002947214044500039,
+       "mae_label_implied": 0.0378660806287716,
+       "bias_label_implied": 0.002025682863974427,
+       "label_correct": 0.9864868987584519
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.07343854393676014,
+       "bias": -0.04584220827240487,
+       "mae_label_implied": 0.12669053889524173,
+       "bias_label_implied": -0.07721046358542459,
+       "label_correct": 0.8986073585827623
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.43285911954941303,
+      "intercept": 0.5971258603614854,
+      "r": 0.6593878931964522,
+      "true_range": [
+       1.0351562382098252,
+       1.0742185013328558
+      ],
+      "pred_range": [
+       1.0451668666885263,
+       1.063214549571588
+      ]
+     }
+    }
+   },
+   "lunglesions": {
+    "B3B4": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.07875923931191148,
+       "bias": 0.06132295034309581,
+       "mae_label_implied": 0.6400498016246176,
+       "bias_label_implied": 0.6297374419619794,
+       "label_correct": 0.1346137556631018
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.03147938015801024,
+       "bias": -0.031125746386321512,
+       "mae_label_implied": 0.020125458318454005,
+       "bias_label_implied": -0.01834041460682667,
+       "label_correct": 0.0
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.025459488941823386,
+       "bias": 0.007410189747329053,
+       "mae_label_implied": 0.027525201444921557,
+       "bias_label_implied": 0.01413402123438538,
+       "label_correct": 0.8520994522382
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.037688760507773596,
+       "bias": -0.036869758936680194,
+       "mae_label_implied": 0.04085706599768294,
+       "bias_label_implied": -0.030546937641986405,
+       "label_correct": 0.0
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.5454597289236307,
+       "bias": -0.5454597289236307,
+       "mae_label_implied": 0.4830539828982734,
+       "bias_label_implied": -0.4333843986721999,
+       "label_correct": 0.0
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.18391904036668888,
+       "bias": 0.08981929572519494,
+       "mae_label_implied": 0.414265595184484,
+       "bias_label_implied": 0.3796833477966606,
+       "label_correct": 0.0
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.05429041694855514,
+       "bias": -0.028352764302225685,
+       "mae_label_implied": 0.07833017656021879,
+       "bias_label_implied": 0.037700396677102094,
+       "label_correct": 0.9445258897326163
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.03356436223937136,
+       "bias": -0.03260759487684753,
+       "mae_label_implied": 0.023982633818001454,
+       "bias_label_implied": -0.018185990214503497,
+       "label_correct": 0.9060834682658996
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.07163353755845371,
+       "bias": 0.0558536214995423,
+       "mae_label_implied": 0.053761460077480484,
+       "bias_label_implied": 0.018082241633532285,
+       "label_correct": 0.0
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.09722113453103605,
+       "bias": 0.09476851439437844,
+       "mae_label_implied": 0.0484599650061127,
+       "bias_label_implied": 0.018679113000298155,
+       "label_correct": 0.0
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.07012612152322827,
+       "bias": 0.04749278873021379,
+       "mae_label_implied": 0.06006917902379168,
+       "bias_label_implied": 0.008227202000558034,
+       "label_correct": 0.0
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.10520872318674049,
+       "bias": 0.08031443259119,
+       "mae_label_implied": 0.0612491178110362,
+       "bias_label_implied": 0.025267885150018692,
+       "label_correct": 0.682844448461581
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.27533150554887764,
+       "bias": -0.2606463150345339,
+       "mae_label_implied": 0.1833787782211358,
+       "bias_label_implied": -0.12399081343125624,
+       "label_correct": 0.0
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.17970079439710873,
+       "bias": -0.1794856543021478,
+       "mae_label_implied": 0.2410877692288959,
+       "bias_label_implied": -0.23986285686475123,
+       "label_correct": 0.0
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.050499865784385894,
+       "bias": 0.023650442457750512,
+       "mae_label_implied": 0.0708054929488058,
+       "bias_label_implied": -0.037676802577032265,
+       "label_correct": 0.0
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.08539995615878992,
+       "bias": -0.08379901328137762,
+       "mae_label_implied": 0.16469026404143314,
+       "bias_label_implied": -0.16121394005830653,
+       "label_correct": 0.0
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.12802710823016422,
+       "bias": 0.12660980616328685,
+       "mae_label_implied": 0.0552454515334178,
+       "bias_label_implied": 0.04158872327677821,
+       "label_correct": 0.0
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.29258799772275046,
+       "bias": -0.27884124514628317,
+       "mae_label_implied": 0.18899122832391152,
+       "bias_label_implied": -0.111452437905228,
+       "label_correct": 0.0
+      },
+      "lung_lesion": {
+       "n_subjects": 10,
+       "mae": 0.1968622327149661,
+       "bias": -0.1756910063050407,
+       "mae_label_implied": 0.1331218675337485,
+       "bias_label_implied": -0.04159770897935611,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.06064451248515937,
+      "intercept": 0.9540809629489745,
+      "r": 0.038065624907318116,
+      "true_range": [
+       1.036131970955199,
+       1.0751943600089164
+      ],
+      "pred_range": [
+       0.97708356668776,
+       1.0332125310369595
+      ]
+     }
+    },
+    "u3_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.054897862643920166,
+       "bias": 0.03536419095155599,
+       "mae_label_implied": 0.10584003839995337,
+       "bias_label_implied": 0.0798107687019365,
+       "label_correct": 0.9334057653113252
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.011583090347715447,
+       "bias": 0.0026554927343779462,
+       "mae_label_implied": 0.012404487446531068,
+       "bias_label_implied": 0.00020687289726238059,
+       "label_correct": 0.9287436979635373
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.013022251658497384,
+       "bias": -0.0021942103996855206,
+       "mae_label_implied": 0.015895330616472386,
+       "bias_label_implied": -0.0015029934941244434,
+       "label_correct": 0.9583316824160111
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.010207789293523796,
+       "bias": -0.001878605686239054,
+       "mae_label_implied": 0.010526762489922126,
+       "bias_label_implied": -0.0016893881429725904,
+       "label_correct": 0.8964516893268247
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.25457126668812036,
+       "bias": -0.2515063759127339,
+       "mae_label_implied": 0.4517907449063665,
+       "bias_label_implied": -0.4480059963716634,
+       "label_correct": 0.15730556128027579
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.12891488220848785,
+       "bias": 0.06959110235150695,
+       "mae_label_implied": 0.158910116636874,
+       "bias_label_implied": 0.03151394363113075,
+       "label_correct": 0.2917440103386694
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.042788764634743404,
+       "bias": -0.014075803849019257,
+       "mae_label_implied": 0.05013409747620105,
+       "bias_label_implied": 0.0017053103372571773,
+       "label_correct": 0.9908280363505795
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.011273690927101284,
+       "bias": -0.00865628474049199,
+       "mae_label_implied": 0.013483086628671016,
+       "bias_label_implied": -0.008650271643115368,
+       "label_correct": 0.966102644111434
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.027577221549516466,
+       "bias": 0.0050054872630182524,
+       "mae_label_implied": 0.033736625464568064,
+       "bias_label_implied": 0.002270709091372266,
+       "label_correct": 0.6774801226532335
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03347163250307929,
+       "bias": 0.002630222247079382,
+       "mae_label_implied": 0.034741857418247576,
+       "bias_label_implied": 0.004541495539300193,
+       "label_correct": 0.8988291965892274
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.033988242268283356,
+       "bias": 0.011611020031114349,
+       "mae_label_implied": 0.0478326683380457,
+       "bias_label_implied": 0.013950952047139848,
+       "label_correct": 0.1012244020751607
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.0361749486318767,
+       "bias": 0.004033422382814546,
+       "mae_label_implied": 0.03877700029200121,
+       "bias_label_implied": 0.0061947160700918085,
+       "label_correct": 0.946411305637322
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.068465141014671,
+       "bias": -0.006377869516997323,
+       "mae_label_implied": 0.10039872255453314,
+       "bias_label_implied": -0.02074353086732637,
+       "label_correct": 0.8873649655744122
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.14031610922603835,
+       "bias": -0.1402565744771297,
+       "mae_label_implied": 0.1674289049147782,
+       "bias_label_implied": -0.16500052635565238,
+       "label_correct": 0.11950467756075075
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03581804430354342,
+       "bias": -0.0019165559733700448,
+       "mae_label_implied": 0.040676554310791174,
+       "bias_label_implied": 0.0022768772571764746,
+       "label_correct": 0.9712568752071793
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.06611100902260922,
+       "bias": -0.061148236791435266,
+       "mae_label_implied": 0.08491740193268923,
+       "bias_label_implied": -0.06613878276706489,
+       "label_correct": 0.5598606425010351
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03567103768980513,
+       "bias": 0.007357717964379427,
+       "mae_label_implied": 0.0401474326388668,
+       "bias_label_implied": 0.009743911560658418,
+       "label_correct": 0.9692304714933956
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.1595271952189427,
+       "bias": -0.13283027134673467,
+       "mae_label_implied": 0.20383305451553554,
+       "bias_label_implied": -0.1611971547866864,
+       "label_correct": 0.7533798949518302
+      },
+      "lung_lesion": {
+       "n_subjects": 10,
+       "mae": 0.16580276411024386,
+       "bias": -0.12652055978613047,
+       "mae_label_implied": 0.19983378211543246,
+       "bias_label_implied": -0.16331622251583705,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.34866743424522295,
+      "intercept": 0.6837065441644555,
+      "r": 0.5181539746945597,
+      "true_range": [
+       1.036131970955199,
+       1.0751943600089164
+      ],
+      "pred_range": [
+       1.042824946322002,
+       1.0618061659955764
+      ]
+     }
+    },
+    "u4f_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.0484996027835488,
+       "bias": 0.03150417239613747,
+       "mae_label_implied": 0.10273541407770578,
+       "bias_label_implied": 0.07383192584263502,
+       "label_correct": 0.943758481435726
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.01043886813631447,
+       "bias": 0.0022762793637293244,
+       "mae_label_implied": 0.011252695177366365,
+       "bias_label_implied": 0.001024848324032388,
+       "label_correct": 0.934856341746403
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.012588983675947765,
+       "bias": -0.0017937739479299913,
+       "mae_label_implied": 0.0149937545467024,
+       "bias_label_implied": -0.002026157417454545,
+       "label_correct": 0.9660323616710806
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.01172504210145193,
+       "bias": -0.0018598546262981665,
+       "mae_label_implied": 0.010342170204243996,
+       "bias_label_implied": -0.00256757001831907,
+       "label_correct": 0.8913743466799492
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.2773666894255812,
+       "bias": -0.2766539832622291,
+       "mae_label_implied": 0.46439741881199614,
+       "bias_label_implied": -0.4562766902903511,
+       "label_correct": 0.12614636370266288
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.10890555050016683,
+       "bias": 0.051925183373140504,
+       "mae_label_implied": 0.1511550676088827,
+       "bias_label_implied": 0.02745362149139621,
+       "label_correct": 0.2813536074909468
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.04215154950567046,
+       "bias": -0.013775122800228688,
+       "mae_label_implied": 0.049925236864055436,
+       "bias_label_implied": 0.00135973725279479,
+       "label_correct": 0.9909986903488075
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.011042801269801499,
+       "bias": -0.006509544554588884,
+       "mae_label_implied": 0.013052584993225562,
+       "bias_label_implied": -0.007934155440357294,
+       "label_correct": 0.9710080345425867
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.02567640133791907,
+       "bias": 0.007880248674163197,
+       "mae_label_implied": 0.02967556896677647,
+       "bias_label_implied": 0.0025010553721974936,
+       "label_correct": 0.7060471071873369
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.033427921747084574,
+       "bias": 0.0017023237009105466,
+       "mae_label_implied": 0.034503759921858015,
+       "bias_label_implied": 0.0039308292788672195,
+       "label_correct": 0.9153207551998415
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.03056282870633482,
+       "bias": 0.015073834472858465,
+       "mae_label_implied": 0.045962484038769603,
+       "bias_label_implied": 0.013525165923702322,
+       "label_correct": 0.13588172826730377
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03660667424660609,
+       "bias": 0.0045610359249992835,
+       "mae_label_implied": 0.03775310944426588,
+       "bias_label_implied": 0.005145056179334204,
+       "label_correct": 0.9528223204167983
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.09154438247225889,
+       "bias": -0.0647180511852051,
+       "mae_label_implied": 0.1286830130234664,
+       "bias_label_implied": -0.07852192750934928,
+       "label_correct": 0.851270364009684
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.13295500383925102,
+       "bias": -0.13285458681813642,
+       "mae_label_implied": 0.15387207325104021,
+       "bias_label_implied": -0.15116486906116658,
+       "label_correct": 0.2063364784070758
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.035457722324774295,
+       "bias": -0.0013008528634173002,
+       "mae_label_implied": 0.04060176385200781,
+       "bias_label_implied": 0.0021583201153553325,
+       "label_correct": 0.9757226643861356
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.06921300559770405,
+       "bias": -0.06101175677555415,
+       "mae_label_implied": 0.08212814471130919,
+       "bias_label_implied": -0.05963733743065104,
+       "label_correct": 0.5677037801064202
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.034908846430872796,
+       "bias": 0.0061963846664841084,
+       "mae_label_implied": 0.03980725957947934,
+       "bias_label_implied": 0.009102679133209538,
+       "label_correct": 0.9737154420910663
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.15429770402507165,
+       "bias": -0.12530380844930325,
+       "mae_label_implied": 0.1943691257732677,
+       "bias_label_implied": -0.15026706962157288,
+       "label_correct": 0.7711146998305571
+      },
+      "lung_lesion": {
+       "n_subjects": 10,
+       "mae": 0.1404634327748896,
+       "bias": -0.09334908129018579,
+       "mae_label_implied": 0.18155661866891382,
+       "bias_label_implied": -0.13440386777161137,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.33571579233678356,
+      "intercept": 0.6979360565866717,
+      "r": 0.5685521006012136,
+      "true_range": [
+       1.036131970955199,
+       1.0751943600089164
+      ],
+      "pred_range": [
+       1.0440731171138928,
+       1.0627968459228139
+      ]
+     }
+    },
+    "u5_s11": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.046382360010034596,
+       "bias": 0.01967858881877345,
+       "mae_label_implied": 0.09296068302037322,
+       "bias_label_implied": 0.054219021017377265,
+       "label_correct": 0.9622669763348849
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.01045502877709943,
+       "bias": 0.0030978819040530826,
+       "mae_label_implied": 0.010668054124211342,
+       "bias_label_implied": 0.0029120321190296153,
+       "label_correct": 0.9433194928035199
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.012093320827198831,
+       "bias": -0.005020809698102313,
+       "mae_label_implied": 0.012396629792370306,
+       "bias_label_implied": -0.0028387653993965476,
+       "label_correct": 0.978820850146058
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.011361249118564676,
+       "bias": 0.004348403512644325,
+       "mae_label_implied": 0.008688122639491048,
+       "bias_label_implied": 0.0005360738507722416,
+       "label_correct": 0.9211104554173304
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.12952832129671832,
+       "bias": -0.11463989765617584,
+       "mae_label_implied": 0.26416148255473704,
+       "bias_label_implied": -0.24945658470339366,
+       "label_correct": 0.5467962504085575
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.08441436872937245,
+       "bias": 0.0458304458935417,
+       "mae_label_implied": 0.12469395952562624,
+       "bias_label_implied": 0.007796999797955844,
+       "label_correct": 0.46285261231287295
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.03806992712394522,
+       "bias": -0.013321610653193454,
+       "mae_label_implied": 0.048134714437350436,
+       "bias_label_implied": -0.000415375948210137,
+       "label_correct": 0.9943003315062193
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.011732564620387395,
+       "bias": -0.007395481631814179,
+       "mae_label_implied": 0.01185921690787994,
+       "bias_label_implied": -0.006154893564680243,
+       "label_correct": 0.9799891301042372
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.021539063039858426,
+       "bias": 0.0048278105599383805,
+       "mae_label_implied": 0.02555985403864902,
+       "bias_label_implied": 0.0011648518091844102,
+       "label_correct": 0.7873287094044903
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03118625121016113,
+       "bias": -0.004098481487668862,
+       "mae_label_implied": 0.03423113534369568,
+       "bias_label_implied": 0.0028997117593488764,
+       "label_correct": 0.9388542024817166
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.025612266723742116,
+       "bias": 0.01588254972196404,
+       "mae_label_implied": 0.031637878901317765,
+       "bias_label_implied": 0.007172993785672176,
+       "label_correct": 0.3983801406269021
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03319462187741133,
+       "bias": -0.001270916578787984,
+       "mae_label_implied": 0.03578314636716432,
+       "bias_label_implied": 0.0024988022582681573,
+       "label_correct": 0.966898825026377
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.06656786701051041,
+       "bias": -0.015584125174220437,
+       "mae_label_implied": 0.11641401498689596,
+       "bias_label_implied": -0.03460830487357803,
+       "label_correct": 0.8267949348275787
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.07806933736439653,
+       "bias": -0.07610148919117454,
+       "mae_label_implied": 0.11299292074651204,
+       "bias_label_implied": -0.10484009315932682,
+       "label_correct": 0.47440024408153025
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.033159795030340444,
+       "bias": 0.00018156612285739028,
+       "mae_label_implied": 0.04049606192770168,
+       "bias_label_implied": 0.002247076092896655,
+       "label_correct": 0.9839424514892955
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.04991046988535783,
+       "bias": -0.04280563280480541,
+       "mae_label_implied": 0.05741914153313489,
+       "bias_label_implied": -0.028165485146488256,
+       "label_correct": 0.7949843225624129
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03486017182377005,
+       "bias": 0.0066479544345300874,
+       "mae_label_implied": 0.038245314045182964,
+       "bias_label_implied": 0.006451906801786794,
+       "label_correct": 0.9882985516652487
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.08730015077602821,
+       "bias": -0.050931909879585936,
+       "mae_label_implied": 0.13751620337358728,
+       "bias_label_implied": -0.07768754350292184,
+       "label_correct": 0.8792194991977829
+      },
+      "lung_lesion": {
+       "n_subjects": 10,
+       "mae": 0.10093424707155702,
+       "bias": -0.05328587919238864,
+       "mae_label_implied": 0.14337355292880252,
+       "bias_label_implied": -0.1019566043578434,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.272123207729307,
+      "intercept": 0.7680068909842216,
+      "r": 0.47779796625893395,
+      "true_range": [
+       1.036131970955199,
+       1.0751943600089164
+      ],
+      "pred_range": [
+       1.0442307655485588,
+       1.0644800916807606
+      ]
+     }
+    },
+    "u5a_wide": {
+     "classes": {
+      "air": {
+       "n_subjects": 10,
+       "mae": 0.04287338180573293,
+       "bias": 0.020436032911693693,
+       "mae_label_implied": 0.09203478327230474,
+       "bias_label_implied": 0.054583289544197985,
+       "label_correct": 0.9637421456936355
+      },
+      "aorta": {
+       "n_subjects": 10,
+       "mae": 0.010452766424214666,
+       "bias": 0.0035974797707656217,
+       "mae_label_implied": 0.01051863767457007,
+       "bias_label_implied": 0.0025162377241051267,
+       "label_correct": 0.9451007209372293
+      },
+      "body": {
+       "n_subjects": 10,
+       "mae": 0.011797253405227946,
+       "bias": -0.005192986139814917,
+       "mae_label_implied": 0.0123669212560069,
+       "bias_label_implied": -0.0028462194063923214,
+       "label_correct": 0.9778516788578898
+      },
+      "esophagus": {
+       "n_subjects": 10,
+       "mae": 0.010646184810084293,
+       "bias": 0.002677385863139028,
+       "mae_label_implied": 0.008561483321666586,
+       "bias_label_implied": 0.0001112060586398165,
+       "label_correct": 0.9085458875220465
+      },
+      "fissure": {
+       "n_subjects": 10,
+       "mae": 0.12940887637501053,
+       "bias": -0.11683293690535879,
+       "mae_label_implied": 0.2636463813412736,
+       "bias_label_implied": -0.24950541146399127,
+       "label_correct": 0.5435318308874436
+      },
+      "lung": {
+       "n_subjects": 10,
+       "mae": 0.07659736804630712,
+       "bias": 0.029613973301451036,
+       "mae_label_implied": 0.12512121069717957,
+       "bias_label_implied": 0.011149722155727817,
+       "label_correct": 0.4947935932848899
+      },
+      "lung_parenchyma": {
+       "n_subjects": 10,
+       "mae": 0.038061055810577275,
+       "bias": -0.012454275858413359,
+       "mae_label_implied": 0.04813690079871403,
+       "bias_label_implied": -0.00046820076027659173,
+       "label_correct": 0.9939968178677089
+      },
+      "muscle": {
+       "n_subjects": 10,
+       "mae": 0.0108292014633149,
+       "bias": -0.006002644961642167,
+       "mae_label_implied": 0.011885192559916626,
+       "bias_label_implied": -0.005950278863296575,
+       "label_correct": 0.981846544464717
+      },
+      "ribs_cortical": {
+       "n_subjects": 10,
+       "mae": 0.020754164108320344,
+       "bias": 0.003836155085493704,
+       "mae_label_implied": 0.02560392081618805,
+       "bias_label_implied": 0.0017460942735863256,
+       "label_correct": 0.790264395831014
+      },
+      "ribs_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.031296462737378905,
+       "bias": -0.0022737954077190793,
+       "mae_label_implied": 0.03442733715894597,
+       "bias_label_implied": 0.0029256563846152004,
+       "label_correct": 0.9413180490253077
+      },
+      "scapulas": {
+       "n_subjects": 10,
+       "mae": 0.0247159668610709,
+       "bias": 0.010597164888262494,
+       "mae_label_implied": 0.03141066428728827,
+       "bias_label_implied": 0.006079551553551126,
+       "label_correct": 0.4170940608382815
+      },
+      "scapulas_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03225430901641742,
+       "bias": -0.0018365254604705019,
+       "mae_label_implied": 0.03586824886042006,
+       "bias_label_implied": 0.0026885910652888626,
+       "label_correct": 0.9657486780438043
+      },
+      "skin": {
+       "n_subjects": 10,
+       "mae": 0.06420762974002842,
+       "bias": -0.016264031399136757,
+       "mae_label_implied": 0.11520772862218286,
+       "bias_label_implied": -0.030920622791570748,
+       "label_correct": 0.8367185971263923
+      },
+      "spine_cortical": {
+       "n_subjects": 10,
+       "mae": 0.09802937614378801,
+       "bias": -0.09751996314462077,
+       "mae_label_implied": 0.1105434803307799,
+       "bias_label_implied": -0.10078025348501062,
+       "label_correct": 0.4904481042597595
+      },
+      "spine_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03350500241880031,
+       "bias": -0.0005059293685556178,
+       "mae_label_implied": 0.040482868217394635,
+       "bias_label_implied": 0.002245567322892285,
+       "label_correct": 0.9841065107765614
+      },
+      "sternum": {
+       "n_subjects": 10,
+       "mae": 0.061411197503693504,
+       "bias": -0.05766399755546478,
+       "mae_label_implied": 0.057720616298029825,
+       "bias_label_implied": -0.02536127994945385,
+       "label_correct": 0.7941137849598658
+      },
+      "sternum_trabecular": {
+       "n_subjects": 10,
+       "mae": 0.03279082724643603,
+       "bias": 0.002409351351860408,
+       "mae_label_implied": 0.03819009622634621,
+       "bias_label_implied": 0.006289446949833188,
+       "label_correct": 0.9881325913799075
+      },
+      "vessel": {
+       "n_subjects": 10,
+       "mae": 0.08381323849981152,
+       "bias": -0.05151746805627071,
+       "mae_label_implied": 0.13883328178068038,
+       "bias_label_implied": -0.07833211731041574,
+       "label_correct": 0.8738901110791055
+      },
+      "lung_lesion": {
+       "n_subjects": 10,
+       "mae": 0.09905736713902477,
+       "bias": -0.05811275907782293,
+       "mae_label_implied": 0.14544011561646783,
+       "bias_label_implied": -0.10102417817285705,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 30,
+      "slope": 0.27995779388837927,
+      "intercept": 0.7589897791844,
+      "r": 0.4582009990867296,
+      "true_range": [
+       1.036131970955199,
+       1.0751943600089164
+      ],
+      "pred_range": [
+       1.0448639293857946,
+       1.063946987349013
+      ]
+     }
+    }
+   },
+   "liverlesions": {
+    "B3B4": {
+     "classes": {
+      "aorta": {
+       "n_subjects": 9,
+       "mae": 0.03482837148903424,
+       "bias": -0.034156213928434015,
+       "mae_label_implied": 0.05539364617812764,
+       "bias_label_implied": -0.054331139341023106,
+       "label_correct": 0.0
+      },
+      "body": {
+       "n_subjects": 9,
+       "mae": 0.01784419143860632,
+       "bias": 0.01444753867897677,
+       "mae_label_implied": 0.017842496166435948,
+       "bias_label_implied": 0.014704562167794354,
+       "label_correct": 0.9114826552202678
+      },
+      "esophagus": {
+       "n_subjects": 9,
+       "mae": 0.03516522711926649,
+       "bias": -0.03483348584972652,
+       "mae_label_implied": 0.035545245171810826,
+       "bias_label_implied": -0.02500547161486557,
+       "label_correct": 0.0
+      },
+      "lung": {
+       "n_subjects": 9,
+       "mae": 0.05409407124540241,
+       "bias": -0.029698143913014032,
+       "mae_label_implied": 0.06183348798355868,
+       "bias_label_implied": 0.02994247111426598,
+       "label_correct": 0.0
+      },
+      "muscle": {
+       "n_subjects": 9,
+       "mae": 0.026039089260238044,
+       "bias": -0.024615658012031666,
+       "mae_label_implied": 0.020913533463631943,
+       "bias_label_implied": -0.012071190311060704,
+       "label_correct": 0.9341257490854732
+      },
+      "ribs_cortical": {
+       "n_subjects": 9,
+       "mae": 0.07404310499021251,
+       "bias": 0.07192652233222416,
+       "mae_label_implied": 0.04907219913939839,
+       "bias_label_implied": 0.018523666057063966,
+       "label_correct": 0.0
+      },
+      "ribs_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.09520179317344639,
+       "bias": 0.09480551302209397,
+       "mae_label_implied": 0.03640875965899239,
+       "bias_label_implied": 0.008478482991630757,
+       "label_correct": 0.0
+      },
+      "scapulas": {
+       "n_subjects": 2,
+       "mae": 0.07072668337008386,
+       "bias": 0.06869029356745229,
+       "mae_label_implied": 0.06970769859305878,
+       "bias_label_implied": 0.0551395515223967,
+       "label_correct": 0.0
+      },
+      "skin": {
+       "n_subjects": 9,
+       "mae": 0.2977654864741427,
+       "bias": -0.278869519291716,
+       "mae_label_implied": 0.1946686491353888,
+       "bias_label_implied": -0.12094006775204301,
+       "label_correct": 0.0
+      },
+      "spine_cortical": {
+       "n_subjects": 9,
+       "mae": 0.14453723709979563,
+       "bias": -0.14395948196951636,
+       "mae_label_implied": 0.16833773073752603,
+       "bias_label_implied": -0.16833773073752603,
+       "label_correct": 0.0
+      },
+      "spine_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.04615172533561011,
+       "bias": 0.02481008592807618,
+       "mae_label_implied": 0.06407771957279147,
+       "bias_label_implied": -0.013568276260814763,
+       "label_correct": 0.0
+      },
+      "sternum": {
+       "n_subjects": 7,
+       "mae": 0.07048560305183947,
+       "bias": -0.07048560305183947,
+       "mae_label_implied": 0.10605203854559142,
+       "bias_label_implied": -0.10603444849619903,
+       "label_correct": 0.0
+      },
+      "vessel": {
+       "n_subjects": 9,
+       "mae": 0.3439458094118238,
+       "bias": -0.3297285867618506,
+       "mae_label_implied": 0.21044386394518175,
+       "bias_label_implied": -0.08255619041381568,
+       "label_correct": 0.0
+      },
+      "liver": {
+       "n_subjects": 9,
+       "mae": 0.03381671807249425,
+       "bias": -0.03324199259060845,
+       "mae_label_implied": 0.04985575259688437,
+       "bias_label_implied": -0.048722883661993864,
+       "label_correct": 0.0
+      },
+      "liver_lesion": {
+       "n_subjects": 9,
+       "mae": 0.02754141698205775,
+       "bias": -0.02754141698205775,
+       "mae_label_implied": 0.020401928419837914,
+       "bias_label_implied": -0.020401928419837914,
+       "label_correct": 0.0
+      },
+      "pancreas": {
+       "n_subjects": 9,
+       "mae": 0.011318406363740392,
+       "bias": -0.009814434194584913,
+       "mae_label_implied": 0.027857145588035013,
+       "bias_label_implied": -0.013516368291698626,
+       "label_correct": 0.0
+      },
+      "stomach": {
+       "n_subjects": 9,
+       "mae": 0.024294858275238224,
+       "bias": -0.02349273144662325,
+       "mae_label_implied": 0.014381293978423406,
+       "bias_label_implied": -0.01174869252602484,
+       "label_correct": 0.0
+      },
+      "spleen": {
+       "n_subjects": 9,
+       "mae": 0.02946381974144673,
+       "bias": -0.028168630146962206,
+       "mae_label_implied": 0.07347441551345472,
+       "bias_label_implied": -0.07046075381750462,
+       "label_correct": 0.0
+      },
+      "gall_bladder": {
+       "n_subjects": 9,
+       "mae": 0.02354313803553783,
+       "bias": -0.021954197509352062,
+       "mae_label_implied": 0.013827441865902982,
+       "bias_label_implied": -0.008416506770433471,
+       "label_correct": 0.0
+      },
+      "kidney": {
+       "n_subjects": 9,
+       "mae": 0.024181632627987396,
+       "bias": -0.023265399261145164,
+       "mae_label_implied": 0.07903028857048958,
+       "bias_label_implied": -0.07567976939024515,
+       "label_correct": 0.0
+      },
+      "small_intestine": {
+       "n_subjects": 9,
+       "mae": 0.013812774349470345,
+       "bias": -0.002697405085915533,
+       "mae_label_implied": 0.023291858337555756,
+       "bias_label_implied": 0.010669452290865267,
+       "label_correct": 0.0
+      },
+      "bronchi_wall": {
+       "n_subjects": 8,
+       "mae": 0.5671014499042428,
+       "bias": -0.5669718069917118,
+       "mae_label_implied": 0.3935557204493234,
+       "bias_label_implied": -0.3087615582034556,
+       "label_correct": 0.0
+      },
+      "cartilage": {
+       "n_subjects": 9,
+       "mae": 0.07312596624377936,
+       "bias": -0.07292375643185377,
+       "mae_label_implied": 0.07632823510745293,
+       "bias_label_implied": -0.07572384514782868,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 98,
+      "slope": 0.0681717091629089,
+      "intercept": 0.9565012295887105,
+      "r": 0.09099479294828718,
+      "true_range": [
+       1.0205078125,
+       1.1123046780254797
+      ],
+      "pred_range": [
+       0.9336979425192017,
+       1.0341796875
+      ]
+     }
+    },
+    "u3_s11": {
+     "classes": {
+      "aorta": {
+       "n_subjects": 9,
+       "mae": 0.018889049339508596,
+       "bias": -0.018447577977668408,
+       "mae_label_implied": 0.024378191168490014,
+       "bias_label_implied": -0.023155357743467532,
+       "label_correct": 0.003873542251703232
+      },
+      "body": {
+       "n_subjects": 9,
+       "mae": 0.012015282216931563,
+       "bias": 0.004784227716975106,
+       "mae_label_implied": 0.010845966407005733,
+       "bias_label_implied": 0.005608864358139864,
+       "label_correct": 0.9479859496622769
+      },
+      "esophagus": {
+       "n_subjects": 9,
+       "mae": 0.015444072598346924,
+       "bias": -0.012384410825231361,
+       "mae_label_implied": 0.01567127693441115,
+       "bias_label_implied": -0.010024684683513538,
+       "label_correct": 0.17333862207847683
+      },
+      "lung": {
+       "n_subjects": 9,
+       "mae": 0.0490958324166277,
+       "bias": -0.026130284653516106,
+       "mae_label_implied": 0.0330795490471542,
+       "bias_label_implied": -0.0065471928426690165,
+       "label_correct": 0.002658253943826782
+      },
+      "muscle": {
+       "n_subjects": 9,
+       "mae": 0.01880094626269427,
+       "bias": -0.017283481372706508,
+       "mae_label_implied": 0.019718596086702088,
+       "bias_label_implied": -0.01675139450481422,
+       "label_correct": 0.9131651220395616
+      },
+      "ribs_cortical": {
+       "n_subjects": 9,
+       "mae": 0.046027061062166454,
+       "bias": 0.04075943915084593,
+       "mae_label_implied": 0.05306697851024902,
+       "bias_label_implied": 0.041871483461249526,
+       "label_correct": 0.3267623265800921
+      },
+      "ribs_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.04215030762506724,
+       "bias": 0.022644730762334312,
+       "mae_label_implied": 0.04443495735954373,
+       "bias_label_implied": 0.02071809063374026,
+       "label_correct": 0.6207733268788576
+      },
+      "scapulas": {
+       "n_subjects": 2,
+       "mae": 0.054766082498915555,
+       "bias": 0.0481684511007085,
+       "mae_label_implied": 0.0629714024576419,
+       "bias_label_implied": 0.04416639184494965,
+       "label_correct": 0.0010526315789473684
+      },
+      "skin": {
+       "n_subjects": 9,
+       "mae": 0.07090849522260867,
+       "bias": -0.0029636523261266125,
+       "mae_label_implied": 0.09780410888366564,
+       "bias_label_implied": -0.0077517150002116356,
+       "label_correct": 0.9033805704769992
+      },
+      "spine_cortical": {
+       "n_subjects": 9,
+       "mae": 0.13593123076288888,
+       "bias": -0.1357319595378491,
+       "mae_label_implied": 0.14959772075807207,
+       "bias_label_implied": -0.14884426626768724,
+       "label_correct": 0.0020435967302452314
+      },
+      "spine_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.04020068507933713,
+       "bias": 0.004576904429685727,
+       "mae_label_implied": 0.041296473536390196,
+       "bias_label_implied": 0.0016901014636283547,
+       "label_correct": 0.7502771442664101
+      },
+      "sternum": {
+       "n_subjects": 7,
+       "mae": 0.07123245018115942,
+       "bias": -0.06970745584239131,
+       "mae_label_implied": 0.06710519438948577,
+       "bias_label_implied": -0.05900672080327387,
+       "label_correct": 0.17433558111860373
+      },
+      "vessel": {
+       "n_subjects": 9,
+       "mae": 0.22518156762529404,
+       "bias": -0.19560366928172374,
+       "mae_label_implied": 0.27874426404333874,
+       "bias_label_implied": -0.22751539230111786,
+       "label_correct": 0.5875588081547308
+      },
+      "liver": {
+       "n_subjects": 9,
+       "mae": 0.00894605899473948,
+       "bias": -0.00750601015295094,
+       "mae_label_implied": 0.013200969417465052,
+       "bias_label_implied": -0.012564486736996056,
+       "label_correct": 0.0
+      },
+      "liver_lesion": {
+       "n_subjects": 9,
+       "mae": 0.01708093746148632,
+       "bias": -0.01707130904147153,
+       "mae_label_implied": 0.019449560638146287,
+       "bias_label_implied": -0.019449560638146287,
+       "label_correct": 0.0
+      },
+      "pancreas": {
+       "n_subjects": 9,
+       "mae": 0.013532871681627513,
+       "bias": 0.010701160887926879,
+       "mae_label_implied": 0.011820292961589266,
+       "bias_label_implied": 0.002879348872619095,
+       "label_correct": 0.0
+      },
+      "stomach": {
+       "n_subjects": 9,
+       "mae": 0.01278517948322019,
+       "bias": -0.00876772559219657,
+       "mae_label_implied": 0.011763581047519341,
+       "bias_label_implied": -0.008892734226532709,
+       "label_correct": 0.0
+      },
+      "spleen": {
+       "n_subjects": 9,
+       "mae": 0.011323304422223127,
+       "bias": -0.0059645926410403,
+       "mae_label_implied": 0.018615889137027372,
+       "bias_label_implied": -0.016870069946178276,
+       "label_correct": 0.0
+      },
+      "gall_bladder": {
+       "n_subjects": 9,
+       "mae": 0.014261971908520714,
+       "bias": -0.0136090624080214,
+       "mae_label_implied": 0.014863591738537007,
+       "bias_label_implied": -0.012320687952192239,
+       "label_correct": 0.0
+      },
+      "kidney": {
+       "n_subjects": 9,
+       "mae": 0.04161374950858738,
+       "bias": -0.04046773269608829,
+       "mae_label_implied": 0.03976113815716756,
+       "bias_label_implied": -0.03814680105524506,
+       "label_correct": 0.0
+      },
+      "small_intestine": {
+       "n_subjects": 9,
+       "mae": 0.016039476026686376,
+       "bias": 0.007219252903161624,
+       "mae_label_implied": 0.020498213521774087,
+       "bias_label_implied": 0.011559186960293146,
+       "label_correct": 0.0
+      },
+      "bronchi_wall": {
+       "n_subjects": 8,
+       "mae": 0.3500900137490456,
+       "bias": -0.3446410524727024,
+       "mae_label_implied": 0.4450575046961681,
+       "bias_label_implied": -0.41600722626501396,
+       "label_correct": 0.0
+      },
+      "cartilage": {
+       "n_subjects": 9,
+       "mae": 0.061524220499889294,
+       "bias": -0.06120754427656554,
+       "mae_label_implied": 0.06663998004715423,
+       "bias_label_implied": -0.06609334886284739,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 98,
+      "slope": 0.08553595239408741,
+      "intercept": 0.9535370769033433,
+      "r": 0.1330570609741553,
+      "true_range": [
+       1.0205078125,
+       1.1123046780254797
+      ],
+      "pred_range": [
+       1.005211251938847,
+       1.059549521303185
+      ]
+     }
+    },
+    "u4f_s11": {
+     "classes": {
+      "aorta": {
+       "n_subjects": 9,
+       "mae": 0.01849694557134804,
+       "bias": -0.017644018824787413,
+       "mae_label_implied": 0.024484489067113247,
+       "bias_label_implied": -0.02381079929678264,
+       "label_correct": 0.003545084876494159
+      },
+      "body": {
+       "n_subjects": 9,
+       "mae": 0.010313783497963117,
+       "bias": 0.0062889021325632614,
+       "mae_label_implied": 0.009761137658666095,
+       "bias_label_implied": 0.0047756931212067375,
+       "label_correct": 0.9585113252931369
+      },
+      "esophagus": {
+       "n_subjects": 9,
+       "mae": 0.015376936883124092,
+       "bias": -0.010511070077726942,
+       "mae_label_implied": 0.014144616535509772,
+       "bias_label_implied": -0.010029983720607113,
+       "label_correct": 0.2338123688034878
+      },
+      "lung": {
+       "n_subjects": 9,
+       "mae": 0.04531348236724892,
+       "bias": -0.028112359202111338,
+       "mae_label_implied": 0.02938417285730181,
+       "bias_label_implied": -0.010984127727957572,
+       "label_correct": 0.005983212826111973
+      },
+      "muscle": {
+       "n_subjects": 9,
+       "mae": 0.017385514687348155,
+       "bias": -0.012501648933868802,
+       "mae_label_implied": 0.017933063280766146,
+       "bias_label_implied": -0.015153987499120404,
+       "label_correct": 0.9317677244772333
+      },
+      "ribs_cortical": {
+       "n_subjects": 9,
+       "mae": 0.045960987962887376,
+       "bias": 0.04092985602850539,
+       "mae_label_implied": 0.04945640125345383,
+       "bias_label_implied": 0.037221021019807246,
+       "label_correct": 0.39994897411107533
+      },
+      "ribs_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.03711178343326273,
+       "bias": 0.016166028225975116,
+       "mae_label_implied": 0.036532052013767496,
+       "bias_label_implied": 0.016285169624661738,
+       "label_correct": 0.6664321871422463
+      },
+      "scapulas": {
+       "n_subjects": 2,
+       "mae": 0.046348706803065354,
+       "bias": 0.043012861932475416,
+       "mae_label_implied": 0.057590393525352654,
+       "bias_label_implied": 0.03523126621539349,
+       "label_correct": 0.042105263157894736
+      },
+      "skin": {
+       "n_subjects": 9,
+       "mae": 0.06304750845385311,
+       "bias": -0.033222151640554025,
+       "mae_label_implied": 0.11051121083123497,
+       "bias_label_implied": -0.0474722641700367,
+       "label_correct": 0.907407984770652
+      },
+      "spine_cortical": {
+       "n_subjects": 9,
+       "mae": 0.1351914297549103,
+       "bias": -0.13500427745018734,
+       "mae_label_implied": 0.14880313757737515,
+       "bias_label_implied": -0.14857508658851376,
+       "label_correct": 0.00874205267938238
+      },
+      "spine_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.04151562751639101,
+       "bias": -0.009478634997426232,
+       "mae_label_implied": 0.04091132004325647,
+       "bias_label_implied": -0.0008567562589222481,
+       "label_correct": 0.7611283106488211
+      },
+      "sternum": {
+       "n_subjects": 7,
+       "mae": 0.08175524810343118,
+       "bias": -0.08131480718216977,
+       "mae_label_implied": 0.06703350968467586,
+       "bias_label_implied": -0.06291577433858914,
+       "label_correct": 0.2584291947639826
+      },
+      "vessel": {
+       "n_subjects": 9,
+       "mae": 0.18752490221612814,
+       "bias": -0.15953679710514865,
+       "mae_label_implied": 0.24590742577917848,
+       "bias_label_implied": -0.18731966550755455,
+       "label_correct": 0.653943023451055
+      },
+      "liver": {
+       "n_subjects": 9,
+       "mae": 0.0080154000970847,
+       "bias": -0.005840552398090689,
+       "mae_label_implied": 0.013299611256702386,
+       "bias_label_implied": -0.012486859558713877,
+       "label_correct": 0.0
+      },
+      "liver_lesion": {
+       "n_subjects": 9,
+       "mae": 0.016356414630276102,
+       "bias": -0.015923144438273563,
+       "mae_label_implied": 0.020736501938161435,
+       "bias_label_implied": -0.020736501938161435,
+       "label_correct": 0.0
+      },
+      "pancreas": {
+       "n_subjects": 9,
+       "mae": 0.014851963960050726,
+       "bias": 0.011570975162166435,
+       "mae_label_implied": 0.011620860144104385,
+       "bias_label_implied": 0.002345614931624636,
+       "label_correct": 0.0
+      },
+      "stomach": {
+       "n_subjects": 9,
+       "mae": 0.010065824314206908,
+       "bias": -0.0022497372227221124,
+       "mae_label_implied": 0.01014709077756878,
+       "bias_label_implied": -0.004818075046963337,
+       "label_correct": 0.0
+      },
+      "spleen": {
+       "n_subjects": 9,
+       "mae": 0.0116996916547604,
+       "bias": -0.008785662914597772,
+       "mae_label_implied": 0.020113351224491028,
+       "bias_label_implied": -0.017448975855126617,
+       "label_correct": 0.0
+      },
+      "gall_bladder": {
+       "n_subjects": 9,
+       "mae": 0.01201472398186053,
+       "bias": -0.007132459779312668,
+       "mae_label_implied": 0.013870816084226658,
+       "bias_label_implied": -0.01192502925864714,
+       "label_correct": 0.0
+      },
+      "kidney": {
+       "n_subjects": 9,
+       "mae": 0.04129773235871024,
+       "bias": -0.03959254236732315,
+       "mae_label_implied": 0.04288647372843298,
+       "bias_label_implied": -0.04163434642203979,
+       "label_correct": 0.0
+      },
+      "small_intestine": {
+       "n_subjects": 9,
+       "mae": 0.017759045190245158,
+       "bias": 0.01012884570965584,
+       "mae_label_implied": 0.020322810017284636,
+       "bias_label_implied": 0.012323652881898146,
+       "label_correct": 0.0
+      },
+      "bronchi_wall": {
+       "n_subjects": 8,
+       "mae": 0.33720272836413995,
+       "bias": -0.33210083419553305,
+       "mae_label_implied": 0.41660566957034845,
+       "bias_label_implied": -0.3760074414980406,
+       "label_correct": 0.0
+      },
+      "cartilage": {
+       "n_subjects": 9,
+       "mae": 0.056756375684707164,
+       "bias": -0.05634580245053019,
+       "mae_label_implied": 0.06575912962983578,
+       "bias_label_implied": -0.0652423017674638,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 98,
+      "slope": 0.05566912077449146,
+      "intercept": 0.9872318815755886,
+      "r": 0.08372441226253656,
+      "true_range": [
+       1.0205078125,
+       1.1123046780254797
+      ],
+      "pred_range": [
+       0.9939493604025081,
+       1.0619561120581231
+      ]
+     }
+    },
+    "u5_s11": {
+     "classes": {
+      "aorta": {
+       "n_subjects": 9,
+       "mae": 0.022431459671272202,
+       "bias": -0.022028231519771898,
+       "mae_label_implied": 0.025071856753979323,
+       "bias_label_implied": -0.023491429345228392,
+       "label_correct": 0.021030653182480066
+      },
+      "body": {
+       "n_subjects": 9,
+       "mae": 0.012046038667980128,
+       "bias": -0.0010504372455221076,
+       "mae_label_implied": 0.00837823777502566,
+       "bias_label_implied": 0.0035528336418431386,
+       "label_correct": 0.9722101908581976
+      },
+      "esophagus": {
+       "n_subjects": 9,
+       "mae": 0.011258221118852033,
+       "bias": -0.006428599863473209,
+       "mae_label_implied": 0.011937219117148342,
+       "bias_label_implied": -0.007849429956614319,
+       "label_correct": 0.21060327087620492
+      },
+      "lung": {
+       "n_subjects": 9,
+       "mae": 0.04118286320519871,
+       "bias": -0.03706548051161244,
+       "mae_label_implied": 0.023555930423703835,
+       "bias_label_implied": -0.01830463852157507,
+       "label_correct": 0.0002806064835804878
+      },
+      "muscle": {
+       "n_subjects": 9,
+       "mae": 0.016062889364228772,
+       "bias": -0.011781035128308363,
+       "mae_label_implied": 0.017648669103867132,
+       "bias_label_implied": -0.01388711332924256,
+       "label_correct": 0.938975056756726
+      },
+      "ribs_cortical": {
+       "n_subjects": 9,
+       "mae": 0.04426603434330325,
+       "bias": 0.038654779328907304,
+       "mae_label_implied": 0.04196792010574109,
+       "bias_label_implied": 0.033496879564543544,
+       "label_correct": 0.5692668731812635
+      },
+      "ribs_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.033081393112250175,
+       "bias": 0.005796704459072068,
+       "mae_label_implied": 0.033164837107293614,
+       "bias_label_implied": 0.008143352624486056,
+       "label_correct": 0.7415457220850431
+      },
+      "scapulas": {
+       "n_subjects": 2,
+       "mae": 0.05663084243059572,
+       "bias": 0.0548436935186524,
+       "mae_label_implied": 0.06883274826273302,
+       "bias_label_implied": 0.061676627866852976,
+       "label_correct": 0.18128397917871603
+      },
+      "skin": {
+       "n_subjects": 9,
+       "mae": 0.04591907407918104,
+       "bias": -0.0013585856671703524,
+       "mae_label_implied": 0.09809200408252358,
+       "bias_label_implied": -0.012178080010821154,
+       "label_correct": 0.9442822136001634
+      },
+      "spine_cortical": {
+       "n_subjects": 9,
+       "mae": 0.11418790756627498,
+       "bias": -0.1139934376951351,
+       "mae_label_implied": 0.1443169372812438,
+       "bias_label_implied": -0.14115828898695468,
+       "label_correct": 0.05206763770299682
+      },
+      "spine_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.03677343760567895,
+       "bias": 0.0021216241646686354,
+       "mae_label_implied": 0.040318517918273754,
+       "bias_label_implied": -6.537168999859297e-05,
+       "label_correct": 0.8849247496592997
+      },
+      "sternum": {
+       "n_subjects": 7,
+       "mae": 0.06309531391530797,
+       "bias": -0.06290070906929347,
+       "mae_label_implied": 0.05339742190236568,
+       "bias_label_implied": -0.04539146325282971,
+       "label_correct": 0.2857142857142857
+      },
+      "vessel": {
+       "n_subjects": 9,
+       "mae": 0.1146750816057592,
+       "bias": -0.07593384115978173,
+       "mae_label_implied": 0.20366633628906067,
+       "bias_label_implied": -0.13036563088591863,
+       "label_correct": 0.7281102979613173
+      },
+      "liver": {
+       "n_subjects": 9,
+       "mae": 0.012674841475676478,
+       "bias": -0.012225020799622734,
+       "mae_label_implied": 0.013088590406548924,
+       "bias_label_implied": -0.011847049122412093,
+       "label_correct": 0.0
+      },
+      "liver_lesion": {
+       "n_subjects": 9,
+       "mae": 0.018883498043505052,
+       "bias": -0.01878962094836086,
+       "mae_label_implied": 0.015463877210967673,
+       "bias_label_implied": -0.015463877210967673,
+       "label_correct": 0.0
+      },
+      "pancreas": {
+       "n_subjects": 9,
+       "mae": 0.01069177826661899,
+       "bias": 0.0005633834414602337,
+       "mae_label_implied": 0.010630170630603437,
+       "bias_label_implied": 0.00325841362346716,
+       "label_correct": 0.0
+      },
+      "stomach": {
+       "n_subjects": 9,
+       "mae": 0.010616901669417984,
+       "bias": -0.005803276526758805,
+       "mae_label_implied": 0.011644658934371511,
+       "bias_label_implied": -0.004262048438677009,
+       "label_correct": 0.0
+      },
+      "spleen": {
+       "n_subjects": 9,
+       "mae": 0.011521651867969888,
+       "bias": -0.010529145490418867,
+       "mae_label_implied": 0.017082476974888353,
+       "bias_label_implied": -0.01540215879374941,
+       "label_correct": 0.0
+      },
+      "gall_bladder": {
+       "n_subjects": 9,
+       "mae": 0.020532544029732626,
+       "bias": -0.018581983869609166,
+       "mae_label_implied": 0.01580338749964611,
+       "bias_label_implied": -0.012032936175068537,
+       "label_correct": 0.0
+      },
+      "kidney": {
+       "n_subjects": 9,
+       "mae": 0.021655249485841806,
+       "bias": -0.018266814685242612,
+       "mae_label_implied": 0.015256770693579282,
+       "bias_label_implied": -0.014252458899677387,
+       "label_correct": 0.0
+      },
+      "small_intestine": {
+       "n_subjects": 9,
+       "mae": 0.01509831480524152,
+       "bias": 0.011175746134177836,
+       "mae_label_implied": 0.019250000341482127,
+       "bias_label_implied": 0.014844784205394788,
+       "label_correct": 0.0
+      },
+      "bronchi_wall": {
+       "n_subjects": 8,
+       "mae": 0.16339600553308398,
+       "bias": -0.13387883703419434,
+       "mae_label_implied": 0.2995677743835774,
+       "bias_label_implied": -0.19995109559323926,
+       "label_correct": 0.0
+      },
+      "cartilage": {
+       "n_subjects": 9,
+       "mae": 0.0667675750601747,
+       "bias": -0.06652058792619377,
+       "mae_label_implied": 0.06823791476946686,
+       "bias_label_implied": -0.06757020160536484,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 98,
+      "slope": -0.009043372835952518,
+      "intercept": 1.0531239828657195,
+      "r": -0.01836922379609558,
+      "true_range": [
+       1.0205078125,
+       1.1123046780254797
+      ],
+      "pred_range": [
+       1.0040092554606157,
+       1.0573971604229304
+      ]
+     }
+    },
+    "u5a_wide": {
+     "classes": {
+      "aorta": {
+       "n_subjects": 9,
+       "mae": 0.019408941840611774,
+       "bias": -0.018855667143612927,
+       "mae_label_implied": 0.025316325637918382,
+       "bias_label_implied": -0.02377321541774386,
+       "label_correct": 0.0332851254979418
+      },
+      "body": {
+       "n_subjects": 9,
+       "mae": 0.01266247171891833,
+       "bias": -0.0030540357613642708,
+       "mae_label_implied": 0.007871608244177136,
+       "bias_label_implied": 0.003419931138480068,
+       "label_correct": 0.9734145604182775
+      },
+      "esophagus": {
+       "n_subjects": 9,
+       "mae": 0.008783093317814033,
+       "bias": 0.00032171626416761985,
+       "mae_label_implied": 0.012086972619047447,
+       "bias_label_implied": -0.007632169435779065,
+       "label_correct": 0.27018368218709954
+      },
+      "lung": {
+       "n_subjects": 9,
+       "mae": 0.04794214978063875,
+       "bias": -0.04137925237985307,
+       "mae_label_implied": 0.02343709890259698,
+       "bias_label_implied": -0.01825331405878585,
+       "label_correct": 2.876483786219725e-06
+      },
+      "muscle": {
+       "n_subjects": 9,
+       "mae": 0.017538004765471623,
+       "bias": -0.010305737680833225,
+       "mae_label_implied": 0.01752145910588225,
+       "bias_label_implied": -0.01385453228518718,
+       "label_correct": 0.9373398474565412
+      },
+      "ribs_cortical": {
+       "n_subjects": 9,
+       "mae": 0.0402964167483533,
+       "bias": 0.03654784832386682,
+       "mae_label_implied": 0.039791095312047844,
+       "bias_label_implied": 0.030929629756312797,
+       "label_correct": 0.5756312841194507
+      },
+      "ribs_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.03163469970457304,
+       "bias": 0.009393062922681671,
+       "mae_label_implied": 0.033282721586584775,
+       "bias_label_implied": 0.008486709970648298,
+       "label_correct": 0.7590108894533957
+      },
+      "scapulas": {
+       "n_subjects": 2,
+       "mae": 0.06361289152870156,
+       "bias": 0.06357177310764893,
+       "mae_label_implied": 0.06633737329520667,
+       "bias_label_implied": 0.05793280653887866,
+       "label_correct": 0.18842105263157893
+      },
+      "skin": {
+       "n_subjects": 9,
+       "mae": 0.043265903080526205,
+       "bias": -0.0051752584738460556,
+       "mae_label_implied": 0.09820333253067742,
+       "bias_label_implied": -0.014862192985007952,
+       "label_correct": 0.9474780477843577
+      },
+      "spine_cortical": {
+       "n_subjects": 9,
+       "mae": 0.12127441996674727,
+       "bias": -0.12127313176734088,
+       "mae_label_implied": 0.14148834092448215,
+       "bias_label_implied": -0.13799852725725226,
+       "label_correct": 0.08292340126493324
+      },
+      "spine_trabecular": {
+       "n_subjects": 9,
+       "mae": 0.03826981189691047,
+       "bias": -0.012140442643140443,
+       "mae_label_implied": 0.04120805048907447,
+       "bias_label_implied": -0.004028832008831886,
+       "label_correct": 0.8828082570803487
+      },
+      "sternum": {
+       "n_subjects": 7,
+       "mae": 0.055566349440081444,
+       "bias": -0.053940449570971494,
+       "mae_label_implied": 0.04927571097649839,
+       "bias_label_implied": -0.03744668977929492,
+       "label_correct": 0.4158415841584158
+      },
+      "vessel": {
+       "n_subjects": 9,
+       "mae": 0.11383922078614644,
+       "bias": -0.07264625945701661,
+       "mae_label_implied": 0.20655497387129823,
+       "bias_label_implied": -0.13131373700871551,
+       "label_correct": 0.7237364974534057
+      },
+      "liver": {
+       "n_subjects": 9,
+       "mae": 0.008260357144761693,
+       "bias": -0.007532265651721817,
+       "mae_label_implied": 0.012826317456391277,
+       "bias_label_implied": -0.01180528368835081,
+       "label_correct": 0.0
+      },
+      "liver_lesion": {
+       "n_subjects": 9,
+       "mae": 0.016875855147666253,
+       "bias": -0.016656226983375422,
+       "mae_label_implied": 0.021925791667850733,
+       "bias_label_implied": -0.021925791667850733,
+       "label_correct": 0.0
+      },
+      "pancreas": {
+       "n_subjects": 9,
+       "mae": 0.011303464003689272,
+       "bias": 0.007298850686384237,
+       "mae_label_implied": 0.010435151277288768,
+       "bias_label_implied": 0.0032800612073065724,
+       "label_correct": 0.0
+      },
+      "stomach": {
+       "n_subjects": 9,
+       "mae": 0.011700855402210589,
+       "bias": -0.0012302638413658933,
+       "mae_label_implied": 0.011457149621703085,
+       "bias_label_implied": -0.003363877456475717,
+       "label_correct": 0.0
+      },
+      "spleen": {
+       "n_subjects": 9,
+       "mae": 0.006888780068872636,
+       "bias": -0.004184507849652114,
+       "mae_label_implied": 0.016986833049916238,
+       "bias_label_implied": -0.015232398171013371,
+       "label_correct": 0.0
+      },
+      "gall_bladder": {
+       "n_subjects": 9,
+       "mae": 0.016930524661063522,
+       "bias": -0.011836804445211166,
+       "mae_label_implied": 0.015396152935131194,
+       "bias_label_implied": -0.011867478903222444,
+       "label_correct": 0.0
+      },
+      "kidney": {
+       "n_subjects": 9,
+       "mae": 0.022906336084635756,
+       "bias": -0.0202977799586003,
+       "mae_label_implied": 0.01680099458327874,
+       "bias_label_implied": -0.015527215881755457,
+       "label_correct": 0.0
+      },
+      "small_intestine": {
+       "n_subjects": 9,
+       "mae": 0.01753585363864426,
+       "bias": 0.013007208982766822,
+       "mae_label_implied": 0.019254206247673225,
+       "bias_label_implied": 0.015188274897531558,
+       "label_correct": 0.0
+      },
+      "bronchi_wall": {
+       "n_subjects": 8,
+       "mae": 0.16834110717041234,
+       "bias": -0.13498859446457717,
+       "mae_label_implied": 0.3050271435198456,
+       "bias_label_implied": -0.21996911254197082,
+       "label_correct": 0.0
+      },
+      "cartilage": {
+       "n_subjects": 9,
+       "mae": 0.061666263607152605,
+       "bias": -0.06147441393990699,
+       "mae_label_implied": 0.06624611444555416,
+       "bias_label_implied": -0.06495926436112759,
+       "label_correct": 0.0
+      }
+     },
+     "organ_mean_fit": {
+      "n_points": 98,
+      "slope": -0.004503253751181669,
+      "intercept": 1.0519362291891003,
+      "r": -0.008816667547434952,
+      "true_range": [
+       1.0205078125,
+       1.1123046780254797
+      ],
+      "pred_range": [
+       1.0022379851083032,
+       1.0635299728853114
+      ]
+     }
+    }
+   }
+  }
+ },
+ "realct_thorax": {
+  "n_cases": 54,
+  "frac_body_outside_thorax_median": 0.20661294907832584,
+  "n_cases_over_10pct_outside": 50,
+  "dice": {
+   "lungs": {
+    "u5a_wide": {
+     "all": 0.9262731780607125,
+     "thorax": 0.9397176205008715,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.936440383987643,
+     "thorax": 0.9460796961699107,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.9135648333669397,
+     "thorax": 0.9138356613804646,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.9439789502981801,
+     "thorax": 0.9444351324300524,
+     "n": 54
+    }
+   },
+   "trachea": {
+    "u5a_wide": {
+     "all": 0.24033401542011845,
+     "thorax": 0.32727220503544463,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.2713068396394696,
+     "thorax": 0.37394851477490415,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.11074620175640659,
+     "thorax": 0.12956309482434597,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.20721214380338945,
+     "thorax": 0.2488637705154288,
+     "n": 54
+    }
+   },
+   "aorta": {
+    "u5a_wide": {
+     "all": 0.7581326125109796,
+     "thorax": 0.7672852998663795,
+     "n": 53
+    },
+    "u5_s11": {
+     "all": 0.7743590597742344,
+     "thorax": 0.7896117535408599,
+     "n": 53
+    },
+    "u4f_s11": {
+     "all": 0.06889828994103037,
+     "thorax": 0.07380442848078805,
+     "n": 53
+    },
+    "u3_s11": {
+     "all": 0.11396167879356706,
+     "thorax": 0.12286614226822774,
+     "n": 53
+    }
+   },
+   "esophagus": {
+    "u5a_wide": {
+     "all": 0.36880938500415084,
+     "thorax": 0.36293779351261324,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.2884847198514652,
+     "thorax": 0.286364534583987,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.03913713439967627,
+     "thorax": 0.038567070126319505,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.043996210512727243,
+     "thorax": 0.045568219016540415,
+     "n": 54
+    }
+   },
+   "spine": {
+    "u5a_wide": {
+     "all": 0.690651718100241,
+     "thorax": 0.7302287169009822,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.6976053588952643,
+     "thorax": 0.7479462778898438,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.17633157941688382,
+     "thorax": 0.19161272019689923,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.23717488474018936,
+     "thorax": 0.28068057703635685,
+     "n": 54
+    }
+   },
+   "ribs": {
+    "u5a_wide": {
+     "all": 0.6656241542025425,
+     "thorax": 0.6953731444858968,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.6949568754915598,
+     "thorax": 0.7131962567013328,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.3285615983481003,
+     "thorax": 0.32512466331178147,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.49567201210805967,
+     "thorax": 0.5133324084855323,
+     "n": 54
+    }
+   },
+   "sternum": {
+    "u5a_wide": {
+     "all": 0.34905161935680334,
+     "thorax": 0.4023744964595043,
+     "n": 53
+    },
+    "u5_s11": {
+     "all": 0.35492707085733033,
+     "thorax": 0.41716404202530727,
+     "n": 53
+    },
+    "u4f_s11": {
+     "all": 0.21856229574278832,
+     "thorax": 0.2792075875624765,
+     "n": 53
+    },
+    "u3_s11": {
+     "all": 0.17815196721498675,
+     "thorax": 0.22023299186977405,
+     "n": 53
+    }
+   },
+   "scapula": {
+    "u5a_wide": {
+     "all": 0.2115524428568927,
+     "thorax": 0.2446062751757177,
+     "n": 54
+    },
+    "u5_s11": {
+     "all": 0.31634876018030006,
+     "thorax": 0.33794998989670166,
+     "n": 54
+    },
+    "u4f_s11": {
+     "all": 0.04455594413949503,
+     "thorax": 0.0554011793051895,
+     "n": 54
+    },
+    "u3_s11": {
+     "all": 0.048059194858665784,
+     "thorax": 0.05932012720552955,
+     "n": 54
+    }
+   }
+  }
+ },
+ "changed_by_shell_exclusion": [
+  {
+   "cohort": "copd",
+   "model": "B3B4",
+   "organ": "airways",
+   "organ_dice_new": 0.13220515459323962,
+   "organ_dice_old": 0.1276795878447645,
+   "mae_new": 0.09077889883478313,
+   "mae_old": 0.10795462071044401,
+   "bias_new": 0.07409250619875832,
+   "bias_old": 0.06394242673712933
+  },
+  {
+   "cohort": "copd",
+   "model": "u3_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.9066739172875586,
+   "organ_dice_old": 0.866095447317478,
+   "mae_new": 0.06311316129758855,
+   "mae_old": 0.09017514232084416,
+   "bias_new": 0.03912197573101573,
+   "bias_old": 0.06163475375020429
+  },
+  {
+   "cohort": "copd",
+   "model": "u3_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.8815260763275046,
+   "organ_dice_old": 0.8729458584435958,
+   "mae_new": 0.06576711474185074,
+   "mae_old": 0.06576711474185074,
+   "bias_new": -0.006179177098734283,
+   "bias_old": -0.006179177098734283
+  },
+  {
+   "cohort": "copd",
+   "model": "u4f_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.8191442969240315,
+   "organ_dice_old": 0.817693047452007,
+   "mae_new": 0.059854686739693214,
+   "mae_old": 0.07760349238599994,
+   "bias_new": 0.038253538935600274,
+   "bias_old": 0.034417752964606585
+  },
+  {
+   "cohort": "copd",
+   "model": "u4f_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.88899786556162,
+   "organ_dice_old": 0.8868661067472702,
+   "mae_new": 0.08020238311864328,
+   "mae_old": 0.08020238311864328,
+   "bias_new": -0.05282759587576613,
+   "bias_old": -0.05282759587576613
+  },
+  {
+   "cohort": "copd",
+   "model": "u5_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.9187405371161583,
+   "organ_dice_old": 0.8959100723623512,
+   "mae_new": 0.047333914906798835,
+   "mae_old": 0.05977970641993867,
+   "bias_new": 0.025059877232100396,
+   "bias_old": 0.032658890757397765
+  },
+  {
+   "cohort": "copd",
+   "model": "u5_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.9112313869865993,
+   "organ_dice_old": 0.9057574855162626,
+   "mae_new": 0.06586363998549898,
+   "mae_old": 0.06586363998549898,
+   "bias_new": -0.019777919892517037,
+   "bias_old": -0.019777919892517037
+  },
+  {
+   "cohort": "copd",
+   "model": "u5a_wide",
+   "organ": "airways",
+   "organ_dice_new": 0.9287786055522103,
+   "organ_dice_old": 0.9028516602580368,
+   "mae_new": 0.04682101025113062,
+   "mae_old": 0.06131360823847852,
+   "bias_new": 0.025436291131442718,
+   "bias_old": 0.03157552476469862
+  },
+  {
+   "cohort": "copd",
+   "model": "u5a_wide",
+   "organ": "skin",
+   "organ_dice_new": 0.9104147879945936,
+   "organ_dice_old": 0.9051132418955997,
+   "mae_new": 0.06243264440729665,
+   "mae_old": 0.06243264440729665,
+   "bias_new": -0.028097685256708707,
+   "bias_old": -0.028097685256708707
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "B3B4",
+   "organ": "airways",
+   "organ_dice_new": 0.23620292551278896,
+   "organ_dice_old": 0.21993091213509092,
+   "mae_new": 0.07875923931191148,
+   "mae_old": 0.09440195890433509,
+   "bias_new": 0.06132295034309581,
+   "bias_old": 0.05624680900353346
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u3_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.9333160555281357,
+   "organ_dice_old": 0.9040767574488893,
+   "mae_new": 0.054897862643920166,
+   "mae_old": 0.07771137145677182,
+   "bias_new": 0.03536419095155599,
+   "bias_old": 0.051495998411692084
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u3_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.8985495190269431,
+   "organ_dice_old": 0.892517378083447,
+   "mae_new": 0.068465141014671,
+   "mae_old": 0.068465141014671,
+   "bias_new": -0.006377869516997323,
+   "bias_old": -0.006377869516997323
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u4f_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.839951584922701,
+   "organ_dice_old": 0.8379127444443303,
+   "mae_new": 0.0484996027835488,
+   "mae_old": 0.058452642296175084,
+   "bias_new": 0.03150417239613747,
+   "bias_old": 0.02948507071157145
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u4f_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.8897003571581881,
+   "organ_dice_old": 0.8883480411435765,
+   "mae_new": 0.09154438247225889,
+   "mae_old": 0.09154438247225889,
+   "bias_new": -0.0647180511852051,
+   "bias_old": -0.0647180511852051
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u5_s11",
+   "organ": "airways",
+   "organ_dice_new": 0.9162469489764993,
+   "organ_dice_old": 0.9058478338259746,
+   "mae_new": 0.046382360010034596,
+   "mae_old": 0.05344070549019924,
+   "bias_new": 0.01967858881877345,
+   "bias_old": 0.02547144186598388
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u5_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.8924976544694136,
+   "organ_dice_old": 0.8883594306924353,
+   "mae_new": 0.06656786701051041,
+   "mae_old": 0.06656786701051041,
+   "bias_new": -0.015584125174220437,
+   "bias_old": -0.015584125174220437
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u5a_wide",
+   "organ": "airways",
+   "organ_dice_new": 0.920454723706774,
+   "organ_dice_old": 0.9104054550332343,
+   "mae_new": 0.04287338180573293,
+   "mae_old": 0.05046257163491884,
+   "bias_new": 0.020436032911693693,
+   "bias_old": 0.027878204064269024
+  },
+  {
+   "cohort": "lunglesions",
+   "model": "u5a_wide",
+   "organ": "skin",
+   "organ_dice_new": 0.8999457495049794,
+   "organ_dice_old": 0.8972589280663118,
+   "mae_new": 0.06420762974002842,
+   "mae_old": 0.06420762974002842,
+   "bias_new": -0.016264031399136757,
+   "bias_old": -0.016264031399136757
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "B3B4",
+   "organ": "lungs",
+   "organ_dice_new": 0.946096569948551,
+   "organ_dice_old": 0.9447313018939378,
+   "mae_new": 0.05409407124540241,
+   "mae_old": 0.05409407124540241,
+   "bias_new": -0.029698143913014032,
+   "bias_old": -0.029698143913014032
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "u3_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.8875895659216432,
+   "organ_dice_old": 0.878007332521958,
+   "mae_new": 0.07090849522260867,
+   "mae_old": 0.07090849522260867,
+   "bias_new": -0.0029636523261266125,
+   "bias_old": -0.0029636523261266125
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "u4f_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.9135481976633766,
+   "organ_dice_old": 0.9125625309890663,
+   "mae_new": 0.06304750845385311,
+   "mae_old": 0.06304750845385311,
+   "bias_new": -0.033222151640554025,
+   "bias_old": -0.033222151640554025
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "u5_s11",
+   "organ": "pulmonary_vessels",
+   "organ_dice_new": 0.6767085970675427,
+   "organ_dice_old": 0.6761939073696009,
+   "mae_new": 0.1146750816057592,
+   "mae_old": 0.1146750816057592,
+   "bias_new": -0.07593384115978173,
+   "bias_old": -0.07593384115978173
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "u5_s11",
+   "organ": "skin",
+   "organ_dice_new": 0.9492353440951572,
+   "organ_dice_old": 0.9441300840489372,
+   "mae_new": 0.04591907407918104,
+   "mae_old": 0.04591907407918104,
+   "bias_new": -0.0013585856671703524,
+   "bias_old": -0.0013585856671703524
+  },
+  {
+   "cohort": "liverlesions",
+   "model": "u5a_wide",
+   "organ": "skin",
+   "organ_dice_new": 0.9457670016237425,
+   "organ_dice_old": 0.9432825705077665,
+   "mae_new": 0.043265903080526205,
+   "mae_old": 0.043265903080526205,
+   "bias_new": -0.0051752584738460556,
+   "bias_old": -0.0051752584738460556
+  }
+ ]
+}

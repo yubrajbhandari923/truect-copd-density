@@ -63,12 +63,12 @@ the figure above.
 | lungs | 0.994 | 0.037 | −0.009 | 0.033 / 0.078 | 0.09 |
 | emphysema | 0.961 | 0.020 | **+0.016** | 0.015 / 0.049 | 0.16 |
 | pulmonary vessels | 0.914 | **0.073** | **−0.046** | 0.024 / 0.133 | 0.46 |
-| airways | 0.903 | 0.061 | +0.032 | 0.021 / 0.151 | 0.30 |
+| airways | 0.929 | 0.047 | +0.025 | 0.021 / 0.145 | 0.22 |
 | aorta | 0.965 | 0.008 | +0.001 | 0.007 / 0.017 | 0.06 |
 | esophagus | 0.876 | 0.010 | +0.000 | 0.009 / 0.016 | 0.12 |
 | soft tissue/muscle | 0.980 | 0.010 | +0.000 | 0.008 / 0.037 | 0.07 |
 | body fat | 0.977 | 0.010 | −0.001 | 0.008 / 0.032 | 0.10 |
-| skin | 0.905 | 0.062 | −0.028 | 0.031 / 0.062 | 0.69 |
+| skin | 0.910 | 0.062 | −0.028 | 0.031 / 0.062 | 0.69 |
 | spine | 0.981 | 0.036 | −0.006 | 0.033 / 0.060 | 0.10 |
 | ribs | 0.969 | 0.028 | −0.004 | 0.030 / 0.024 | 0.43 |
 | scapulae | 0.974 | 0.032 | −0.003 | 0.032 / 0.031 | 0.19 |
@@ -82,14 +82,20 @@ the figure above.
   beat the 2D models most on pulmonary vessels (MAE 0.073 vs 0.145), airways and thin bone.
 
 ::: {.callout-note}
-## Correction: the "airways" truth includes a body-surface shell (found later, in the 3D renders)
+## Correction (applied): body-surface voxels were scored as "airway"
 The truth class is the box-majority class, but the evaluation region keeps a voxel by the organ at its centre.
-A voxel centred in skin whose box is mostly outside air is therefore labelled "air". These voxels are 7.5% of
-the airway truth in COPD validation. With airway truth taken from the centre organ (ID 70) and 5 slices at each
-phantom end removed, the 3D wide model's airway error falls from MAE 0.060 / bias +0.036 to 0.051 / +0.024
-(pooled over voxels; the table above uses subject means). Dice is unchanged (0.904 → 0.905); the 2D model's
-airway Dice rises from 0.882 to 0.908. Airways remain one of the worst organs and the model ranking does not
-change. The table is left as computed; the corrected numbers are in `reports/e05/airway_check/`.
+A voxel centred in skin whose box is mostly outside air was therefore class "air" and scored as airway: 7.5% of
+the airway truth in COPD validation. Found in the 3D renders (part 4).
+
+Fix: such voxels (class air, centre organ not an airway) are dropped from the evaluation region, like all other
+outside air. Truth stays the box majority, which is also the training target. Scoring against the centre organ
+instead was tried and rejected: it lowered thin-structure Dice only because the models were trained on the
+majority class.
+
+Effect (all cohorts and models rerun, job 212867): only airways change, plus skin Dice by ≤0.01. For the 3D
+wide model on COPD, airway Dice 0.903 → 0.929, MAE 0.061 → 0.047, bias +0.032 → +0.025; for the 2D model, MAE
+0.090 → 0.063. The table above uses the corrected values. The heat-map and spread figures still show the
+uncorrected airway values. Before/after for every organ and model: `reports/e05/quickfix/`.
 :::
 
 ![Per-subject spread (each dot = one validation subject).](../figures/e05/organ_subjects.png)
@@ -185,6 +191,20 @@ phantom's (`dist_extra.json`). That is the best real-CT agreement one can expect
 | esophagus | 0.782 | 0.789 | **0.369** | 0.044 |
 | scapula | 0.585 | 0.540 | **0.212** | 0.048 |
 | trachea | 0.360 | 0.368 | 0.240 | 0.207 |
+
+**Restricted to the thorax** (slices containing TotalSegmentator lung). The training phantoms cover only the
+thorax, but in 50 of 54 real scans more than 10% of the body lies outside it (median 21%). Real-CT agreement,
+3D wide whole-body → thorax only (`realct_thorax.py`, job 212867):
+
+| lungs | aorta | spine | ribs | sternum | esophagus | scapula | trachea¹ |
+|---|---|---|---|---|---|---|---|
+| 0.926 → 0.940 | 0.758 → 0.767 | 0.691 → 0.730 | 0.666 → 0.695 | 0.349 → 0.402 | 0.369 → 0.363 | 0.212 → 0.245 | 0.240 → 0.327 |
+
+¹ Cropping also removes the cervical trachea above the lung apex, so the trachea values are not comparable.
+
+In the thorax, spine and ribs exceed their ceiling, and the lungs and aorta move closer to it. Sternum, scapula
+and esophagus remain far below their ceilings. The abdomen explains only a small part of those failures (for
+example the kidney "scapula" in part 4); the rest happens inside the thorax.
 
 - **At the ceiling:** spine and ribs. Their low absolute Dice is most likely a difference in how the two label sets define the
   bones, not a model error.
@@ -308,12 +328,12 @@ to the 1.2 mm target grid.
 |---|---|---|---|
 | lungs | 0.994 / 0.037 / −0.009 | 0.993 / 0.038 / −0.013 | 0.987 / 0.048 / −0.041 |
 | pulmonary vessels | 0.914 / 0.073 / −0.046 | 0.884 / 0.084 / −0.052 | 0.712 / 0.114 / −0.073 |
-| airways | 0.903 / 0.061 / +0.032 | 0.910 / 0.050 / +0.028 | 0.448 / 0.119 / +0.098 |
+| airways | 0.929 / 0.047 / +0.025 | 0.920 / 0.043 / +0.020 | —³ |
 | aorta | 0.965 / 0.008 / +0.001 | 0.957 / 0.010 / +0.004 | **0.064** / 0.019 / −0.019 |
 | esophagus | 0.876 / 0.010 / +0.000 | 0.905 / 0.011 / +0.003 | 0.425 / 0.009 / +0.000 |
 | soft tissue/muscle | 0.980 / 0.010 / +0.000 | 0.979 / 0.011 / −0.006 | 0.527¹ / 0.018 / −0.010 |
 | body fat | 0.977 / 0.010 / −0.001 | 0.979 / 0.012 / −0.005 | 0.972 / 0.013 / −0.003 |
-| skin | 0.905 / 0.062 / −0.028 | 0.897 / 0.064 / −0.016 | 0.943 / 0.043 / −0.005 |
+| skin | 0.910 / 0.062 / −0.028 | 0.900 / 0.064 / −0.016 | 0.946 / 0.043 / −0.005 |
 | spine | 0.981 / 0.036 / −0.006 | 0.983 / 0.035 / −0.003 | 0.903 / 0.040 / −0.014 |
 | ribs | 0.969 / 0.028 / −0.004 | 0.967 / 0.027 / +0.000 | 0.851 / 0.034 / +0.020 |
 | all organs, voxel-weighted MAE | 0.020 | 0.021 | 0.017² |
@@ -322,6 +342,8 @@ to the 1.2 mm target grid.
 those voxels count as false positives for muscle.
 ² Not comparable: an abdominal slab is dominated by homogeneous soft tissue. Sternum and scapulae are omitted for
 the liver cohort; only about 1.5k voxels of sternum and almost no scapula lie in the abdominal slab.
+³ After the shell correction, no liver voxel is an airway: the lung-base airways have no pure-air voxel at
+1.2 mm. The first-reported liver airway result (0.448 / 0.119 / +0.098) was essentially all body-surface shell.
 
 Tissues the models have no class for (3D wide; density on the true tissue mask; "called" = the model's majority
 class):
@@ -356,13 +378,12 @@ Full tables (all models, including the lookup table and 2D) are in `reports/e05/
    separate classes (liver, spleen, pancreas, stomach, bowel) is predicted to within 0.007–0.018 g/cm³. That
    matches muscle in COPD, because the COPD phantom gave heart and liver the "muscle" label and density. But:
    - The voxels labelled "aorta" are called muscle in 93% of cases. In the liver phantoms, organ ID 25 (named
-     "aorta" in the TrueCT material table) is not just the aorta. As the 3D renders in part 4 show, it covers a
-     whole blood-pool tree: the aorta, the IVC, hepatic, portal and renal branches, and a large cranial blood
-     pool, apparently the heart chambers. The low Dice therefore mixes a label-definition mismatch with a real
-     miss: the aortic trunk itself is also called muscle.
+     "aorta" in the TrueCT material table) is a whole blood-pool tree (part 4). That is not why its Dice is low:
+     scored against predicted aorta *or* vessel, Dice is still 0.064, because only 3% of it gets any blood label.
+     The model simply calls abdominal blood muscle.
    - Costal cartilage (1.105 g/cm³) is predicted as muscle (1.046), a tissue absent from the COPD ontology.
    - Kidney is 0.020 too light.
-   - Thin lung-base structures (vessels, airways, bronchi wall) degrade most. Untextured lung at the lung base is
+   - Thin lung-base structures (vessels, bronchi wall) degrade most. Untextured lung at the lung base is
      predicted 0.041 too light.
 4. **Acquisition and reconstruction differ in the liver cohort as well.** Slices are 1.2 mm (resampled for
    prediction). Calibration is different: CT vs μ₇₀ slope about 5080 HU/cm⁻¹ vs about 4820 for COPD, and pure
@@ -371,6 +392,51 @@ Full tables (all models, including the lookup table and 2D) are in `reports/e05/
      soft-tissue organ with the largest error and 6% bone-like labels.
    - Iodine raises HU without a matching density change. The model does *not* push enhanced organs to higher
      density; it under-predicts them slightly.
+
+## Does density depend on the labels? (LiverLesions)
+
+The abdominal organs get the wrong label (muscle) but a good density (MAE 0.007–0.018). Two tests check whether
+that density carries information beyond the label (`experiments/e05/summarize_q.py`, `reports/e05/quickfix/`):
+
+1. **Against the label's own density.** Give every voxel the mean COPD-training density of its *predicted*
+   class (e.g. 1.048 for "muscle"). If the network's density were no better than that, density would just follow
+   the label.
+2. **Across organs.** Organs that all get the same label have different true densities (1.02 to 1.11). Does the
+   predicted organ mean follow the true organ mean (per subject and organ, pure voxels)?
+
+| Truth class (3D wide) | network MAE | label-implied MAE | bias | called correctly |
+|---|---|---|---|---|
+| liver | 0.008 | 0.013 | −0.008 | 0 (no class) |
+| spleen | 0.007 | 0.017 | −0.004 | 0 |
+| pancreas | 0.011 | 0.010 | +0.007 | 0 |
+| stomach | 0.012 | 0.012 | −0.001 | 0 |
+| small intestine | 0.018 | 0.019 | +0.013 | 0 |
+| gall bladder | 0.017 | 0.015 | −0.012 | 0 |
+| kidney | 0.023 | 0.017 | −0.020 | 0 |
+| liver lesion | 0.017 | 0.022 | −0.017 | 0 |
+| cartilage | 0.062 | 0.066 | −0.062 | 0 |
+| "aorta" (blood pool) | 0.019 | 0.025 | −0.019 | 0.03 |
+| *COPD VAL, for reference:* | | | | |
+| airways | 0.047 | 0.095 | +0.025 | 0.96 |
+| pulmonary vessels | 0.073 | 0.127 | −0.046 | 0.90 |
+| skin | 0.062 | 0.108 | −0.028 | 0.86 |
+| muscle | 0.010 | 0.011 | +0.000 | 0.98 |
+
+![Left: LiverLesions organ means per subject (pure voxels), predicted vs true; dashed = density of the "muscle" label. Middle/right: pure-voxel true vs predicted density in the soft-tissue range, COPD and LiverLesions (log counts; horizontal stripes are float16 storage of predictions).](../figures/e05/density_vs_labels.png)
+
+- **Density does not need the right label, but in soft tissue it adds almost nothing to it.** For the
+  abdominal organs, the network's error is about the same as just assigning the muscle-label density to
+  everything (liver and spleen a little better, kidney worse).
+- **Organ means do not follow truth.** Across 98 subject × organ points the slope of predicted on true organ
+  mean is −0.005 (r −0.01). Predictions stay in a band of 1.03–1.06 while the truth spans 1.02–1.11. The
+  "good" abdominal MAE comes from abdominal soft tissues all lying within a few percent of muscle density.
+- **Cartilage shows the limit:** true 1.105, predicted ≈1.045, the muscle value.
+- **Where density does beat labels:** in mixed and thin structures. In COPD, airways, vessels and skin are
+  predicted about twice as well as their label density would allow, because there the network outputs a
+  continuous partial-volume value, not a class value.
+- **The same weakness appears in COPD soft tissue** (part 1, H2: per-subject slopes 0.06–0.30). In the liver
+  cohort, iodine makes it worse: organs that differ in HU because of contrast do not differ in density, so HU
+  cannot guide the model there.
 
 ## Controlled test: HU calibration and noise (official COPD VAL CT, known truth)
 
@@ -464,11 +530,12 @@ What the renders show:
 - **Liver "aorta" (ID 25) is a blood-pool tree, not the aorta.** It covers about 0.5 million voxels: the aorta and
   IVC, the intrahepatic and renal vessels, and a cranial block that looks like the heart chambers.
   - Almost all of it is missed (Dice 0.004 in pt152 and 0.026 in pt89).
-  - Its density is nevertheless close to the truth (bias −0.009 to −0.020). The model calls blood "muscle" but
-    gives it blood-like density.
+  - Its density is close to the truth (bias −0.009 to −0.020), but only because blood (1.066) and muscle (1.048)
+    differ by 0.02: the prediction is the muscle density, not blood density (see "Does density depend on the
+    labels?").
   - Errors concentrate in the heart block and the thin peripheral branches.
-  - Part of the low Dice is therefore a definition mismatch with the COPD "aorta" class. Part is a real miss:
-    the aortic trunk is also called muscle.
+  - Scoring it against predicted aorta or vessel does not raise the Dice (0.064): only 3% gets a blood label.
+    The low Dice is a real miss, not a label-definition artefact.
 - **"Cartilage" includes the intervertebral discs as well as costal cartilage.** Both are predicted too light
   (bias −0.061 / −0.079), over the whole surface, not just at the edges. Cartilage voxels are called muscle
   (67–83%) or spine trabecular bone (15–30%, presumably the discs). Neither tissue exists in the COPD ontology,
