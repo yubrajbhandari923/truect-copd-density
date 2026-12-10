@@ -21,12 +21,15 @@ from truect.data import load as load_copd  # noqa: E402
 
 ARR = ("ct", "density", "cls", "purity", "organ_pt", "valid")
 H_EDGES = np.linspace(-1100, 2000, 621)
+# pt93: fit converged to flips (0,1,1), slice scale 0.78 (all other liver cases 1.99-2.01 with flips (1,0,0)), r 0.906
+EXCLUDED = {"pt93": "registration failed (wrong orientation/scale), job 212818"}
 
 
 def subjects(cohort):
     if cohort == "copd":  # reference: same metrics/HU on COPD VAL (predictions symlinked from organ_eval)
         return split()["val"]
-    return json.load(open(ROOT / f"configs/splits_{cohort}.json"))["val"]  # TEST of new cohorts stays untouched
+    # TEST of new cohorts stays untouched; EXCLUDED = registration failures (decided from the alignment fit only)
+    return [s for s in json.load(open(ROOT / f"configs/splits_{cohort}.json"))["val"] if s not in EXCLUDED]
 
 
 def load(cohort, sid):
