@@ -2,6 +2,21 @@
 title: 'Limitations and interpretation'
 ---
 
-Document CT intensity calibration uncertainty, CT/phantom geometry, phantom
-reference realism, FOV coverage, cohort diversity, patient-level uncertainty,
-model failures and the difference between exploratory and held-out findings.
+- **Validation is development data.** All numbers are from the 10 COPD validation subjects, which were also used for
+  model selection. The 11 test subjects are blinded until E04. With 10 subjects, organ-level comparisons are
+  reported as medians and paired counts, not significance tests.
+- **Geometry and calibration are assumed in part.** The recon DICOMs have no geometry. The 0.6 mm CT and 0.25 mm
+  phantom voxel sizes are assumptions; only their ratio was measured. TrueCT CT values are HU-like but about
+  35–50 HU below calibrated 70 keV HU in soft tissue and bone (E00 fit; E05).
+- **The phantom's truth is a model of anatomy.** The phantom has no heart or liver label (both are "muscle"). Each
+  subject's density is a scale factor per tissue group, and lung and bone texture come from density bins at
+  0.25 mm. Recovering phantom density is not the same as recovering physical tissue density in patients.
+- **Real patient CT cannot validate density.** E05 compares predictions with TotalSegmentator organs and with
+  training-phantom statistics. TotalSegmentator is itself a model, with organ definitions different from the
+  phantom's (its agreement with phantom truth on synthetic CT is 0.36–0.97 Dice). Contrast, pathology and HU
+  calibration are confounded in the real data.
+- **Single seeds** for most models (owner decision). The seed-to-seed spread measured on 2D models is about
+  0.0005 MAE.
+- **Other cohorts** (LungLesions, LiverLesions) are evaluated zero-shot on 10 subjects each. Liver recons have
+  about 1.2 mm slices and cover only part of the abdomen. They were resampled to 0.6 mm for prediction, which
+  mixes a reconstruction-format shift into the anatomical shift.

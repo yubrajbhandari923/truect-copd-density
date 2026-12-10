@@ -2,8 +2,25 @@
 title: 'TrueCT COPD — CT to physical density'
 ---
 
-This is the scientific reporting home for the study defined in
-[`plans`](../../plans/). It will be populated with evidence-linked
-methods, results, figures and limitations as the experiments progress.
+The project asks whether physical **mass density (g/cm³)** and tissue material can be recovered voxel by voxel from
+a reconstructed chest CT. It trains on the 67 TrueCT COPD virtual-patient phantoms, whose density and labels are
+known exactly. The scientific plan is `plans/plan-001.yaml`; the current status is in `state/STATUS.md`.
 
-No numerical scientific results are asserted in this starter report.
+| Page | Content |
+|---|---|
+| [Dataset and geometry](chapters/e00.qmd) | How CT and phantom were paired and registered |
+| [Literature](chapters/literature.qmd) | Review of density estimation, phantoms and simulators |
+| [Results](chapters/results.qmd) | Baselines, 2D/3D U-Nets and diffusion on the validation split |
+| [Anatomy & generalisation](chapters/anatomy.qmd) | Organ-wise performance, real patient CT, other TrueCT cohorts (E05) |
+| [Limitations](chapters/limitations.qmd) | What the evidence does and does not support |
+
+Main points so far (all on validation, which is development data; the test split is still blinded):
+
+- **A 3D U-Net recovers density to about 0.020 g/cm³ MAE with 0.96 material Dice.** An intensity lookup table
+  manages 0.053 and 0.35.
+- **Organ by organ, errors sit at boundaries and in texture finer than a voxel.** Each subject's own density offset
+  is largely not recovered: soft tissue comes out near the population mean, and emphysema density is only about
+  one-third recovered.
+- **On real contrast-enhanced chest CT, the 3D models give anatomically sensible output.** Densities are mostly
+  within the training range, with systematic shifts traced partly to HU calibration differences. Nothing on real
+  CT has been validated against true density.
