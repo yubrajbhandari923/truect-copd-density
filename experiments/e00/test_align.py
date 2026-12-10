@@ -24,3 +24,14 @@ def test_search_recovers_known_orientation():
         b = P.shape[perm[m]] - 1 - j if flips[m] else j
         x = A[m] + (-1 if flips[m] else 1) * (k + 0.5)
         assert np.isclose(x, b + 0.5)
+
+
+def test_content_slices_finds_reconstructed_slab():
+    from align import content_slices
+    rec = np.full((100, 20, 20), -1000, np.int16)
+    rec[30:71, 5:15, 5:15] = 40          # slab 30..70, body fraction 0.25
+    rec[28:30, 5:7, 5:7] = 0              # faint ramp below half the median: excluded
+    rec[10, 0, 0] = 0                     # isolated ghost slice: not the largest run
+    assert content_slices(rec, margin=8) == (38, 62)
+    full = np.zeros((50, 4, 4), np.int16)
+    assert content_slices(full, margin=0) == (0, 49)

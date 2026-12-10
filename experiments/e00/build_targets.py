@@ -70,6 +70,10 @@ def main(sid, fit_key):
 
     # weights per recon axis m (acting on phantom axis perm[m])
     Wm, cov, ctr = zip(*[box_weights(rshape[m], pshape[perm[m]], A[m], -1 if flips[m] else 1, s[m]) for m in range(3)])
+    zin = cov[0] > 0.999
+    if "recon_content_slices" in al:  # liver recons: only a slab is reconstructed, the rest is -1000 padding
+        z0, z1 = al["recon_content_slices"]
+        zin &= (np.arange(rshape[0]) >= z0) & (np.arange(rshape[0]) <= z1)
     inv = [perm.index(a) for a in range(3)]  # phantom axis a <- recon axis inv[a]
     assert inv[0] == 0, "slice axis must map to phantom z (true for the cohort orientation)"
     Wz, Wy, Wx = Wm[inv[0]], Wm[inv[1]], Wm[inv[2]]  # rows indexed by recon idx along that recon axis
@@ -84,8 +88,8 @@ def main(sid, fit_key):
     for i, fn in enumerate(files):
         ct = pydicom.dcmread(d / fn).pixel_array
         out["ct"][i] = ct
-        if cov[0][i] <= 0.999:
-            out["cls"][i] = out["organ_pt"][i] = 255  # slice not fully inside the phantom: unknown, not air
+        if not zin[i]:
+            out["cls"][i] = out["organ_pt"][i] = 255  # slice not fully inside the phantom (or reconstructed slab): unknown, not air
             continue
         row = Wz.getrow(i)
         slab = np.asarray(vol[row.indices.min():row.indices.max() + 1])
@@ -123,7 +127,7 @@ def main(sid, fit_key):
         id=sid, fit_key=fit_key, A_mm=A, scale=s, perm=perm, flips=flips, recon_shape=rshape, phantom_shape_zyx=pshape,
         assumed_voxel_mm=dict(recon=VR, phantom=VP), classes=classes, alignment_r=fit["r"],
         valid_fraction=float(n_valid / np.prod(rshape)),
-        valid_slices=[int(np.flatnonzero(cov[0] > 0.999)[0]), int(np.flatnonzero(cov[0] > 0.999)[-1])],
+        valid_slices=[int(np.flatnonzero(zin)[0]), int(np.flatnonzero(zin)[-1])],
         ct_vs_mu70=dict(n=int(n_valid), slope_HU_per_cm1=cxy / vx, intercept_HU=sy / n_valid - cxy / vx * sx / n_valid,
                         r=cxy / np.sqrt(vx * vy)),
         pure_voxel_stats={classes[c]: dict(n=int(acc["n"][c]), ct_mean=acc["ct"][c] / n[c],

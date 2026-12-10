@@ -25,7 +25,7 @@ import scipy.fft as sfft
 from scipy.ndimage import map_coordinates
 from scipy.optimize import minimize
 
-from common import OUT, PH, SRC, recon_dir, phantom_file, xlsx_table
+from common import COHORT, OUT, PH, SRC, phantom_file, recon_dir, xlsx_table
 
 D = OUT / "alignment"
 VR, VP = 0.6, 0.25           # assumed recon / phantom voxel sizes (mm); only their ratio is fitted
@@ -102,6 +102,17 @@ def load_recon(sid):
     rec = np.stack([pydicom.dcmread(d / f).pixel_array for f in files])
     assert rec.dtype == np.int16 and rec.ndim == 3, rec.shape
     return rec
+
+
+def content_slices(rec, margin=8):
+    """[z0, z1] of the reconstructed slab: largest run of slices whose non-air fraction (HU > -900) is >= half the
+    median of non-empty slices, trimmed by `margin` slices (slab-end slices are degraded). Liver recons are such a
+    slab (~190 of 448 slices) padded with -1000 slices; COPD/lung recons are filled end to end."""
+    f = (rec > -900).mean(axis=(1, 2))
+    ok = np.r_[False, f >= 0.5 * np.median(f[f > 0.05]), False].astype(np.int8)
+    st, en = np.flatnonzero(np.diff(ok) == 1), np.flatnonzero(np.diff(ok) == -1) - 1
+    k = int(np.argmax(en - st))
+    return int(st[k]) + margin, int(en[k]) - margin
 
 
 def blocks(a, k):
@@ -191,7 +202,8 @@ def run(sid):
         return
     t0 = time.time()
     rec = load_recon(sid)
-    R3 = blocks(rec.clip(-1000, 1500), 5)
+    z0, z1 = content_slices(rec) if COHORT == "liverlesions" else (0, rec.shape[0] - 1)
+    R3 = blocks(rec[z0: z1 + 1].clip(-1000, 1500), 5)  # coarse search on the reconstructed slab only
     R18 = blocks(rec.clip(-1000, 1500), 3)
     nrec = rec.shape
     rstats = dict(shape=list(nrec), min=int(rec.min()), max=int(rec.max()), frac_eq_m1000=float((rec == -1000).mean()))
@@ -200,6 +212,8 @@ def run(sid):
 
     # (a) 48-way search at s=1, coarse scale scan of the winner, 48-way search again at that scale
     s1 = search48(P3, R3)
+    for d in s1 if z0 else []:
+        d["shift"][0] += z0 / 5  # cropped -> full recon block index
     best = s1[0]
     Pc = orient(P3, best["perm"], best["flips"])
     scan, s = [], np.ones(3)
@@ -213,6 +227,8 @@ def run(sid):
         s[1] = s[2] = max(np.arange(0.90, 1.1001, 0.01), key=lambda q: at([s[0], q, q]))
     ncc_s = NCC(rescale(R3, s))
     s2 = search48(P3, rescale(R3, s), ncc_s)
+    for d in s2 if z0 else []:
+        d["shift"][0] += z0 / 5 * s[0]
     best, runner = s2[0], s2[1]
     print(sid, "coarse", best["perm"], best["flips"], round(best["r"], 4), "runner", runner["r"], "s", s, f"{time.time() - t0:.0f}s", flush=True)
 
@@ -225,6 +241,7 @@ def run(sid):
     Y = np.meshgrid(*[VR * (3 * np.arange(n) + 1.5) for n in R18.shape], indexing="ij")
     keep = np.ones(R18.shape, bool)
     keep[:2] = keep[-2:] = False  # recon edge bands at first/last ~6 slices
+    keep[: -(-z0 // 3)] = keep[(z1 - 2) // 3 + 1:] = False  # 1.8 mm blocks fully inside the slab
 
     def pidx(p, Ys):
         C, sc = p[:3], p[3:]
@@ -313,6 +330,8 @@ def run(sid):
         anatomy=dict(an, recon_axes_increasing=recon_letters),
         runtime_s=round(time.time() - t0),
     )
+    if COHORT == "liverlesions":
+        res["recon_content_slices"] = [z0, z1]  # build_targets marks slices outside this range invalid
     overlay(sid, res, rec, L2, tab, p_full, perm, sg, yc)
     tmp = dst.with_suffix(".tmp")
     json.dump(res, open(tmp, "w"), indent=1)
@@ -327,6 +346,8 @@ def overlay(sid, res, rec, L2, tab, p, perm, sg, yc):
     nrec = res["recon"]["shape"]
     cov = res["coverage"]
     ctr = [(c["recon_idx_in_phantom"][0] + c["recon_idx_in_phantom"][1]) // 2 for c in cov]
+    if "recon_content_slices" in res:
+        ctr[0] = int(np.clip(ctr[0], *res["recon_content_slices"]))
     groups = dict(body=[k for k, v in tab.items() if v["name"] != "air"],
                   lung=[k for k, v in tab.items() if v["name"] in ("lung", "lung_parenchyma", "emphysema")],
                   bone=[k for k, v in tab.items() if any(w in v["name"] for w in ("spine", "rib", "stern", "scap"))])
