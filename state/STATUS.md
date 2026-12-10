@@ -1,10 +1,10 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-11-18.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-10.
 
 ## Current phase
 
-**E02 — U-Net core runs training.** E00 done (split frozen), E01 done.
+**E05 — anatomy & generalisation (exploratory, owner request 2026-12-10)** running; E00-E02 done, E03 D1b done (eval metrics pending), E04 not started.
 
 ## Established (evidence in `reports/e00/`, details in `experiments/e00.md`)
 
@@ -33,6 +33,7 @@
 | E02 U-Net | Core runs training | [e02](experiments/e02.md) |
 | E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); diversity/boundary metrics pending | [e03](experiments/e03.md) |
 | E04 held-out evaluation | Not started | [e04](experiments/e04.md) |
+| E05 anatomy/generalisation (exploratory) | Parts 1-2 done (organ-wise VAL, real-CT organ distributions); part 3 running: cohort targets 212818, recon shift 212810, calib stress 212822 | [e05](experiments/e05.md) |
 
 ## Open owner questions
 
