@@ -44,9 +44,10 @@ def draw(sid, tag):
     planes = [("axial mid-lung", lambda v: np.asarray(v[z_mid])), ("axial lower thorax", lambda v: np.asarray(v[z_low])),
               ("coronal", lambda v: np.asarray(v[a:b + 1, :, :][:, int(np.median(np.nonzero(cls[z_mid] == CLASSES.index("aorta"))[0])) if (cls[z_mid] == CLASSES.index("aorta")).any() else 384, :]))]
     for pname, f in planes:
-        ev = f(np.stack([eval_mask(t, i) for i in range(t["valid"].shape[0])]) if pname == "coronal" else
-               eval_mask(t, z_mid if "mid" in pname else z_low)[None])
-        ev = ev if pname == "coronal" else ev[0]
+        if pname == "coronal":
+            ev = f(np.stack([eval_mask(t, i) for i in range(t["valid"].shape[0])]))
+        else:
+            ev = eval_mask(t, z_mid if "mid" in pname else z_low)
         sy, sx = bbox(ev)
         gt_d, gt_c, ct = f(t["density"]).astype(np.float32), f(t["cls"]), f(t["ct"]).astype(np.float32)
         fig, ax = plt.subplots(4, 3, figsize=(11, 13.5))
