@@ -111,10 +111,11 @@ def meshes(vols, sp, f=2):
         d = down(v, f, any_=(k != "lungs"))
         if d.sum() < 20:
             continue
-        if k == "airways":  # keep the tree, drop isolated specks
+        if k == "airways":  # keep the tree: the air component with the longest cranio-caudal extent (not gut gas)
             lab, n = ndi.label(d)
             if n:
-                d = lab == (np.bincount(lab.ravel())[1:].argmax() + 1)
+                ext = [s[0].stop - s[0].start for s in ndi.find_objects(lab)]
+                d = lab == (int(np.argmax(ext)) + 1)
         vv, ff = mesh(d, tuple(np.array(sp) * f))
         out[k + "_v"], out[k + "_f"] = vv.astype(np.float32), ff.astype(np.int32)
     return out

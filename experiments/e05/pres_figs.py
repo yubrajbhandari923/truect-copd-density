@@ -134,15 +134,15 @@ def baselines(data, out):
     rows = {"hu": ([tab[s]["material_macro_dice"] for s in sids], [e01[s]["B0"]["density_mae"] for s in sids]),
             "learned": ([e01[s]["B4_s1.0"]["material_macro_dice"] for s in sids], [e01[s]["B1_s1.0"]["density_mae"] for s in sids]),
             "unet": ([un[s]["material_macro_dice"] for s in sids], [un[s]["density_mae"] for s in sids])}
-    # consistency: our HU density equals E01 B0 (same formula 1 + HU/1000) on every subject
+    # consistency: our 1 + HU/1000 matches E01 B0 (which also clamps at air density 0.0012; differs < 1e-4)
     for s in sids:
-        assert abs(tab[s]["density_mae"] - e01[s]["B0"]["density_mae"]) < 1e-6, s
+        assert abs(tab[s]["density_mae"] - e01[s]["B0"]["density_mae"]) < 1e-4, s
     fig, ax = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw=dict(wspace=0.35))
     keys = list(METHOD)
     strip(ax[0], [rows[k][0] for k in keys], [METHOD[k][1] for k in keys], "Material Dice (macro, 9 materials)", "{:.2f}", False)
     strip(ax[1], [rows[k][1] for k in keys], [METHOD[k][1] for k in keys], "Density MAE (g/cm³)", "{:.3f}", True)
     for a in ax:
-        a.set_xticks(range(3)); a.set_xticklabels(["Fixed HU\nthresholds", "Learned\nintensity LUT", "3D U-Net"])
+        a.set_xticks(range(3)); a.set_xticklabels(["Fixed HU\nthresholds", "Learned\nintensity LUT", "3D\nU-Net"])
         a.set_xlim(-0.5, 2.9)
     ax[0].set_ylim(0, 1.02); ax[1].set_ylim(0, None)
     ax[0].set_title("Material classification"); ax[1].set_title("Density recovery")
@@ -175,13 +175,13 @@ def organs(data, out):
                       np.median([x["mae"] for x in un[o].values()]), np.median([x["mae"] for x in bl[o].values()]),
                       np.median([x["true_mean"] for x in un[o].values()])))
     ax[0].set_yticks(range(len(ORG7))); ax[0].set_yticklabels([l for _, l in ORG7[::-1]])
-    ax[0].set_xlim(0, 1.02); ax[0].set_xlabel("Dice"); ax[1].set_xlabel("Density MAE (g/cm³)"); ax[1].set_xlim(0, None)
+    ax[0].set_xlim(-0.03, 1.03); ax[0].set_xlabel("Dice"); ax[1].set_xlabel("Density MAE (g/cm³)"); ax[1].set_xlim(0, None)
     for a in ax:
         a.xaxis.grid(True, color="#e6e6e6"); a.set_axisbelow(True)
     h = [plt.Line2D([], [], marker="o", ls="", color=METHOD["unet"][1], ms=8, label="3D U-Net, per subject"),
          plt.Line2D([], [], marker="|", ls="", color="#191919", ms=16, mew=2.5, label="3D U-Net median"),
          plt.Line2D([], [], marker="D", ls="", color=METHOD["learned"][1], ms=8, label="Learned intensity LUT, median")]
-    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=3, frameon=False)
+    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=3, frameon=False)
     fig.text(0.5, -0.03, "COPD validation phantoms (n = 10). Fat = phantom 'body' tissue; airway scoring excludes body-surface voxels.",
              ha="center", fontsize=12, color="#666666")
     save(fig, out, "fig3_organs")
@@ -218,11 +218,11 @@ def cohorts(data, out):
                 ax[k].plot([np.percentile(v, 25), np.percentile(v, 75)], [y, y], color=COHORT[c][1], lw=3, alpha=0.5)
                 ax[k].scatter([np.median(v)], [y], s=70, color=COHORT[c][1], edgecolor="white", zorder=3)
     ax[0].set_yticks(range(len(org))); ax[0].set_yticklabels([l for _, l in org[::-1]])
-    ax[0].set_xlim(0, 1.02); ax[0].set_xlabel("Dice"); ax[1].set_xlabel("Density MAE (g/cm³)"); ax[1].set_xlim(0, None)
+    ax[0].set_xlim(-0.03, 1.03); ax[0].set_xlabel("Dice"); ax[1].set_xlabel("Density MAE (g/cm³)"); ax[1].set_xlim(0, None)
     for a in ax:
         a.xaxis.grid(True, color="#e6e6e6"); a.set_axisbelow(True)
     h = [plt.Line2D([], [], marker="o", ls="-", lw=3, color=COHORT[c][1], ms=9, label=COHORT[c][0]) for c in keys]
-    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=3, frameon=False)
+    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=3, frameon=False)
     fig.text(0.5, -0.03, "Dot = median over subjects, bar = interquartile range. LiverLesions 'aorta' is iodinated blood (scored as aorta).",
              ha="center", fontsize=12, color="#666666")
     save(fig, out, "fig4_cohorts_structures")
@@ -268,7 +268,7 @@ def render3d(ax, z, ext, title):
         cols.append(np.concatenate([rgb, np.full((len(f), 1), BONE_ALPHA if k == "bones" else a)], 1))
     ax.add_collection3d(Poly3DCollection(np.concatenate(tris), facecolors=np.concatenate(cols), edgecolor="none"))
     (z1, y1, x1) = ext
-    ax.set_xlim(0, x1); ax.set_ylim(0, y1); ax.set_zlim(-z1, 0); ax.set_box_aspect((x1, y1, z1))
+    ax.set_xlim(0, x1); ax.set_ylim(0, y1); ax.set_zlim(-z1, 0); ax.set_box_aspect((x1, y1, z1), zoom=1.35)
     ax.view_init(elev=8, azim=90); ax.set_axis_off(); ax.set_title(title, fontsize=17)
 
 
@@ -284,7 +284,7 @@ def ext_of(*zs):
 def renders(npz, out, name, title):
     gt, pr = np.load(npz / f"{name}_mesh_truth.npz"), np.load(npz / f"{name}_mesh_pred.npz")
     ext = ext_of(gt, pr)
-    fig = plt.figure(figsize=(13, 8))
+    fig = plt.figure(figsize=(13, 7.5))
     render3d(fig.add_subplot(1, 2, 1, projection="3d"), gt, ext, "Phantom truth")
     render3d(fig.add_subplot(1, 2, 2, projection="3d"), pr, ext, "3D U-Net from CT")
     keys = [k for k in R3D if k + "_v" in gt.files or k + "_v" in pr.files]
@@ -308,7 +308,7 @@ def realct(data, out):
     for i, (o, lab) in enumerate(RC_ORG[::-1]):
         v = np.array([c["dice"][o]["thorax"] for c in th.values() if o in c["dice"] and c["dice"][o]["thorax"] is not None])
         ax.scatter(v, i + rng.uniform(-0.18, 0.18, len(v)), s=22, color=METHOD["unet"][1], alpha=0.55, edgecolor="none", zorder=3)
-        ax.boxplot([v], positions=[i], vert=False, widths=0.5, showfliers=False, whis=(5, 95),
+        ax.boxplot([v], positions=[i], orientation="horizontal", widths=0.5, showfliers=False, whis=(5, 95),
                    medianprops=dict(color="#191919", lw=2.5), boxprops=dict(color="#191919"), whiskerprops=dict(color="#191919"), capprops=dict(color="#191919"))
         rows.append((lab, len(v), np.median(v), np.percentile(v, 25), np.percentile(v, 75)))
     ax.set_yticks(range(len(RC_ORG))); ax.set_yticklabels([l for _, l in RC_ORG[::-1]])
@@ -383,7 +383,7 @@ def individual(data, out):
         a.grid(True, color="#eeeeee"); a.set_axisbelow(True)
         r = [x for x in rows if x[0] == lab]
         if r:
-            a.text(0.03, 0.97, f"COPD subject-mean MAE\nU-Net {r[0][2]:.3f}  constant {r[0][3]:.3f}", transform=a.transAxes, va="top", fontsize=11.5,
+            a.text(0.97, 0.03, f"COPD subject-mean MAE\nU-Net {r[0][2]:.3f}  constant {r[0][3]:.3f}", transform=a.transAxes, va="bottom", ha="right", fontsize=11.5,
                    color="#333333", bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
     h = [plt.Line2D([], [], marker="o", ls="", color=COHORT[c][1], ms=9, label=COHORT[c][0]) for c in COHORT] + \
         [plt.Line2D([], [], color="#191919", lw=1.2, label="Identity"), plt.Line2D([], [], color="#999999", lw=1.6, ls="--", label="Constant: COPD-train tissue mean")]
@@ -424,8 +424,8 @@ def run(data, npz, out, md):
     md_table(md / "cohorts.md", ["Cohort", "n", "Material Dice", "Density MAE U-Net", "Density MAE LUT", "Voxels in COPD catalogue"],
              [(COHORT[k][0], str(v["n"]), f"{v['dice']:.3f}", f"{v['mae']:.4f}", f"{v['mae_lut']:.4f}", f"{100 * v['catalogue']:.0f}%") for k, v in c.items()])
     rd, rs = realct(data, out)
-    md_table(md / "realct_dice.md", ["Structure", "Scans", "Dice median", "IQR"], [(r[0], str(r[1]), f"{r[2]:.3f}", f"{r[3]:.3f}–{r[4]:.3f}") for r in rd])
-    md_table(md / "realct_density.md", ["Organ", "Source", "Median g/cm³", "IQR"], [(r[0], r[1].replace(" (46)", "").replace(" (54)", ""), f"{r[2]:.3f}", f"{r[3]:.3f}–{r[4]:.3f}") for r in rs])
+    md_table(md / "realct_dice.md", ["Structure", "Scans", "Dice median", "IQR"], [(r[0], str(r[1]), f"{r[2]:.3f}", f"{r[3]:.3f}–{r[4]:.3f}") for r in rd[::-1]])
+    md_table(md / "realct_density.md", ["Organ", "Source", "Median g/cm³", "IQR"], [(r[0], {"train phantom GT (46)": "Synthetic training truth (46)", "real pred u5a_wide (54)": "3D U-Net on clinical CT (54)"}[r[1]], f"{r[2]:.3f}", f"{r[3]:.3f}–{r[4]:.3f}") for r in rs])
     ind = individual(data, out)
     md_table(md / "individual.md", ["Tissue", "COPD subjects", "Subject-mean MAE U-Net", "Subject-mean MAE constant", "r (true vs pred)", "True range"],
              [(r[0], str(r[1]), f"{r[2]:.4f}", f"{r[3]:.4f}", f"{r[4]:.2f}", f"{r[5]:.3f}–{r[6]:.3f}") for r in ind])
