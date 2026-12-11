@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - figures/present/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:
@@ -15,6 +17,8 @@ website:
         text: Results
       - href: chapters/anatomy.qmd
         text: Anatomy & generalisation
+      - href: chapters/presentation.qmd
+        text: CVIT presentation
       - href: chapters/limitations.qmd
         text: Limitations
 format:

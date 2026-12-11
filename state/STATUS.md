@@ -1,6 +1,6 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-10.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-11.
 
 ## Current phase
 
@@ -33,7 +33,7 @@
 | E02 U-Net | Core runs training | [e02](experiments/e02.md) |
 | E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); diversity/boundary metrics pending | [e03](experiments/e03.md) |
 | E04 held-out evaluation | Not started | [e04](experiments/e04.md) |
-| E05 anatomy/generalisation (exploratory) | Done (exploratory): organ-wise VAL, real-CT organ distributions, LungLesions/LiverLesions zero-shot, calibration stress, 3D failure renders + airway-metric correction; challenge-participant recons dropped (owner) | [e05](experiments/e05.md) |
+| E05 anatomy/generalisation (exploratory) | Done (exploratory; CVIT presentation page 2026-12-11, emphysema density not individualised): organ-wise VAL, real-CT organ distributions, LungLesions/LiverLesions zero-shot, calibration stress, 3D failure renders + airway-metric correction; challenge-participant recons dropped (owner) | [e05](experiments/e05.md) |
 
 ## Open owner questions
 
