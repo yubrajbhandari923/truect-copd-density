@@ -1,0 +1,232 @@
+---
+title: "CVIT group presentation: figures and findings"
+date: 2026-12-11
+---
+
+This page collects figures for the CVIT group meeting. They are presentation-ready and come with the numbers behind them.
+
+- Every figure links to its high-resolution PNG (300 dpi). Plots and slice panels are also available as SVG; the 3D renders are PNG only, because a vector file of 10⁵ surface triangles would not be usable.
+- **Model:** the COPD-trained 3D U-Net (`u5a_wide`, E02, step 75k). It is applied without any fine-tuning to every cohort and to clinical CT.
+- **Evaluation:** validation subjects only; the COPD test set is untouched until E04.
+- **Not shown:** 2D U-Net results and forward simulation are excluded by request.
+
+**Code and evidence**
+
+- Figures: `experiments/e05/pres_figs.py` (branch `experiment/e05-anatomy`).
+- Extracts: `pres_data.py` (job 212876 on node004, snapshot `pres-f35b7a9`; meshes re-extracted with snapshot `pres-88f1f54`).
+- Inputs and tables: `reports/e05/pres/`.
+
+::: {.callout-note}
+## Conventions used in every figure
+
+- **Materials** are the 9 DukeSim Monte-Carlo materials, with one colour each. Grey marks tissue that has no counterpart in the COPD catalogue (liver, kidney, lesions, ...). White is outside the evaluation region.
+- **Density** is mass density in g/cm³, shown on a grey scale from 0 to 1.5. Density error is predicted minus true, from −0.2 to +0.2 g/cm³ (red means too dense).
+- **Colours:** blue = 3D U-Net (and COPD in cohort plots), green = LungLesions, orange = LiverLesions, greys = intensity baselines.
+- **Airway scoring:** body-surface voxels that are mostly outside air are excluded from airway scoring (the E05 correction).
+:::
+
+## 1. Qualitative results (COPD validation phantoms)
+
+Each figure shows axial and coronal slices: input CT, material maps (truth and U-Net), density maps (truth and U-Net), and density error. Three subjects were chosen by whole-volume density MAE:
+
+- the best subject;
+- a subject with severe emphysema;
+- the worst subject.
+
+::: {.panel-tabset}
+### Mild disease (best MAE)
+![COPD 19228: lowest density MAE (0.0145 g/cm³), almost no emphysema.](../figures/present/fig1_qualitative_copd_19228.png){#fig-p1a}
+
+[PNG](../figures/present/fig1_qualitative_copd_19228.png) · [SVG](../figures/present/fig1_qualitative_copd_19228.svg)
+
+### Severe emphysema
+![COPD 21400: 61% of lung is emphysema. Material maps are near-identical; the error map shows a small positive density bias across emphysematous lung and errors at vessel and fissure edges.](../figures/present/fig1_qualitative_copd_21400.png){#fig-p1b}
+
+[PNG](../figures/present/fig1_qualitative_copd_21400.png) · [SVG](../figures/present/fig1_qualitative_copd_21400.svg)
+
+### Worst MAE (failure end)
+![COPD 14023: highest density MAE in validation (0.0235 g/cm³). Errors concentrate in lung parenchyma and on thin structures.](../figures/present/fig1_qualitative_copd_14023.png){#fig-p1c}
+
+[PNG](../figures/present/fig1_qualitative_copd_14023.png) · [SVG](../figures/present/fig1_qualitative_copd_14023.svg)
+
+### 3D: severe emphysema
+![3D surfaces, anterior view: phantom truth (left) and the 3D U-Net phantom recovered from CT (right). Shown are airways, aorta and pulmonary vessels (red), bone (translucent) and lungs (translucent). Surfaces use 1.2 mm voxels; pieces under 60 faces are removed in both panels.](../figures/present/render_copd_21400.png){#fig-p1d}
+
+[PNG](../figures/present/render_copd_21400.png)
+
+### 3D: mild disease
+![3D surfaces for COPD 19228, as above.](../figures/present/render_copd_19228.png){#fig-p1e}
+
+[PNG](../figures/present/render_copd_19228.png)
+:::
+
+## 2. Baseline comparison
+
+![Material Dice and density MAE for the 10 COPD validation phantoms. Dots are subjects; the bar is the median.](../figures/present/fig2_baselines.png){#fig-p2}
+
+[PNG](../figures/present/fig2_baselines.png) · [SVG](../figures/present/fig2_baselines.svg)
+
+{{< include _present/baselines.md >}}
+
+**The three methods**
+
+- **Fixed HU thresholds (no training).**
+  - Material windows: <−950 air, −950 to −200 lung, −200 to −30 fat, −30 to 150 soft tissue, >150 bone (rib/scapula class).
+  - Density = 1 + HU/1000 (E01 B0).
+  - This baseline was added for the presentation; its Dice was computed with the same `truect.metrics` code.
+- **Learned intensity LUT.** E01 B3 for density (isotonic map on smoothed CT) and B4 for materials (per-bin majority material). Both are fitted on the 46 training phantoms.
+- **3D U-Net.** E02 metrics. These use the metric as first defined, without the airway correction, the same as both baselines.
+
+**Finding:** intensity alone cannot separate materials that share an HU range: blood vs. soft tissue, the different bone types, and skin. Both intensity baselines stay near a Dice of 0.3 for that reason. The U-Net reaches 0.96 and cuts density MAE by about 2.6× relative to the best intensity method.
+
+## 3. Organ-wise performance
+
+![Dice and density MAE per structure. Blue dots are the 3D U-Net per subject; the black tick is its median; the grey diamond is the learned-LUT median.](../figures/present/fig3_organs.png){#fig-p3}
+
+[PNG](../figures/present/fig3_organs.png) · [SVG](../figures/present/fig3_organs.svg)
+
+{{< include _present/organs.md >}}
+
+**Findings**
+
+- **Large structures.** Lungs, muscle, fat, aorta and spine all reach Dice ≥0.96.
+- **Soft tissue and aorta.** Density errors are about 0.01 g/cm³, around 1% of the tissue density.
+- **Thin structures.** Airways and pulmonary vessels are hardest (Dice 0.93 / 0.91, MAE 0.047 / 0.073 g/cm³). This is partial volume at 0.6 mm: 46% of vessel voxels are boundary voxels, with boundary MAE 0.13 against 0.02 in pure voxels.
+- **Where the LUT scores 0.** It scores 0 Dice on aorta, spine and vessels because it cannot assign those materials at all.
+- **Spine density.** Spine MAE (0.036) is higher than its Dice suggests, but the error is *not* at boundaries. Only 10% of spine voxels are boundary voxels, and the pure-voxel MAE is already 0.033. The likely cause, not verified: the model does not reproduce the phantom's trabecular density texture, a ladder of 5 density bins.
+
+## 4. Cross-cohort generalisation (same model, no fine-tuning)
+
+![Per-subject material Dice and whole-region density MAE on the COPD, LungLesions and LiverLesions validation phantoms.](../figures/present/fig4_cohorts.png){#fig-p4}
+
+[PNG](../figures/present/fig4_cohorts.png) · [SVG](../figures/present/fig4_cohorts.svg)
+
+{{< include _present/cohorts.md >}}
+
+![The same structures across cohorts. The dot is the median over subjects; the bar is the interquartile range.](../figures/present/fig4_cohorts_structures.png){#fig-p4b}
+
+[PNG](../figures/present/fig4_cohorts_structures.png) · [SVG](../figures/present/fig4_cohorts_structures.svg)
+
+::: {.panel-tabset}
+### LungLesions: slices
+![LungLesions 22405 (zero-shot): axial and coronal slices through the largest lesion. The lesion has no class in the model: across subjects, 84% of lesion voxels are labelled vessel and 15% lung parenchyma.](../figures/present/fig4_qualitative_lunglesions_22405.png){#fig-p4c}
+
+[PNG](../figures/present/fig4_qualitative_lunglesions_22405.png) · [SVG](../figures/present/fig4_qualitative_lunglesions_22405.svg)
+
+### LungLesions: 3D
+![LungLesions 22405: phantom truth (green = lesions) vs the U-Net phantom. Airways, vessels and bone are recovered; lesions become vessel (the red blob in the left upper lobe).](../figures/present/render_lunglesions_22405.png){#fig-p4d}
+
+[PNG](../figures/present/render_lunglesions_22405.png)
+
+### LiverLesions: slices
+![LiverLesions pt89 (zero-shot). Abdominal organs outside the COPD catalogue (grey in the truth) are predicted as soft tissue. Density is still close, but the contrast-filled kidney is partly called bone (blue in the error map).](../figures/present/fig4_qualitative_liverlesions_pt89.png){#fig-p4e}
+
+[PNG](../figures/present/fig4_qualitative_liverlesions_pt89.png) · [SVG](../figures/present/fig4_qualitative_liverlesions_pt89.svg)
+
+### LiverLesions: 3D (failure)
+![LiverLesions pt89, the failure case. The truth labels a contrast-filled blood-pool tree as "aorta" (organ ID 25, including the heart chambers and the hepatic and portal vessels). The U-Net recovers only the pulmonary vessels and part of the aorta, and places bone on the contrast-enhanced kidneys.](../figures/present/render_liverlesions_pt89.png){#fig-p4f}
+
+[PNG](../figures/present/render_liverlesions_pt89.png)
+:::
+
+**Findings**
+
+- **LungLesions** behaves like COPD: material Dice 0.956 vs 0.964, MAE 0.021 vs 0.020 g/cm³. Lesions are the only new structure; the model labels them mostly as vessel (84%).
+- **LiverLesions density holds up.** Whole-region MAE stays at 0.017 g/cm³; it is low because most of that region is homogeneous abdomen.
+- **LiverLesions material Dice drops to 0.73.** The drop comes from three materials:
+  - blood: the iodinated blood pool is called muscle (organ Dice 0.06);
+  - rib/scapula bone: there are bone false positives on the contrast-filled kidneys;
+  - sternum bone.
+
+  Liver lesions are labelled muscle (94%).
+- **Iodine is lost.** The iodine itself is not representable: the predicted phantom keeps mass density but drops the contrast (`reports/e05/iodine_check/`).
+- **Material Dice here** is computed on voxels whose true material is in the COPD catalogue: 75% of the LiverLesions evaluation region and 100% of the other two cohorts. Density MAE covers every voxel.
+
+## 5. Clinical CT inference (54 DUHS chest CTs)
+
+Clinical CT has no density truth. TotalSegmentator provides a segmentation to *agree* with, not a ground truth. Its anatomical definitions differ from the phantom's; for example, its spine and ribs include marrow. The best agreement possible on phantoms is therefore below 1; see the [Anatomy chapter](anatomy.qmd).
+
+![Dice agreement with TotalSegmentator per scan, thorax slices only.](../figures/present/fig5_realct_dice.png){#fig-p5}
+
+[PNG](../figures/present/fig5_realct_dice.png) · [SVG](../figures/present/fig5_realct_dice.svg)
+
+{{< include _present/realct_dice.md >}}
+
+![Voxel density inside TotalSegmentator organs: synthetic training truth (46 phantoms) vs U-Net predictions on the 54 clinical scans.](../figures/present/fig5_realct_density.png){#fig-p5b}
+
+[PNG](../figures/present/fig5_realct_density.png) · [SVG](../figures/present/fig5_realct_density.svg)
+
+{{< include _present/realct_density.md >}}
+
+**Findings**
+
+- **Agreement.**
+  - Lungs and aorta agree well (Dice 0.94 / 0.77).
+  - Spine and ribs agree moderately; this is close to their definition-limited ceiling.
+  - Sternum, scapula and esophagus fail even within the thorax (0.25–0.40).
+- **Densities look plausible but sit below the training distribution:**
+  - soft tissue about −0.01 to −0.03 g/cm³ (back muscle 1.018 vs 1.047);
+  - lung −0.02 g/cm³;
+  - esophagus has a long low tail (likely air in the lumen; not checked).
+- **The cause of the offset is open.** Candidates are scanner and kernel differences, and contrast handling; E05 part 2 has the details.
+
+::: {.callout-important}
+## Clinical images are not on this website
+
+This repository is public. Slices and 3D renders of the clinical scans are kept on the cluster only, under anonymous IDs. Use them for the talk, but do not upload them anywhere public.
+
+| File (cluster, `$W/private/cvit_pres/`) | Content |
+|---|---|
+| `RealCT-P51-s04/real_slices.png`, `.svg` | Typical case: CT, U-Net material and density, axial and coronal |
+| `RealCT-P51-s04/real_render.png` | Typical case: 3D U-Net phantom |
+| `RealCT-P51-s04/real_failure_slice.png` | Failure: on the last axial slice of the scan, the model calls abdomen "lung" (volume-edge effect) |
+| `RealCT-P26-s04/real_slices.png`, `real_render.png` | Worst sternum/scapula agreement case |
+
+`$W` = `/scratch/railabs/yb107/research-output/truect-copd-density`.
+:::
+
+## 6. Individualised density recovery
+
+Does the network recover each *subject's* tissue density, or only a typical value for the tissue? Each point below is one validation subject: the mean density over that tissue's true voxels, true vs predicted. The dashed line is the constant baseline, the mean density of that tissue over the 46 COPD training phantoms.
+
+![Subject-mean density, predicted vs true, with identity line and constant baseline. Blue = COPD; green and orange = the zero-shot cohorts (LiverLesions aorta omitted: it is iodinated blood).](../figures/present/fig6_individual_density.png){#fig-p6}
+
+[PNG](../figures/present/fig6_individual_density.png) · [SVG](../figures/present/fig6_individual_density.svg)
+
+{{< include _present/individual.md >}}
+
+**Findings**
+
+- **Lung: individualised.** Over a 2× range of lung density (0.135–0.295 g/cm³), the U-Net's subject-mean error is 0.009, against 0.035 for the constant, with r = 1.00. This is real per-subject recovery.
+- **Emphysema: not individualised.** The U-Net is no better than the constant (0.019 vs 0.018 g/cm³). Predictions are compressed towards the middle: low-density emphysema is over-estimated and high-density emphysema under-estimated. Emphysema density varies 3× between subjects, so this is the main open density problem.
+- **Soft tissue, fat, spine, aorta: near the constant.** Between-subject variation is only ±1–2%, and the U-Net error is close to the constant's (0.006 vs 0.006 for muscle and aorta; 0.007 vs 0.009 for fat; 0.007 vs 0.008 for spine). These tissues are effectively predicted as a tissue value, which agrees with the E05 density-vs-labels analysis.
+- **LiverLesions lungs** are under-predicted by about 0.02–0.06 g/cm³. Their phantom lung is a single homogeneous label, without the parenchyma texture the model was trained on.
+
+## Successes and failures at a glance
+
+| | Success | Failure |
+|---|---|---|
+| Materials | Lungs, fat, soft tissue, aorta, spine (Dice ≥0.96); airways and vessels 0.91–0.93 | Iodinated blood (LiverLesions, Dice 0.06); contrast kidney → bone; lung lesions → vessel, liver lesions → muscle |
+| Density | 2.6× lower MAE than the best intensity method; soft tissue ±0.01 g/cm³; per-subject lung density | Emphysema density not individualised; thin structures 0.05–0.07 g/cm³; spine trabecular texture |
+| Generalisation | LungLesions ≈ COPD with no retraining | LiverLesions material Dice 0.73; iodine cannot be represented |
+| Clinical CT | Lungs and aorta agree with TotalSegmentator (0.94 / 0.77) | Sternum, scapula, esophagus (0.25–0.40); soft-tissue density 0.01–0.03 below training; failures at the volume edge |
+
+## All downloads
+
+```{=html}
+<ul>
+<li>Fig 1: <a href="../figures/present/fig1_qualitative_copd_19228.png">COPD 19228 PNG</a> / <a href="../figures/present/fig1_qualitative_copd_19228.svg">SVG</a>;
+ <a href="../figures/present/fig1_qualitative_copd_21400.png">COPD 21400 PNG</a> / <a href="../figures/present/fig1_qualitative_copd_21400.svg">SVG</a>;
+ <a href="../figures/present/fig1_qualitative_copd_14023.png">COPD 14023 PNG</a> / <a href="../figures/present/fig1_qualitative_copd_14023.svg">SVG</a>;
+ 3D <a href="../figures/present/render_copd_21400.png">21400</a>, <a href="../figures/present/render_copd_19228.png">19228</a></li>
+<li>Fig 2: <a href="../figures/present/fig2_baselines.png">PNG</a> / <a href="../figures/present/fig2_baselines.svg">SVG</a></li>
+<li>Fig 3: <a href="../figures/present/fig3_organs.png">PNG</a> / <a href="../figures/present/fig3_organs.svg">SVG</a></li>
+<li>Fig 4: <a href="../figures/present/fig4_cohorts.png">PNG</a> / <a href="../figures/present/fig4_cohorts.svg">SVG</a>;
+ structures <a href="../figures/present/fig4_cohorts_structures.png">PNG</a> / <a href="../figures/present/fig4_cohorts_structures.svg">SVG</a>;
+ LungLesions <a href="../figures/present/fig4_qualitative_lunglesions_22405.png">PNG</a> / <a href="../figures/present/fig4_qualitative_lunglesions_22405.svg">SVG</a>, 3D <a href="../figures/present/render_lunglesions_22405.png">PNG</a>;
+ LiverLesions <a href="../figures/present/fig4_qualitative_liverlesions_pt89.png">PNG</a> / <a href="../figures/present/fig4_qualitative_liverlesions_pt89.svg">SVG</a>, 3D <a href="../figures/present/render_liverlesions_pt89.png">PNG</a></li>
+<li>Fig 5: <a href="../figures/present/fig5_realct_dice.png">PNG</a> / <a href="../figures/present/fig5_realct_dice.svg">SVG</a>;
+ density <a href="../figures/present/fig5_realct_density.png">PNG</a> / <a href="../figures/present/fig5_realct_density.svg">SVG</a></li>
+<li>Fig 6: <a href="../figures/present/fig6_individual_density.png">PNG</a> / <a href="../figures/present/fig6_individual_density.svg">SVG</a></li>
+</ul>
+```
