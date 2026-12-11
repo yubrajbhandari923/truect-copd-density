@@ -436,7 +436,10 @@ def real_panels(case_dir):
     z = np.load(d / "slices.npz")
     fig, ax = plt.subplots(2, 3, figsize=(15, 10), gridspec_kw=dict(wspace=0.04, hspace=0.08))
     for r, (v, asp) in enumerate((("ax", 1.0), ("co", float(z["sp"][0] / z["sp"][1])))):
-        ct = z[f"{v}_ct"]; body = ct > -500
+        ct = z[f"{v}_ct"]
+        from scipy import ndimage as ndi
+        lab, _ = ndi.label(ct > -500); body = lab == (np.bincount(lab.ravel())[1:].argmax() + 1)
+        body = ndi.binary_fill_holes(body)
         sl = bbox(body)
         ax[r, 0].imshow(ct[sl], **CTW, aspect=asp)
         ax[r, 1].imshow(np.where(body, mat_index(z[f"{v}_pred_cls"], CLASSES, None), 0)[sl], cmap=MAT_CMAP, vmin=0, vmax=10, aspect=asp, interpolation="nearest")
@@ -448,6 +451,17 @@ def real_panels(case_dir):
     fig.colorbar(im, ax=ax[:, 2], orientation="horizontal", fraction=0.035, pad=0.02).set_label("Density (g/cm³)")
     mat_legend(fig, set(range(1, 10)), y=0.07, ncol=5)
     save(fig, d, "real_slices")
+    if "z_pred_lung" in z.files and abs(int(z["z_pred_lung"]) - int(z["z"])) > 20:  # slice with most predicted lung, if elsewhere
+        ct = z["fz_ct"]
+        from scipy import ndimage as ndi
+        lab, _ = ndi.label(ct > -500); body = ndi.binary_fill_holes(lab == (np.bincount(lab.ravel())[1:].argmax() + 1)); sl = bbox(body)
+        fig, ax = plt.subplots(1, 3, figsize=(15, 5.2), gridspec_kw=dict(wspace=0.04))
+        ax[0].imshow(ct[sl], **CTW); ax[1].imshow(np.where(body, mat_index(z["fz_pred_cls"], CLASSES, None), 0)[sl], cmap=MAT_CMAP, vmin=0, vmax=10, interpolation="nearest")
+        ax[2].imshow(np.where(body, z["fz_pred_density"], np.nan)[sl], **DENS)
+        for a, h in zip(ax, ["Clinical CT", "Material: 3D U-Net", "Density: 3D U-Net"]):
+            a.set_title(h); a.set_xticks([]); a.set_yticks([]); [q.set_visible(False) for q in a.spines.values()]
+        mat_legend(fig, set(range(1, 10)), y=0.02, ncol=5)
+        save(fig, d, "real_failure_slice")
     pr = np.load(d / "mesh_pred.npz")
     fig = plt.figure(figsize=(8, 8))
     render3d(fig.add_subplot(1, 1, 1, projection="3d"), pr, ext_of(pr), "3D U-Net phantom from clinical CT")

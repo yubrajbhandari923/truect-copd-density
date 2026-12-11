@@ -177,13 +177,15 @@ def real(rank, out):
     pdn = np.asarray(nib.load(REAL_PRED[MODEL] / f"{series}__{MODEL}__density.nii.gz").dataobj, np.float32)
     pcl = np.asarray(nib.load(REAL_PRED[MODEL] / f"{series}__{MODEL}__class.nii.gz").dataobj).astype(np.uint8)
     lung = np.isin(pcl, [CLASSES.index(c) for c in GROUPS["lungs"]])
-    z = int(lung.sum((1, 2)).argmax())
+    # slice choice from the CT alone (lung-range HU), not from the prediction
+    z = int(((ct > -950) & (ct < -400)).sum((1, 2)).argmax())
+    z_pred = int(lung.sum((1, 2)).argmax())
     inner = ndi.binary_erosion(ct > -300, iterations=1) | lung  # rough body interior for the airway group
     inner = ndi.binary_erosion(ndi.binary_fill_holes(inner), iterations=6)
     out = Path(out) / aid; out.mkdir(parents=True, exist_ok=True)
     sp = tuple(float(s) for s in nib.affines.voxel_sizes(ctT.affine))
     cy = ct.shape[1] // 2
-    np.savez_compressed(out / "slices.npz", z=z, cy=cy, sp=np.array(sp), why=why, ax_ct=ct[z], ax_pred_cls=pcl[z], ax_pred_density=pdn[z],
+    np.savez_compressed(out / "slices.npz", z=z, z_pred_lung=z_pred, fz_ct=ct[z_pred], fz_pred_cls=pcl[z_pred], fz_pred_density=pdn[z_pred], cy=cy, sp=np.array(sp), why=why, ax_ct=ct[z], ax_pred_cls=pcl[z], ax_pred_density=pdn[z],
                         co_ct=ct[:, cy], co_pred_cls=pcl[:, cy], co_pred_density=pdn[:, cy], classes19=np.array(CLASSES))
     np.savez_compressed(out / "mesh_pred.npz", sp=np.array(sp), **meshes(group_vols(pcl, CLASSES, inner, GROUPS), sp))
     print("real", aid, why, flush=True)
