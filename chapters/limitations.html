@@ -115,6 +115,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Anatomy &amp; generalisation</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../chapters/presentation.html"> 
+<span class="menu-text">CVIT presentation</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="../chapters/limitations.html" aria-current="page"> 
 <span class="menu-text">Limitations</span></a>
   </li>  
@@ -239,7 +243,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/yubrajbhandari923\.github\.io\/truect-copd-density\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
