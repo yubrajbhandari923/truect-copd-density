@@ -1,0 +1,66 @@
+section	path	cohort	caption	caution
+Model comparison (3D)	docs/report/figures/registry/e02_3d_ablations.png	COPD VAL, 10 subjects	3D U-Net ablations: paired difference from the 75k reference, with 95% bootstrap intervals over subjects.	
+Model comparison (3D)	docs/report/figures/registry/e02_3d_curves.png	COPD VAL, 10 subjects	Validation curves of the three main 3D U-Nets.	
+Model comparison (3D)	docs/report/figures/registry/e03_diffusion.png	COPD VAL, 64-slice slab	Diffusion against the 3D U-Net: error, histogram distance and sharpness by number of DDIM steps.	Pilot; not compute-matched. Not comparable with whole-volume numbers.
+COPD phantoms: qualitative	docs/report/figures/present/fig1_qualitative_copd_19228.png	COPD VAL, subject 19228	CT, material and density, truth against the 3D U-Net: lowest density MAE (0.0145), almost no emphysema.	
+COPD phantoms: qualitative	docs/report/figures/present/fig1_qualitative_copd_21400.png	COPD VAL, subject 21400	CT, material and density, truth against the 3D U-Net: severe emphysema (61% of lung).	
+COPD phantoms: qualitative	docs/report/figures/present/fig1_qualitative_copd_14023.png	COPD VAL, subject 14023	CT, material and density, truth against the 3D U-Net: highest density MAE (0.0235).	
+COPD phantoms: qualitative	docs/report/figures/present/render_copd_21400.png	COPD VAL, subject 21400	3D surfaces of the phantom truth (left) and the phantom recovered by the 3D U-Net (right).	
+COPD phantoms: qualitative	docs/report/figures/present/render_copd_19228.png	COPD VAL, subject 19228	3D surfaces of the phantom truth (left) and the phantom recovered by the 3D U-Net (right).	
+COPD phantoms: qualitative	docs/report/figures/e05/render_24803_oblique.jpg	COPD VAL, subject 24803	3D U-Net prediction, phantom truth and TotalSegmentator, with surface and density renders.	
+COPD phantoms: quantitative	docs/report/figures/present/fig2_baselines.png	COPD VAL, 10 subjects	3D U-Net against the intensity baselines: material Dice and density MAE per subject.	
+COPD phantoms: quantitative	docs/report/figures/present/fig3_organs.png	COPD VAL, 10 subjects	Dice and density MAE per structure, with the corrected airway definition.	
+COPD phantoms: quantitative	docs/report/figures/present/fig6_individual_density.png	COPD, LungLesions and LiverLesions VAL	Subject-mean density, predicted against true, with the constant baseline.	
+COPD phantoms: quantitative	docs/report/figures/e05/organ_recovery.png	COPD VAL, 10 subjects	Subject-level recovery of mean density in pure voxels.	Pure voxels only, so values differ from the figure above, which uses all voxels.
+COPD phantoms: quantitative	docs/report/figures/e05/organ_hist_val.png	COPD VAL, 10 subjects	Distributions of true and predicted density by organ.	
+Other phantom cohorts	docs/report/figures/present/fig4_cohorts.png	COPD, LungLesions, LiverLesions VAL	Material Dice and density MAE per subject in three cohorts, without retraining.	LiverLesions Dice covers 75% of voxels; its MAE is dominated by uniform abdomen.
+Other phantom cohorts	docs/report/figures/present/fig4_cohorts_structures.png	COPD, LungLesions, LiverLesions VAL	The same structures across cohorts.	
+Other phantom cohorts	docs/report/figures/present/fig4_qualitative_lunglesions_22405.png	LungLesions VAL, 22405	Zero-shot slices through the largest lesion.	
+Other phantom cohorts	docs/report/figures/present/render_lunglesions_22405.png	LungLesions VAL, 22405	Truth and recovered phantom; the lesion is labelled as vessel.	
+Other phantom cohorts	docs/report/figures/present/fig4_qualitative_liverlesions_pt89.png	LiverLesions VAL, pt89	Zero-shot slices; abdominal organs (grey) are predicted as soft tissue.	
+Other phantom cohorts	docs/report/figures/present/render_liverlesions_pt89.png	LiverLesions VAL, pt89	Failure case: the iodinated blood pool is lost and bone appears on the kidneys.	
+Other phantom cohorts	docs/report/figures/e05/cohorts_shared_organs.png	COPD, LungLesions, LiverLesions VAL	Shared organs in three cohorts (E05 version).	Check against the corrected tables: liver airway values were a scoring artefact.
+Other phantom cohorts	docs/report/figures/e05/density_vs_labels.png	COPD and LiverLesions VAL	Predicted against true density by organ; abdominal organs all land near the muscle value.	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt152__density_aorta.png	LiverLesions VAL, pt152	Truth surface of aorta coloured by mean density error (±0.1 g/cm³).	"""Aorta"" is organ ID 25, a whole iodinated blood-pool tree."
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt152__density_cartilage.png	LiverLesions VAL, pt152	Truth surface of cartilage coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt152__density_kidney.png	LiverLesions VAL, pt152	Truth surface of kidney coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt152__density_liver_lesion.png	LiverLesions VAL, pt152	Truth surface of liver lesion coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt152__seg_aorta.png	LiverLesions VAL, pt152	Segmentation of aorta: grey both, red missed, blue false positive.	"""Aorta"" is organ ID 25, a whole iodinated blood-pool tree."
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt89__density_aorta.png	LiverLesions VAL, pt89	Truth surface of aorta coloured by mean density error (±0.1 g/cm³).	"""Aorta"" is organ ID 25, a whole iodinated blood-pool tree."
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt89__density_cartilage.png	LiverLesions VAL, pt89	Truth surface of cartilage coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt89__density_kidney.png	LiverLesions VAL, pt89	Truth surface of kidney coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt89__density_liver_lesion.png	LiverLesions VAL, pt89	Truth surface of liver lesion coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/liverlesions_pt89__seg_aorta.png	LiverLesions VAL, pt89	Segmentation of aorta: grey both, red missed, blue false positive.	"""Aorta"" is organ ID 25, a whole iodinated blood-pool tree."
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18430__density_lung_lesion.png	LungLesions VAL, 18430	Truth surface of lung lesion coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18430__density_pulmonary_vessels.png	LungLesions VAL, 18430	Truth surface of pulmonary vessels coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18430__seg_airways.png	LungLesions VAL, 18430	Segmentation of airways: grey both, red missed, blue false positive.	Speckle on the torso is the body-surface shell, not airway.
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18430__seg_pulmonary_vessels.png	LungLesions VAL, 18430	Segmentation of pulmonary vessels: grey both, red missed, blue false positive.	
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18515__density_lung_lesion.png	LungLesions VAL, 18515	Truth surface of lung lesion coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18515__density_pulmonary_vessels.png	LungLesions VAL, 18515	Truth surface of pulmonary vessels coloured by mean density error (±0.1 g/cm³).	
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18515__seg_airways.png	LungLesions VAL, 18515	Segmentation of airways: grey both, red missed, blue false positive.	Speckle on the torso is the body-surface shell, not airway.
+Failure modes in 3D	docs/report/figures/e05/failure3d/lunglesions_18515__seg_pulmonary_vessels.png	LungLesions VAL, 18515	Segmentation of pulmonary vessels: grey both, red missed, blue false positive.	
+Robustness	docs/report/figures/e05/calib_stress.png	COPD VAL, 10 subjects	Change in mean predicted density per organ under HU shift and noise.	Includes the 2D model.
+Clinical CT: aggregate plots only	docs/report/figures/present/fig5_realct_dice.png	54 clinical series	Agreement with TotalSegmentator per scan, thorax slices.	Agreement, not accuracy.
+Clinical CT: aggregate plots only	docs/report/figures/present/fig5_realct_density.png	54 clinical series and 46 training phantoms	Predicted density in clinical organs against synthetic training truth.	No density truth exists for clinical CT.
+Clinical CT: aggregate plots only	docs/report/figures/e05/dist_density_ts_organs.png	54 clinical series, COPD TRAIN and VAL	Density distributions in TotalSegmentator organ cores.	Includes the 2D model; no clinical truth.
+Clinical CT: aggregate plots only	docs/report/figures/e05/dist_hu_ts_organs.png	54 clinical series, COPD TRAIN	CT-value distributions in the same organ cores.	
+Clinical CT: aggregate plots only	docs/report/figures/e05/realct_covariates.png	54 clinical series	Contrast level and lung HU against predicted density.	
+Archive: figures that include 2D models	docs/report/figures/e05/maps_14023_axial.jpg	COPD VAL, subject 14023	Density, error and class for truth, lookup table, 2D and 3D models.	
+Archive: figures that include 2D models	docs/report/figures/e05/maps_19228_axial_low.jpg	COPD VAL, subject 19228	Density, error and class for truth, lookup table, 2D and 3D models.	
+Archive: figures that include 2D models	docs/report/figures/e05/maps_21400_coronal.jpg	COPD VAL, subject 21400	Density, error and class for truth, lookup table, 2D and 3D models.	
+Archive: figures that include 2D models	docs/report/figures/e05/cohort_lunglesions_22405_axial.jpg	LungLesions VAL, 22405	Zero-shot maps through the largest lesion, 2D and 3D.	
+Archive: figures that include 2D models	docs/report/figures/e05/cohort_liverlesions_pt89_axial.jpg	LiverLesions VAL, pt89	Zero-shot maps, axial, 2D and 3D.	
+Archive: figures that include 2D models	docs/report/figures/e05/cohort_liverlesions_pt89_coronal.jpg	LiverLesions VAL, pt89	Zero-shot maps, coronal, 2D and 3D.	
+Archive: figures that include 2D models	docs/report/figures/e05/organ_heatmap.png	COPD VAL, 10 subjects	Organ Dice, MAE and bias for all models.	Made before the airway correction; airway column is outdated.
+Archive: figures that include 2D models	docs/report/figures/e05/organ_subjects.png	COPD VAL, 10 subjects	Per-subject spread by organ.	Made before the airway correction; airway values are outdated.
+Archive: figures that include 2D models	docs/report/figures/e05/organ_explain.png	COPD VAL, 10 subjects	Error against boundary fraction, pure and boundary error, Dice against material recall.	Made before the airway correction.
+Not on this website	reports/e05/figures/maps_14023_axial_low.jpg	COPD VAL, subject 14023	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	reports/e05/figures/maps_14023_coronal.jpg	COPD VAL, subject 14023	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	reports/e05/figures/maps_19228_axial.jpg	COPD VAL, subject 19228	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	reports/e05/figures/maps_19228_coronal.jpg	COPD VAL, subject 19228	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	reports/e05/figures/maps_21400_axial.jpg	COPD VAL, subject 21400	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	reports/e05/figures/maps_21400_axial_low.jpg	COPD VAL, subject 21400	Additional map plane, in the repository only.	Includes the 2D model.
+Not on this website	$W/results/e02/<run>/overlay_<step>_10379.png	COPD VAL, subject 10379	Training-time overlay for every run and validation step.	
+Not on this website	$W/results/realct/showcase/renders/	3 TrueCT VAL and 3 clinical cases	Composed showcase figures and panels.	Contains clinical cases: do not publish.
+Not on this website	$W/private/cvit_pres/	RealCT-P26-s04, RealCT-P51-s04	Clinical slices and renders for talks.	Patient-derived: never commit or upload.
+Not on this website	$W/private/e05_failure3d/	RealCT-P26-s04, P34-s06, P51-s04	Clinical failure volumes and renders.	Patient-derived: never commit or upload.

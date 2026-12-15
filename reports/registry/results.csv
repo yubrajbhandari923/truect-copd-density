@@ -1,0 +1,539 @@
+id,group,experiment,track,method,metric,statistic,value,min,max,n,evidence,scope,reported,reported_in,matches,artifact
+R001,A,E01,intensity,B0,density MAE (g/cm3),median,0.0838,0.0738,0.1006,10,VERIFIED,development,0.084,results.qmd,yes,reports/e01/validation.json
+R002,A,E01,intensity,B0,density RMSE (g/cm3),median,0.1285,0.1188,0.1603,10,VERIFIED,development,,,,reports/e01/validation.json
+R003,A,E01,intensity,B0,density bias (g/cm3),median,-0.0205,-0.0314,0.0089,10,VERIFIED,development,,,,reports/e01/validation.json
+R004,A,E01,intensity,B0,"density MAE, pure voxels",median,0.0742,0.0626,0.0933,10,VERIFIED,development,,,,reports/e01/validation.json
+R005,A,E01,intensity,B0,"density MAE, boundary voxels",median,0.1494,0.1397,0.1651,10,VERIFIED,development,,,,reports/e01/validation.json
+R006,A,E01,intensity,B1,density MAE (g/cm3),median,0.0597,0.0483,0.0739,10,VERIFIED,development,0.06,results.qmd,yes,reports/e01/validation.json
+R007,A,E01,intensity,B1,density RMSE (g/cm3),median,0.1218,0.1090,0.1557,10,VERIFIED,development,,,,reports/e01/validation.json
+R008,A,E01,intensity,B1,density bias (g/cm3),median,-0.0268,-0.0390,-0.0157,10,VERIFIED,development,,,,reports/e01/validation.json
+R009,A,E01,intensity,B1,"density MAE, pure voxels",median,0.0497,0.0383,0.0643,10,VERIFIED,development,,,,reports/e01/validation.json
+R010,A,E01,intensity,B1,"density MAE, boundary voxels",median,0.1456,0.1287,0.1552,10,VERIFIED,development,,,,reports/e01/validation.json
+R011,A,E01,intensity,B2,density MAE (g/cm3),median,0.0654,0.0570,0.0794,10,VERIFIED,development,0.065,results.qmd,yes,reports/e01/validation.json
+R012,A,E01,intensity,B2,density RMSE (g/cm3),median,0.1181,0.1041,0.1506,10,VERIFIED,development,,,,reports/e01/validation.json
+R013,A,E01,intensity,B2,density bias (g/cm3),median,-0.0342,-0.0479,-0.0225,10,VERIFIED,development,,,,reports/e01/validation.json
+R014,A,E01,intensity,B2,"density MAE, pure voxels",median,0.0563,0.0465,0.0715,10,VERIFIED,development,,,,reports/e01/validation.json
+R015,A,E01,intensity,B2,"density MAE, boundary voxels",median,0.1339,0.1248,0.1491,10,VERIFIED,development,,,,reports/e01/validation.json
+R016,A,E01,intensity,B3,density MAE (g/cm3),median,0.0528,0.0369,0.0654,10,VERIFIED,development,0.053,results.qmd,yes,reports/e01/validation.json
+R017,A,E01,intensity,B3,density RMSE (g/cm3),median,0.1135,0.1012,0.1458,10,VERIFIED,development,,,,reports/e01/validation.json
+R018,A,E01,intensity,B3,density bias (g/cm3),median,-0.0259,-0.0342,-0.0156,10,VERIFIED,development,,,,reports/e01/validation.json
+R019,A,E01,intensity,B3,"density MAE, pure voxels",median,0.0408,0.0263,0.0553,10,VERIFIED,development,,,,reports/e01/validation.json
+R020,A,E01,intensity,B3,"density MAE, boundary voxels",median,0.1448,0.1242,0.1503,10,VERIFIED,development,,,,reports/e01/validation.json
+R021,A,E01,intensity,B4,material macro Dice (9),median,0.3447,0.2843,0.3854,10,VERIFIED,development,0.345,results.qmd,yes,reports/e01/validation.json
+R022,A,E01,intensity,B4,class macro Dice (19),median,0.1492,0.1383,0.1642,10,VERIFIED,development,,,,reports/e01/validation.json
+R023,A,E05,intensity,HU thresholds,material macro Dice (9),median,0.3188,0.2680,0.3860,10,VERIFIED,development,0.319,presentation.qmd,yes,reports/e05/pres/tables.json
+R024,A,E02,2D (archive),u1_s11,density MAE (g/cm3),median,0.0227,0.0180,0.0270,10,VERIFIED,development,0.0227,results.qmd / e02.md,yes,reports/e02/per_subject/u1_s11_val_60000.json
+R025,A,E02,2D (archive),u1_s11,density RMSE (g/cm3),median,0.0530,0.0459,0.0625,10,VERIFIED,development,,,,reports/e02/per_subject/u1_s11_val_60000.json
+R026,A,E02,2D (archive),u1_s11,density bias (g/cm3),median,-0.0034,-0.0109,-0.0012,10,VERIFIED,development,,,,reports/e02/per_subject/u1_s11_val_60000.json
+R027,A,E02,2D (archive),u1_s11,"density MAE, pure voxels",median,0.0155,0.0131,0.0207,10,VERIFIED,development,,,,reports/e02/per_subject/u1_s11_val_60000.json
+R028,A,E02,2D (archive),u1_s11,"density MAE, boundary voxels",median,0.0735,0.0705,0.0787,10,VERIFIED,development,,,,reports/e02/per_subject/u1_s11_val_60000.json
+R029,A,E02,2D (archive),u1f_s11,density MAE (g/cm3),median,0.0272,0.0217,0.0304,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s11_val_60000.json
+R030,A,E02,2D (archive),u1f_s11,density RMSE (g/cm3),median,0.0740,0.0625,0.0787,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s11_val_60000.json
+R031,A,E02,2D (archive),u1f_s11,density bias (g/cm3),median,-0.0068,-0.0126,-0.0017,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s11_val_60000.json
+R032,A,E02,2D (archive),u1f_s11,"density MAE, pure voxels",median,0.0177,0.0151,0.0225,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s11_val_60000.json
+R033,A,E02,2D (archive),u1f_s11,"density MAE, boundary voxels",median,0.0938,0.0860,0.1049,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s11_val_60000.json
+R034,A,E02,2D (archive),u1f_s22,density MAE (g/cm3),median,0.0273,0.0227,0.0304,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s22_val_60000.json
+R035,A,E02,2D (archive),u1f_s22,density RMSE (g/cm3),median,0.0741,0.0623,0.0787,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s22_val_60000.json
+R036,A,E02,2D (archive),u1f_s22,density bias (g/cm3),median,-0.0080,-0.0144,-0.0029,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s22_val_60000.json
+R037,A,E02,2D (archive),u1f_s22,"density MAE, pure voxels",median,0.0175,0.0152,0.0228,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s22_val_60000.json
+R038,A,E02,2D (archive),u1f_s22,"density MAE, boundary voxels",median,0.0954,0.0859,0.1034,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s22_val_60000.json
+R039,A,E02,2D (archive),u1f_s33,density MAE (g/cm3),median,0.0281,0.0224,0.0308,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s33_val_60000.json
+R040,A,E02,2D (archive),u1f_s33,density RMSE (g/cm3),median,0.0758,0.0639,0.0806,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s33_val_60000.json
+R041,A,E02,2D (archive),u1f_s33,density bias (g/cm3),median,-0.0081,-0.0144,-0.0034,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s33_val_60000.json
+R042,A,E02,2D (archive),u1f_s33,"density MAE, pure voxels",median,0.0177,0.0152,0.0231,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s33_val_60000.json
+R043,A,E02,2D (archive),u1f_s33,"density MAE, boundary voxels",median,0.0962,0.0868,0.1061,10,VERIFIED,development,,,,reports/e02/per_subject/u1f_s33_val_60000.json
+R044,A,E02,2D (archive),u2_s11,material macro Dice (9),median,0.9333,0.9248,0.9440,10,VERIFIED,development,0.933,results.qmd / e02.md,yes,reports/e02/per_subject/u2_s11_val_60000.json
+R045,A,E02,2D (archive),u2_s11,class macro Dice (19),median,0.7424,0.6939,0.7664,10,VERIFIED,development,0.742,results.qmd / e02.md,yes,reports/e02/per_subject/u2_s11_val_60000.json
+R046,A,E02,2D (archive),u2f_s11,material macro Dice (9),median,0.9136,0.8768,0.9251,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s11_val_60000.json
+R047,A,E02,2D (archive),u2f_s11,class macro Dice (19),median,0.7119,0.6633,0.7334,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s11_val_60000.json
+R048,A,E02,2D (archive),u2f_s22,material macro Dice (9),median,0.9148,0.8787,0.9256,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s22_val_60000.json
+R049,A,E02,2D (archive),u2f_s22,class macro Dice (19),median,0.7167,0.6603,0.7384,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s22_val_60000.json
+R050,A,E02,2D (archive),u2f_s33,material macro Dice (9),median,0.9147,0.8777,0.9262,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s33_val_60000.json
+R051,A,E02,2D (archive),u2f_s33,class macro Dice (19),median,0.7152,0.6658,0.7389,10,VERIFIED,development,,,,reports/e02/per_subject/u2f_s33_val_60000.json
+R052,A,E02,2D (archive),u3_s11,density MAE (g/cm3),median,0.0233,0.0185,0.0269,10,VERIFIED,development,0.0233,results.qmd / e02.md,yes,reports/e02/per_subject/u3_s11_val_60000.json
+R053,A,E02,2D (archive),u3_s11,density RMSE (g/cm3),median,0.0549,0.0477,0.0634,10,VERIFIED,development,,,,reports/e02/per_subject/u3_s11_val_60000.json
+R054,A,E02,2D (archive),u3_s11,density bias (g/cm3),median,-0.0032,-0.0112,-0.0007,10,VERIFIED,development,,,,reports/e02/per_subject/u3_s11_val_60000.json
+R055,A,E02,2D (archive),u3_s11,"density MAE, pure voxels",median,0.0162,0.0132,0.0203,10,VERIFIED,development,,,,reports/e02/per_subject/u3_s11_val_60000.json
+R056,A,E02,2D (archive),u3_s11,"density MAE, boundary voxels",median,0.0755,0.0731,0.0801,10,VERIFIED,development,,,,reports/e02/per_subject/u3_s11_val_60000.json
+R057,A,E02,2D (archive),u3_s11,material macro Dice (9),median,0.9339,0.9251,0.9442,10,VERIFIED,development,0.934,results.qmd / e02.md,yes,reports/e02/per_subject/u3_s11_val_60000.json
+R058,A,E02,2D (archive),u3_s11,class macro Dice (19),median,0.7448,0.6904,0.7689,10,VERIFIED,development,0.745,results.qmd / e02.md,yes,reports/e02/per_subject/u3_s11_val_60000.json
+R059,A,E02,2D (archive),u3f_s11,density MAE (g/cm3),median,0.0254,0.0205,0.0296,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R060,A,E02,2D (archive),u3f_s11,density RMSE (g/cm3),median,0.0681,0.0582,0.0725,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R061,A,E02,2D (archive),u3f_s11,density bias (g/cm3),median,-0.0049,-0.0120,-0.0007,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R062,A,E02,2D (archive),u3f_s11,"density MAE, pure voxels",median,0.0174,0.0144,0.0221,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R063,A,E02,2D (archive),u3f_s11,"density MAE, boundary voxels",median,0.0864,0.0812,0.0982,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R064,A,E02,2D (archive),u3f_s11,material macro Dice (9),median,0.9145,0.8782,0.9254,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R065,A,E02,2D (archive),u3f_s11,class macro Dice (19),median,0.7191,0.6712,0.7415,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s11_val_60000.json
+R066,A,E02,2D (archive),u3f_s22,density MAE (g/cm3),median,0.0260,0.0209,0.0290,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R067,A,E02,2D (archive),u3f_s22,density RMSE (g/cm3),median,0.0677,0.0578,0.0726,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R068,A,E02,2D (archive),u3f_s22,density bias (g/cm3),median,-0.0056,-0.0132,-0.0019,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R069,A,E02,2D (archive),u3f_s22,"density MAE, pure voxels",median,0.0177,0.0145,0.0217,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R070,A,E02,2D (archive),u3f_s22,"density MAE, boundary voxels",median,0.0870,0.0813,0.0986,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R071,A,E02,2D (archive),u3f_s22,material macro Dice (9),median,0.9148,0.8779,0.9262,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R072,A,E02,2D (archive),u3f_s22,class macro Dice (19),median,0.7109,0.6643,0.7294,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s22_val_60000.json
+R073,A,E02,2D (archive),u3f_s33,density MAE (g/cm3),median,0.0261,0.0211,0.0291,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R074,A,E02,2D (archive),u3f_s33,density RMSE (g/cm3),median,0.0678,0.0577,0.0736,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R075,A,E02,2D (archive),u3f_s33,density bias (g/cm3),median,-0.0064,-0.0135,-0.0023,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R076,A,E02,2D (archive),u3f_s33,"density MAE, pure voxels",median,0.0176,0.0148,0.0218,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R077,A,E02,2D (archive),u3f_s33,"density MAE, boundary voxels",median,0.0867,0.0810,0.0984,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R078,A,E02,2D (archive),u3f_s33,material macro Dice (9),median,0.9145,0.8785,0.9276,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R079,A,E02,2D (archive),u3f_s33,class macro Dice (19),median,0.7130,0.6642,0.7364,10,VERIFIED,development,,,,reports/e02/per_subject/u3f_s33_val_60000.json
+R080,A,E02,2D (archive),u4f_s11,density MAE (g/cm3),median,0.0228,0.0187,0.0269,10,VERIFIED,development,0.0228,results.qmd / e02.md,yes,reports/e02/per_subject/u4f_s11_val_60000.json
+R081,A,E02,2D (archive),u4f_s11,density RMSE (g/cm3),median,0.0565,0.0484,0.0637,10,VERIFIED,development,,,,reports/e02/per_subject/u4f_s11_val_60000.json
+R082,A,E02,2D (archive),u4f_s11,density bias (g/cm3),median,-0.0036,-0.0115,-0.0007,10,VERIFIED,development,,,,reports/e02/per_subject/u4f_s11_val_60000.json
+R083,A,E02,2D (archive),u4f_s11,"density MAE, pure voxels",median,0.0161,0.0136,0.0208,10,VERIFIED,development,,,,reports/e02/per_subject/u4f_s11_val_60000.json
+R084,A,E02,2D (archive),u4f_s11,"density MAE, boundary voxels",median,0.0724,0.0695,0.0816,10,VERIFIED,development,,,,reports/e02/per_subject/u4f_s11_val_60000.json
+R085,A,E02,2D (archive),u4f_s11,material macro Dice (9),median,0.9329,0.9051,0.9466,10,VERIFIED,development,0.933,results.qmd / e02.md,yes,reports/e02/per_subject/u4f_s11_val_60000.json
+R086,A,E02,2D (archive),u4f_s11,class macro Dice (19),median,0.7575,0.7065,0.7772,10,VERIFIED,development,0.758,results.qmd / e02.md,NO,reports/e02/per_subject/u4f_s11_val_60000.json
+R087,A,E02,3D,u5_s11,density MAE (g/cm3),median,0.0207,0.0153,0.0232,10,VERIFIED,development,0.0207,results.qmd / e02.md,yes,reports/e02/per_subject/u5_s11_val_150000.json
+R088,A,E02,3D,u5_s11,density RMSE (g/cm3),median,0.0437,0.0346,0.0628,10,VERIFIED,development,,,,reports/e02/per_subject/u5_s11_val_150000.json
+R089,A,E02,3D,u5_s11,density bias (g/cm3),median,-0.0029,-0.0109,0.0008,10,VERIFIED,development,,,,reports/e02/per_subject/u5_s11_val_150000.json
+R090,A,E02,3D,u5_s11,"density MAE, pure voxels",median,0.0164,0.0118,0.0195,10,VERIFIED,development,,,,reports/e02/per_subject/u5_s11_val_150000.json
+R091,A,E02,3D,u5_s11,"density MAE, boundary voxels",median,0.0518,0.0470,0.0649,10,VERIFIED,development,,,,reports/e02/per_subject/u5_s11_val_150000.json
+R092,A,E02,3D,u5_s11,material macro Dice (9),median,0.9577,0.9252,0.9654,10,VERIFIED,development,0.958,results.qmd / e02.md,yes,reports/e02/per_subject/u5_s11_val_150000.json
+R093,A,E02,3D,u5_s11,class macro Dice (19),median,0.8389,0.8062,0.8623,10,VERIFIED,development,0.839,results.qmd / e02.md,yes,reports/e02/per_subject/u5_s11_val_150000.json
+R094,A,E02,3D,u5a_dice,density MAE (g/cm3),median,0.0229,0.0179,0.0268,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R095,A,E02,3D,u5a_dice,density RMSE (g/cm3),median,0.0496,0.0389,0.0636,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R096,A,E02,3D,u5a_dice,density bias (g/cm3),median,-0.0023,-0.0105,0.0003,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R097,A,E02,3D,u5a_dice,"density MAE, pure voxels",median,0.0193,0.0138,0.0215,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R098,A,E02,3D,u5a_dice,"density MAE, boundary voxels",median,0.0588,0.0526,0.0745,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R099,A,E02,3D,u5a_dice,material macro Dice (9),median,0.9524,0.9308,0.9631,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R100,A,E02,3D,u5a_dice,class macro Dice (19),median,0.8539,0.8093,0.8740,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_dice_val_75000.json
+R101,A,E02,3D,u5a_lr3e4,density MAE (g/cm3),median,0.0223,0.0171,0.0251,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R102,A,E02,3D,u5a_lr3e4,density RMSE (g/cm3),median,0.0478,0.0386,0.0684,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R103,A,E02,3D,u5a_lr3e4,density bias (g/cm3),median,-0.0018,-0.0107,0.0003,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R104,A,E02,3D,u5a_lr3e4,"density MAE, pure voxels",median,0.0180,0.0133,0.0209,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R105,A,E02,3D,u5a_lr3e4,"density MAE, boundary voxels",median,0.0574,0.0523,0.0671,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R106,A,E02,3D,u5a_lr3e4,material macro Dice (9),median,0.9525,0.9309,0.9603,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R107,A,E02,3D,u5a_lr3e4,class macro Dice (19),median,0.8232,0.7947,0.8465,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_lr3e4_val_75000.json
+R108,A,E02,3D,u5a_p160,density MAE (g/cm3),median,0.0237,0.0205,0.0288,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R109,A,E02,3D,u5a_p160,density RMSE (g/cm3),median,0.0559,0.0450,0.0719,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R110,A,E02,3D,u5a_p160,density bias (g/cm3),median,-0.0052,-0.0107,0.0008,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R111,A,E02,3D,u5a_p160,"density MAE, pure voxels",median,0.0195,0.0170,0.0247,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R112,A,E02,3D,u5a_p160,"density MAE, boundary voxels",median,0.0581,0.0523,0.0687,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R113,A,E02,3D,u5a_p160,material macro Dice (9),median,0.9454,0.9194,0.9613,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R114,A,E02,3D,u5a_p160,class macro Dice (19),median,0.8222,0.7722,0.8447,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_p160_val_75000.json
+R115,A,E02,3D,u5a_ref75k,density MAE (g/cm3),median,0.0213,0.0159,0.0242,10,VERIFIED,development,0.0213,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R116,A,E02,3D,u5a_ref75k,density RMSE (g/cm3),median,0.0440,0.0366,0.0611,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R117,A,E02,3D,u5a_ref75k,density bias (g/cm3),median,-0.0016,-0.0102,0.0005,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R118,A,E02,3D,u5a_ref75k,"density MAE, pure voxels",median,0.0169,0.0122,0.0202,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R119,A,E02,3D,u5a_ref75k,"density MAE, boundary voxels",median,0.0548,0.0499,0.0621,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R120,A,E02,3D,u5a_ref75k,material macro Dice (9),median,0.9549,0.9376,0.9636,10,VERIFIED,development,0.955,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R121,A,E02,3D,u5a_ref75k,class macro Dice (19),median,0.8348,0.7980,0.8545,10,VERIFIED,development,0.835,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_ref75k_val_75000.json
+R122,A,E02,3D,u5a_res,density MAE (g/cm3),median,0.0215,0.0166,0.0246,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R123,A,E02,3D,u5a_res,density RMSE (g/cm3),median,0.0466,0.0368,0.0590,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R124,A,E02,3D,u5a_res,density bias (g/cm3),median,-0.0022,-0.0106,0.0012,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R125,A,E02,3D,u5a_res,"density MAE, pure voxels",median,0.0171,0.0128,0.0207,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R126,A,E02,3D,u5a_res,"density MAE, boundary voxels",median,0.0555,0.0493,0.0657,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R127,A,E02,3D,u5a_res,material macro Dice (9),median,0.9536,0.9194,0.9650,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R128,A,E02,3D,u5a_res,class macro Dice (19),median,0.8311,0.7986,0.8538,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_res_val_75000.json
+R129,A,E02,3D,u5a_small,density MAE (g/cm3),median,0.0253,0.0206,0.0288,10,VERIFIED,development,0.0253,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_small_val_75000.json
+R130,A,E02,3D,u5a_small,density RMSE (g/cm3),median,0.0581,0.0476,0.0784,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_small_val_75000.json
+R131,A,E02,3D,u5a_small,density bias (g/cm3),median,-0.0021,-0.0144,0.0014,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_small_val_75000.json
+R132,A,E02,3D,u5a_small,"density MAE, pure voxels",median,0.0203,0.0160,0.0232,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_small_val_75000.json
+R133,A,E02,3D,u5a_small,"density MAE, boundary voxels",median,0.0697,0.0597,0.0798,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_small_val_75000.json
+R134,A,E02,3D,u5a_small,material macro Dice (9),median,0.9463,0.9115,0.9545,10,VERIFIED,development,0.946,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_small_val_75000.json
+R135,A,E02,3D,u5a_small,class macro Dice (19),median,0.7901,0.7380,0.8065,10,VERIFIED,development,0.79,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_small_val_75000.json
+R136,A,E02,3D,u5a_wcls03,density MAE (g/cm3),median,0.0206,0.0157,0.0235,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R137,A,E02,3D,u5a_wcls03,density RMSE (g/cm3),median,0.0442,0.0363,0.0563,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R138,A,E02,3D,u5a_wcls03,density bias (g/cm3),median,-0.0037,-0.0122,0.0001,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R139,A,E02,3D,u5a_wcls03,"density MAE, pure voxels",median,0.0165,0.0120,0.0204,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R140,A,E02,3D,u5a_wcls03,"density MAE, boundary voxels",median,0.0533,0.0486,0.0685,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R141,A,E02,3D,u5a_wcls03,material macro Dice (9),median,0.9580,0.9395,0.9632,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R142,A,E02,3D,u5a_wcls03,class macro Dice (19),median,0.8333,0.7897,0.8523,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wcls03_val_75000.json
+R143,A,E02,3D,u5a_wide,density MAE (g/cm3),median,0.0201,0.0145,0.0235,10,VERIFIED,development,0.0201,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_wide_val_75000.json
+R144,A,E02,3D,u5a_wide,density RMSE (g/cm3),median,0.0422,0.0346,0.0561,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wide_val_75000.json
+R145,A,E02,3D,u5a_wide,density bias (g/cm3),median,-0.0015,-0.0103,0.0022,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wide_val_75000.json
+R146,A,E02,3D,u5a_wide,"density MAE, pure voxels",median,0.0162,0.0110,0.0199,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wide_val_75000.json
+R147,A,E02,3D,u5a_wide,"density MAE, boundary voxels",median,0.0505,0.0470,0.0627,10,VERIFIED,development,,,,reports/e02/per_subject/u5a_wide_val_75000.json
+R148,A,E02,3D,u5a_wide,material macro Dice (9),median,0.9606,0.9427,0.9675,10,VERIFIED,development,0.961,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_wide_val_75000.json
+R149,A,E02,3D,u5a_wide,class macro Dice (19),median,0.8446,0.8139,0.8674,10,VERIFIED,development,0.845,results.qmd / e02.md,yes,reports/e02/per_subject/u5a_wide_val_75000.json
+R150,B,E03,3D,u5_s11,density MAE (g/cm3),mean,0.0232,0.0171,0.0287,10,VERIFIED,development,0.0232,e03.md,yes,reports/e03/d1b_eval_80000.json
+R151,B,E03,3D,u5_s11,density RMSE (g/cm3),mean,0.0451,0.0390,0.0503,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R152,B,E03,3D,u5_s11,"density MAE, boundary voxels",mean,0.0581,0.0542,0.0649,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R153,B,E03,3D,u5_s11,density bias (g/cm3),mean,-0.0051,-0.0122,0.0002,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R154,B,E03,3D,u5_s11,density-histogram W1 distance,mean,0.0119,0.0092,0.0154,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R155,B,E03,3D,u5_s11,gradient ratio (1 = truth sharpness),mean,0.7597,0.7140,0.8702,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R156,B,E03,3D,u5_s11,inference seconds per 96-slice slab,mean,3.9280,3.2512,4.7321,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R157,B,E03,3D,u5a_ref75k,density MAE (g/cm3),mean,0.0239,0.0182,0.0302,10,VERIFIED,development,0.0239,e03.md,yes,reports/e03/d1b_eval_80000.json
+R158,B,E03,3D,u5a_ref75k,density RMSE (g/cm3),mean,0.0470,0.0408,0.0529,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R159,B,E03,3D,u5a_ref75k,"density MAE, boundary voxels",mean,0.0612,0.0575,0.0684,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R160,B,E03,3D,u5a_ref75k,density bias (g/cm3),mean,-0.0045,-0.0114,0.0018,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R161,B,E03,3D,u5a_ref75k,density-histogram W1 distance,mean,0.0122,0.0093,0.0155,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R162,B,E03,3D,u5a_ref75k,gradient ratio (1 = truth sharpness),mean,0.7463,0.6895,0.8663,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R163,B,E03,3D,u5a_ref75k,inference seconds per 96-slice slab,mean,3.4525,2.9321,4.0641,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R164,B,E03,3D diffusion,"D1b ddim25, 1 sample",density MAE (g/cm3),mean,0.0520,0.0470,0.0560,10,VERIFIED,development,0.052,e03.md,yes,reports/e03/d1b_eval_80000.json
+R165,B,E03,3D diffusion,"D1b ddim25, 1 sample",density RMSE (g/cm3),mean,0.0743,0.0666,0.0789,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R166,B,E03,3D diffusion,"D1b ddim25, 1 sample","density MAE, boundary voxels",mean,0.0891,0.0843,0.0968,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R167,B,E03,3D diffusion,"D1b ddim25, 1 sample",density bias (g/cm3),mean,0.0073,0.0027,0.0114,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R168,B,E03,3D diffusion,"D1b ddim25, 1 sample",density-histogram W1 distance,mean,0.0265,0.0222,0.0315,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R169,B,E03,3D diffusion,"D1b ddim25, 1 sample",gradient ratio (1 = truth sharpness),mean,1.7497,1.4644,2.1676,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R170,B,E03,3D diffusion,"D1b ddim25, 1 sample",inference seconds per 96-slice slab,mean,137.9,106.9751,193.6890,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R171,B,E03,3D diffusion,"D1b ddim25, mean of 4",density MAE (g/cm3),mean,0.0354,0.0299,0.0399,10,VERIFIED,development,0.0354,e03.md,yes,reports/e03/d1b_eval_80000.json
+R172,B,E03,3D diffusion,"D1b ddim25, mean of 4",density RMSE (g/cm3),mean,0.0548,0.0474,0.0594,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R173,B,E03,3D diffusion,"D1b ddim25, mean of 4","density MAE, boundary voxels",mean,0.0699,0.0654,0.0782,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R174,B,E03,3D diffusion,"D1b ddim25, mean of 4",density bias (g/cm3),mean,0.0072,0.0025,0.0114,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R175,B,E03,3D diffusion,"D1b ddim25, mean of 4",density-histogram W1 distance,mean,0.0191,0.0162,0.0218,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R176,B,E03,3D diffusion,"D1b ddim25, mean of 4",gradient ratio (1 = truth sharpness),mean,1.1965,1.0372,1.3873,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R177,B,E03,3D diffusion,"D1b ddim25, mean of 4",between-sample SD (g/cm3),mean,0.0502,0.0471,0.0522,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R178,B,E03,3D diffusion,"D1b ddim50, 1 sample",density MAE (g/cm3),mean,0.0369,0.0309,0.0421,10,VERIFIED,development,0.0369,e03.md,yes,reports/e03/d1b_eval_80000.json
+R179,B,E03,3D diffusion,"D1b ddim50, 1 sample",density RMSE (g/cm3),mean,0.0621,0.0532,0.0674,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R180,B,E03,3D diffusion,"D1b ddim50, 1 sample","density MAE, boundary voxels",mean,0.0810,0.0757,0.0894,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R181,B,E03,3D diffusion,"D1b ddim50, 1 sample",density bias (g/cm3),mean,0.0031,-0.0012,0.0065,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R182,B,E03,3D diffusion,"D1b ddim50, 1 sample",density-histogram W1 distance,mean,0.0144,0.0108,0.0178,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R183,B,E03,3D diffusion,"D1b ddim50, 1 sample",gradient ratio (1 = truth sharpness),mean,1.2752,1.1292,1.4655,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R184,B,E03,3D diffusion,"D1b ddim50, 1 sample",inference seconds per 96-slice slab,mean,273.4,211.8528,385.0732,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R185,B,E03,3D diffusion,"D1b ddim50, mean of 4",density MAE (g/cm3),mean,0.0282,0.0224,0.0333,10,VERIFIED,development,0.0282,e03.md,yes,reports/e03/d1b_eval_80000.json
+R186,B,E03,3D diffusion,"D1b ddim50, mean of 4",density RMSE (g/cm3),mean,0.0502,0.0424,0.0549,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R187,B,E03,3D diffusion,"D1b ddim50, mean of 4","density MAE, boundary voxels",mean,0.0669,0.0620,0.0757,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R188,B,E03,3D diffusion,"D1b ddim50, mean of 4",density bias (g/cm3),mean,0.0029,-0.0017,0.0065,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R189,B,E03,3D diffusion,"D1b ddim50, mean of 4",density-histogram W1 distance,mean,0.0129,0.0111,0.0146,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R190,B,E03,3D diffusion,"D1b ddim50, mean of 4",gradient ratio (1 = truth sharpness),mean,0.9782,0.8824,1.0643,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R191,B,E03,3D diffusion,"D1b ddim50, mean of 4",between-sample SD (g/cm3),mean,0.0316,0.0278,0.0346,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R192,B,E03,3D diffusion,"D1b ddim100, 1 sample",density MAE (g/cm3),mean,0.0318,0.0251,0.0378,10,VERIFIED,development,0.0318,e03.md,yes,reports/e03/d1b_eval_80000.json
+R193,B,E03,3D diffusion,"D1b ddim100, 1 sample",density RMSE (g/cm3),mean,0.0599,0.0504,0.0656,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R194,B,E03,3D diffusion,"D1b ddim100, 1 sample","density MAE, boundary voxels",mean,0.0795,0.0739,0.0882,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R195,B,E03,3D diffusion,"D1b ddim100, 1 sample",density bias (g/cm3),mean,0.0009,-0.0033,0.0049,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R196,B,E03,3D diffusion,"D1b ddim100, 1 sample",density-histogram W1 distance,mean,0.0093,0.0066,0.0121,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R197,B,E03,3D diffusion,"D1b ddim100, 1 sample",gradient ratio (1 = truth sharpness),mean,1.1072,1.0227,1.2014,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R198,B,E03,3D diffusion,"D1b ddim100, 1 sample",inference seconds per 96-slice slab,mean,544.2,421.5630,766.8207,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R199,B,E03,3D diffusion,"D1b ddim100, mean of 4",density MAE (g/cm3),mean,0.0258,0.0198,0.0313,10,VERIFIED,development,0.0258,e03.md,yes,reports/e03/d1b_eval_80000.json
+R200,B,E03,3D diffusion,"D1b ddim100, mean of 4",density RMSE (g/cm3),mean,0.0494,0.0414,0.0542,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R201,B,E03,3D diffusion,"D1b ddim100, mean of 4","density MAE, boundary voxels",mean,0.0665,0.0614,0.0753,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R202,B,E03,3D diffusion,"D1b ddim100, mean of 4",density bias (g/cm3),mean,0.0008,-0.0039,0.0045,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R203,B,E03,3D diffusion,"D1b ddim100, mean of 4",density-histogram W1 distance,mean,0.0106,0.0088,0.0127,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R204,B,E03,3D diffusion,"D1b ddim100, mean of 4",gradient ratio (1 = truth sharpness),mean,0.9028,0.8363,0.9840,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R205,B,E03,3D diffusion,"D1b ddim100, mean of 4",between-sample SD (g/cm3),mean,0.0253,0.0206,0.0292,10,VERIFIED,development,,,,reports/e03/d1b_eval_80000.json
+R206,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",density MAE (g/cm3),mean,0.3833,0.2462,0.4865,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R207,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",density RMSE (g/cm3),mean,0.4310,0.2951,0.5360,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R208,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample","density MAE, boundary voxels",mean,0.3739,0.2551,0.4697,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R209,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",density bias (g/cm3),mean,0.3794,0.2299,0.4858,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R210,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",density-histogram W1 distance,mean,0.3794,0.2298,0.4858,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R211,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",gradient ratio (1 = truth sharpness),mean,2.5512,1.9788,3.3950,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R212,B,E03,3D diffusion,"D1 pilot ddim25, 1 sample",inference seconds per 96-slice slab,mean,137.7,106.7989,193.6773,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R213,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",density MAE (g/cm3),mean,0.3717,0.2202,0.5095,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R214,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",density RMSE (g/cm3),mean,0.4087,0.2635,0.5481,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R215,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4","density MAE, boundary voxels",mean,0.3608,0.2323,0.4847,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R216,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",density bias (g/cm3),mean,0.3714,0.2184,0.5095,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R217,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",density-histogram W1 distance,mean,0.3715,0.2184,0.5096,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R218,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",gradient ratio (1 = truth sharpness),mean,1.4170,1.0974,1.5938,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R219,B,E03,3D diffusion,"D1 pilot ddim25, mean of 4",between-sample SD (g/cm3),mean,0.1131,0.0947,0.1275,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R220,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",density MAE (g/cm3),mean,0.3844,0.2436,0.4860,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R221,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",density RMSE (g/cm3),mean,0.4259,0.2874,0.5282,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R222,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample","density MAE, boundary voxels",mean,0.3753,0.2546,0.4707,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R223,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",density bias (g/cm3),mean,0.3824,0.2341,0.4857,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R224,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",density-histogram W1 distance,mean,0.3824,0.2340,0.4858,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R225,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",gradient ratio (1 = truth sharpness),mean,1.8810,1.3294,2.3988,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R226,B,E03,3D diffusion,"D1 pilot ddim50, 1 sample",inference seconds per 96-slice slab,mean,273.2,211.7082,384.6839,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R227,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",density MAE (g/cm3),mean,0.3737,0.2221,0.5112,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R228,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",density RMSE (g/cm3),mean,0.4066,0.2611,0.5458,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R229,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4","density MAE, boundary voxels",mean,0.3627,0.2339,0.4874,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R230,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",density bias (g/cm3),mean,0.3736,0.2213,0.5112,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R231,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",density-histogram W1 distance,mean,0.3736,0.2213,0.5113,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R232,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",gradient ratio (1 = truth sharpness),mean,1.1218,0.8672,1.2577,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R233,B,E03,3D diffusion,"D1 pilot ddim50, mean of 4",between-sample SD (g/cm3),mean,0.0988,0.0819,0.1152,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R234,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",density MAE (g/cm3),mean,0.3842,0.2420,0.4847,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R235,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",density RMSE (g/cm3),mean,0.4236,0.2842,0.5245,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R236,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample","density MAE, boundary voxels",mean,0.3753,0.2543,0.4700,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R237,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",density bias (g/cm3),mean,0.3827,0.2351,0.4845,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R238,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",density-histogram W1 distance,mean,0.3827,0.2350,0.4845,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R239,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",gradient ratio (1 = truth sharpness),mean,1.6104,1.0848,1.9877,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R240,B,E03,3D diffusion,"D1 pilot ddim100, 1 sample",inference seconds per 96-slice slab,mean,544.1,421.2031,766.8510,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R241,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",density MAE (g/cm3),mean,0.3736,0.2222,0.5109,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R242,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",density RMSE (g/cm3),mean,0.4050,0.2593,0.5443,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R243,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4","density MAE, boundary voxels",mean,0.3625,0.2339,0.4875,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R244,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",density bias (g/cm3),mean,0.3734,0.2216,0.5109,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R245,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",density-histogram W1 distance,mean,0.3735,0.2216,0.5110,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R246,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",gradient ratio (1 = truth sharpness),mean,1.0060,0.7791,1.1407,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R247,B,E03,3D diffusion,"D1 pilot ddim100, mean of 4",between-sample SD (g/cm3),mean,0.0948,0.0788,0.1120,10,VERIFIED,development,,,,reports/e03/d1_pilot_eval_80000.json
+R248,C1,E05,3D,u5a_wide,"density MAE (g/cm3), all voxels",median,0.0200,0.0145,0.0234,10,VERIFIED,exploratory,0.02,presentation.qmd,yes,reports/e05/pres/tables.json
+R249,C1,E05,3D,u5a_wide,"material macro Dice, catalogue voxels",median,0.9638,0.9438,0.9689,10,VERIFIED,exploratory,0.964,presentation.qmd,yes,reports/e05/pres/tables.json
+R250,C1,E05,intensity,B3B4,"density MAE (g/cm3), all voxels",median,0.0527,0.0368,0.0653,10,VERIFIED,exploratory,0.0527,presentation.qmd,yes,reports/e05/pres/tables.json
+R251,C1,E05,intensity,B3B4,"material macro Dice, catalogue voxels",median,0.3451,0.2843,0.3872,10,VERIFIED,exploratory,,,,reports/e05/pres/tables.json
+R252,C1,E05,3D,u5a_wide,organ Dice: lungs,median,0.9944,0.9893,0.9954,10,VERIFIED,exploratory,0.994,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R253,C1,E05,3D,u5a_wide,organ density MAE: lungs,median,0.0368,0.0302,0.0385,10,VERIFIED,exploratory,0.037,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R254,C1,E05,3D,u5a_wide,organ density bias: lungs,median,-0.0090,-0.0141,0.0099,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R255,C1,E05,3D,u5a_wide,organ Dice: emphysema,median,0.9614,0.3234,0.9864,10,VERIFIED,exploratory,0.961,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R256,C1,E05,3D,u5a_wide,organ density MAE: emphysema,median,0.0196,0.0141,0.0606,10,VERIFIED,exploratory,0.02,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R257,C1,E05,3D,u5a_wide,organ density bias: emphysema,median,0.0163,-0.0077,0.0533,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R258,C1,E05,3D,u5a_wide,organ Dice: pulmonary_vessels,median,0.9143,0.8984,0.9314,10,VERIFIED,exploratory,0.914,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R259,C1,E05,3D,u5a_wide,organ density MAE: pulmonary_vessels,median,0.0734,0.0648,0.0829,10,VERIFIED,exploratory,0.073,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R260,C1,E05,3D,u5a_wide,organ density bias: pulmonary_vessels,median,-0.0458,-0.0557,-0.0340,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R261,C1,E05,3D,u5a_wide,organ Dice: airways,median,0.9288,0.8108,0.9566,10,VERIFIED,exploratory,0.929,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R262,C1,E05,3D,u5a_wide,organ density MAE: airways,median,0.0468,0.0391,0.0812,10,VERIFIED,exploratory,0.047,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R263,C1,E05,3D,u5a_wide,organ density bias: airways,median,0.0254,0.0130,0.0626,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R264,C1,E05,3D,u5a_wide,organ Dice: aorta,median,0.9646,0.9120,0.9698,10,VERIFIED,exploratory,0.965,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R265,C1,E05,3D,u5a_wide,organ density MAE: aorta,median,0.0075,0.0031,0.0134,10,VERIFIED,exploratory,0.008,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R266,C1,E05,3D,u5a_wide,organ density bias: aorta,median,0.0007,-0.0112,0.0130,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R267,C1,E05,3D,u5a_wide,organ Dice: esophagus,median,0.8756,0.8446,0.9350,10,VERIFIED,exploratory,0.876,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R268,C1,E05,3D,u5a_wide,organ density MAE: esophagus,median,0.0096,0.0077,0.0157,10,VERIFIED,exploratory,0.01,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R269,C1,E05,3D,u5a_wide,organ density bias: esophagus,median,0.0001,-0.0139,0.0100,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R270,C1,E05,3D,u5a_wide,organ Dice: soft_tissue_muscle,median,0.9797,0.9726,0.9885,10,VERIFIED,exploratory,0.98,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R271,C1,E05,3D,u5a_wide,organ density MAE: soft_tissue_muscle,median,0.0102,0.0050,0.0122,10,VERIFIED,exploratory,0.01,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R272,C1,E05,3D,u5a_wide,organ density bias: soft_tissue_muscle,median,0.0003,-0.0108,0.0047,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R273,C1,E05,3D,u5a_wide,organ Dice: body_fat,median,0.9770,0.9604,0.9875,10,VERIFIED,exploratory,0.977,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R274,C1,E05,3D,u5a_wide,organ density MAE: body_fat,median,0.0097,0.0071,0.0197,10,VERIFIED,exploratory,0.01,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R275,C1,E05,3D,u5a_wide,organ density bias: body_fat,median,-0.0010,-0.0103,0.0164,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R276,C1,E05,3D,u5a_wide,organ Dice: skin,median,0.9104,0.8654,0.9462,10,VERIFIED,exploratory,0.91,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R277,C1,E05,3D,u5a_wide,organ density MAE: skin,median,0.0624,0.0432,0.1003,10,VERIFIED,exploratory,0.062,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R278,C1,E05,3D,u5a_wide,organ density bias: skin,median,-0.0281,-0.0661,0.0085,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R279,C1,E05,3D,u5a_wide,organ Dice: spine,median,0.9810,0.9733,0.9851,10,VERIFIED,exploratory,0.981,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R280,C1,E05,3D,u5a_wide,organ density MAE: spine,median,0.0357,0.0333,0.0365,10,VERIFIED,exploratory,0.036,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R281,C1,E05,3D,u5a_wide,organ density bias: spine,median,-0.0063,-0.0122,0.0080,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R282,C1,E05,3D,u5a_wide,organ Dice: ribs,median,0.9688,0.9527,0.9794,10,VERIFIED,exploratory,0.969,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R283,C1,E05,3D,u5a_wide,organ density MAE: ribs,median,0.0276,0.0259,0.0297,10,VERIFIED,exploratory,0.028,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R284,C1,E05,3D,u5a_wide,organ density bias: ribs,median,-0.0035,-0.0105,0.0088,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R285,C1,E05,3D,u5a_wide,organ Dice: scapulae,median,0.9738,0.9631,0.9833,10,VERIFIED,exploratory,0.974,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R286,C1,E05,3D,u5a_wide,organ density MAE: scapulae,median,0.0316,0.0300,0.0335,10,VERIFIED,exploratory,0.032,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R287,C1,E05,3D,u5a_wide,organ density bias: scapulae,median,-0.0030,-0.0080,0.0075,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R288,C1,E05,3D,u5a_wide,organ Dice: sternum,median,0.9878,0.9783,0.9908,10,VERIFIED,exploratory,0.988,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R289,C1,E05,3D,u5a_wide,organ density MAE: sternum,median,0.0366,0.0330,0.0402,10,VERIFIED,exploratory,0.037,anatomy.qmd,yes,reports/e05/pres/organ_copd.json
+R290,C1,E05,3D,u5a_wide,organ density bias: sternum,median,-0.0087,-0.0171,0.0109,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R291,C1,E05,intensity,B3B4,organ Dice: lungs,median,0.9094,0.4682,0.9421,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R292,C1,E05,intensity,B3B4,organ density MAE: lungs,median,0.0609,0.0563,0.0761,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R293,C1,E05,intensity,B3B4,organ Dice: emphysema,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R294,C1,E05,intensity,B3B4,organ density MAE: emphysema,median,0.0558,0.0289,0.1481,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R295,C1,E05,intensity,B3B4,organ Dice: pulmonary_vessels,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R296,C1,E05,intensity,B3B4,organ density MAE: pulmonary_vessels,median,0.2735,0.2201,0.2873,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R297,C1,E05,intensity,B3B4,organ Dice: airways,median,0.1322,0.0115,0.2477,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R298,C1,E05,intensity,B3B4,organ density MAE: airways,median,0.0908,0.0690,0.1138,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R299,C1,E05,intensity,B3B4,organ Dice: aorta,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R300,C1,E05,intensity,B3B4,organ density MAE: aorta,median,0.0411,0.0269,0.0556,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R301,C1,E05,intensity,B3B4,organ Dice: esophagus,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R302,C1,E05,intensity,B3B4,organ density MAE: esophagus,median,0.0480,0.0168,0.1152,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R303,C1,E05,intensity,B3B4,organ Dice: soft_tissue_muscle,median,0.7807,0.6826,0.8915,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R304,C1,E05,intensity,B3B4,organ density MAE: soft_tissue_muscle,median,0.0390,0.0216,0.0524,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R305,C1,E05,intensity,B3B4,organ Dice: body_fat,median,0.8217,0.6920,0.9279,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R306,C1,E05,intensity,B3B4,organ density MAE: body_fat,median,0.0329,0.0211,0.0626,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R307,C1,E05,intensity,B3B4,organ Dice: skin,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R308,C1,E05,intensity,B3B4,organ density MAE: skin,median,0.2919,0.2557,0.3325,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R309,C1,E05,intensity,B3B4,organ Dice: spine,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R310,C1,E05,intensity,B3B4,organ density MAE: spine,median,0.0557,0.0502,0.0672,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R311,C1,E05,intensity,B3B4,organ Dice: ribs,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R312,C1,E05,intensity,B3B4,organ density MAE: ribs,median,0.0848,0.0781,0.0956,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R313,C1,E05,intensity,B3B4,organ Dice: scapulae,median,0.2292,0.1601,0.3534,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R314,C1,E05,intensity,B3B4,organ density MAE: scapulae,median,0.1015,0.0885,0.1265,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R315,C1,E05,intensity,B3B4,organ Dice: sternum,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R316,C1,E05,intensity,B3B4,organ density MAE: sternum,median,0.1178,0.1096,0.1307,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_copd.json
+R317,C2,E05,3D,u5a_wide,"density MAE (g/cm3), all voxels",median,0.0214,0.0179,0.0271,10,VERIFIED,exploratory,0.0214,presentation.qmd,yes,reports/e05/pres/tables.json
+R318,C2,E05,3D,u5a_wide,"material macro Dice, catalogue voxels",median,0.9556,0.9464,0.9748,10,VERIFIED,exploratory,0.956,presentation.qmd,yes,reports/e05/pres/tables.json
+R319,C2,E05,intensity,B3B4,"density MAE (g/cm3), all voxels",median,0.0486,0.0424,0.0573,10,VERIFIED,exploratory,0.0486,presentation.qmd,yes,reports/e05/pres/tables.json
+R320,C2,E05,intensity,B3B4,"material macro Dice, catalogue voxels",median,0.3756,0.3450,0.4080,10,VERIFIED,exploratory,,,,reports/e05/pres/tables.json
+R321,C2,E05,3D,u5a_wide,organ Dice: lungs,median,0.9932,0.9893,0.9956,10,VERIFIED,exploratory,0.993,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R322,C2,E05,3D,u5a_wide,organ density MAE: lungs,median,0.0382,0.0359,0.0397,10,VERIFIED,exploratory,0.038,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R323,C2,E05,3D,u5a_wide,organ density bias: lungs,median,-0.0125,-0.0162,-0.0021,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R324,C2,E05,3D,u5a_wide,organ Dice: pulmonary_vessels,median,0.8843,0.8729,0.9174,10,VERIFIED,exploratory,0.884,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R325,C2,E05,3D,u5a_wide,organ density MAE: pulmonary_vessels,median,0.0838,0.0638,0.0929,10,VERIFIED,exploratory,0.084,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R326,C2,E05,3D,u5a_wide,organ density bias: pulmonary_vessels,median,-0.0515,-0.0694,-0.0272,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R327,C2,E05,3D,u5a_wide,organ Dice: airways,median,0.9205,0.8097,0.9605,10,VERIFIED,exploratory,0.92,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R328,C2,E05,3D,u5a_wide,organ density MAE: airways,median,0.0429,0.0355,0.0650,10,VERIFIED,exploratory,0.043,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R329,C2,E05,3D,u5a_wide,organ density bias: airways,median,0.0204,0.0051,0.0400,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R330,C2,E05,3D,u5a_wide,organ Dice: aorta,median,0.9570,0.8311,0.9744,10,VERIFIED,exploratory,0.957,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R331,C2,E05,3D,u5a_wide,organ density MAE: aorta,median,0.0105,0.0036,0.0182,10,VERIFIED,exploratory,0.01,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R332,C2,E05,3D,u5a_wide,organ density bias: aorta,median,0.0036,-0.0133,0.0172,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R333,C2,E05,3D,u5a_wide,organ Dice: esophagus,median,0.9054,0.6923,0.9357,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R334,C2,E05,3D,u5a_wide,organ density MAE: esophagus,median,0.0106,0.0057,0.0209,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R335,C2,E05,3D,u5a_wide,organ density bias: esophagus,median,0.0027,-0.0149,0.0123,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R336,C2,E05,3D,u5a_wide,organ Dice: soft_tissue_muscle,median,0.9789,0.9697,0.9864,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R337,C2,E05,3D,u5a_wide,organ density MAE: soft_tissue_muscle,median,0.0108,0.0068,0.0146,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R338,C2,E05,3D,u5a_wide,organ density bias: soft_tissue_muscle,median,-0.0060,-0.0099,0.0101,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R339,C2,E05,3D,u5a_wide,organ Dice: body_fat,median,0.9790,0.9387,0.9883,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R340,C2,E05,3D,u5a_wide,organ density MAE: body_fat,median,0.0118,0.0078,0.0215,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R341,C2,E05,3D,u5a_wide,organ density bias: body_fat,median,-0.0052,-0.0137,0.0088,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R342,C2,E05,3D,u5a_wide,organ Dice: skin,median,0.8999,0.8376,0.9629,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R343,C2,E05,3D,u5a_wide,organ density MAE: skin,median,0.0642,0.0411,0.1041,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R344,C2,E05,3D,u5a_wide,organ density bias: skin,median,-0.0163,-0.0737,0.0211,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R345,C2,E05,3D,u5a_wide,organ Dice: spine,median,0.9827,0.9694,0.9867,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R346,C2,E05,3D,u5a_wide,organ density MAE: spine,median,0.0350,0.0338,0.0379,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R347,C2,E05,3D,u5a_wide,organ density bias: spine,median,-0.0027,-0.0189,0.0092,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R348,C2,E05,3D,u5a_wide,organ Dice: ribs,median,0.9668,0.9542,0.9756,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R349,C2,E05,3D,u5a_wide,organ density MAE: ribs,median,0.0274,0.0235,0.0300,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R350,C2,E05,3D,u5a_wide,organ density bias: ribs,median,0.0005,-0.0094,0.0080,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R351,C2,E05,3D,u5a_wide,organ Dice: scapulae,median,0.9777,0.9534,0.9815,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R352,C2,E05,3D,u5a_wide,organ density MAE: scapulae,median,0.0319,0.0296,0.0331,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R353,C2,E05,3D,u5a_wide,organ density bias: scapulae,median,-0.0004,-0.0123,0.0097,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R354,C2,E05,3D,u5a_wide,organ Dice: sternum,median,0.9873,0.9816,0.9898,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R355,C2,E05,3D,u5a_wide,organ density MAE: sternum,median,0.0354,0.0332,0.0411,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R356,C2,E05,3D,u5a_wide,organ density bias: sternum,median,-0.0033,-0.0224,0.0172,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R357,C2,E05,3D,u5a_wide,organ density MAE: lung_lesion,median,0.0991,0.0680,0.1181,10,VERIFIED,exploratory,0.099,anatomy.qmd,yes,reports/e05/pres/organ_lunglesions.json
+R358,C2,E05,3D,u5a_wide,organ density bias: lung_lesion,median,-0.0581,-0.0748,-0.0189,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R359,C2,E05,intensity,B3B4,organ Dice: lungs,median,0.9560,0.9216,0.9635,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R360,C2,E05,intensity,B3B4,organ density MAE: lungs,median,0.0552,0.0513,0.0661,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R361,C2,E05,intensity,B3B4,organ Dice: pulmonary_vessels,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R362,C2,E05,intensity,B3B4,organ density MAE: pulmonary_vessels,median,0.2926,0.2125,0.3311,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R363,C2,E05,intensity,B3B4,organ Dice: airways,median,0.2362,0.1053,0.5358,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R364,C2,E05,intensity,B3B4,organ density MAE: airways,median,0.0788,0.0576,0.1119,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R365,C2,E05,intensity,B3B4,organ Dice: aorta,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R366,C2,E05,intensity,B3B4,organ density MAE: aorta,median,0.0315,0.0174,0.0698,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R367,C2,E05,intensity,B3B4,organ Dice: esophagus,median,0.0000,0.0000,0.0009,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R368,C2,E05,intensity,B3B4,organ density MAE: esophagus,median,0.0377,0.0115,0.0813,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R369,C2,E05,intensity,B3B4,organ Dice: soft_tissue_muscle,median,0.8214,0.7609,0.8756,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R370,C2,E05,intensity,B3B4,organ density MAE: soft_tissue_muscle,median,0.0336,0.0232,0.0509,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R371,C2,E05,intensity,B3B4,organ Dice: body_fat,median,0.8343,0.6567,0.9259,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R372,C2,E05,intensity,B3B4,organ density MAE: body_fat,median,0.0255,0.0225,0.0490,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R373,C2,E05,intensity,B3B4,organ Dice: skin,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R374,C2,E05,intensity,B3B4,organ density MAE: skin,median,0.2753,0.2392,0.3213,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R375,C2,E05,intensity,B3B4,organ Dice: spine,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R376,C2,E05,intensity,B3B4,organ density MAE: spine,median,0.0533,0.0479,0.0658,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R377,C2,E05,intensity,B3B4,organ Dice: ribs,median,0.0000,0.0000,0.0001,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R378,C2,E05,intensity,B3B4,organ density MAE: ribs,median,0.0870,0.0760,0.1001,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R379,C2,E05,intensity,B3B4,organ Dice: scapulae,median,0.2511,0.1501,0.3436,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R380,C2,E05,intensity,B3B4,organ density MAE: scapulae,median,0.1017,0.0845,0.1111,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R381,C2,E05,intensity,B3B4,organ Dice: sternum,median,0.0000,0.0000,0.0000,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R382,C2,E05,intensity,B3B4,organ density MAE: sternum,median,0.1233,0.1048,0.1381,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R383,C2,E05,intensity,B3B4,organ density MAE: lung_lesion,median,0.1969,0.1369,0.2493,10,VERIFIED,exploratory,,,,reports/e05/pres/organ_lunglesions.json
+R384,C3,E05,3D,u5a_wide,"density MAE (g/cm3), all voxels",median,0.0174,0.0148,0.0202,9,VERIFIED,exploratory,0.0174,presentation.qmd,yes,reports/e05/pres/tables.json
+R385,C3,E05,3D,u5a_wide,"material macro Dice, catalogue voxels",median,0.7276,0.6999,0.8039,9,VERIFIED,exploratory,0.728,presentation.qmd,yes,reports/e05/pres/tables.json
+R386,C3,E05,intensity,B3B4,"density MAE (g/cm3), all voxels",median,0.0300,0.0240,0.0348,9,VERIFIED,exploratory,0.03,presentation.qmd,yes,reports/e05/pres/tables.json
+R387,C3,E05,intensity,B3B4,"material macro Dice, catalogue voxels",median,0.3908,0.3578,0.4510,9,VERIFIED,exploratory,,,,reports/e05/pres/tables.json
+R388,C3,E05,3D,u5a_wide,organ Dice: lungs,median,0.9870,0.9690,0.9919,9,VERIFIED,exploratory,0.987,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R389,C3,E05,3D,u5a_wide,organ density MAE: lungs,median,0.0479,0.0304,0.0580,9,VERIFIED,exploratory,0.048,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R390,C3,E05,3D,u5a_wide,organ density bias: lungs,median,-0.0414,-0.0558,-0.0244,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R391,C3,E05,3D,u5a_wide,organ Dice: pulmonary_vessels,median,0.7121,0.4101,0.7734,9,VERIFIED,exploratory,0.712,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R392,C3,E05,3D,u5a_wide,organ density MAE: pulmonary_vessels,median,0.1138,0.0664,0.1636,9,VERIFIED,exploratory,0.114,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R393,C3,E05,3D,u5a_wide,organ density bias: pulmonary_vessels,median,-0.0726,-0.1244,-0.0336,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R394,C3,E05,3D,u5a_wide,organ Dice: aorta,median,0.0644,0.0044,0.1176,9,VERIFIED,exploratory,0.064,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R395,C3,E05,3D,u5a_wide,organ density MAE: aorta,median,0.0194,0.0095,0.0235,9,VERIFIED,exploratory,0.019,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R396,C3,E05,3D,u5a_wide,organ density bias: aorta,median,-0.0189,-0.0231,-0.0031,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R397,C3,E05,3D,u5a_wide,organ Dice: esophagus,median,0.4251,0.0000,0.7749,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R398,C3,E05,3D,u5a_wide,organ density MAE: esophagus,median,0.0088,0.0061,0.0186,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R399,C3,E05,3D,u5a_wide,organ density bias: esophagus,median,0.0003,-0.0081,0.0127,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R400,C3,E05,3D,u5a_wide,organ Dice: soft_tissue_muscle,median,0.5274,0.4519,0.5391,9,VERIFIED,exploratory,0.527,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R401,C3,E05,3D,u5a_wide,organ density MAE: soft_tissue_muscle,median,0.0175,0.0105,0.0209,9,VERIFIED,exploratory,0.018,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R402,C3,E05,3D,u5a_wide,organ density bias: soft_tissue_muscle,median,-0.0103,-0.0156,0.0035,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R403,C3,E05,3D,u5a_wide,organ Dice: body_fat,median,0.9725,0.9505,0.9840,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R404,C3,E05,3D,u5a_wide,organ density MAE: body_fat,median,0.0127,0.0104,0.0163,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R405,C3,E05,3D,u5a_wide,organ density bias: body_fat,median,-0.0031,-0.0124,0.0116,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R406,C3,E05,3D,u5a_wide,organ Dice: skin,median,0.9458,0.8958,0.9629,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R407,C3,E05,3D,u5a_wide,organ density MAE: skin,median,0.0433,0.0381,0.0612,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R408,C3,E05,3D,u5a_wide,organ density bias: skin,median,-0.0052,-0.0171,0.0048,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R409,C3,E05,3D,u5a_wide,organ Dice: spine,median,0.9029,0.8698,0.9210,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R410,C3,E05,3D,u5a_wide,organ density MAE: spine,median,0.0400,0.0369,0.0459,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R411,C3,E05,3D,u5a_wide,organ density bias: spine,median,-0.0140,-0.0302,-0.0029,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R412,C3,E05,3D,u5a_wide,organ Dice: ribs,median,0.8507,0.7845,0.8838,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R413,C3,E05,3D,u5a_wide,organ density MAE: ribs,median,0.0343,0.0298,0.0445,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R414,C3,E05,3D,u5a_wide,organ density bias: ribs,median,0.0201,0.0034,0.0322,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R415,C3,E05,3D,u5a_wide,organ Dice: scapulae,median,0.0118,0.0000,0.0235,2,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R416,C3,E05,3D,u5a_wide,organ density MAE: scapulae,median,0.0636,0.0516,0.0756,2,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R417,C3,E05,3D,u5a_wide,organ density bias: scapulae,median,0.0636,0.0515,0.0756,2,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R418,C3,E05,3D,u5a_wide,organ Dice: sternum,median,0.1317,0.0424,0.1701,7,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R419,C3,E05,3D,u5a_wide,organ density MAE: sternum,median,0.0556,0.0385,0.0709,7,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R420,C3,E05,3D,u5a_wide,organ density bias: sternum,median,-0.0539,-0.0708,-0.0370,7,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R421,C3,E05,3D,u5a_wide,organ density MAE: liver,median,0.0083,0.0069,0.0115,9,VERIFIED,exploratory,0.008,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R422,C3,E05,3D,u5a_wide,organ density bias: liver,median,-0.0075,-0.0105,0.0054,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R423,C3,E05,3D,u5a_wide,organ density MAE: spleen,median,0.0069,0.0050,0.0200,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R424,C3,E05,3D,u5a_wide,organ density bias: spleen,median,-0.0042,-0.0198,-0.0004,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R425,C3,E05,3D,u5a_wide,organ density MAE: pancreas,median,0.0113,0.0079,0.0205,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R426,C3,E05,3D,u5a_wide,organ density bias: pancreas,median,0.0073,-0.0060,0.0185,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R427,C3,E05,3D,u5a_wide,organ density MAE: stomach,median,0.0117,0.0057,0.0154,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R428,C3,E05,3D,u5a_wide,organ density bias: stomach,median,-0.0012,-0.0114,0.0109,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R429,C3,E05,3D,u5a_wide,organ density MAE: small_intestine,median,0.0175,0.0111,0.0323,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R430,C3,E05,3D,u5a_wide,organ density bias: small_intestine,median,0.0130,0.0053,0.0240,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R431,C3,E05,3D,u5a_wide,organ density MAE: gall_bladder,median,0.0169,0.0106,0.1109,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R432,C3,E05,3D,u5a_wide,organ density bias: gall_bladder,median,-0.0118,-0.1109,0.0047,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R433,C3,E05,3D,u5a_wide,organ density MAE: kidney,median,0.0229,0.0120,0.0369,9,VERIFIED,exploratory,0.023,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R434,C3,E05,3D,u5a_wide,organ density bias: kidney,median,-0.0203,-0.0360,-0.0032,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R435,C3,E05,3D,u5a_wide,organ density MAE: liver_lesion,median,0.0169,0.0088,0.0425,9,VERIFIED,exploratory,0.017,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R436,C3,E05,3D,u5a_wide,organ density bias: liver_lesion,median,-0.0167,-0.0425,-0.0005,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R437,C3,E05,3D,u5a_wide,organ density MAE: cartilage,median,0.0617,0.0316,0.0794,9,VERIFIED,exploratory,0.062,anatomy.qmd,yes,reports/e05/pres/organ_liverlesions.json
+R438,C3,E05,3D,u5a_wide,organ density bias: cartilage,median,-0.0615,-0.0791,-0.0310,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R439,C3,E05,3D,u5a_wide,organ density MAE: bronchi_wall,median,0.1683,0.1194,0.3005,8,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R440,C3,E05,3D,u5a_wide,organ density bias: bronchi_wall,median,-0.1350,-0.2988,-0.0744,8,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R441,C3,E05,intensity,B3B4,organ Dice: lungs,median,0.9461,0.8806,0.9615,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R442,C3,E05,intensity,B3B4,organ density MAE: lungs,median,0.0541,0.0380,0.0615,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R443,C3,E05,intensity,B3B4,organ Dice: pulmonary_vessels,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R444,C3,E05,intensity,B3B4,organ density MAE: pulmonary_vessels,median,0.3439,0.3206,0.4740,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R445,C3,E05,intensity,B3B4,organ Dice: aorta,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R446,C3,E05,intensity,B3B4,organ density MAE: aorta,median,0.0348,0.0230,0.0426,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R447,C3,E05,intensity,B3B4,organ Dice: esophagus,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R448,C3,E05,intensity,B3B4,organ density MAE: esophagus,median,0.0352,0.0098,0.0755,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R449,C3,E05,intensity,B3B4,organ Dice: soft_tissue_muscle,median,0.5136,0.4697,0.6474,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R450,C3,E05,intensity,B3B4,organ density MAE: soft_tissue_muscle,median,0.0260,0.0113,0.0378,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R451,C3,E05,intensity,B3B4,organ Dice: body_fat,median,0.9087,0.8797,0.9428,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R452,C3,E05,intensity,B3B4,organ density MAE: body_fat,median,0.0178,0.0129,0.0242,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R453,C3,E05,intensity,B3B4,organ Dice: skin,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R454,C3,E05,intensity,B3B4,organ density MAE: skin,median,0.2978,0.2427,0.3549,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R455,C3,E05,intensity,B3B4,organ Dice: spine,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R456,C3,E05,intensity,B3B4,organ density MAE: spine,median,0.0482,0.0422,0.0528,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R457,C3,E05,intensity,B3B4,organ Dice: ribs,median,0.0000,0.0000,0.0000,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R458,C3,E05,intensity,B3B4,organ density MAE: ribs,median,0.0843,0.0774,0.0953,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R459,C3,E05,intensity,B3B4,organ Dice: scapulae,median,0.0001,0.0000,0.0002,2,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R460,C3,E05,intensity,B3B4,organ density MAE: scapulae,median,0.0707,0.0676,0.0738,2,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R461,C3,E05,intensity,B3B4,organ Dice: sternum,median,0.0000,0.0000,0.0000,7,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R462,C3,E05,intensity,B3B4,organ density MAE: sternum,median,0.0705,0.0515,0.0928,7,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R463,C3,E05,intensity,B3B4,organ density MAE: liver,median,0.0338,0.0171,0.0379,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R464,C3,E05,intensity,B3B4,organ density MAE: spleen,median,0.0295,0.0196,0.0416,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R465,C3,E05,intensity,B3B4,organ density MAE: pancreas,median,0.0113,0.0016,0.0542,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R466,C3,E05,intensity,B3B4,organ density MAE: stomach,median,0.0243,0.0028,0.0482,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R467,C3,E05,intensity,B3B4,organ density MAE: small_intestine,median,0.0138,0.0050,0.0323,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R468,C3,E05,intensity,B3B4,organ density MAE: gall_bladder,median,0.0235,0.0061,0.1235,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R469,C3,E05,intensity,B3B4,organ density MAE: kidney,median,0.0242,0.0125,0.0348,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R470,C3,E05,intensity,B3B4,organ density MAE: liver_lesion,median,0.0275,0.0180,0.0773,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R471,C3,E05,intensity,B3B4,organ density MAE: cartilage,median,0.0731,0.0513,0.0827,9,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R472,C3,E05,intensity,B3B4,organ density MAE: bronchi_wall,median,0.5671,0.3805,0.5886,8,VERIFIED,exploratory,,,,reports/e05/pres/organ_liverlesions.json
+R473,D,E05,3D,u5a_wide,abs. error of subject-mean density: lungs,mean,0.0088,0.0013,0.0141,10,VERIFIED,exploratory,0.0088,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R474,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: lungs,mean,0.0351,0.0092,0.1217,10,VERIFIED,exploratory,0.0351,presentation.qmd,yes,reports/e05/pres/tables.json
+R475,D,E05,3D,u5a_wide,abs. error of subject-mean density: emphysema,mean,0.0188,0.0046,0.0533,10,VERIFIED,exploratory,0.0188,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R476,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: emphysema,mean,0.0184,0.0049,0.0345,10,VERIFIED,exploratory,0.0184,presentation.qmd,yes,reports/e05/pres/tables.json
+R477,D,E05,3D,u5a_wide,abs. error of subject-mean density: soft_tissue_muscle,mean,0.0056,0.0006,0.0108,10,VERIFIED,exploratory,0.0056,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R478,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: soft_tissue_muscle,mean,0.0056,0.0024,0.0109,10,VERIFIED,exploratory,0.0056,presentation.qmd,yes,reports/e05/pres/tables.json
+R479,D,E05,3D,u5a_wide,abs. error of subject-mean density: body_fat,mean,0.0068,0.0000,0.0164,10,VERIFIED,exploratory,0.0068,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R480,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: body_fat,mean,0.0091,0.0003,0.0137,10,VERIFIED,exploratory,0.0091,presentation.qmd,yes,reports/e05/pres/tables.json
+R481,D,E05,3D,u5a_wide,abs. error of subject-mean density: spine,mean,0.0067,0.0001,0.0122,10,VERIFIED,exploratory,0.0067,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R482,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: spine,mean,0.0080,0.0038,0.0128,10,VERIFIED,exploratory,0.008,presentation.qmd,yes,reports/e05/pres/tables.json
+R483,D,E05,3D,u5a_wide,abs. error of subject-mean density: aorta,mean,0.0058,0.0002,0.0130,10,VERIFIED,exploratory,0.0058,presentation.qmd,yes,reports/e05/pres/organ_copd.json
+R484,D,E05,constant baseline,TRAIN constant,abs. error of subject-mean density: aorta,mean,0.0060,0.0009,0.0135,10,VERIFIED,exploratory,0.006,presentation.qmd,yes,reports/e05/pres/tables.json
+R485,E,E05,3D,u5a_wide,calib max |delta mean density|,max over organs of subject median,0.0026,,,10,VERIFIED,exploratory,0.003,anatomy.qmd,yes,reports/e05/calib/calib_stress.csv
+R486,E,E05,2D (archive),u3_s11,calib max |delta mean density|,max over organs of subject median,0.0137,,,10,VERIFIED,exploratory,0.006,anatomy.qmd,NO,reports/e05/calib/calib_stress.csv
+R487,E,E05,intensity,B3B4,calib max |delta mean density|,max over organs of subject median,0.0244,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R488,E,E05,3D,u5a_wide,offset40 max |delta mean density|,max over organs of subject median,0.0085,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R489,E,E05,2D (archive),u3_s11,offset40 max |delta mean density|,max over organs of subject median,0.0196,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R490,E,E05,intensity,B3B4,offset40 max |delta mean density|,max over organs of subject median,0.0432,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R491,E,E05,3D,u5a_wide,noise max |delta mean density|,max over organs of subject median,0.0010,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R492,E,E05,2D (archive),u3_s11,noise max |delta mean density|,max over organs of subject median,0.0038,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R493,E,E05,intensity,B3B4,noise max |delta mean density|,max over organs of subject median,0.0001,,,10,VERIFIED,exploratory,,,,reports/e05/calib/calib_stress.csv
+R494,F1,realct,3D,u5a_wide,agreement Dice: lung,median,0.9263,0.5472,0.9666,54,VERIFIED,plausibility,0.926,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R495,F1,realct,3D,u5a_wide,agreement Dice: aorta,median,0.7581,0.4032,0.8652,53,VERIFIED,plausibility,0.758,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R496,F1,realct,3D,u5a_wide,agreement Dice: spine,median,0.6907,0.1635,0.8231,54,VERIFIED,plausibility,0.691,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R497,F1,realct,3D,u5a_wide,agreement Dice: ribs,median,0.6656,0.1358,0.7411,54,VERIFIED,plausibility,0.666,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R498,F1,realct,3D,u5a_wide,agreement Dice: sternum,median,0.3491,0.0488,0.4959,53,VERIFIED,plausibility,0.349,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R499,F1,realct,3D,u5a_wide,agreement Dice: esophagus,median,0.3688,0.0000,0.7208,54,VERIFIED,plausibility,0.369,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R500,F1,realct,3D,u5a_wide,agreement Dice: scapula,median,0.2116,0.0620,0.4238,54,VERIFIED,plausibility,0.212,anatomy.qmd,yes,reports/realct/u5a_wide/per_case.csv
+R501,F1,realct,3D,u5_s11,agreement Dice: lung,median,0.9364,0.5518,0.9705,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R502,F1,realct,3D,u5_s11,agreement Dice: aorta,median,0.7744,0.4424,0.8636,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R503,F1,realct,3D,u5_s11,agreement Dice: spine,median,0.6976,0.2339,0.8283,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R504,F1,realct,3D,u5_s11,agreement Dice: ribs,median,0.6950,0.1787,0.7679,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R505,F1,realct,3D,u5_s11,agreement Dice: sternum,median,0.3549,0.0331,0.5474,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R506,F1,realct,3D,u5_s11,agreement Dice: esophagus,median,0.2885,0.0000,0.7208,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R507,F1,realct,3D,u5_s11,agreement Dice: scapula,median,0.3163,0.0970,0.5652,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R508,F1,realct,3D,u5a_ref75k,agreement Dice: lung,median,0.9312,0.5400,0.9692,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R509,F1,realct,3D,u5a_ref75k,agreement Dice: aorta,median,0.7868,0.3989,0.8696,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R510,F1,realct,3D,u5a_ref75k,agreement Dice: spine,median,0.7393,0.3476,0.8442,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R511,F1,realct,3D,u5a_ref75k,agreement Dice: ribs,median,0.6778,0.1548,0.7555,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R512,F1,realct,3D,u5a_ref75k,agreement Dice: sternum,median,0.3408,0.0287,0.5291,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R513,F1,realct,3D,u5a_ref75k,agreement Dice: esophagus,median,0.3606,0.0000,0.7395,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R514,F1,realct,3D,u5a_ref75k,agreement Dice: scapula,median,0.2573,0.0757,0.4927,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R515,F1,realct,2D (archive),u3_s11,agreement Dice: lung,median,0.9440,0.6326,0.9691,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R516,F1,realct,2D (archive),u3_s11,agreement Dice: aorta,median,0.1140,0.0011,0.6364,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R517,F1,realct,2D (archive),u3_s11,agreement Dice: spine,median,0.2372,0.0119,0.5575,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R518,F1,realct,2D (archive),u3_s11,agreement Dice: ribs,median,0.4957,0.1468,0.6267,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R519,F1,realct,2D (archive),u3_s11,agreement Dice: sternum,median,0.1782,0.0039,0.3120,53,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R520,F1,realct,2D (archive),u3_s11,agreement Dice: esophagus,median,0.0440,0.0000,0.4154,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R521,F1,realct,2D (archive),u3_s11,agreement Dice: scapula,median,0.0481,0.0064,0.2198,54,VERIFIED,plausibility,,,,reports/realct/per_case.csv
+R522,F2,E05,3D,u5a_wide,agreement Dice: lungs,median,0.9397,0.5973,0.9688,54,VERIFIED,plausibility,0.94,presentation.qmd,yes,reports/e05/pres/tables.json
+R523,F2,E05,3D,u5a_wide,agreement Dice: aorta,median,0.7673,0.3288,0.8604,53,VERIFIED,plausibility,0.767,presentation.qmd,yes,reports/e05/pres/tables.json
+R524,F2,E05,3D,u5a_wide,agreement Dice: spine,median,0.7302,0.2010,0.8409,54,VERIFIED,plausibility,0.73,presentation.qmd,yes,reports/e05/pres/tables.json
+R525,F2,E05,3D,u5a_wide,agreement Dice: ribs,median,0.6954,0.1605,0.7612,54,VERIFIED,plausibility,0.695,presentation.qmd,yes,reports/e05/pres/tables.json
+R526,F2,E05,3D,u5a_wide,agreement Dice: sternum,median,0.4024,0.0581,0.5485,53,VERIFIED,plausibility,0.402,presentation.qmd,yes,reports/e05/pres/tables.json
+R527,F2,E05,3D,u5a_wide,agreement Dice: esophagus,median,0.3629,0.0000,0.7268,54,VERIFIED,plausibility,0.363,presentation.qmd,yes,reports/e05/pres/tables.json
+R528,F2,E05,3D,u5a_wide,agreement Dice: scapula,median,0.2446,0.0946,0.4618,54,VERIFIED,plausibility,0.245,presentation.qmd,yes,reports/e05/pres/tables.json
+R529,G,E05,3D,u5a_wide,HU70 error of predicted phantom: liver,aggregate,-97.73,,,,TRACED,exploratory,-98,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R530,G,E05,3D,u5a_wide,HU70 error of predicted phantom: kidney,aggregate,-115.6,,,,TRACED,exploratory,-116,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R531,G,E05,3D,u5a_wide,HU70 error of predicted phantom: spleen,aggregate,-91.07,,,,TRACED,exploratory,-91,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R532,G,E05,3D,u5a_wide,HU70 error of predicted phantom: pancreas,aggregate,-78.41,,,,TRACED,exploratory,-78,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R533,G,E05,3D,u5a_wide,HU70 error of predicted phantom: aorta,aggregate,-132.3,,,,TRACED,exploratory,-132,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R534,G,E05,3D,u5a_wide,HU70 error of predicted phantom: liver_lesion,aggregate,-53.56,,,,TRACED,exploratory,-54,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R535,G,E05,3D,u5a_wide,HU70 error of predicted phantom: muscle,aggregate,-5.1150,,,,TRACED,exploratory,-5,iodine_check/README.md,yes,reports/e05/iodine_check/u5a_wide.json
+R536,H,realct,3D,u5a_wide,muscle HU bias vs real scan (ideal70),aggregate,-40,,,,TRACED,plausibility,,,,reports/realct/simct_u5a_wide/simct_summary.json
+R537,H,realct,3D,u5a_wide,muscle HU bias vs real scan (sim_noiseless),aggregate,-66.3,,,,TRACED,plausibility,,,,reports/realct/simct_u5a_wide/simct_summary.json
+R538,H,realct,3D,u5a_wide,muscle HU bias vs real scan (sim_noisy),aggregate,-66.4,,,,TRACED,plausibility,,,,reports/realct/simct_u5a_wide/simct_summary.json

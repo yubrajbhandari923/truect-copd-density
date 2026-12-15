@@ -6,13 +6,25 @@ The project asks whether physical **mass density (g/cm³)** and tissue material 
 a reconstructed chest CT. It trains on the 67 TrueCT COPD virtual-patient phantoms, whose density and labels are
 known exactly. The scientific plan is `plans/plan-001.yaml`; the current status is in `state/STATUS.md`.
 
+**Start here**
+
 | Page | Content |
 |---|---|
-| [Dataset and geometry](chapters/e00.qmd) | How CT and phantom were paired and registered |
-| [Literature](chapters/literature.qmd) | Review of density estimation, phantoms and simulators |
-| [Results](chapters/results.qmd) | Baselines, 2D/3D U-Nets and diffusion on the validation split |
-| [Anatomy & generalisation](chapters/anatomy.qmd) | Organ-wise performance, real patient CT, other TrueCT cohorts (E05) |
-| [Limitations](chapters/limitations.qmd) | What the evidence does and does not support |
+| [Findings summary](chapters/findings.qmd) | One page: what was found and how strong the evidence is |
+| [Full report](chapters/report.qmd) | Objectives, mathematics, data, methods, results, limits, reproduction |
+| [Experiment registry](chapters/registry_experiments.qmd) | Everything tried, including failed and cancelled work |
+| [Results registry](chapters/registry_results.qmd) | Every value with its cohort and source file |
+| [Figure gallery](chapters/gallery.qmd) | All figures |
+
+**Earlier pages**, kept as written; corrections are listed in the [full report](chapters/report.qmd#sec-errata)
+
+| Page | Content |
+|---|---|
+| [Literature](chapters/literature.qmd) | Density estimation, phantoms and simulators |
+| [Results (November)](chapters/results.qmd) | First comparison of baselines, U-Nets and diffusion |
+| [Anatomy & generalisation](chapters/anatomy.qmd) | Detailed E05 results |
+| [CVIT presentation](chapters/presentation.qmd) | Presentation figures |
+| [Limitations](chapters/limitations.qmd) | Earlier limitations page |
 
 Main points so far (all on validation, which is development data; the test split is still blinded):
 

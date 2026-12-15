@@ -1,0 +1,45 @@
+---
+title: "Findings summary"
+date: 2026-12-15
+---
+
+**The question.** Can a network turn a reconstructed CT back into the density and material phantom that produced it?
+
+**The answer so far.** On simulated COPD chest CT, largely yes: a 3D U-Net reaches a density error of 0.020 g/cm³ and a material Dice of 0.96. These are validation numbers. **The blinded test has not been run.**
+
+## What we found
+
+| Finding | Key evidence | Strength |
+|---|---|---|
+| The 3D U-Net beats intensity mapping | Density MAE 0.020 vs 0.053; material Dice 0.96 vs 0.35 (10 subjects) | Verified, development data |
+| Bigger 3D networks help; most other changes do not | Wider network better in 10/10, smaller worse in 10/10 | Verified, single seed |
+| Errors sit in thin structures and fine texture | Vessels 0.073, skin 0.062, airways 0.047; aorta and muscle about 0.01 | Verified |
+| Lung density is patient-specific | Subject-mean error 0.009 vs 0.035 for a constant | Verified |
+| **Emphysema density is not recovered** | 0.019 vs 0.018 for a constant | Verified, negative |
+| It transfers to new patients with the same scan type | LungLesions MAE 0.021 vs 0.020 | Verified, exploratory |
+| It does not transfer to abdominal anatomy or contrast | LiverLesions material Dice 0.73; iodine lost (78–132 HU too dark) | Verified, negative |
+| Global HU shifts barely affect it | Density change ≤ 0.003 g/cm³ after recalibration | Verified, exploratory |
+| Diffusion is less accurate but more realistic in texture | MAE 0.026 vs 0.023; histogram closer in 9/10 (single sample) | Preliminary pilot |
+| On patient CT, lungs and aorta look right; sternum, scapula and esophagus fail | Agreement 0.94 and 0.77; 0.25–0.40 | Plausibility only |
+
+Density values are in g/cm³. The diffusion row uses a different region from the others, so compare only within that row.
+
+## What we cannot say
+
+- How well the model does on held-out subjects.
+- That its phantoms work in DukeSim: none was exported or simulated.
+- That density is correct on patients: there is no truth.
+- That it tolerates other kernels, doses or scanners: not tested.
+
+## What to do next
+
+1. **Run E04 once** on the 11 blinded subjects, with models and metrics fixed in writing first.
+2. **Export predicted phantoms and simulate them**, then compare with the input CT.
+3. **Study emphysema density** as its own problem.
+
+## Best model
+
+`u5a_wide`: 3D U-Net, 70.2M parameters, 75,000 steps, 62.6 GPU-hours.
+Checkpoint: `/scratch/railabs/yb107/research-output/truect-copd-density/checkpoints/e02/u5a_wide/last.pt`
+
+Details: [full report](report.qmd) · [experiments](registry_experiments.qmd) · [results](registry_results.qmd) · [figures](gallery.qmd)

@@ -1,0 +1,11 @@
+---
+title: "Figure gallery"
+date: 2026-12-15
+lightbox: true
+---
+
+All project figures, with the cohort each one shows. Click to enlarge. The index is `reports/registry/figures.tsv`.
+
+Read the **cautions**: some older figures were made before the airway correction. Images of clinical patients are never shown here.
+
+{{< include _registry/figures.md >}}

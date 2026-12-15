@@ -1,0 +1,25 @@
+---
+title: "Results registry"
+date: 2026-12-15
+page-layout: full
+css: ../registry.css
+---
+
+Every headline value, with its cohort and source file. The data file is `reports/registry/results.csv`; `scripts/build_registry.py` rebuilds it.
+
+::: {.callout-warning}
+## Compare only within a group
+Groups differ in subjects, region or metric definition. The same network scores 0.0207 in group A and 0.0232 in group B.
+:::
+
+**Columns**
+
+- **Evidence:** *VERIFIED* was recomputed from per-subject or per-case values; *TRACED* was read from a saved aggregate.
+- **Reported / Match:** the value printed in the older documents, and whether the recomputed value agrees. Blank means it had not been printed, or was not cross-checked.
+- **Range:** minimum to maximum over subjects.
+
+**Methods:** `u5…` are 3D U-Nets, `D1` is diffusion, `B0`–`B4` are intensity baselines (`B3B4` = B3 for density, B4 for material), and `u1`–`u4` are archived 2D models.
+
+**Outcome:** two values disagree with the older text. Both are explained in the [report](report.qmd#sec-errata).
+
+{{< include _registry/results.md >}}

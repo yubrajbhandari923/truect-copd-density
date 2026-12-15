@@ -1,10 +1,20 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-11.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-15.
 
 ## Current phase
 
-**E05 — anatomy & generalisation (exploratory, owner request 2026-12-10)** done (no jobs running); E00-E02 done, E03 D1b done (eval metrics pending), E04 not started.
+**Consolidation (owner request 2026-12-15): done.** No new experiments. Start from `docs/report/chapters/report.qmd`
+(full report) and `findings.qmd`; registries in `reports/registry/`. Site rendered locally; not yet published.
+
+- **E04 was never started: there is no held-out result.** No model output exists for any test subject.
+- E03 diversity, histogram and sharpness metrics are **not** pending: they are in `reports/e03/d1b_eval_80000.json`.
+  D1b loses on MAE but is closer to truth in density histogram and sharpness (report, section on diffusion).
+- E02 reference learning rate is 1e-3 (the e02 journal's "keep lr 1e-4" is a slip).
+- Other corrections to older text: report, section "Discrepancies found in this audit".
+
+**Next:** freeze models and the corrected airway definition in writing, then run E04 once. Text below is the state
+before consolidation.
 
 ## Established (evidence in `reports/e00/`, details in `experiments/e00.md`)
 
@@ -17,7 +27,7 @@
   authorized; README, subjects.tsv, labels.tsv, code). Copies of the docs in `reports/e00/copd_nifti/`.
 - Bug fixed: organ_pt was 0 instead of 255 outside the phantom (7ace4e9; training masks unaffected).
 
-## Next action
+## Next action (history before consolidation)
 
 1. ~~Freeze split~~ done: `configs/splits_copd.json` (46/10/11, stratified, seed 20261112, 10313 in train, no exclusions). Test IDs are not to be looked at until E04.
 2. ~~FOV check~~ done: recon is a disc; eval/training region limited to r < 375 px (2d6bcc4).
@@ -30,8 +40,8 @@
 |---|---|---|
 | E00 data qualification | Targets + NIfTI done; split frozen | [e00](experiments/e00.md) |
 | E01 calibration | Done (validation) | [e01](experiments/e01.md) |
-| E02 U-Net | Core runs training | [e02](experiments/e02.md) |
-| E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); diversity/boundary metrics pending | [e03](experiments/e03.md) |
+| E02 U-Net | Done (validation); best u5a_wide; not frozen | [e02](experiments/e02.md) |
+| E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); metrics complete; not compute-matched, not frozen | [e03](experiments/e03.md) |
 | E04 held-out evaluation | Not started | [e04](experiments/e04.md) |
 | E05 anatomy/generalisation (exploratory) | Done (exploratory; CVIT presentation page 2026-12-11, emphysema density not individualised): organ-wise VAL, real-CT organ distributions, LungLesions/LiverLesions zero-shot, calibration stress, 3D failure renders + airway-metric correction; challenge-participant recons dropped (owner) | [e05](experiments/e05.md) |
 

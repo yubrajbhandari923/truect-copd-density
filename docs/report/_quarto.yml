@@ -9,18 +9,30 @@ website:
     left:
       - href: index.qmd
         text: Overview
-      - href: chapters/e00.qmd
-        text: Dataset and geometry
-      - href: chapters/literature.qmd
-        text: Literature
-      - href: chapters/results.qmd
-        text: Results
-      - href: chapters/anatomy.qmd
-        text: Anatomy & generalisation
-      - href: chapters/presentation.qmd
-        text: CVIT presentation
-      - href: chapters/limitations.qmd
-        text: Limitations
+      - href: chapters/findings.qmd
+        text: Findings
+      - href: chapters/report.qmd
+        text: Full report
+      - href: chapters/registry_experiments.qmd
+        text: Experiments
+      - href: chapters/registry_results.qmd
+        text: Results registry
+      - href: chapters/gallery.qmd
+        text: Figures
+      - text: Earlier pages
+        menu:
+          - href: chapters/e00.qmd
+            text: Dataset and geometry
+          - href: chapters/literature.qmd
+            text: Literature
+          - href: chapters/results.qmd
+            text: Results (November)
+          - href: chapters/anatomy.qmd
+            text: Anatomy & generalisation (E05)
+          - href: chapters/presentation.qmd
+            text: CVIT presentation
+          - href: chapters/limitations.qmd
+            text: Limitations
 format:
   html:
     toc: true

@@ -1,0 +1,14 @@
+---
+title: "Experiment registry"
+date: 2026-12-15
+page-layout: full
+css: ../registry.css
+---
+
+Every experiment found in the plan, branches, journals, cluster folders and job history, including failed, cancelled and dropped ones. The data file is `reports/registry/experiments.tsv`.
+
+- **Jobs** are Slurm IDs on the cluster. Short failed launches and debugging jobs are not listed one by one.
+- **Code** names the branch, with the commit where one was recorded. `$W` is the cluster workspace (see the [report](report.qmd#sec-repro)).
+- Training settings, GPU-hours and checkpoint hashes for all 24 trained networks: `reports/registry/runs.csv`.
+
+{{< include _registry/experiments.md >}}

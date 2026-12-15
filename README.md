@@ -14,9 +14,16 @@ known exactly.
   `experiment/*` branches.
 - **Splits:** `configs/` (COPD 46/10/11; LungLesions and LiverLesions 45/10/11). Test subjects stay blinded.
 
+## Start here (handover, 2026-12-15)
+- Findings on one page: `docs/report/chapters/findings.qmd`
+- Full consolidated report, with reproduction steps and known discrepancies: `docs/report/chapters/report.qmd`
+- Registries: `reports/registry/` (`experiments.tsv`, `results.csv`, `runs.csv`, `figures.tsv`, environment lists).
+  `python3 scripts/build_registry.py` recomputes every registered value from the saved evidence.
+- **No held-out test result exists** (E04 not started). All COPD numbers are from 10 validation subjects.
+
 ## Report
 Quarto site in `docs/report/`, published at https://yubrajbhandari923.github.io/truect-copd-density/
-(GitHub Pages; the site is public even though the repository is private). Render from the main checkout, not
+(GitHub Pages; the site and the repository are both public). Render from the main checkout, not
 from a worktree under `.worktrees/`: Quarto skips inputs in hidden directories. Update with
 `cd docs/report && quarto render && quarto publish gh-pages --no-prompt`.
 

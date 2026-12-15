@@ -2,6 +2,12 @@
 title: 'Dataset qualification and geometry'
 ---
 
-Record source inventory, pairing, geometry conventions, anatomical overlap,
-physical density definitions, validity masks, and uncertainty. Link only to
-measured case and cohort artifacts. Separate observed metadata from assumptions.
+This page was a placeholder. The content is in the [consolidated report](report.qmd): cohorts, splits, preprocessing and quality control are in "Data", and the target definition is in "Mathematical formulation".
+
+Primary evidence:
+
+- `reports/e00/alignment_validation.json`: registration of all 67 subjects
+- `reports/e00/subjects_67.json`, `ontology.json`: inventory and labels
+- `reports/e00/dukesim_contract.md`: simulator input format
+- `reports/e00/copd_nifti/README.md`: NIfTI dataset
+- `state/experiments/e00.md`: journal, including the bugs found
