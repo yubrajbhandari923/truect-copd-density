@@ -1,0 +1,99 @@
+21400 lung_parenchyma {'unet': 0.351, 'b3': 0.084, 'b0': 0.133}
+21400 spine_trabecular {'unet': 0.468, 'b3': 0.008, 'b0': 0.152}
+16747 lung_parenchyma {'unet': 0.475, 'b3': 0.096, 'b0': 0.161}
+11006 lung_parenchyma {'unet': 0.446, 'b3': 0.109, 'b0': 0.145}
+16747 spine_trabecular {'unet': 0.521, 'b3': 0.005, 'b0': 0.203}
+14023 lung_parenchyma {'unet': 0.465, 'b3': 0.098, 'b0': 0.16}
+11006 spine_trabecular {'unet': 0.491, 'b3': -0.004, 'b0': 0.139}
+21067 lung_parenchyma {'unet': 0.456, 'b3': 0.1, 'b0': 0.151}
+19228 lung_parenchyma {'unet': 0.454, 'b3': 0.031, 'b0': 0.139}
+14023 spine_trabecular {'unet': 0.457, 'b3': 0.027, 'b0': 0.119}
+21067 spine_trabecular {'unet': 0.503, 'b3': 0.008, 'b0': 0.204}
+19228 spine_trabecular {'unet': 0.477, 'b3': 0.026, 'b0': 0.162}
+21400 ribs_trabecular {'unet': 0.454, 'b3': -0.017, 'b0': 0.214}
+16747 ribs_trabecular {'unet': 0.414, 'b3': 0.024, 'b0': 0.132}
+11006 ribs_trabecular {'unet': 0.42, 'b3': -0.01, 'b0': 0.14}
+21067 ribs_trabecular {'unet': 0.395, 'b3': 0.009, 'b0': 0.189}
+19228 ribs_trabecular {'unet': 0.383, 'b3': 0.045, 'b0': 0.149}
+14023 ribs_trabecular {'unet': 0.437, 'b3': 0.034, 'b0': 0.155}
+21400 soft_tissue_muscle {'unet': 0.016, 'b3': 0.004, 'b0': 0.005}
+16747 soft_tissue_muscle {'unet': 0.01, 'b3': 0.001, 'b0': 0.005}
+21067 soft_tissue_muscle {'unet': 0.011, 'b3': 0.019, 'b0': 0.01}
+11006 soft_tissue_muscle {'unet': 0.006, 'b3': 0.005, 'b0': 0.007}
+21400 emphysema {'unet': 0.058, 'b3': 0.057, 'b0': 0.067}
+21067 emphysema {'unet': 0.058, 'b3': 0.029, 'b0': 0.051}
+done 21400
+done 21067
+16747 emphysema {'unet': 0.099, 'b3': 0.031, 'b0': 0.059}
+done 16747
+11006 emphysema {'unet': 0.071, 'b3': 0.038, 'b0': 0.053}
+done 11006
+19228 soft_tissue_muscle {'unet': 0.015, 'b3': 0.002, 'b0': 0.004}
+done 19228
+14023 soft_tissue_muscle {'unet': 0.03, 'b3': 0.006, 'b0': 0.004}
+14023 emphysema {'unet': 0.071, 'b3': 0.047, 'b0': 0.063}
+done 14023
+25816 lung_parenchyma {'unet': 0.501, 'b3': 0.113, 'b0': 0.176}
+24803 lung_parenchyma {'unet': 0.437, 'b3': 0.068, 'b0': 0.138}
+25816 spine_trabecular {'unet': 0.542, 'b3': 0.002, 'b0': 0.318}
+24803 spine_trabecular {'unet': 0.464, 'b3': 0.065, 'b0': 0.157}
+25816 ribs_trabecular {'unet': 0.481, 'b3': -0.0, 'b0': 0.249}
+21899 lung_parenchyma {'unet': 0.476, 'b3': 0.08, 'b0': 0.152}
+24803 ribs_trabecular {'unet': 0.381, 'b3': 0.091, 'b0': 0.138}
+21899 spine_trabecular {'unet': 0.481, 'b3': 0.025, 'b0': 0.148}
+21899 ribs_trabecular {'unet': 0.424, 'b3': 0.042, 'b0': 0.165}
+25816 soft_tissue_muscle {'unet': 0.02, 'b3': 0.043, 'b0': 0.017}
+24803 soft_tissue_muscle {'unet': 0.015, 'b3': 0.001, 'b0': 0.003}
+25816 emphysema {'unet': 0.055, 'b3': 0.047, 'b0': 0.061}
+done 25816
+24803 emphysema {'unet': 0.091, 'b3': 0.051, 'b0': 0.05}
+done 24803
+21899 soft_tissue_muscle {'unet': 0.025, 'b3': 0.006, 'b0': 0.004}
+21899 emphysema {'unet': 0.069, 'b3': 0.042, 'b0': 0.055}
+done 21899
+done 10785
+done 10368
+done 10313
+done 10997
+done 11028
+done 11065
+done 11829
+done 14449
+done 13981
+done 12960
+done 11989
+done 13060
+done 14603
+done 16217
+done 15679
+done 16390
+done 18058
+done 16783
+done 18216
+done 18096
+done 18501
+done 18518
+done 18314
+done 18641
+done 18763
+done 18877
+done 18965
+done 19156
+done 19215
+done 19161
+done 19444
+done 19318
+done 19453
+done 19988
+done 20168
+done 21043
+done 21161
+done 22728
+done 22437
+done 22841
+done 21608
+done 23043
+done 23235
+done 23342
+done 25950
+done 24701
