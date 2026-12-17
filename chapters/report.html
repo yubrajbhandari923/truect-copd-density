@@ -284,36 +284,43 @@ window.Quarto = {
   <li><a href="#does-it-recover-each-patients-density-group-d" id="toc-does-it-recover-each-patients-density-group-d" class="nav-link" data-scroll-target="#does-it-recover-each-patients-density-group-d"><span class="header-section-number">5.4</span> Does it recover each patient’s density? (group D)</a></li>
   <li><a href="#sec-diffres" id="toc-sec-diffres" class="nav-link" data-scroll-target="#sec-diffres"><span class="header-section-number">5.5</span> Diffusion against the 3D U-Net (group B)</a></li>
   </ul></li>
-  <li><a href="#generalisation" id="toc-generalisation" class="nav-link" data-scroll-target="#generalisation"><span class="header-section-number">6</span> Generalisation</a>
+  <li><a href="#sec-physics" id="toc-sec-physics" class="nav-link" data-scroll-target="#sec-physics"><span class="header-section-number">6</span> Patient-specific physics: what the CT determines</a>
   <ul class="collapse">
-  <li><a href="#other-phantom-populations-no-retraining-groups-c1c3" id="toc-other-phantom-populations-no-retraining-groups-c1c3" class="nav-link" data-scroll-target="#other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">6.1</span> Other phantom populations, no retraining (groups C1–C3)</a></li>
-  <li><a href="#imaging-protocol-group-e" id="toc-imaging-protocol-group-e" class="nav-link" data-scroll-target="#imaging-protocol-group-e"><span class="header-section-number">6.2</span> Imaging protocol (group E)</a></li>
-  <li><a href="#clinical-chest-ct-groups-f-and-h-plausibility-only" id="toc-clinical-chest-ct-groups-f-and-h-plausibility-only" class="nav-link" data-scroll-target="#clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">6.3</span> Clinical chest CT (groups F and H): plausibility only</a></li>
+  <li><a href="#interpatient-variation-recovered-shrunk-or-not-at-all" id="toc-interpatient-variation-recovered-shrunk-or-not-at-all" class="nav-link" data-scroll-target="#interpatient-variation-recovered-shrunk-or-not-at-all"><span class="header-section-number">6.1</span> Interpatient variation: recovered, shrunk, or not at all</a></li>
+  <li><a href="#intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude" id="toc-intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude" class="nav-link" data-scroll-target="#intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude"><span class="header-section-number">6.2</span> Intra-organ heterogeneity: in the right place, at reduced amplitude</a></li>
+  <li><a href="#emphysema-burden-extent-is-recovered-density-is-compressed" id="toc-emphysema-burden-extent-is-recovered-density-is-compressed" class="nav-link" data-scroll-target="#emphysema-burden-extent-is-recovered-density-is-compressed"><span class="header-section-number">6.3</span> Emphysema burden: extent is recovered, density is compressed</a></li>
+  <li><a href="#what-this-answers-and-what-it-does-not" id="toc-what-this-answers-and-what-it-does-not" class="nav-link" data-scroll-target="#what-this-answers-and-what-it-does-not"><span class="header-section-number">6.4</span> What this answers, and what it does not</a></li>
   </ul></li>
-  <li><a href="#scientific-findings-and-their-limits" id="toc-scientific-findings-and-their-limits" class="nav-link" data-scroll-target="#scientific-findings-and-their-limits"><span class="header-section-number">7</span> Scientific findings and their limits</a>
+  <li><a href="#generalisation" id="toc-generalisation" class="nav-link" data-scroll-target="#generalisation"><span class="header-section-number">7</span> Generalisation</a>
   <ul class="collapse">
-  <li><a href="#supported" id="toc-supported" class="nav-link" data-scroll-target="#supported"><span class="header-section-number">7.1</span> Supported</a></li>
-  <li><a href="#contradictory-or-surprising-evidence" id="toc-contradictory-or-surprising-evidence" class="nav-link" data-scroll-target="#contradictory-or-surprising-evidence"><span class="header-section-number">7.2</span> Contradictory or surprising evidence</a></li>
-  <li><a href="#unsupported-claims-do-not-make-these" id="toc-unsupported-claims-do-not-make-these" class="nav-link" data-scroll-target="#unsupported-claims-do-not-make-these"><span class="header-section-number">7.3</span> Unsupported claims: do not make these</a></li>
-  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7.4</span> Limitations</a></li>
-  <li><a href="#open-questions" id="toc-open-questions" class="nav-link" data-scroll-target="#open-questions"><span class="header-section-number">7.5</span> Open questions</a></li>
+  <li><a href="#other-phantom-populations-no-retraining-groups-c1c3" id="toc-other-phantom-populations-no-retraining-groups-c1c3" class="nav-link" data-scroll-target="#other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">7.1</span> Other phantom populations, no retraining (groups C1–C3)</a></li>
+  <li><a href="#imaging-protocol-group-e" id="toc-imaging-protocol-group-e" class="nav-link" data-scroll-target="#imaging-protocol-group-e"><span class="header-section-number">7.2</span> Imaging protocol (group E)</a></li>
+  <li><a href="#clinical-chest-ct-groups-f-and-h-plausibility-only" id="toc-clinical-chest-ct-groups-f-and-h-plausibility-only" class="nav-link" data-scroll-target="#clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">7.3</span> Clinical chest CT (groups F and H): plausibility only</a></li>
   </ul></li>
-  <li><a href="#sec-errata" id="toc-sec-errata" class="nav-link" data-scroll-target="#sec-errata"><span class="header-section-number">8</span> Discrepancies found in this audit</a>
+  <li><a href="#scientific-findings-and-their-limits" id="toc-scientific-findings-and-their-limits" class="nav-link" data-scroll-target="#scientific-findings-and-their-limits"><span class="header-section-number">8</span> Scientific findings and their limits</a>
   <ul class="collapse">
-  <li><a href="#planned-deliverables-that-do-not-exist" id="toc-planned-deliverables-that-do-not-exist" class="nav-link" data-scroll-target="#planned-deliverables-that-do-not-exist"><span class="header-section-number">8.1</span> Planned deliverables that do not exist</a></li>
+  <li><a href="#supported" id="toc-supported" class="nav-link" data-scroll-target="#supported"><span class="header-section-number">8.1</span> Supported</a></li>
+  <li><a href="#contradictory-or-surprising-evidence" id="toc-contradictory-or-surprising-evidence" class="nav-link" data-scroll-target="#contradictory-or-surprising-evidence"><span class="header-section-number">8.2</span> Contradictory or surprising evidence</a></li>
+  <li><a href="#unsupported-claims-do-not-make-these" id="toc-unsupported-claims-do-not-make-these" class="nav-link" data-scroll-target="#unsupported-claims-do-not-make-these"><span class="header-section-number">8.3</span> Unsupported claims: do not make these</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">8.4</span> Limitations</a></li>
+  <li><a href="#open-questions" id="toc-open-questions" class="nav-link" data-scroll-target="#open-questions"><span class="header-section-number">8.5</span> Open questions</a></li>
   </ul></li>
-  <li><a href="#sec-repro" id="toc-sec-repro" class="nav-link" data-scroll-target="#sec-repro"><span class="header-section-number">9</span> Reproducing and handing over</a>
+  <li><a href="#sec-errata" id="toc-sec-errata" class="nav-link" data-scroll-target="#sec-errata"><span class="header-section-number">9</span> Discrepancies found in this audit</a>
   <ul class="collapse">
-  <li><a href="#where-things-are" id="toc-where-things-are" class="nav-link" data-scroll-target="#where-things-are"><span class="header-section-number">9.1</span> Where things are</a></li>
-  <li><a href="#d-runs-and-checkpoints" id="toc-d-runs-and-checkpoints" class="nav-link" data-scroll-target="#d-runs-and-checkpoints"><span class="header-section-number">9.2</span> 3D runs and checkpoints</a></li>
-  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">9.3</span> Environment</a></li>
-  <li><a href="#check-the-numbers-no-cluster-needed" id="toc-check-the-numbers-no-cluster-needed" class="nav-link" data-scroll-target="#check-the-numbers-no-cluster-needed"><span class="header-section-number">9.4</span> Check the numbers (no cluster needed)</a></li>
-  <li><a href="#rerun-training-or-evaluation-cluster" id="toc-rerun-training-or-evaluation-cluster" class="nav-link" data-scroll-target="#rerun-training-or-evaluation-cluster"><span class="header-section-number">9.5</span> Rerun training or evaluation (cluster)</a></li>
-  <li><a href="#to-finish-the-study-e04" id="toc-to-finish-the-study-e04" class="nav-link" data-scroll-target="#to-finish-the-study-e04"><span class="header-section-number">9.6</span> To finish the study: E04</a></li>
-  <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">9.7</span> Data protection</a></li>
+  <li><a href="#planned-deliverables-that-do-not-exist" id="toc-planned-deliverables-that-do-not-exist" class="nav-link" data-scroll-target="#planned-deliverables-that-do-not-exist"><span class="header-section-number">9.1</span> Planned deliverables that do not exist</a></li>
   </ul></li>
-  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">10</span> Appendix: archived 2D experiments</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11</span> References</a></li>
+  <li><a href="#sec-repro" id="toc-sec-repro" class="nav-link" data-scroll-target="#sec-repro"><span class="header-section-number">10</span> Reproducing and handing over</a>
+  <ul class="collapse">
+  <li><a href="#where-things-are" id="toc-where-things-are" class="nav-link" data-scroll-target="#where-things-are"><span class="header-section-number">10.1</span> Where things are</a></li>
+  <li><a href="#d-runs-and-checkpoints" id="toc-d-runs-and-checkpoints" class="nav-link" data-scroll-target="#d-runs-and-checkpoints"><span class="header-section-number">10.2</span> 3D runs and checkpoints</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">10.3</span> Environment</a></li>
+  <li><a href="#check-the-numbers-no-cluster-needed" id="toc-check-the-numbers-no-cluster-needed" class="nav-link" data-scroll-target="#check-the-numbers-no-cluster-needed"><span class="header-section-number">10.4</span> Check the numbers (no cluster needed)</a></li>
+  <li><a href="#rerun-training-or-evaluation-cluster" id="toc-rerun-training-or-evaluation-cluster" class="nav-link" data-scroll-target="#rerun-training-or-evaluation-cluster"><span class="header-section-number">10.5</span> Rerun training or evaluation (cluster)</a></li>
+  <li><a href="#to-finish-the-study-e04" id="toc-to-finish-the-study-e04" class="nav-link" data-scroll-target="#to-finish-the-study-e04"><span class="header-section-number">10.6</span> To finish the study: E04</a></li>
+  <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">10.7</span> Data protection</a></li>
+  </ul></li>
+  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">11</span> Appendix: archived 2D experiments</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">12</span> References</a></li>
   </ul>
 </nav>
     </div>
@@ -830,7 +837,7 @@ v_t = \sqrt{\bar\alpha_t}\,\epsilon - \sqrt{1-\bar\alpha_t}\,x_0
 </section>
 <section id="d-models" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="d-models"><span class="header-section-number">4.4</span> 2D models</h2>
-<p>2D and 2.5D U-Nets (7.8M parameters) were the first networks trained. They are kept as an archive in <a href="#sec-archive" class="quarto-xref">Section&nbsp;10</a>.</p>
+<p>2D and 2.5D U-Nets (7.8M parameters) were the first networks trained. They are kept as an archive in <a href="#sec-archive" class="quarto-xref">Section&nbsp;11</a>.</p>
 </section>
 </section>
 <section id="verified-results-on-copd-validation-phantoms" class="level1" data-number="5">
@@ -1193,7 +1200,7 @@ Figure&nbsp;2: Validation during training.
 </tr>
 </tbody>
 </table>
-<p>Whole-lung density is recovered per subject. <strong>Emphysema density is not:</strong> the network does no better than a constant. For the other tissues subjects differ by only 1–2%, so the predictions are close to a typical value.</p>
+<p>Whole-lung density is recovered per subject, mostly through emphysema extent. <strong>Over all voxels, emphysema density is not:</strong> the network does no better than a constant. On interior voxels it is ranked but shrunk; see <a href="#sec-physics" class="quarto-xref">Section&nbsp;6</a>. For the other tissues subjects differ by only 1–2%, so the predictions are close to a typical value.</p>
 </section>
 <section id="sec-diffres" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-diffres"><span class="header-section-number">5.5</span> Diffusion against the 3D U-Net (group B)</h2>
@@ -1272,10 +1279,648 @@ Figure&nbsp;2: Validation during training.
 </ul>
 </section>
 </section>
-<section id="generalisation" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Generalisation</h1>
-<section id="other-phantom-populations-no-retraining-groups-c1c3" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">6.1</span> Other phantom populations, no retraining (groups C1–C3)</h2>
+<section id="sec-physics" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Patient-specific physics: what the CT determines</h1>
+<p><em>Exploratory analysis, 2026-12-17. No retraining. Saved 3D U-Net (u5a_wide) predictions on the 10 COPD validation subjects. Thresholds and population means come from the 46 training subjects only. No test subject was opened.</em></p>
+<p><strong>Question.</strong> When the network gets a patient’s density right, is it reading that patient’s physics from the CT, or returning a typical value for the tissue it has recognised? Three tests address this, each on the same ground-truth organ masks for every method, so segmentation errors are left out.</p>
+<p><strong>Methods compared.</strong> 3D U-Net; the frozen E01 intensity lookup B3 (isotonic map of σ = 1 voxel smoothed CT); raw CT as <span class="math inline">\(1+\mathrm{HU}/1000\)</span>; and a constant equal to the training-population mean. <em>Interior</em> voxels have purity 1 and all six neighbours in the same organ, which removes partial-volume boundaries. The unit of analysis is the subject; intervals are 10,000-sample bootstraps over subjects (n = 10, so they are wide).</p>
+<p><strong>One design fact decides the interpretation.</strong> In the phantoms, density is constant inside each label. Muscle, fat, aorta and emphysema therefore have a single true density per subject away from boundaries. Only lung parenchyma and trabecular bone carry real internal texture, from density bins at 0.25 mm (checked on 10313: interior emphysema and muscle SD &lt; 10⁻⁴ g/cm³, which is float16 storage noise).</p>
+<section id="interpatient-variation-recovered-shrunk-or-not-at-all" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="interpatient-variation-recovered-shrunk-or-not-at-all"><span class="header-section-number">6.1</span> Interpatient variation: recovered, shrunk, or not at all</h2>
+<div id="fig-het1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-het1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/hetero/het1_interpatient_scatter.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-het1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Subject-mean density, predicted against true, on ground-truth masks. Grey: identity. Dashed: training-population mean. Blue line: least-squares fit to the 10 subjects. Emphysema uses interior voxels. <a href="../figures/hetero/het1_interpatient_scatter.png">PNG</a> · <a href="../figures/hetero/het1_interpatient_scatter.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue</th>
+<th>True SD between subjects</th>
+<th>r</th>
+<th>Slope [95% CI]</th>
+<th>SD ratio</th>
+<th>MAE U-Net</th>
+<th>MAE constant</th>
+<th>MAE B3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lungs</td>
+<td>0.0490</td>
+<td>1.00</td>
+<td>0.89 [0.85, 1.15]</td>
+<td>0.89</td>
+<td>0.0088</td>
+<td>0.0351</td>
+<td>0.0333</td>
+</tr>
+<tr class="even">
+<td>Lungs (interior voxels)</td>
+<td>0.0515</td>
+<td>1.00</td>
+<td>0.88 [0.83, 1.17]</td>
+<td>0.89</td>
+<td>0.0100</td>
+<td>0.0365</td>
+<td>0.0334</td>
+</tr>
+<tr class="odd">
+<td>Lung parenchyma</td>
+<td>0.0039</td>
+<td>0.50</td>
+<td>0.23 [-0.10, 0.53]</td>
+<td>0.46</td>
+<td>0.0102</td>
+<td>0.0041</td>
+<td>0.0335</td>
+</tr>
+<tr class="even">
+<td>Lung parenchyma (interior voxels)</td>
+<td>0.0039</td>
+<td>0.57</td>
+<td>0.22 [0.01, 0.48]</td>
+<td>0.38</td>
+<td>0.0113</td>
+<td>0.0044</td>
+<td>0.0334</td>
+</tr>
+<tr class="odd">
+<td>Emphysema</td>
+<td>0.0205</td>
+<td>0.51</td>
+<td>0.38 [0.03, 0.83]</td>
+<td>0.75</td>
+<td>0.0188</td>
+<td>0.0184</td>
+<td>0.0528</td>
+</tr>
+<tr class="even">
+<td>Emphysema (interior voxels)</td>
+<td>0.0226</td>
+<td>0.98</td>
+<td>0.44 [0.38, 0.52]</td>
+<td>0.45</td>
+<td>0.0138</td>
+<td>0.0209</td>
+<td>0.0472</td>
+</tr>
+<tr class="odd">
+<td>Muscle</td>
+<td>0.0065</td>
+<td>0.32</td>
+<td>0.21 [-0.20, 0.66]</td>
+<td>0.67</td>
+<td>0.0056</td>
+<td>0.0056</td>
+<td>0.0366</td>
+</tr>
+<tr class="even">
+<td>Muscle (interior voxels)</td>
+<td>0.0066</td>
+<td>0.31</td>
+<td>0.21 [-0.19, 0.69]</td>
+<td>0.68</td>
+<td>0.0058</td>
+<td>0.0058</td>
+<td>0.0322</td>
+</tr>
+<tr class="odd">
+<td>Fat</td>
+<td>0.0102</td>
+<td>0.62</td>
+<td>0.22 [0.04, 0.41]</td>
+<td>0.35</td>
+<td>0.0068</td>
+<td>0.0091</td>
+<td>0.0084</td>
+</tr>
+<tr class="even">
+<td>Aorta</td>
+<td>0.0077</td>
+<td>0.31</td>
+<td>0.08 [-0.16, 0.24]</td>
+<td>0.26</td>
+<td>0.0058</td>
+<td>0.0060</td>
+<td>0.0407</td>
+</tr>
+<tr class="odd">
+<td>Spine</td>
+<td>0.0088</td>
+<td>0.76</td>
+<td>0.27 [0.13, 0.43]</td>
+<td>0.35</td>
+<td>0.0067</td>
+<td>0.0080</td>
+<td>0.0174</td>
+</tr>
+<tr class="even">
+<td>Spine trabecular</td>
+<td>0.0089</td>
+<td>0.76</td>
+<td>0.28 [0.14, 0.45]</td>
+<td>0.36</td>
+<td>0.0059</td>
+<td>0.0080</td>
+<td>0.0210</td>
+</tr>
+<tr class="odd">
+<td>Spine trabecular (interior voxels)</td>
+<td>0.0089</td>
+<td>0.78</td>
+<td>0.31 [0.16, 0.49]</td>
+<td>0.40</td>
+<td>0.0058</td>
+<td>0.0080</td>
+<td>0.0256</td>
+</tr>
+<tr class="even">
+<td>Rib trabecular</td>
+<td>0.0056</td>
+<td>-0.22</td>
+<td>-0.17 [-1.18, 0.22]</td>
+<td>0.75</td>
+<td>0.0075</td>
+<td>0.0050</td>
+<td>0.0886</td>
+</tr>
+<tr class="odd">
+<td>Ribs</td>
+<td>0.0052</td>
+<td>-0.36</td>
+<td>-0.26 [-1.25, 0.07]</td>
+<td>0.74</td>
+<td>0.0066</td>
+<td>0.0044</td>
+<td>0.0758</td>
+</tr>
+<tr class="even">
+<td>Sternum</td>
+<td>0.0129</td>
+<td>0.65</td>
+<td>0.25 [-0.00, 0.44]</td>
+<td>0.39</td>
+<td>0.0101</td>
+<td>0.0106</td>
+<td>0.0981</td>
+</tr>
+<tr class="odd">
+<td>Scapulae</td>
+<td>0.0061</td>
+<td>0.58</td>
+<td>0.40 [-0.04, 0.62]</td>
+<td>0.68</td>
+<td>0.0045</td>
+<td>0.0052</td>
+<td>0.0738</td>
+</tr>
+<tr class="even">
+<td>Skin</td>
+<td>0.0211</td>
+<td>0.67</td>
+<td>0.93 [0.31, 1.67]</td>
+<td>1.39</td>
+<td>0.0292</td>
+<td>0.0176</td>
+<td>0.2735</td>
+</tr>
+<tr class="odd">
+<td>Esophagus</td>
+<td>0.0089</td>
+<td>0.11</td>
+<td>0.03 [-0.15, 0.22]</td>
+<td>0.27</td>
+<td>0.0080</td>
+<td>0.0079</td>
+<td>0.0553</td>
+</tr>
+<tr class="even">
+<td>Pulmonary vessels</td>
+<td>0.0135</td>
+<td>0.87</td>
+<td>0.78 [0.47, 1.15]</td>
+<td>0.90</td>
+<td>0.0455</td>
+<td>0.0113</td>
+<td>0.2519</td>
+</tr>
+<tr class="odd">
+<td>Airways</td>
+<td>0.0210</td>
+<td>0.86</td>
+<td>1.09 [0.50, 1.52]</td>
+<td>1.27</td>
+<td>0.0355</td>
+<td>0.0190</td>
+<td>0.0633</td>
+</tr>
+</tbody>
+</table>
+<p>Densities in g/cm³; n = 10 COPD validation subjects; ground-truth organ masks for every method.</p>
+<ul>
+<li><strong>Whole-lung density tracks the patient (r 1.00, slope 0.89), but what varies is emphysema extent, not tissue density.</strong> Across subjects, whole-lung mean density correlates −0.99 with emphysema burden. Parenchyma density itself varies by only 0.004 g/cm³ between subjects. There the U-Net is <em>worse</em> than the constant (MAE 0.010 vs 0.004), because of a −0.010 g/cm³ bias.</li>
+<li><strong>Emphysema density is in the CT, and the network ranks it but halves its range.</strong> On interior voxels: r 0.98, slope 0.44 [0.38, 0.52], SD ratio 0.45. MAE is 0.014, against 0.021 for the constant. Raw CT over the same voxels gives r 0.88 and slope 0.91 (n = 9; subject 19228 has only 266 interior emphysema voxels), but is offset by +0.04 g/cm³. So the signal is present and the network shrinks it toward the population mean. Emphysema density is unrelated to emphysema extent (r −0.07 over 46 training subjects; partial r of the prediction with truth, given extent, 0.98), so the network is not inferring density from extent.</li>
+<li><strong>Tissues that vary by about 1% between subjects are mostly not individualised.</strong> Muscle, aorta, esophagus and rib bone have slopes of −0.3 to 0.2. Their MAE equals the constant’s, so the prediction is the population value. Fat and spine trabecular bone are partly individualised: r 0.62 and 0.76, slopes 0.22 and 0.28, MAE about 25% below the constant.</li>
+<li><strong>The intensity baselines are biased, not individualising.</strong> B3 and raw CT are offset by 0.02–0.10 g/cm³ in soft tissue and bone. Subject-level differences that small cannot be read off an uncalibrated intensity.</li>
+</ul>
+</section>
+<section id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude"><span class="header-section-number">6.2</span> Intra-organ heterogeneity: in the right place, at reduced amplitude</h2>
+<p>Each field minus its own organ mean (truth and every estimate separately), compared voxel by voxel inside the ground-truth mask. Pearson r measures whether the pattern is in the right place; the SD ratio measures its amplitude. To find which spatial scales are recoverable, both fields are smoothed by the same Gaussian (σ = 0.6, 1.2 and 2.4 mm), restricted to interior voxels so that nothing leaks across the boundary.</p>
+<div id="fig-het2maps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-het2maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/hetero/het2_centred_maps.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-het2maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Mean-centred density, same colour scale (±0.1 g/cm³) in every panel. Subject 10379 has the median lung-parenchyma r, so it is a typical subject, not the best. Grey: outside the displayed organs. <a href="../figures/hetero/het2_centred_maps.png">PNG</a> · <a href="../figures/hetero/het2_centred_maps.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<div id="fig-het2scales" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-het2scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/hetero/het2_spatial_scales.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-het2scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Agreement of mean-centred fields on interior voxels as a function of smoothing. Thin lines: subjects; thick: mean. <a href="../figures/hetero/het2_spatial_scales.png">PNG</a> · <a href="../figures/hetero/het2_spatial_scales.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue</th>
+<th>Voxels</th>
+<th>σ (mm)</th>
+<th>r U-Net</th>
+<th>r B3</th>
+<th>r CT</th>
+<th>SD ratio U-Net</th>
+<th>SD ratio B3</th>
+<th>Centred RMSE U-Net (g/cm³)</th>
+<th>True SD (g/cm³)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lung parenchyma</td>
+<td>all</td>
+<td>0</td>
+<td>0.65</td>
+<td>0.32</td>
+<td>0.38</td>
+<td>0.88</td>
+<td>1.47</td>
+<td>0.0579</td>
+<td>0.0735</td>
+</tr>
+<tr class="even">
+<td>Lung parenchyma</td>
+<td>interior</td>
+<td>0</td>
+<td>0.45</td>
+<td>0.09</td>
+<td>0.15</td>
+<td>0.49</td>
+<td>1.16</td>
+<td>0.0496</td>
+<td>0.0556</td>
+</tr>
+<tr class="odd">
+<td>Lung parenchyma</td>
+<td>interior</td>
+<td>1.2</td>
+<td>0.76</td>
+<td>0.22</td>
+<td>0.37</td>
+<td>0.74</td>
+<td>1.98</td>
+<td>0.0115</td>
+<td>0.0176</td>
+</tr>
+<tr class="even">
+<td>Spine trabecular</td>
+<td>all</td>
+<td>0</td>
+<td>0.54</td>
+<td>0.01</td>
+<td>0.16</td>
+<td>0.67</td>
+<td>0.93</td>
+<td>0.0426</td>
+<td>0.0500</td>
+</tr>
+<tr class="odd">
+<td>Spine trabecular</td>
+<td>interior</td>
+<td>0</td>
+<td>0.49</td>
+<td>0.02</td>
+<td>0.18</td>
+<td>0.62</td>
+<td>0.87</td>
+<td>0.0407</td>
+<td>0.0461</td>
+</tr>
+<tr class="even">
+<td>Spine trabecular</td>
+<td>interior</td>
+<td>1.2</td>
+<td>0.77</td>
+<td>0.03</td>
+<td>0.37</td>
+<td>0.92</td>
+<td>1.68</td>
+<td>0.0142</td>
+<td>0.0218</td>
+</tr>
+<tr class="odd">
+<td>Rib trabecular</td>
+<td>all</td>
+<td>0</td>
+<td>0.39</td>
+<td>0.02</td>
+<td>0.14</td>
+<td>0.52</td>
+<td>0.84</td>
+<td>0.0390</td>
+<td>0.0419</td>
+</tr>
+<tr class="even">
+<td>Rib trabecular</td>
+<td>interior</td>
+<td>0</td>
+<td>0.42</td>
+<td>0.02</td>
+<td>0.17</td>
+<td>0.52</td>
+<td>0.69</td>
+<td>0.0394</td>
+<td>0.0431</td>
+</tr>
+<tr class="odd">
+<td>Rib trabecular</td>
+<td>interior</td>
+<td>1.2</td>
+<td>0.68</td>
+<td>0.03</td>
+<td>0.29</td>
+<td>0.81</td>
+<td>1.23</td>
+<td>0.0159</td>
+<td>0.0216</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>all</td>
+<td>0</td>
+<td>0.76</td>
+<td>0.41</td>
+<td>0.30</td>
+<td>1.61</td>
+<td>4.37</td>
+<td>0.0227</td>
+<td>0.0212</td>
+</tr>
+<tr class="odd">
+<td>Muscle</td>
+<td>interior</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.0096</td>
+<td>0.0000</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>interior</td>
+<td>1.2</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.0070</td>
+<td>0.0000</td>
+</tr>
+<tr class="odd">
+<td>Emphysema</td>
+<td>all</td>
+<td>0</td>
+<td>0.73</td>
+<td>0.35</td>
+<td>0.42</td>
+<td>1.30</td>
+<td>1.61</td>
+<td>0.0276</td>
+<td>0.0310</td>
+</tr>
+<tr class="even">
+<td>Emphysema</td>
+<td>interior</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.0128</td>
+<td>0.0000</td>
+</tr>
+<tr class="odd">
+<td>Emphysema</td>
+<td>interior</td>
+<td>1.2</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.0092</td>
+<td>0.0000</td>
+</tr>
+</tbody>
+</table>
+<p>Means over 10 COPD validation subjects. Muscle and emphysema have one true density per subject away from boundaries, so their interior r is undefined and any predicted interior SD is texture the model adds.</p>
+<p>Maps show subject 10379 (median lung-parenchyma r).</p>
+<ul>
+<li><strong>The texture is put in the right place.</strong> At the voxel scale on interior voxels, U-Net r is 0.45 (lung parenchyma), 0.49 (spine) and 0.42 (ribs). Raw CT gives 0.15–0.18 and B3 0.02–0.09. At 1.2 mm, U-Net reaches 0.68–0.77 against 0.29–0.37 for equally smoothed CT. The U-Net beats both baselines in every subject at every scale up to 1.2 mm (and in 29 of 30 subject-organ pairs at 2.4 mm). A population prior cannot place a pattern at a particular location in a particular patient, so this agreement comes from the patient’s CT. The network acts as a better denoiser and deblurrer than smoothing.</li>
+<li><strong>The amplitude is underestimated.</strong> The U-Net’s interior SD is 0.49–0.62 of the true SD at the voxel scale and 0.74–0.92 at 1.2 mm. This is the conditional-mean smoothing expected from an L1 loss. Detail finer than about 1 mm is mostly lost.</li>
+<li><strong>Constant tissue gets spurious texture.</strong> Interior muscle and emphysema have no true variation, yet the U-Net puts 0.010 and 0.013 g/cm³ of SD there. That is about a fifth of the real texture amplitude in lung and bone.</li>
+<li><strong>Boundaries inflate the scores.</strong> Over all voxels, r is higher (lung 0.65, muscle 0.76) because partial volume at organ edges is easy to reproduce. Interior-only values are the honest measure of internal heterogeneity.</li>
+</ul>
+</section>
+<section id="emphysema-burden-extent-is-recovered-density-is-compressed" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="emphysema-burden-extent-is-recovered-density-is-compressed"><span class="header-section-number">6.3</span> Emphysema burden: extent is recovered, density is compressed</h2>
+<p><strong>Definitions.</strong> The truth is the fraction of ground-truth lung voxels (lungs = parenchyma + emphysema + ‘lung’ + fissure, inside the evaluation region) whose label is emphysema. Every method is scored inside the same ground-truth lung mask, and none uses the emphysema mask. One extra row uses the U-Net’s own lung mask, which makes it fully automatic.</p>
+<p><strong>Thresholds, set on training data only.</strong></p>
+<ul>
+<li>ρ* is the density below which the pooled training <em>truth</em> density has the same lung fraction as the pooled training emphysema label (16.8%). This gives ρ* = 0.173 g/cm³, applied to U-Net and B3 density.</li>
+<li>CT* is the same rule applied to training CT: CT* = −821 HU.</li>
+<li>The conventional LAA−950 uses the textbook −950 HU.</li>
+</ul>
+<div id="fig-het3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-het3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/hetero/het3_emphysema_burden.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-het3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Emphysema burden per validation subject, against truth. Grey line: identity. <a href="../figures/hetero/het3_emphysema_burden.png">PNG</a> · <a href="../figures/hetero/het3_emphysema_burden.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<div id="fig-het3d" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-het3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/hetero/het3_emphysema_density.png" class="img-fluid figure-img" style="width:55.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-het3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what the burden does not show. <a href="../figures/hetero/het3_emphysema_density.png">PNG</a> · <a href="../figures/hetero/het3_emphysema_density.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Bias (pp)</th>
+<th>MAE (pp)</th>
+<th>r [95% CI]</th>
+<th>Slope [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CT LAA−950</td>
+<td>-10.02</td>
+<td>10.02</td>
+<td>0.88 [0.33, 1.00]</td>
+<td>0.46 [0.04, 0.57]</td>
+</tr>
+<tr class="even">
+<td>CT, threshold from training</td>
+<td>+0.27</td>
+<td>0.88</td>
+<td>1.00 [0.99, 1.00]</td>
+<td>0.97 [0.90, 1.00]</td>
+</tr>
+<tr class="odd">
+<td>Intensity LUT (B3) ρ &lt; ρ*</td>
+<td>+3.89</td>
+<td>3.89</td>
+<td>1.00 [0.98, 1.00]</td>
+<td>1.05 [1.02, 1.30]</td>
+</tr>
+<tr class="even">
+<td>3D U-Net density ρ &lt; ρ*</td>
+<td>+0.06</td>
+<td>0.08</td>
+<td>1.00 [1.00, 1.00]</td>
+<td>1.00 [0.99, 1.01]</td>
+</tr>
+<tr class="odd">
+<td>3D U-Net emphysema class</td>
+<td>-0.05</td>
+<td>0.06</td>
+<td>1.00 [1.00, 1.00]</td>
+<td>1.00 [0.99, 1.00]</td>
+</tr>
+<tr class="even">
+<td>3D U-Net density, own lung mask</td>
+<td>+0.09</td>
+<td>0.12</td>
+<td>1.00 [1.00, 1.00]</td>
+<td>1.00 [0.99, 1.00]</td>
+</tr>
+<tr class="odd">
+<td>Truth density ρ &lt; ρ* (reference)</td>
+<td>+0.01</td>
+<td>0.09</td>
+<td>1.00 [1.00, 1.00]</td>
+<td>1.00 [0.99, 1.01]</td>
+</tr>
+</tbody>
+</table>
+<p>Truth: share of ground-truth lung voxels labelled emphysema (mean 14.7%, range 0.0–60.7%). Training-only thresholds: ρ* = 0.1730 g/cm³, CT* = -821 HU (both matched to the training emphysema fraction 16.8%). pp = percentage points. U-Net emphysema-class voxel Dice: median 0.96.</p>
+<p>Density inside emphysema (interior voxels of the true mask, n = 9; one subject with &lt; 1000 voxels left out): 3D U-Net r 0.97, slope 0.44, bias +0.007 g/cm³; Intensity LUT (B3) r -0.12, slope -0.00, bias -0.045 g/cm³; CT (1+HU/1000) r 0.88, slope 0.91, bias +0.036 g/cm³.</p>
+<ul>
+<li><strong>Extent is recovered almost perfectly</strong> by the U-Net, through either its density (MAE 0.08 percentage points) or its emphysema class (0.06 pp). With its own lung mask the error is still 0.12 pp.</li>
+<li><strong>Conventional LAA−950 fails on these images</strong> (bias −10 pp, slope 0.46). The simulated reconstruction is not HU-calibrated (<span class="math inline">\(y \approx 4820\,\mu_{70} - 963\)</span>), so emphysema sits near −890 HU. The same CT with a threshold calibrated on training data has an MAE of 0.9 pp, so the extent information was already in the CT. B3 over-counts by +3.9 pp.&nbsp;The likely cause, its lookup mapping low-HU parenchyma below ρ*, was not checked.</li>
+<li><strong>Extent and density are separate results.</strong> Burden is excellent, yet the density inside emphysema is compressed to 44% of its true range (<a href="#fig-het3d" class="quarto-xref">Figure&nbsp;7</a>). A burden score alone would hide that.</li>
+<li><strong>This test is easy by design.</strong> Phantom emphysema is a discrete label at 0.02–0.08 g/cm³ inside parenchyma at about 0.28 g/cm³. That density gap does not exist in real lungs, where emphysema is a continuum. Near-perfect burden here says nothing about burden on clinical CT.</li>
+</ul>
+</section>
+<section id="what-this-answers-and-what-it-does-not" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="what-this-answers-and-what-it-does-not"><span class="header-section-number">6.4</span> What this answers, and what it does not</h2>
+<p><strong>Supported, in these phantoms.</strong></p>
+<ul>
+<li>The CT determines where texture sits inside lung and trabecular bone, at about 1 mm and coarser.</li>
+<li>The CT determines the extent of emphysema, and the subject rank of its density.</li>
+<li>The network recovers all three far better than intensity mappings.</li>
+</ul>
+<p><strong>Not recovered.</strong></p>
+<ul>
+<li>Subject differences of about 1% in soft tissue and parenchyma density. For these the network returns the population value.</li>
+<li>The full amplitude of any variation. Emphysema density, trabecular density and texture are all shrunk toward the mean, by factors of about 0.3–0.6.</li>
+</ul>
+<p>These are prediction results. They are not evidence of physical identifiability.</p>
+<p><strong>Open alternatives.</strong></p>
+<ul>
+<li>The shrinkage could be a loss and capacity effect (L1, few high-emphysema training subjects) rather than missing information. Raw CT keeps slope 0.91 for emphysema density, which argues for the former, but no model change was tested.</li>
+<li>The phantom’s density model (fixed compositions, about 16 factors per subject, discrete texture bins) is far simpler than tissue. Agreement here is an upper bound on what is possible with patients.</li>
+</ul>
+<p><strong>Limits of this analysis.</strong> n = 10, so slope CIs are wide. One model and one seed. Ground-truth masks are used throughout, which is optimistic for the U-Net where segmentation fails. The truth density is stored as float16 (resolution about 0.0005 g/cm³ near 1).</p>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>Code: <code>experiments/e05/hetero.py</code> (cluster job 214296, node004, snapshot <code>het-97198af</code>) and <code>experiments/e05/hetero_figs.py</code>.</li>
+<li>Per-subject data and summary: <code>reports/e05/hetero/</code>.</li>
+</ul>
+</section>
+</section>
+<section id="generalisation" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Generalisation</h1>
+<section id="other-phantom-populations-no-retraining-groups-c1c3" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">7.1</span> Other phantom populations, no retraining (groups C1–C3)</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -1331,8 +1976,8 @@ Figure&nbsp;2: Validation during training.
 <li><strong>Iodine is invisible (group G).</strong> Mass density is right to about 0.02 g/cm³, but a simulated scan of the predicted phantom would be 78–132 HU too dark in enhanced organs. No COPD material contains iodine.</li>
 </ul>
 </section>
-<section id="imaging-protocol-group-e" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="imaging-protocol-group-e"><span class="header-section-number">6.2</span> Imaging protocol (group E)</h2>
+<section id="imaging-protocol-group-e" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="imaging-protocol-group-e"><span class="header-section-number">7.2</span> Imaging protocol (group E)</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1371,8 +2016,8 @@ Figure&nbsp;2: Validation during training.
 </table>
 <p>Values are the largest shift in mean predicted density (g/cm³) in any organ. The 3D model is insensitive to global HU shifts and white noise. <strong>Blur, kernel, correlated noise, dose and slice thickness were not tested in isolation.</strong> Each subject has one official reconstruction, so robustness to reconstruction is an open question.</p>
 </section>
-<section id="clinical-chest-ct-groups-f-and-h-plausibility-only" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">6.3</span> Clinical chest CT (groups F and H): plausibility only</h2>
+<section id="clinical-chest-ct-groups-f-and-h-plausibility-only" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">7.3</span> Clinical chest CT (groups F and H): plausibility only</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1443,22 +2088,22 @@ Figure&nbsp;2: Validation during training.
 </ul>
 </section>
 </section>
-<section id="scientific-findings-and-their-limits" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Scientific findings and their limits</h1>
-<section id="supported" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="supported"><span class="header-section-number">7.1</span> Supported</h2>
+<section id="scientific-findings-and-their-limits" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Scientific findings and their limits</h1>
+<section id="supported" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="supported"><span class="header-section-number">8.1</span> Supported</h2>
 <ol type="1">
 <li>A 3D U-Net recovers simulated COPD phantoms far better than any intensity mapping.</li>
 <li>Network capacity mattered more than any other setting tried.</li>
 <li>The remaining error sits in thin structures and sub-voxel texture.</li>
-<li>Whole-lung density is patient-specific; emphysema density is not.</li>
+<li>Whole-lung density is patient-specific, mostly through emphysema extent. Emphysema density is ranked correctly (interior r 0.98) but shrunk to 44% of its range. Subject differences of about 1% in soft tissue are not recovered (<a href="#sec-physics" class="quarto-xref">Section&nbsp;6</a>).</li>
 <li>Performance carries over to new patients with the same anatomy and scan type.</li>
 <li>The 3D model is robust to global HU shifts.</li>
 </ol>
 <p>All six rest on validation subjects. Finding 5 uses patients the model never saw, which makes it the strongest independent check in the project.</p>
 </section>
-<section id="contradictory-or-surprising-evidence" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="contradictory-or-surprising-evidence"><span class="header-section-number">7.2</span> Contradictory or surprising evidence</h2>
+<section id="contradictory-or-surprising-evidence" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="contradictory-or-surprising-evidence"><span class="header-section-number">8.2</span> Contradictory or surprising evidence</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1472,8 +2117,8 @@ Figure&nbsp;2: Validation during training.
 </thead>
 <tbody>
 <tr class="odd">
-<td>Dice 0.96 for emphysema, yet no skill for its density</td>
-<td>Good segmentation does not imply good quantification</td>
+<td>Dice 0.96 for emphysema and burden within 0.1 pp, yet density inside it compressed (slope 0.44)</td>
+<td>Good segmentation and extent do not imply good quantification (<a href="#sec-physics" class="quarto-xref">Section&nbsp;6</a>)</td>
 </tr>
 <tr class="even">
 <td>Emphysema recovery is slope 0.35, r 0.79 in pure voxels, but r 0.51 over all voxels</td>
@@ -1502,8 +2147,8 @@ Figure&nbsp;2: Validation during training.
 </tbody>
 </table>
 </section>
-<section id="unsupported-claims-do-not-make-these" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="unsupported-claims-do-not-make-these"><span class="header-section-number">7.3</span> Unsupported claims: do not make these</h2>
+<section id="unsupported-claims-do-not-make-these" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="unsupported-claims-do-not-make-these"><span class="header-section-number">8.3</span> Unsupported claims: do not make these</h2>
 <ul>
 <li>“Validated on held-out data”: E04 was not run.</li>
 <li>“Produces DukeSim-ready phantoms”: no predicted phantom was exported, validated or simulated.</li>
@@ -1513,8 +2158,8 @@ Figure&nbsp;2: Validation during training.
 <li>“Diffusion gives uncertainty”: calibration was not tested.</li>
 </ul>
 </section>
-<section id="limitations" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.4</span> Limitations</h2>
+<section id="limitations" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="limitations"><span class="header-section-number">8.4</span> Limitations</h2>
 <ul>
 <li>Ten validation subjects, reused for selection, with one seed per 3D model.</li>
 <li>2D seed spread was used as the noise floor for 3D comparisons. That is an assumption.</li>
@@ -1524,11 +2169,11 @@ Figure&nbsp;2: Validation during training.
 <li>E05 has had no independent review.</li>
 </ul>
 </section>
-<section id="open-questions" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="open-questions"><span class="header-section-number">7.5</span> Open questions</h2>
+<section id="open-questions" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="open-questions"><span class="header-section-number">8.5</span> Open questions</h2>
 <ol type="1">
 <li>What is the performance on the 11 blinded subjects?</li>
-<li>Can emphysema density be recovered, or is the information missing from 0.6 mm CT? In training subjects, mean CT in emphysema correlates only 0.69 with its density.</li>
+<li>Can emphysema density be recovered at full slope? Partly answered (<a href="#sec-physics" class="quarto-xref">Section&nbsp;6</a>). On interior voxels, raw CT tracks it (r 0.88, slope 0.91, offset +0.04 g/cm³) and the U-Net ranks it (r 0.98) but shrinks it (slope 0.44). Whether a loss or model change removes the shrinkage is untested.</li>
 <li>Does re-simulating a predicted phantom reproduce the input CT?</li>
 <li>Can the model represent contrast, for example with an iodine channel?</li>
 <li>Is diffusion’s better texture useful for simulation, and does it hold at matched compute?</li>
@@ -1536,8 +2181,8 @@ Figure&nbsp;2: Validation during training.
 </ol>
 </section>
 </section>
-<section id="sec-errata" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Discrepancies found in this audit</h1>
+<section id="sec-errata" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Discrepancies found in this audit</h1>
 <p>The older pages were left as they are. Where they disagree with this list, use this list.</p>
 <table class="caption-top table">
 <thead>
@@ -1595,15 +2240,15 @@ Figure&nbsp;2: Validation during training.
 </tr>
 </tbody>
 </table>
-<section id="planned-deliverables-that-do-not-exist" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="planned-deliverables-that-do-not-exist"><span class="header-section-number">8.1</span> Planned deliverables that do not exist</h2>
+<section id="planned-deliverables-that-do-not-exist" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="planned-deliverables-that-do-not-exist"><span class="header-section-number">9.1</span> Planned deliverables that do not exist</h2>
 <p><code>reports/run_manifest.json</code>, <code>reports/decisions.md</code>, <code>reports/ablation_registry.json</code>, the frozen-model files for E02 and E03, and everything in E04. <code>reports/runs/</code> holds only a README. The registries on this site now fill the first three roles; freezing models is still to do.</p>
 </section>
 </section>
-<section id="sec-repro" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Reproducing and handing over</h1>
-<section id="where-things-are" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="where-things-are"><span class="header-section-number">9.1</span> Where things are</h2>
+<section id="sec-repro" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Reproducing and handing over</h1>
+<section id="where-things-are" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="where-things-are"><span class="header-section-number">10.1</span> Where things are</h2>
 <p><code>$W</code> = <code>/scratch/railabs/yb107/research-output/truect-copd-density</code> on the cluster.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1661,8 +2306,8 @@ Figure&nbsp;2: Validation during training.
 </table>
 <p><code>$W</code> is on scratch storage. I did not find a record of a backup of the checkpoints (7.4 GB).</p>
 </section>
-<section id="d-runs-and-checkpoints" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="d-runs-and-checkpoints"><span class="header-section-number">9.2</span> 3D runs and checkpoints</h2>
+<section id="d-runs-and-checkpoints" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="d-runs-and-checkpoints"><span class="header-section-number">10.2</span> 3D runs and checkpoints</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -1788,23 +2433,23 @@ Figure&nbsp;2: Validation during training.
 </table>
 <p>Full hashes and all settings: <code>reports/registry/runs.csv</code>. Only the final checkpoint of each run was kept.</p>
 </section>
-<section id="environment" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="environment"><span class="header-section-number">9.3</span> Environment</h2>
+<section id="environment" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="environment"><span class="header-section-number">10.3</span> Environment</h2>
 <ul>
 <li>Use <code>reports/registry/environment_main.txt</code>, read from the cluster environment during this audit (Python 3.11, torch 2.14.1+cu126, MONAI 1.6.1).</li>
 <li><strong>Do not rely on <code>pyproject.toml</code> or <code>uv.lock</code>.</strong> They predate training and omit torch, MONAI, scikit-learn, einops and nibabel on <code>main</code>.</li>
 <li>TotalSegmentator has its own environment: <code>reports/registry/environment_totalseg.txt</code>.</li>
 </ul>
 </section>
-<section id="check-the-numbers-no-cluster-needed" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="check-the-numbers-no-cluster-needed"><span class="header-section-number">9.4</span> Check the numbers (no cluster needed)</h2>
+<section id="check-the-numbers-no-cluster-needed" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="check-the-numbers-no-cluster-needed"><span class="header-section-number">10.4</span> Check the numbers (no cluster needed)</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build_registry.py     <span class="co"># recompute every registered value and compare with the docs</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> matplotlib <span class="at">--with</span> numpy python scripts/registry_figs.py</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> numpy <span class="at">--with</span> pytest python <span class="at">-m</span> pytest tests</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> docs/report <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render       <span class="co"># from the main checkout, not a worktree</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="rerun-training-or-evaluation-cluster" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="rerun-training-or-evaluation-cluster"><span class="header-section-number">9.5</span> Rerun training or evaluation (cluster)</h2>
+<section id="rerun-training-or-evaluation-cluster" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="rerun-training-or-evaluation-cluster"><span class="header-section-number">10.5</span> Rerun training or evaluation (cluster)</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add ../e02 experiment/e02-unet          <span class="co"># code lives on experiment branches</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># copy that folder to $W/code/&lt;name&gt;, then from inside it:</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>gpu:4 <span class="at">--cpus-per-task</span><span class="op">=</span>64 experiments/e02/run.sbatch <span class="dt">\</span></span>
@@ -1867,8 +2512,8 @@ Figure&nbsp;2: Validation during training.
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>density, cls <span class="op">=</span> predict_volume(model, ct, s[<span class="st">"cfg"</span>], s[<span class="st">"norm"</span>], (<span class="dv">0</span>, ct.shape[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ct</code> must be a [slice, row, column] array in HU-like units on a 0.6 mm grid, in the training orientation (axes increasing toward inferior, posterior, left). Class numbers index <code>truect.data.CLASSES</code>.</p>
 </section>
-<section id="to-finish-the-study-e04" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="to-finish-the-study-e04"><span class="header-section-number">9.6</span> To finish the study: E04</h2>
+<section id="to-finish-the-study-e04" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="to-finish-the-study-e04"><span class="header-section-number">10.6</span> To finish the study: E04</h2>
 <ol type="1">
 <li>Write down the frozen choices before looking: <code>u5a_wide</code>, <code>u5_s11</code>, D1b (100 steps, mean of 4), B3 and B4, and the corrected airway definition.</li>
 <li>Run each once on the 11 test subjects. Report the rim of subject 18762 separately, because its body is cut off by the field of view.</li>
@@ -1876,13 +2521,13 @@ Figure&nbsp;2: Validation during training.
 <li>Report subject-level bootstrap intervals, and accept the result.</li>
 </ol>
 </section>
-<section id="data-protection" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="data-protection"><span class="header-section-number">9.7</span> Data protection</h2>
+<section id="data-protection" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="data-protection"><span class="header-section-number">10.7</span> Data protection</h2>
 <p>The repository and website are public. Clinical scans appear only under anonymous IDs. In this audit I compared every branch with the private ID map and found no match. Eight cluster code snapshots (<code>realct-*</code>, 17–18 November) come from commits that are on no branch. Leave them unpublished: at least one of their commit messages contains what look like clinical series numbers.</p>
 </section>
 </section>
-<section id="sec-archive" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Appendix: archived 2D experiments</h1>
+<section id="sec-archive" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Appendix: archived 2D experiments</h1>
 <p>These runs came first and informed the 3D design. They are not a contribution of the project.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2018,14 +2663,14 @@ Figure&nbsp;2: Validation during training.
 <li><strong>On clinical contrast CT</strong> the 2D models failed on blood vessels.</li>
 </ul>
 </section>
-<section id="references" class="level1" data-number="11">
+<section id="references" class="level1" data-number="12">
 
 
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">11 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">12 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-dukesim" class="csl-entry" role="listitem">
 Abadi, Ehsan, Brian Harrawood, Shobhit Sharma, Anuj Kapadia, W. Paul Segars, and Ehsan Samei. 2019. <span>“<span>DukeSim</span>: A Realistic, Rapid, and Scanner-Specific Simulation Framework in Computed Tomography.”</span> <em>IEEE Transactions on Medical Imaging</em> 38 (6): 1457–65. <a href="https://doi.org/10.1109/TMI.2018.2886530">https://doi.org/10.1109/TMI.2018.2886530</a>.
 </div>
