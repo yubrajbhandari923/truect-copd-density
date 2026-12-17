@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - figures/present/*
+    - figures/hetero/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:
