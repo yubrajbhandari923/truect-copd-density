@@ -421,6 +421,10 @@ Agreement is Dice against TotalSegmentator, which is itself a model. The ceiling
 - **Soft tissue and bone come out lighter than in training** (back muscle 0.99 against 1.05 g/cm³ as a mean; 1.018 against 1.047 as a median of voxels). HU calibration has been ruled out as the cause. Anatomy, contrast and reconstruction remain candidates.
 - **Round trip (preliminary).** Predicted phantoms were put through a LEAP-based simulator, not DukeSim. Muscle came out about 66 HU darker than the real scan: about 40 HU from the predicted density, the rest from the simulator.
 
+## Clinical CT: what transfers, what fails, and why {#sec-clinical-why}
+
+{{< include _present/clinical_why.md >}}
+
 # Scientific findings and their limits
 
 ## Supported

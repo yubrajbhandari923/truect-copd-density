@@ -1,0 +1,19 @@
+structure,source,p5,p25,p50,p75,p95
+Lungs,synthetic COPD (46 train),-942.5,-762.5,-702.5,-657.5,-517.5
+Lungs,"clinical (54, thorax)",-922.5,-872.5,-827.5,-752.5,-157.5
+Back muscle,synthetic COPD (46 train),-107.5,-32.5,7.5,52.5,112.5
+Back muscle,"clinical (54, thorax)",-47.5,12.5,42.5,62.5,97.5
+Esophagus,synthetic COPD (46 train),-222.5,-92.5,-27.5,27.5,107.5
+Esophagus,"clinical (54, thorax)",-582.5,7.5,42.5,72.5,122.5
+Aorta,synthetic COPD (46 train),-87.5,-17.5,27.5,67.5,137.5
+Aorta,"clinical (54, thorax)",107.5,152.5,192.5,247.5,327.5
+Heart,synthetic COPD (46 train),-107.5,-37.5,7.5,47.5,102.5
+Heart,"clinical (54, thorax)",57.5,107.5,142.5,192.5,282.5
+Sternum,synthetic COPD (46 train),-7.5,77.5,127.5,177.5,247.5
+Sternum,"clinical (54, thorax)",-7.5,77.5,157.5,287.5,552.5
+Scapula,synthetic COPD (46 train),57.5,127.5,167.5,212.5,277.5
+Scapula,"clinical (54, thorax)",62.5,207.5,382.5,647.5,1122.5
+Vertebrae,synthetic COPD (46 train),-17.5,62.5,117.5,167.5,242.5
+Vertebrae,"clinical (54, thorax)",67.5,162.5,242.5,367.5,807.5
+Ribs,synthetic COPD (46 train),57.5,132.5,182.5,227.5,292.5
+Ribs,"clinical (54, thorax)",17.5,127.5,242.5,417.5,797.5

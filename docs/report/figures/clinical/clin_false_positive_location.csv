@@ -1,0 +1,7 @@
+predicted_structure,n_scans,top1,top2,top3,top4
+Sternum,53,scapula (34%),clavicula (23%),unlabelled (18%),costal (13%)
+Scapula,54,humerus (36%),vertebrae (16%),heart (15%),unlabelled (13%)
+Ribs,54,unlabelled (72%),scapula (11%),vertebrae (9%),costal (3%)
+Spine,54,unlabelled (65%),scapula (16%),heart (8%),humerus (5%)
+Aorta,53,heart (65%),unlabelled (31%),spleen (1%),liver (1%)
+Trachea,54,unlabelled (75%),lung (13%),stomach (6%),colon (5%)

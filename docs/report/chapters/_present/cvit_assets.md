@@ -185,6 +185,8 @@ Downloads (each as a white-background PNG and a transparent PNG):
 
 ## Clinical chest CT {#sec-cvit-clinical}
 
+The full clinical analysis is in @sec-clinical-why: what "thorax only" means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.
+
 TotalSegmentator is an **anatomical comparator, not density ground truth**. These results show anatomical agreement and plausibility on 54 anonymised DUHS chest CT scans. They do not show density accuracy.
 
 ![](../figures/cvit/s5_clinical/clinical_dice.png){width=48%} ![](../figures/cvit/s5_clinical/clinical_density.png){width=48%}
@@ -232,3 +234,14 @@ They are on the cluster:
 `$W` is `/scratch/railabs/yb107/research-output/truect-copd-density`.
 
 Both 3D renders of a case use the same groups (lungs, airways = trachea, large vessels, bone), the same camera and the same scale. TotalSegmentator has no bronchi, so its airway tree stops at the trachea.
+
+### Clinical analysis figures (aggregate, anonymised; for slides)
+
+| Slide | Figure | Files |
+|---|---|---|
+| Where does anatomical recovery fail? | Agreement vs in-domain control, missed/extra | [PNG](../figures/clinical/clin_agreement.png), [PDF](../figures/clinical/clin_agreement.pdf), [SVG](../figures/clinical/clin_agreement.svg), [CSV](../figures/clinical/clin_agreement.csv) |
+| What does it predict instead? | Predicted class inside each TS structure | [PNG](../figures/clinical/clin_confusion.png), [PDF](../figures/clinical/clin_confusion.pdf), [SVG](../figures/clinical/clin_confusion.svg), [CSV](../figures/clinical/clin_confusion.csv), [false-positive locations CSV](../figures/clinical/clin_false_positive_location.csv) |
+| Are predicted densities plausible? | Organ density: phantom truth, validation prediction, clinical prediction, ICRU 46 | [PNG](../figures/clinical/clin_density_plausibility.png), [PDF](../figures/clinical/clin_density_plausibility.pdf), [SVG](../figures/clinical/clin_density_plausibility.svg), [CSV](../figures/clinical/clin_density_plausibility.csv) |
+| Why does transfer fail? (contrast) | Aorta HU against Dice and density | [PNG](../figures/clinical/clin_drivers_contrast.png), [PDF](../figures/clinical/clin_drivers_contrast.pdf), [SVG](../figures/clinical/clin_drivers_contrast.svg) |
+| Why does transfer fail? (shift, prior) | HU shift per organ; HU against density | [PNG](../figures/clinical/clin_drivers_shift.png), [PDF](../figures/clinical/clin_drivers_shift.pdf), [SVG](../figures/clinical/clin_drivers_shift.svg), [HU quantiles CSV](../figures/clinical/clin_hu_quantiles.csv) |
+| — | Per-scan covariates and metrics (anonymous IDs) | [CSV](../figures/clinical/clin_per_scan.csv), [statistics JSON](../figures/clinical/clin_drivers.json) |
