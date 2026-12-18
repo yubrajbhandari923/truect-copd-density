@@ -20,3 +20,9 @@ Checks:
 - Self-test passed.
 - No DUHS series name appears in any public file. This was checked against the private ID map, piped and never written locally.
 - The phantom bone densities agree with the E00 material tables (`reports/e00/dukesim_contract.md`): rib cortex 0.96, spine cortex 1.38, sternum 1.18.
+
+**Ground-truth 3D renders (2026-12-18).**
+- **Code:** `experiments/e05/gt_render.py`, run in an isolated render environment (pyvista 0.49, offscreen VTK).
+- **Input:** COPD 21400 truth from `$W/results/e00/targets/21400`, valid slices, on a 1.2 mm grid (labels every second voxel, density a 2×2×2 mean).
+- **Compositions:** read from TrueCT `phantoms/COPD/material_tables/challenge_materials_copd_smeared_21400.xlsx` (read-only) into `material_composition.csv`.
+- **Findings:** lung (MC 5) and skin (MC 8) compositions sum to 0.968 and 0.962, not 1. Air's 1.28% sits in the Cl column and is probably argon.
