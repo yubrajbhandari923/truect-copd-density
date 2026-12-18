@@ -11,6 +11,7 @@ project:
     - figures/cvit/s4_qualitative/*
     - figures/cvit/s5_clinical/*
     - figures/clinical/*
+    - figures/cvit/s6_gt_render/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:

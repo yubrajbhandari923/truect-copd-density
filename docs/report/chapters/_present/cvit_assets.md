@@ -183,6 +183,59 @@ Downloads (each as a white-background PNG and a transparent PNG):
     - Density colour bar: [PNG](../figures/cvit/s4_qualitative/colorbar_density.png), [transparent PNG](../figures/cvit/s4_qualitative/colorbar_density_transparent.png)
     - CT colour bar: [PNG](../figures/cvit/s4_qualitative/colorbar_ct.png), [transparent PNG](../figures/cvit/s4_qualitative/colorbar_ct_transparent.png)
 
+## Ground-truth phantom in 3D: material type and mass density {#sec-cvit-gt3d}
+
+These are two renders of the **same** COPD validation phantom (**21400**), from **phantom ground truth only**; no U-Net prediction is involved. Camera, orientation, cutaway and scale are identical, and both images have the same pixel size.
+
+- **Render:** the phantom is drawn as 1.2 mm voxels. An anterior-left block above mid-height is removed, so the axial, coronal and sagittal cut faces show the interior. The top slice of the scanned slab is shown as an axial section too.
+- **Outer surface:** smoothed. It is drawn in the skin material colour, and in the colour of the skin density.
+- **Gaps:** internal air (trachea and bronchi) is not drawn and shows as holes.
+- **Left: material map.** Each voxel is coloured by its **simulator material** (DukeSim Monte-Carlo material ID, 9 types), not by anatomical structure. Lung parenchyma and emphysema are one material; the heart is soft tissue.
+- **Right: mass density.** The same voxels are coloured by true mass density (2×2×2 mean of the 0.6 mm ground truth), on the density scale used throughout this section. Lung texture, the low-density emphysema regions and the vessel tree all show on the cut faces.
+
+![](../figures/cvit/s6_gt_render/gt_material3d_transparent.png){width=45%} ![](../figures/cvit/s6_gt_render/gt_density3d_transparent.png){width=45%}
+
+![](../figures/cvit/s6_gt_render/legend_materials.png){width=70%}
+
+![](../figures/cvit/s6_gt_render/colorbar_density.png){width=35%}
+
+Downloads:
+
+- Material map: [PNG](../figures/cvit/s6_gt_render/gt_material3d.png), [transparent PNG](../figures/cvit/s6_gt_render/gt_material3d_transparent.png)
+- Density field: [PNG](../figures/cvit/s6_gt_render/gt_density3d.png), [transparent PNG](../figures/cvit/s6_gt_render/gt_density3d_transparent.png)
+- Material legend: [PNG](../figures/cvit/s6_gt_render/legend_materials.png), [transparent PNG](../figures/cvit/s6_gt_render/legend_materials_transparent.png)
+- Density colour bar: [PNG](../figures/cvit/s6_gt_render/colorbar_density.png), [transparent PNG](../figures/cvit/s6_gt_render/colorbar_density_transparent.png)
+- Composition table: [CSV](../figures/cvit/s6_gt_render/material_composition.csv)
+
+**The nine simulator materials and their elemental mass fractions (%)**, read from the TrueCT material table of subject 21400 (`phantoms/COPD/material_tables/challenge_materials_copd_smeared_21400.xlsx`):
+
+- **Same in every subject:** the composition of each material is identical in all 67 COPD subjects (E00, `reports/e00/dukesim_contract.md`). Only the densities vary, by subject and by density bin.
+- **Density column:** the range across the labels of that material in subject 21400.
+- **Not shown:** iodine (53) is zero in every COPD material, so its column is left out.
+
+| MC | Material | Labels | ρ in 21400 (g/cm³) | H | C | N | O | Na | Mg | P | S | Cl | K | Ca | Fe | Sum |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | air | air | 0.0012–0.0012 | – | 0.01 | 75.53 | 23.18 | – | – | – | – | 1.28 | – | – | – | 100.0 |
+| 2 | body_fat | body | 0.9250–0.9250 | 12 | 64 | 0.8 | 22.9 | – | – | 0.2 | – | – | – | – | – | 99.9 |
+| 3 | sternum_bone | sternum, sternum_trabecular | 0.8324–1.1694 | 3.4 | 15.5 | 4.2 | 43.5 | 0.1 | 0.2 | 10.3 | 0.3 | – | – | 22.5 | – | 100.0 |
+| 4 | soft_tissue | esophagus, fissure, muscle | 1.0351–1.0610 | 10.2 | 14.3 | 3.4 | 71 | 0.1 | – | 0.2 | 0.3 | 0.1 | 0.4 | – | – | 100.0 |
+| 5 | lung | emphysema, lung, lung_parenchyma | 0.0226–0.9413 | 9.9 | 10 | 2.8 | 74 | – | – | 0.1 | – | – | – | – | – | 96.8 |
+| 6 | rib_scapula_bone | ribs_cortical, ribs_trabecular, scapulas, scapulas_trabecular | 0.8719–1.1168 | 3.4 | 15.5 | 4.2 | 43.5 | 0.1 | 0.2 | 10.3 | 0.3 | – | – | 22.5 | – | 100.0 |
+| 7 | spine_bone | spine_cortical, spine_trabecular | 0.9396–1.3942 | 6.3 | 26.1 | 3.9 | 43.6 | 0.1 | 0.1 | 6.1 | 0.3 | 0.1 | 0.1 | 13.3 | – | 100.0 |
+| 8 | skin | skin | 1.0911–1.0911 | 10 | 20.4 | 0.42 | 64.5 | 0.2 | – | 0.1 | 0.2 | 0.3 | 0.1 | – | – | 96.2 |
+| 9 | blood | aorta, vessel | 1.0529–1.0565 | 10.2 | 11 | 3.3 | 74.5 | 0.1 | – | 0.1 | 0.2 | 0.3 | 0.2 | – | 0.1 | 100.0 |
+
+Notes on the table:
+
+- **Air:** the 1.28 % in the Cl column is almost certainly argon. Dry air contains 1.28 % Ar by mass, and the spreadsheet has no argon column.
+- **Two compositions do not sum to 100 %:** lung (96.8 %) and skin (96.2 %).
+  - For skin, nitrogen is 0.42 %, where tissue tables give about 4 %; it looks like a typo.
+  - DukeSim only prints a warning when a sum is outside [0.999, 1.001].
+  - Whether the simulator renormalises these two was not checked.
+- **Bone:** the rib/scapula bone (MC 6) and the sternum bone (MC 3) share one composition, identical to ICRU 46 cortical bone (as quoted by Sinclair et al., OSTI 978474, Table 2). Their densities, however, are 0.83–1.17 g/cm³, not cortical bone's 1.92 (@sec-cvit-icru).
+- **Soft tissue and blood:** soft tissue (MC 4) matches ICRU 46 skeletal muscle and blood (MC 9) matches ICRU 46 whole blood (FitzGerald et al. 2017, Table 1).
+- **Fat:** body fat (MC 2) matches neither ICRU 46 adipose #2 nor adipose #3.
+
 ## Clinical chest CT {#sec-cvit-clinical}
 
 The full clinical analysis is in @sec-clinical-why: what "thorax only" means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.
