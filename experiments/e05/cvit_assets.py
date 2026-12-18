@@ -350,7 +350,7 @@ def clinical_plots(out):
     ax.set_yticks(range(len(org))); ax.set_yticklabels([l for _, l, _ in org[::-1]], fontsize=12)
     ax.set_xlabel("Mean predicted density per scan (g/cm³)", fontsize=12)
     ax.xaxis.grid(True, color="#eeeeee"); ax.set_axisbelow(True); ax.spines[["top", "right"]].set_visible(False)
-    ax.text(0.99, 0.01, "dashed: ICRU 46 reference\n(lung: inflated 0.26)", transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5, color="#666666")
+    ax.text(1.0, 1.01, "dashed: ICRU 46 reference (lung: inflated 0.26)", transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5, color="#666666")
     save_fig(fig, out / "clinical_density", transparent_too=False, vector=True)
     write_csv(out / "clinical_density.csv", rec)
 

@@ -1,0 +1,9 @@
+tissue,density,icru46_entry,verified_via
+muscle,1.05,"Muscle, skeletal (adult #2)","FitzGerald et al. 2017, Med Phys, doi:10.1002/mp.12617, Table 1 (all data from ICRU 46)"
+adipose,0.95,Adipose tissue (adult #2),"FitzGerald et al. 2017, Table 1"
+blood,1.06,"Blood, whole (adult)","FitzGerald et al. 2017, Table 1"
+lung,0.26,"Lung, inflated (commonly tabulated with ICRU 44/46; ICRU 46 lung tissue itself = 1.05, deflated)",QRM ICRU-tissue catalogue ('acc. to ICRU 44 and 46'); not confirmed in ICRU 46 itself
+liver,1.06,Liver (adult #2),"FitzGerald et al. 2017, Table 1"
+kidney,1.05,Kidney (adult #2),"FitzGerald et al. 2017, Table 1"
+cortical,1.92,Cortical bone (adult),"ICRP Publication 110 (2009), Table 4.1: mineral bone 1.92, density from ICRU 1992"
+trabecular,1.18,Spongiosa (adult; 33% cortical bone + 67% marrow by mass),"Sinclair, Pafundi & Bolch, DOE NEER final report 2010 (OSTI 978474): 'ICRU Report 46, Table A1 ... spongiosa 1.18'"
