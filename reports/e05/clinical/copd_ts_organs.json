@@ -1,0 +1,10738 @@
+[
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2778099266783737,
+  "n": 29521566
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -694.9908639331667,
+  "n": 29521566
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002763731191528017,
+  "n": 100269
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -922.9756854062572,
+  "n": 100269
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0545877650599171,
+  "n": 1270942
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 15.747534505901921,
+  "n": 1270942
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.040020133625422,
+  "n": 2666721
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -22.85247838075299,
+  "n": 2666721
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0349825454713457,
+  "n": 118708
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -104.4130555649156,
+  "n": 118708
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9128903153473125,
+  "n": 366464
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 110.26209668616835,
+  "n": 366464
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9420813669836369,
+  "n": 586714
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 158.63244101896325,
+  "n": 586714
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9980133247915534,
+  "n": 1573784
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 86.40494248257703,
+  "n": 1573784
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.942638909279214,
+  "n": 819829
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 158.18356023024313,
+  "n": 819829
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0369390462191994,
+  "n": 2069203
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -9.297341053536071,
+  "n": 2069203
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0398537799956542,
+  "n": 7324884
+ },
+ {
+  "subject": "10313",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -18.107719385044188,
+  "n": 7324884
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2884854450774218,
+  "n": 25289805
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -683.005909733191,
+  "n": 25289805
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001544038152184582,
+  "n": 119929
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -902.6399869923038,
+  "n": 119929
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0628366177273638,
+  "n": 490662
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 20.90454732585772,
+  "n": 490662
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0527264358691357,
+  "n": 2233670
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -7.996462772029888,
+  "n": 2233670
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0483738357970214,
+  "n": 89204
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -64.41137168736827,
+  "n": 89204
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9035507570259739,
+  "n": 271715
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 48.30421581436431,
+  "n": 271715
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9505531613742788,
+  "n": 543546
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 168.0435528915676,
+  "n": 543546
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.002300999152767,
+  "n": 1084486
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 99.35263064714529,
+  "n": 1084486
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9324076202505904,
+  "n": 541541
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 162.2789410220094,
+  "n": 541541
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0457201847571538,
+  "n": 1564251
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -5.9769384836576736,
+  "n": 1564251
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0524592032285578,
+  "n": 6718025
+ },
+ {
+  "subject": "10368",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 7.593651556819155,
+  "n": 6718025
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.31195044419237394,
+  "n": 22396327
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -677.2268044219929,
+  "n": 22396327
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.30350193947797266,
+  "n": 22396327
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001877890477202204,
+  "n": 88461
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -930.8283989554719,
+  "n": 88461
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.007489271756665064,
+  "n": 88461
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0610674055961637,
+  "n": 822358
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 40.212605702139456,
+  "n": 822358
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0618756645571712,
+  "n": 822358
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0390601313384564,
+  "n": 3219736
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 24.37022196850922,
+  "n": 3219736
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0479221319018857,
+  "n": 3219736
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0427063880728413,
+  "n": 90481
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 14.959881080005747,
+  "n": 90481
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0469190786601608,
+  "n": 90481
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9061937168047514,
+  "n": 221935
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 149.27196701736995,
+  "n": 221935
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9115125711603341,
+  "n": 221935
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9395633761706176,
+  "n": 305074
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 177.2578849721707,
+  "n": 305074
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9426992748455088,
+  "n": 305074
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0128729310727904,
+  "n": 1091857
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 153.6132405617219,
+  "n": 1091857
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 1.004150517406927,
+  "n": 1091857
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9397685350250095,
+  "n": 496613
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 172.02158622508875,
+  "n": 496613
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9356937999571598,
+  "n": 496613
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0351724916593155,
+  "n": 1525242
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 14.721949041529147,
+  "n": 1525242
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0416824620597092,
+  "n": 1525242
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.038955502424933,
+  "n": 6030798
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 20.79766292951613,
+  "n": 6030798
+ },
+ {
+  "subject": "10379",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.047361531523663,
+  "n": 6030798
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.183290479904366,
+  "n": 19659370
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -796.6807635748246,
+  "n": 19659370
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002601287904223753,
+  "n": 44119
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -939.9460323216755,
+  "n": 44119
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0591617385382546,
+  "n": 354140
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 27.794956796747048,
+  "n": 354140
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0410105376812215,
+  "n": 2158304
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -2.902328402301066,
+  "n": 2158304
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0554441458068209,
+  "n": 72293
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -25.025106165188884,
+  "n": 72293
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.902081530041201,
+  "n": 170081
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 117.36019896402303,
+  "n": 170081
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9575057653889704,
+  "n": 192640
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 232.89143480066446,
+  "n": 192640
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.996929897675553,
+  "n": 1013327
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 119.54351162063183,
+  "n": 1013327
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9487730921649129,
+  "n": 293793
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 211.444438771516,
+  "n": 293793
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0343039626941821,
+  "n": 990179
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -1.6650130935921688,
+  "n": 990179
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0408249069002693,
+  "n": 4194368
+ },
+ {
+  "subject": "10785",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -8.365367797961456,
+  "n": 4194368
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.29682515762573625,
+  "n": 26651800
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -684.4962497092129,
+  "n": 26651800
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001752298637298812,
+  "n": 101837
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -924.031697713012,
+  "n": 101837
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.05488861615374,
+  "n": 517959
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 14.641382812153086,
+  "n": 517959
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0595481426706506,
+  "n": 2291768
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -8.957860045170367,
+  "n": 2291768
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.043885889407197,
+  "n": 81743
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -80.10681036908359,
+  "n": 81743
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9091596545766217,
+  "n": 229700
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 133.66329995646495,
+  "n": 229700
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9420490490264939,
+  "n": 257786
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 163.1191375792324,
+  "n": 257786
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0026340600845416,
+  "n": 773598
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 94.99988366050584,
+  "n": 773598
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.944455317723613,
+  "n": 334389
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 187.5251099767038,
+  "n": 334389
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.059061745507309,
+  "n": 758788
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 16.41194114825221,
+  "n": 758788
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0594120888444214,
+  "n": 6396423
+ },
+ {
+  "subject": "10997",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -8.807415331975387,
+  "n": 6396423
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.26511949687236025,
+  "n": 29108431
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -727.3663142819344,
+  "n": 29108431
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.2616290013233173,
+  "n": 29108431
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.012573936214292357,
+  "n": 153166
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -931.5271078437773,
+  "n": 153166
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.017179887704202444,
+  "n": 153166
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0706854457032906,
+  "n": 966990
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 50.917505868726664,
+  "n": 966990
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0633799504858503,
+  "n": 966990
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.054681956300717,
+  "n": 2474392
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 38.83999827028215,
+  "n": 2474392
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0544785049247705,
+  "n": 2474392
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0565607318054402,
+  "n": 107156
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 27.961747358990632,
+  "n": 107156
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.050416861755583,
+  "n": 107156
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.8964733318001861,
+  "n": 339885
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 143.42624417082249,
+  "n": 339885
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9059619243342417,
+  "n": 339885
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9467159269115346,
+  "n": 554731
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 202.5270518503563,
+  "n": 554731
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9374400760022087,
+  "n": 554731
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9976380742330861,
+  "n": 611982
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 151.17907062626026,
+  "n": 611982
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9978757688772913,
+  "n": 611982
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9440244881786376,
+  "n": 680085
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 196.97896880536993,
+  "n": 680085
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9374211028940775,
+  "n": 680085
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0540934819231742,
+  "n": 1494747
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 38.66797859437082,
+  "n": 1494747
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0531946329823083,
+  "n": 1494747
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0545203931894322,
+  "n": 5983019
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 37.45211990802637,
+  "n": 5983019
+ },
+ {
+  "subject": "11006",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0509653456470147,
+  "n": 5983019
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3157464743442107,
+  "n": 27077325
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -671.2537602588144,
+  "n": 27077325
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001477910818420117,
+  "n": 86037
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -916.4499924451109,
+  "n": 86037
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0504909883281883,
+  "n": 813983
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 29.4582614133219,
+  "n": 813983
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0595625971389575,
+  "n": 3504765
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 40.23079892660421,
+  "n": 3504765
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.057582705748183,
+  "n": 145160
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 16.33244006613392,
+  "n": 145160
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9133085292924809,
+  "n": 276466
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 137.18780247842412,
+  "n": 276466
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9409817583866543,
+  "n": 400249
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 159.28530989459063,
+  "n": 400249
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.006479394473008,
+  "n": 937291
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 144.09791942950483,
+  "n": 937291
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9437289462069423,
+  "n": 547347
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 156.66897233382113,
+  "n": 547347
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.057227912756399,
+  "n": 2184047
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 35.05428271461191,
+  "n": 2184047
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0594206963100699,
+  "n": 9108792
+ },
+ {
+  "subject": "11028",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 37.03131073802103,
+  "n": 9108792
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.16599863833231418,
+  "n": 25928866
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -812.4173395010796,
+  "n": 25928866
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.00502880955787697,
+  "n": 38411
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -910.4331311343104,
+  "n": 38411
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0640399924913908,
+  "n": 472312
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 18.58276732329477,
+  "n": 472312
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0439855274770415,
+  "n": 1888629
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -1.043942987214535,
+  "n": 1888629
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0377714104548623,
+  "n": 55962
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -20.800114363317967,
+  "n": 55962
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.910091861929363,
+  "n": 145101
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 66.77077346124423,
+  "n": 145101
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9364210635408675,
+  "n": 385826
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 146.84184321429868,
+  "n": 385826
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0064285816498324,
+  "n": 1322851
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 105.22783820702408,
+  "n": 1322851
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9346991641598731,
+  "n": 543897
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 175.9379275855539,
+  "n": 543897
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0437204131812148,
+  "n": 1934036
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -4.992248851624272,
+  "n": 1934036
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0437763457098386,
+  "n": 5438745
+ },
+ {
+  "subject": "11065",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -19.269496731323127,
+  "n": 5438745
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3036042997924492,
+  "n": 26628795
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -668.4476018160041,
+  "n": 26628795
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0015413466878306014,
+  "n": 164987
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -905.2161018746932,
+  "n": 164987
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0490405474475164,
+  "n": 642176
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 15.153646352401834,
+  "n": 642176
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0536966240510965,
+  "n": 2502461
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -8.898349664590178,
+  "n": 2502461
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.04807437851357,
+  "n": 139904
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -58.1063657936871,
+  "n": 139904
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.8971257809089961,
+  "n": 394057
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 81.12982893337765,
+  "n": 394057
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9384440594730349,
+  "n": 434635
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 153.51122896223268,
+  "n": 434635
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.012349485546802,
+  "n": 1336750
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 79.8413285954741,
+  "n": 1336750
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9337113133014802,
+  "n": 634997
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 165.0976839260658,
+  "n": 634997
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0435892397502333,
+  "n": 1671410
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -13.765412436206557,
+  "n": 1671410
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.053636197713786,
+  "n": 7467961
+ },
+ {
+  "subject": "11829",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 10.592785768431304,
+  "n": 7467961
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3038081599905942,
+  "n": 31042335
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -664.7455510998126,
+  "n": 31042335
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.021502453871930734,
+  "n": 124625
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -875.7345957873621,
+  "n": 124625
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0599998520876996,
+  "n": 792541
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": -3.9799934640605343,
+  "n": 792541
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0585930552918386,
+  "n": 4462446
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -15.085762830519405,
+  "n": 4462446
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0530423190663014,
+  "n": 131362
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -86.26289185609232,
+  "n": 131362
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.8993186321099129,
+  "n": 396748
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 99.39295724238056,
+  "n": 396748
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.939679573858552,
+  "n": 220712
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 92.17841349813331,
+  "n": 220712
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0059497665680674,
+  "n": 627689
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 63.79165478445536,
+  "n": 627689
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9445654754116058,
+  "n": 505110
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 147.3553206232306,
+  "n": 505110
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0586212223939764,
+  "n": 895519
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 2.197053328851761,
+  "n": 895519
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0585258165446731,
+  "n": 6372332
+ },
+ {
+  "subject": "11989",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -60.322181895105274,
+  "n": 6372332
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3036541640794203,
+  "n": 31598888
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -675.8213785561062,
+  "n": 31598888
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001523595624083171,
+  "n": 150040
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -925.6635830445215,
+  "n": 150040
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.066704401302934,
+  "n": 654163
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 25.30846440413169,
+  "n": 654163
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.038081302604608,
+  "n": 2299451
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -23.95323753365477,
+  "n": 2299451
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0378885462869902,
+  "n": 135441
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -49.54540353364195,
+  "n": 135441
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9107042134831945,
+  "n": 362352
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 135.18117741864265,
+  "n": 362352
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9367894225595735,
+  "n": 427707
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 164.5428786529096,
+  "n": 427707
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0095093257608476,
+  "n": 2298095
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 112.8221953400534,
+  "n": 2298095
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9338836716161502,
+  "n": 795285
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 177.76660442482884,
+  "n": 795285
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0329116300809684,
+  "n": 2306118
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -17.21506358304302,
+  "n": 2306118
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0375417231165451,
+  "n": 5773443
+ },
+ {
+  "subject": "12960",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -20.873267996237253,
+  "n": 5773443
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2893906711937449,
+  "n": 29631195
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -687.7683134277912,
+  "n": 29631195
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001677559791976758,
+  "n": 178926
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -912.6269519242592,
+  "n": 178926
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0694679641752427,
+  "n": 503442
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 23.24230000675351,
+  "n": 503442
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0449186311582672,
+  "n": 3124159
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -33.29033893601446,
+  "n": 3124159
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.063721528714669,
+  "n": 141944
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -86.95332666403652,
+  "n": 141944
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9169624177871316,
+  "n": 382477
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 117.75778412819595,
+  "n": 382477
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9372419289100004,
+  "n": 496835
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 119.56543117936538,
+  "n": 496835
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0066716080296618,
+  "n": 1372680
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 71.87482151703237,
+  "n": 1372680
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9411199068149654,
+  "n": 670727
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 168.97011004477233,
+  "n": 670727
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0449046594337392,
+  "n": 2571426
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -8.568514901848236,
+  "n": 2571426
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0448506000968125,
+  "n": 6675915
+ },
+ {
+  "subject": "13060",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -57.32930721856105,
+  "n": 6675915
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.308720941151181,
+  "n": 26827907
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -672.2684406949822,
+  "n": 26827907
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014639477429778528,
+  "n": 157553
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -915.9223182040329,
+  "n": 157553
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0531392168123053,
+  "n": 546558
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 20.64083226299862,
+  "n": 546558
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0410196858309757,
+  "n": 2287358
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -19.12072312248454,
+  "n": 2287358
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0491872852275976,
+  "n": 85683
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -53.17448035199514,
+  "n": 85683
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9039341753262276,
+  "n": 266685
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 141.15051840185987,
+  "n": 266685
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9353418062629572,
+  "n": 445218
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 145.47740208167684,
+  "n": 445218
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9949915781036273,
+  "n": 1130236
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 70.8132328115544,
+  "n": 1130236
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9430743310274362,
+  "n": 675677
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 179.02471743155382,
+  "n": 675677
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0407932416612553,
+  "n": 1662428
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -13.35084045745139,
+  "n": 1662428
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0407646521004723,
+  "n": 6373165
+ },
+ {
+  "subject": "13981",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -34.445134717208795,
+  "n": 6373165
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2992805171484701,
+  "n": 30032444
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -687.0221168480327,
+  "n": 30032444
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.28777668763998454,
+  "n": 30032444
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0055258869193009,
+  "n": 111302
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -926.3738567141651,
+  "n": 111302
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.005483760379360717,
+  "n": 111302
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0559552548314388,
+  "n": 446826
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 18.20972369557725,
+  "n": 446826
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0609756304922107,
+  "n": 446826
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0458982179824161,
+  "n": 1843976
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -5.823364837720231,
+  "n": 1843976
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0533247335152918,
+  "n": 1843976
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0512904412259731,
+  "n": 83552
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -34.858662868632706,
+  "n": 83552
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0497643986865963,
+  "n": 83552
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.922665847291577,
+  "n": 316058
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 178.16727625942073,
+  "n": 316058
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9128192473647044,
+  "n": 316058
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9417145386559064,
+  "n": 328011
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 155.13668444046084,
+  "n": 328011
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9378248777527659,
+  "n": 328011
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0095031564802877,
+  "n": 1246539
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 113.70572601418809,
+  "n": 1246539
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9997980114371923,
+  "n": 1246539
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9296130862078172,
+  "n": 708080
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 186.44785476217376,
+  "n": 708080
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9321411677584542,
+  "n": 708080
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.045674913560206,
+  "n": 1839295
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -3.0641995982156205,
+  "n": 1839295
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0551736850833981,
+  "n": 1839295
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0458024924149258,
+  "n": 5209182
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -24.21242874601041,
+  "n": 5209182
+ },
+ {
+  "subject": "14023",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0510621873166999,
+  "n": 5209182
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.22427414548463384,
+  "n": 23518338
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -766.6519814878075,
+  "n": 23518338
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.02789380167239505,
+  "n": 52258
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -949.241819434345,
+  "n": 52258
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0656459248701105,
+  "n": 636214
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 43.79793119925057,
+  "n": 636214
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0527250190213522,
+  "n": 2977082
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 36.97942078854395,
+  "n": 2977082
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0415106651190256,
+  "n": 67475
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 15.152486105965172,
+  "n": 67475
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9071236560908096,
+  "n": 190024
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 160.80232496947755,
+  "n": 190024
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9453002024869778,
+  "n": 280481
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 197.57332938773035,
+  "n": 280481
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0076523603157859,
+  "n": 954056
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 155.3874447621523,
+  "n": 954056
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9351627619332517,
+  "n": 506552
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 175.53204212005875,
+  "n": 506552
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0457887664636951,
+  "n": 1366017
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 22.233142047280523,
+  "n": 1366017
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.052588206374198,
+  "n": 4548334
+ },
+ {
+  "subject": "14449",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 34.31105499288311,
+  "n": 4548334
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3060106757751777,
+  "n": 21370022
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -675.4784949683252,
+  "n": 21370022
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002018934921446311,
+  "n": 67868
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -929.7481729239112,
+  "n": 67868
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0630261148287907,
+  "n": 490029
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 42.77295221303229,
+  "n": 490029
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0576167294513328,
+  "n": 2493381
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 16.728869354502983,
+  "n": 2493381
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0469714947704125,
+  "n": 86013
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -14.10903003034425,
+  "n": 86013
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9094008004447411,
+  "n": 182016
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 97.84729364451476,
+  "n": 182016
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9422828293483368,
+  "n": 303767
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 192.8357063143791,
+  "n": 303767
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.012821015886651,
+  "n": 1147162
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 141.9921257851986,
+  "n": 1147162
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9455284226125672,
+  "n": 390367
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 204.48962386677152,
+  "n": 390367
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0570093225989359,
+  "n": 1594150
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 14.663569300254053,
+  "n": 1594150
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0573428514069756,
+  "n": 5153434
+ },
+ {
+  "subject": "14603",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 25.39941367251429,
+  "n": 5153434
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.28757643405037525,
+  "n": 22038922
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -679.5108786627585,
+  "n": 22038922
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.011060543017321635,
+  "n": 130023
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -930.6707813233044,
+  "n": 130023
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0613139865476129,
+  "n": 785093
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 21.66354049774995,
+  "n": 785093
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.041967917594838,
+  "n": 2677027
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -21.16352319195884,
+  "n": 2677027
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0475184649873555,
+  "n": 82447
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -63.683129768214734,
+  "n": 82447
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9217350265204879,
+  "n": 197153
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 82.9700334258165,
+  "n": 197153
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9426814012441775,
+  "n": 172393
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 139.2336405770536,
+  "n": 172393
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9983222852570035,
+  "n": 549764
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 82.48374029583603,
+  "n": 549764
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9491986654472219,
+  "n": 433300
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 175.61438495268868,
+  "n": 433300
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0418085723223214,
+  "n": 1803122
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -13.11080226407309,
+  "n": 1803122
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0417083827867302,
+  "n": 6932479
+ },
+ {
+  "subject": "15679",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -19.99333326505569,
+  "n": 6932479
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.29528681621413383,
+  "n": 18828071
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -695.380134746677,
+  "n": 18828071
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0015134933139158589,
+  "n": 72228
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -935.9390956415795,
+  "n": 72228
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.05771277379194,
+  "n": 313214
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 23.200693455592663,
+  "n": 313214
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0459104794676695,
+  "n": 1932775
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 16.017303100464357,
+  "n": 1932775
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0555841326872453,
+  "n": 52518
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -2.3612666133516127,
+  "n": 52518
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.909150194391612,
+  "n": 134466
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 179.4239882200705,
+  "n": 134466
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9321544959157918,
+  "n": 334436
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 192.90080912341972,
+  "n": 334436
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9941820460988832,
+  "n": 1163545
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 122.17081075506319,
+  "n": 1163545
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9349347510927698,
+  "n": 440938
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 223.3355755230894,
+  "n": 440938
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0458983144463896,
+  "n": 1079306
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 13.348384980719091,
+  "n": 1079306
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0458945870462109,
+  "n": 6322814
+ },
+ {
+  "subject": "16217",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 18.330766490995938,
+  "n": 6322814
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.1668557475237789,
+  "n": 29124701
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -818.6792507844115,
+  "n": 29124701
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001556664303579579,
+  "n": 59798
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -943.6508578882236,
+  "n": 59798
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0654040680179098,
+  "n": 544477
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 43.06834815795708,
+  "n": 544477
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0410165731692822,
+  "n": 1996034
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 12.047313322318157,
+  "n": 1996034
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0437098416072639,
+  "n": 70879
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -14.378179714725094,
+  "n": 70879
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9119796098121992,
+  "n": 206928
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 173.4076732003402,
+  "n": 206928
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.944348326616766,
+  "n": 267490
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 199.14064451007513,
+  "n": 267490
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0071599411405978,
+  "n": 1645420
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 152.48007256505937,
+  "n": 1645420
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9407667960396618,
+  "n": 374100
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 221.96186313819834,
+  "n": 374100
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0410074089848544,
+  "n": 1660486
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 9.548050992299844,
+  "n": 1660486
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.040918413152836,
+  "n": 5273272
+ },
+ {
+  "subject": "16390",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 15.206476168875795,
+  "n": 5273272
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2318300079762111,
+  "n": 24035846
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -755.2070017007098,
+  "n": 24035846
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.22119751789185782,
+  "n": 24035846
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002682930361187655,
+  "n": 93558
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -933.855244874837,
+  "n": 93558
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.0056907660296694204,
+  "n": 93558
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.047667854576739,
+  "n": 649301
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 4.800260587924552,
+  "n": 649301
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0618397444485013,
+  "n": 649301
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0439437018925721,
+  "n": 2503544
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 5.428873628743893,
+  "n": 2503544
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0488343556205972,
+  "n": 2503544
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.038332877065472,
+  "n": 70217
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -27.346910292379338,
+  "n": 70217
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0451964701835026,
+  "n": 70217
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9180604664086727,
+  "n": 232507
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 170.08034596807838,
+  "n": 232507
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9115325442486678,
+  "n": 232507
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.932973265665959,
+  "n": 270469
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 174.11446783180327,
+  "n": 270469
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9330991754282607,
+  "n": 270469
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9930543769393235,
+  "n": 1696629
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 105.84027857592909,
+  "n": 1696629
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9943785827822959,
+  "n": 1696629
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9430908427793744,
+  "n": 552028
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 214.40459360757063,
+  "n": 552028
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.933429112036663,
+  "n": 552028
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0432740635197906,
+  "n": 1236314
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 4.039066127213637,
+  "n": 1236314
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0459016895118776,
+  "n": 1236314
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0435680539374272,
+  "n": 5122409
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -1.5592134482037652,
+  "n": 5122409
+ },
+ {
+  "subject": "16747",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0471969926268456,
+  "n": 5122409
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.17840014407625737,
+  "n": 41553733
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -813.3449983422669,
+  "n": 41553733
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0013198571878277568,
+  "n": 183286
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -947.5372477985226,
+  "n": 183286
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0482743043985319,
+  "n": 675599
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 25.58003786269666,
+  "n": 675599
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0585874109726912,
+  "n": 3007627
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 40.89798768264815,
+  "n": 3007627
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0528846113007915,
+  "n": 128762
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 12.285309330392508,
+  "n": 128762
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9209466806695238,
+  "n": 311856
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 163.5775742650454,
+  "n": 311856
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9526593421513433,
+  "n": 613562
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 196.03627832232112,
+  "n": 613562
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0098931071942452,
+  "n": 1430726
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 164.96937568758798,
+  "n": 1430726
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9330838544242509,
+  "n": 785544
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 178.5478700111006,
+  "n": 785544
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.056988594359329,
+  "n": 2459417
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 40.51917385299036,
+  "n": 2459417
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0584938927307317,
+  "n": 4838268
+ },
+ {
+  "subject": "16783",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 39.059346030438995,
+  "n": 4838268
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30900194307326306,
+  "n": 24368045
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -656.8709296539793,
+  "n": 24368045
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002141574102760013,
+  "n": 53955
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -933.2674080252062,
+  "n": 53955
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0618663997020932,
+  "n": 764438
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 4.77981863800596,
+  "n": 764438
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0507727081990257,
+  "n": 2447351
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -5.123489846777189,
+  "n": 2447351
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.040639424882173,
+  "n": 86886
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -69.22145109683953,
+  "n": 86886
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9032175889028333,
+  "n": 232320
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 105.32154356060606,
+  "n": 232320
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9365459844005293,
+  "n": 236248
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 141.25891859401983,
+  "n": 236248
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0030705408399803,
+  "n": 809973
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 69.06798868604263,
+  "n": 809973
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9524364778448312,
+  "n": 382013
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 142.05504786486324,
+  "n": 382013
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0460851939496048,
+  "n": 1134648
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -16.935390535214445,
+  "n": 1134648
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0507072659875532,
+  "n": 7609013
+ },
+ {
+  "subject": "18058",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 12.949615278617609,
+  "n": 7609013
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.28770167893549553,
+  "n": 26615801
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -706.7252325789481,
+  "n": 26615801
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.01946196536733914,
+  "n": 116762
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -945.4942190096093,
+  "n": 116762
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0649673491844185,
+  "n": 873311
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 50.759281630484445,
+  "n": 873311
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0605464019502628,
+  "n": 3119304
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 43.94181362252605,
+  "n": 3119304
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0464607869132352,
+  "n": 93255
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 22.138341107715405,
+  "n": 93255
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9161566470814428,
+  "n": 459328
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 165.5356368433886,
+  "n": 459328
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9513487205982145,
+  "n": 462541
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 205.0824056678219,
+  "n": 462541
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0031940302765245,
+  "n": 1121465
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 155.5737637821956,
+  "n": 1121465
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9326276524207276,
+  "n": 892304
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 192.3924738654091,
+  "n": 892304
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0605365526921242,
+  "n": 1815792
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 48.492751923127756,
+  "n": 1815792
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.060391580288997,
+  "n": 6139074
+ },
+ {
+  "subject": "18096",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 45.824089919750115,
+  "n": 6139074
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3117763183385218,
+  "n": 20705933
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -672.0999494202941,
+  "n": 20705933
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001484489708729267,
+  "n": 111103
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -940.0824010152741,
+  "n": 111103
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0597035650588253,
+  "n": 647978
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 18.12458910642028,
+  "n": 647978
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0488264453309866,
+  "n": 2594796
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 2.0122529863619336,
+  "n": 2594796
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0627927539316118,
+  "n": 103194
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -9.76872686396496,
+  "n": 103194
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9166156181630927,
+  "n": 161120
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 113.38165342601788,
+  "n": 161120
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9526897426377055,
+  "n": 355723
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 178.82205817447846,
+  "n": 355723
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0053477635615233,
+  "n": 1236725
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 105.5728233843417,
+  "n": 1236725
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9468586072561992,
+  "n": 339601
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 204.41771961802232,
+  "n": 339601
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.048192673488021,
+  "n": 1247814
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 8.588084442072295,
+  "n": 1247814
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0487852999436875,
+  "n": 6202321
+ },
+ {
+  "subject": "18216",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -12.522324465309035,
+  "n": 6202321
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.275273839586186,
+  "n": 24497149
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -707.5119493701084,
+  "n": 24497149
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001524013143171816,
+  "n": 93543
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -924.2921971713544,
+  "n": 93543
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.068087681941678,
+  "n": 447336
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 50.13209757318884,
+  "n": 447336
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0537243528340146,
+  "n": 2087637
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 17.917050234307975,
+  "n": 2087637
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.05696875809566,
+  "n": 62244
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -10.144672578883105,
+  "n": 62244
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9155509330717498,
+  "n": 281220
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 138.15326434819715,
+  "n": 281220
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9503891801198067,
+  "n": 607479
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 197.54692754811276,
+  "n": 607479
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9969007587187657,
+  "n": 1451492
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 130.1191449901205,
+  "n": 1451492
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9303645889790672,
+  "n": 882165
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 203.994211967149,
+  "n": 882165
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.053654493192206,
+  "n": 1640133
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 19.834489641998545,
+  "n": 1640133
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0536309906647345,
+  "n": 6502704
+ },
+ {
+  "subject": "18314",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 32.776137126955184,
+  "n": 6502704
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30269511984564995,
+  "n": 24282728
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -681.703022576376,
+  "n": 24282728
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0015427389673319197,
+  "n": 82279
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -939.9278552242978,
+  "n": 82279
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.057942938814863,
+  "n": 398283
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 36.42526294117499,
+  "n": 398283
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0644345525053427,
+  "n": 2214480
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 23.056657996459666,
+  "n": 2214480
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0385978903766637,
+  "n": 58829
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -13.752961974536369,
+  "n": 58829
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.8987938391706971,
+  "n": 151763
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 120.31767295058742,
+  "n": 151763
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9464060816443337,
+  "n": 343047
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 193.2810023116366,
+  "n": 343047
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9988787547788935,
+  "n": 963416
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 126.01166266700989,
+  "n": 963416
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9334198048471606,
+  "n": 344970
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 189.89126300837754,
+  "n": 344970
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.064124712530702,
+  "n": 1117796
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 26.51336021957495,
+  "n": 1117796
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0643663061706357,
+  "n": 5372291
+ },
+ {
+  "subject": "18501",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 34.964054255437766,
+  "n": 5372291
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.13635697753037943,
+  "n": 33472847
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -857.5586080263803,
+  "n": 33472847
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014422427402779106,
+  "n": 131627
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -963.5799797913802,
+  "n": 131627
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0610132452294658,
+  "n": 584172
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 41.63478222167444,
+  "n": 584172
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.044922964939604,
+  "n": 1545115
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 28.73367937014397,
+  "n": 1545115
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0356694378951763,
+  "n": 66861
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 1.2672409925068426,
+  "n": 66861
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9103241353651983,
+  "n": 331717
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 188.4264689479285,
+  "n": 331717
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9320375677979075,
+  "n": 521391
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 205.62925903976094,
+  "n": 521391
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9920880575699658,
+  "n": 1674532
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 164.553253088027,
+  "n": 1674532
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9329150821040074,
+  "n": 733871
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 218.7535370657786,
+  "n": 733871
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0442275616878025,
+  "n": 1386247
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 30.063832058788947,
+  "n": 1386247
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0448043635797688,
+  "n": 4175471
+ },
+ {
+  "subject": "18518",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 31.124878127521423,
+  "n": 4175471
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30794506335255306,
+  "n": 18542770
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -663.5905051402784,
+  "n": 18542770
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014845499653147209,
+  "n": 63185
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -890.7439107383082,
+  "n": 63185
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0451878735657576,
+  "n": 294951
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 18.357825537123116,
+  "n": 294951
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0595520093638615,
+  "n": 2250911
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -8.777318605666773,
+  "n": 2250911
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.037234495189155,
+  "n": 76247
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -53.261151258410166,
+  "n": 76247
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9184495238327594,
+  "n": 200778
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 109.53195569235673,
+  "n": 200778
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.944128030270613,
+  "n": 364418
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 132.207020509415,
+  "n": 364418
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9973772861193744,
+  "n": 520543
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 76.61464086540401,
+  "n": 520543
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9443348831056921,
+  "n": 373715
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 165.3253334760446,
+  "n": 373715
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.059178713528381,
+  "n": 1174115
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -5.121464251798163,
+  "n": 1174115
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0593084909283892,
+  "n": 7094888
+ },
+ {
+  "subject": "18641",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -18.27040455043124,
+  "n": 7094888
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2874640173518737,
+  "n": 30939433
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -691.5114666774921,
+  "n": 30939433
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001373902642382309,
+  "n": 172039
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -907.7520329692686,
+  "n": 172039
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.064988476229499,
+  "n": 1431701
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 27.377292465396057,
+  "n": 1431701
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.036123984394036,
+  "n": 3476169
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -36.38569125954463,
+  "n": 3476169
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0483708336676836,
+  "n": 98917
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -79.11011251857617,
+  "n": 98917
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9161731740254095,
+  "n": 241858
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 127.14427473972331,
+  "n": 241858
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9407465621405858,
+  "n": 471253
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 142.0389578421782,
+  "n": 471253
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9918370262042341,
+  "n": 1363953
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 54.03170343846159,
+  "n": 1363953
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9337646303628172,
+  "n": 929304
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 171.2966682592564,
+  "n": 929304
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0361280350828057,
+  "n": 1979017
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -18.34112996502809,
+  "n": 1979017
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0360604556362534,
+  "n": 7840115
+ },
+ {
+  "subject": "18763",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -56.204504398213544,
+  "n": 7840115
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.26830536147460754,
+  "n": 36424716
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -724.7215859418094,
+  "n": 36424716
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002530144469021843,
+  "n": 142023
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -942.1502362293431,
+  "n": 142023
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0597017968915468,
+  "n": 793204
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 35.62501197674243,
+  "n": 793204
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0644371568511728,
+  "n": 2265351
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 46.018518101609864,
+  "n": 2265351
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.03668190333036,
+  "n": 56956
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -1.8011798581361051,
+  "n": 56956
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9107922284440169,
+  "n": 311210
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 171.73230615982777,
+  "n": 311210
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9431308850181067,
+  "n": 534607
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 190.50132153151753,
+  "n": 534607
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0001496965203165,
+  "n": 1341451
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 152.65542833841863,
+  "n": 1341451
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9401010996307242,
+  "n": 763166
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 197.41444718449196,
+  "n": 763166
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0644282882051366,
+  "n": 1756211
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 47.51005431579691,
+  "n": 1756211
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0642813916630494,
+  "n": 5329603
+ },
+ {
+  "subject": "18877",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 47.69690275241889,
+  "n": 5329603
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3125073999583151,
+  "n": 24515192
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -673.1308744390009,
+  "n": 24515192
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.031904837152971446,
+  "n": 73487
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -937.2191408004137,
+  "n": 73487
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.064920849660754,
+  "n": 496082
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 39.15768360875823,
+  "n": 496082
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0380931180125796,
+  "n": 2443476
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 1.881772114806939,
+  "n": 2443476
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0513435744762099,
+  "n": 62358
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -17.36290451906732,
+  "n": 62358
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9218716835700143,
+  "n": 210982
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 154.61841768492098,
+  "n": 210982
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.943748932195682,
+  "n": 398013
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 193.72914201294932,
+  "n": 398013
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.000436232197458,
+  "n": 1515707
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 132.2280975148891,
+  "n": 1515707
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9476925794846972,
+  "n": 326934
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 219.0132106174335,
+  "n": 326934
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0377749103255876,
+  "n": 1515648
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 0.17710048771218648,
+  "n": 1515648
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.038026718403308,
+  "n": 6457012
+ },
+ {
+  "subject": "18965",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 10.535176022593733,
+  "n": 6457012
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.16583892482050946,
+  "n": 22723447
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -820.189784146745,
+  "n": 22723447
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.00218296702814358,
+  "n": 60575
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -942.2764836978952,
+  "n": 60575
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0542643162762433,
+  "n": 357854
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 23.043607169404282,
+  "n": 357854
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0400445833622203,
+  "n": 1456832
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 2.7060862199622195,
+  "n": 1456832
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0524394477011132,
+  "n": 70579
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -19.96371441930319,
+  "n": 70579
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9112696487677259,
+  "n": 179328
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 161.2396669789436,
+  "n": 179328
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9288106922057995,
+  "n": 237712
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 181.0842069394898,
+  "n": 237712
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0131705647205071,
+  "n": 886467
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 147.77130789978645,
+  "n": 886467
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9325606426843689,
+  "n": 253066
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 206.2468565512554,
+  "n": 253066
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0386281993358253,
+  "n": 1284931
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -0.04789751356298509,
+  "n": 1284931
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.039804977390026,
+  "n": 3911707
+ },
+ {
+  "subject": "19156",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -2.4043648974731493,
+  "n": 3911707
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30390970192818845,
+  "n": 24038347
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -688.1883311693604,
+  "n": 24038347
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001658877554310082,
+  "n": 141327
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -931.7024843094384,
+  "n": 141327
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0677685088857585,
+  "n": 743268
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 51.923808101519235,
+  "n": 743268
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0556630414548935,
+  "n": 2603414
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 40.26889346066358,
+  "n": 2603414
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0394442149459384,
+  "n": 85435
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 12.284836425352607,
+  "n": 85435
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9014951931199537,
+  "n": 252293
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 154.0441272647279,
+  "n": 252293
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9468166344479759,
+  "n": 592961
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 201.18635289673352,
+  "n": 592961
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0059453130754943,
+  "n": 1479706
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 158.47407728291972,
+  "n": 1479706
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9372666426666713,
+  "n": 918327
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 193.77754438233876,
+  "n": 918327
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0556455400069238,
+  "n": 1928135
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 42.40895995353022,
+  "n": 1928135
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.055660705814845,
+  "n": 7053322
+ },
+ {
+  "subject": "19161",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 42.502056052453014,
+  "n": 7053322
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.29506160218539257,
+  "n": 17293893
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -680.297135295101,
+  "n": 17293893
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0016225834235537775,
+  "n": 73185
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -907.2672405547585,
+  "n": 73185
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.053473050667275,
+  "n": 679939
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 17.70345428045751,
+  "n": 679939
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.04589839212192,
+  "n": 1936852
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -19.495784912837944,
+  "n": 1936852
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0382353817150343,
+  "n": 76661
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -60.91999843466691,
+  "n": 76661
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9175510117647864,
+  "n": 164357
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 129.208929342833,
+  "n": 164357
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9517777992014458,
+  "n": 360777
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 150.00840131161354,
+  "n": 360777
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0061292049074169,
+  "n": 711753
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 85.00967329958567,
+  "n": 711753
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9384867950872539,
+  "n": 331117
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 162.942733233268,
+  "n": 331117
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0403263421998359,
+  "n": 1115527
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -32.16331653111041,
+  "n": 1115527
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0456802802357714,
+  "n": 4377003
+ },
+ {
+  "subject": "19215",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -17.312330377657954,
+  "n": 4377003
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3242274371813069,
+  "n": 19522235
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -629.7840323098252,
+  "n": 19522235
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.3125061972139971,
+  "n": 19522235
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0022839733090178485,
+  "n": 106264
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -918.890979070993,
+  "n": 106264
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": -6.31137801735173e-05,
+  "n": 106264
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0654093219059029,
+  "n": 673480
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 11.402598443903308,
+  "n": 673480
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0603356194806268,
+  "n": 673480
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0468594232713169,
+  "n": 4954913
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -0.39977049042031615,
+  "n": 4954913
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0471804301625098,
+  "n": 4954913
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0398196687511232,
+  "n": 116857
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -75.94735445886853,
+  "n": 116857
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0470021419074167,
+  "n": 116857
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9107897420850991,
+  "n": 279157
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 41.93591419882002,
+  "n": 279157
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.8991457970307704,
+  "n": 279157
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9408840491059945,
+  "n": 206039
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 127.79171904348206,
+  "n": 206039
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9331460903260427,
+  "n": 206039
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0126485920510313,
+  "n": 739971
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 64.01469246767779,
+  "n": 739971
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 1.0002040831667727,
+  "n": 739971
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9469059883428128,
+  "n": 646570
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 158.35543869959943,
+  "n": 646570
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9391331945642003,
+  "n": 646570
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0467535079294,
+  "n": 1717347
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 0.6241592409687734,
+  "n": 1717347
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0465322440750908,
+  "n": 1717347
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0467852665576323,
+  "n": 8524243
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 12.140404491049821,
+  "n": 8524243
+ },
+ {
+  "subject": "19228",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0510468976724678,
+  "n": 8524243
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30314856368805,
+  "n": 24872187
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -667.3299432414207,
+  "n": 24872187
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0020145567854081142,
+  "n": 159564
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -863.6373994134016,
+  "n": 159564
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0575267582531998,
+  "n": 1155389
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 6.438935284999252,
+  "n": 1155389
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0507702445906657,
+  "n": 3109333
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -23.69061017266404,
+  "n": 3109333
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.048990620058243,
+  "n": 112245
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -58.20065036304513,
+  "n": 112245
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9079105349872302,
+  "n": 409461
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 113.23382690903406,
+  "n": 409461
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9418701749914888,
+  "n": 323105
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 99.67117809999846,
+  "n": 323105
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0001456076238402,
+  "n": 793724
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 52.55354380111979,
+  "n": 793724
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9345096935540145,
+  "n": 604764
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 120.7291108597734,
+  "n": 604764
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.046172753070569,
+  "n": 1048686
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 4.746280583511175,
+  "n": 1048686
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0505394497356015,
+  "n": 7887761
+ },
+ {
+  "subject": "19318",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -40.939591729516145,
+  "n": 7887761
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3030286721490619,
+  "n": 19202318
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -686.2101090087144,
+  "n": 19202318
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014929595909715433,
+  "n": 85335
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -936.3407745942462,
+  "n": 85335
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.054676837284597,
+  "n": 424321
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 28.952578354594753,
+  "n": 424321
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0585851871952785,
+  "n": 1956705
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 38.716451892339414,
+  "n": 1956705
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0349880843910653,
+  "n": 53298
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -7.19790611279973,
+  "n": 53298
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9165155213551116,
+  "n": 186861
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 157.45784299559566,
+  "n": 186861
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9450037124249887,
+  "n": 328784
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 192.0449687332717,
+  "n": 328784
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0035190839387798,
+  "n": 882338
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 155.29753223821257,
+  "n": 882338
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9352003384865076,
+  "n": 355978
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 172.28234890920226,
+  "n": 355978
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0551810020443952,
+  "n": 1547111
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 35.608887791503,
+  "n": 1547111
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0585424967500938,
+  "n": 4966682
+ },
+ {
+  "subject": "19444",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 41.67103349882276,
+  "n": 4966682
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.29220160122279265,
+  "n": 17810400
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -685.6362909311414,
+  "n": 17810400
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.016546593836678624,
+  "n": 52049
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -907.5468500835751,
+  "n": 52049
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0594890277190767,
+  "n": 453688
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 30.418188270353195,
+  "n": 453688
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0517384748375727,
+  "n": 2013785
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -3.5422123017104608,
+  "n": 2013785
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0547769329646877,
+  "n": 74733
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -30.41248176842894,
+  "n": 74733
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9075150827701663,
+  "n": 146271
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 114.12541105208825,
+  "n": 146271
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9393373856543363,
+  "n": 303336
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 164.14208666297438,
+  "n": 303336
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0157512361770578,
+  "n": 773352
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 120.93428994817367,
+  "n": 773352
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9318495377078694,
+  "n": 197119
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 165.16078612411792,
+  "n": 197119
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.048687086940367,
+  "n": 1185040
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -7.581407378653885,
+  "n": 1185040
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0517072669193295,
+  "n": 4559371
+ },
+ {
+  "subject": "19453",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 1.915036087214662,
+  "n": 4559371
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2938515894989553,
+  "n": 20870077
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -683.6748965516514,
+  "n": 20870077
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.021111615806185778,
+  "n": 58546
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -923.6606087520923,
+  "n": 58546
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.053817935247577,
+  "n": 372571
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 30.50081192578059,
+  "n": 372571
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0498052818445847,
+  "n": 2246106
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -0.08188126473105009,
+  "n": 2246106
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0461280513794793,
+  "n": 39041
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -28.916395584129504,
+  "n": 39041
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9037485589402414,
+  "n": 174134
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 54.01089965199214,
+  "n": 174134
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9386927764294601,
+  "n": 290949
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 150.03613691746662,
+  "n": 290949
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0008680013263516,
+  "n": 543243
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 101.28767420841133,
+  "n": 543243
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9362401508118846,
+  "n": 442335
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 177.13429188284897,
+  "n": 442335
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.049699147851927,
+  "n": 1675656
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -7.627057104799553,
+  "n": 1675656
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.049789355312166,
+  "n": 5343576
+ },
+ {
+  "subject": "19988",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -21.354232820867523,
+  "n": 5343576
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30392569708841194,
+  "n": 17850132
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -687.6241601462667,
+  "n": 17850132
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0017427190074096295,
+  "n": 53910
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -939.7585605639028,
+  "n": 53910
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.061503412052446,
+  "n": 472080
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 47.74752796136248,
+  "n": 472080
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0478525705459985,
+  "n": 1973380
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 33.55948879587307,
+  "n": 1973380
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0370811631615002,
+  "n": 65873
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 15.831159959315652,
+  "n": 65873
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9126128576477339,
+  "n": 175476
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 164.4815245389683,
+  "n": 175476
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9307349294001097,
+  "n": 443131
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 191.0815311950642,
+  "n": 443131
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0023971082263208,
+  "n": 1076372
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 162.18235517088888,
+  "n": 1076372
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9341176904799291,
+  "n": 532972
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 197.2148161629504,
+  "n": 532972
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0476608147785378,
+  "n": 1276888
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 37.34909013163253,
+  "n": 1276888
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0472573610874854,
+  "n": 5289352
+ },
+ {
+  "subject": "20168",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 34.94978118302582,
+  "n": 5289352
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.22816518790322096,
+  "n": 37698666
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -754.3228248713098,
+  "n": 37698666
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0033187317596224475,
+  "n": 102944
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -947.7549250077712,
+  "n": 102944
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0690849919567644,
+  "n": 636890
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 37.895655450705775,
+  "n": 636890
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0634746502387824,
+  "n": 2599385
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 12.177635863867799,
+  "n": 2599385
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0443529729456293,
+  "n": 84016
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -55.75248762140545,
+  "n": 84016
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9191362464989514,
+  "n": 312094
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 178.09448435407282,
+  "n": 312094
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9427922002161818,
+  "n": 233831
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 189.77894718835398,
+  "n": 233831
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0108141448856338,
+  "n": 1381745
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 123.77657310140438,
+  "n": 1381745
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9345058968125058,
+  "n": 546901
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 202.10521648342205,
+  "n": 546901
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.062396946157694,
+  "n": 2349590
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 13.028356436654907,
+  "n": 2349590
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0632584656790665,
+  "n": 7570713
+ },
+ {
+  "subject": "21043",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 22.109617680659667,
+  "n": 7570713
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2926260890588409,
+  "n": 23361987
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -699.2170195112257,
+  "n": 23361987
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.27837615819175276,
+  "n": 23361987
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0015114207511436732,
+  "n": 67531
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -918.8353348832388,
+  "n": 67531
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.004717412139472984,
+  "n": 67531
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0574505716293117,
+  "n": 722816
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 42.33833783424827,
+  "n": 722816
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0629700643310762,
+  "n": 722816
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0546873702249004,
+  "n": 2603663
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 38.533729211499335,
+  "n": 2603663
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0578552694844605,
+  "n": 2603663
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0441555948122763,
+  "n": 117613
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 16.39181042911923,
+  "n": 117613
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.05240228496345,
+  "n": 117613
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9056483356011009,
+  "n": 217817
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 156.53969616696585,
+  "n": 217817
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9072063288792885,
+  "n": 217817
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9350212568750226,
+  "n": 332658
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 185.56781138586777,
+  "n": 332658
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9392070908903626,
+  "n": 332658
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9893573572049144,
+  "n": 627373
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 142.78523780908645,
+  "n": 627373
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9959265053071498,
+  "n": 627373
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9372115586151641,
+  "n": 371396
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 186.42292324096113,
+  "n": 371396
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.941961658155143,
+  "n": 371396
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0533698052344183,
+  "n": 1349036
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 37.29274607942264,
+  "n": 1349036
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0613711560890748,
+  "n": 1349036
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0545902544994639,
+  "n": 6179396
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 39.230764301235915,
+  "n": 6179396
+ },
+ {
+  "subject": "21067",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.061923306630742,
+  "n": 6179396
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3133262537957546,
+  "n": 14085617
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -673.1390122988578,
+  "n": 14085617
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.022345547407564254,
+  "n": 71422
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -902.9400464842765,
+  "n": 71422
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0661490919785515,
+  "n": 626059
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 25.727688604428657,
+  "n": 626059
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0595974073927983,
+  "n": 2139075
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 0.3703128688802403,
+  "n": 2139075
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0404268512618071,
+  "n": 56640
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -16.973569915254238,
+  "n": 56640
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.905741654025291,
+  "n": 168449
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 128.55648890762188,
+  "n": 168449
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9300408214869034,
+  "n": 313324
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 146.25995455183772,
+  "n": 313324
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9959937033955556,
+  "n": 1039701
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 68.33999005483307,
+  "n": 1039701
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9490076096537586,
+  "n": 519771
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 206.68268333554585,
+  "n": 519771
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0592958256365266,
+  "n": 2057367
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -6.2919688125647975,
+  "n": 2057367
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0595266469726428,
+  "n": 4615899
+ },
+ {
+  "subject": "21161",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -8.920131484679366,
+  "n": 4615899
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.15008922632493324,
+  "n": 28172159
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -835.3775539886738,
+  "n": 28172159
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.15739023080904047,
+  "n": 28172159
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014355491324009773,
+  "n": 72512
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -953.0088537069727,
+  "n": 72512
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": -0.011472792331777046,
+  "n": 72512
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.056433791298106,
+  "n": 547513
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 34.169572229335195,
+  "n": 547513
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0563816378560875,
+  "n": 547513
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.054676987628141,
+  "n": 2259475
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 16.346623883866826,
+  "n": 2259475
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0458123933743597,
+  "n": 2259475
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.060503610977005,
+  "n": 30811
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -14.012527993249165,
+  "n": 30811
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0513069316508308,
+  "n": 30811
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.8990104288368144,
+  "n": 255171
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 175.9409846730232,
+  "n": 255171
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9109683260655355,
+  "n": 255171
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9426879663021596,
+  "n": 313797
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 223.79973677249941,
+  "n": 313797
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9296161772678675,
+  "n": 313797
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0121435599841975,
+  "n": 887751
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 169.1589263205561,
+  "n": 887751
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9970062763631427,
+  "n": 887751
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9422204718544118,
+  "n": 405572
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 234.75844732871104,
+  "n": 405572
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9339801400475748,
+  "n": 405572
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0539157903880074,
+  "n": 1027867
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 33.69230746779496,
+  "n": 1027867
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0462009597492004,
+  "n": 1027867
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.054599828878366,
+  "n": 4413194
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 31.54903364773903,
+  "n": 4413194
+ },
+ {
+  "subject": "21400",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0548940500429296,
+  "n": 4413194
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3205048094613331,
+  "n": 28088143
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -644.6254859212302,
+  "n": 28088143
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0016094766710283606,
+  "n": 140915
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -907.7701806053294,
+  "n": 140915
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.05689301329519,
+  "n": 483831
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 11.235952222986953,
+  "n": 483831
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0605425993801882,
+  "n": 2714907
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -10.031072519242832,
+  "n": 2714907
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0487206751432665,
+  "n": 116915
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -94.7929778043878,
+  "n": 116915
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9068095047081179,
+  "n": 409459
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 57.05322144585905,
+  "n": 409459
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9526146722041577,
+  "n": 501137
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 157.14347573617593,
+  "n": 501137
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0030819349072468,
+  "n": 1325630
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 60.76583209492845,
+  "n": 1325630
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9420399199338342,
+  "n": 798449
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 160.8075431242321,
+  "n": 798449
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0517250280781634,
+  "n": 1530521
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -20.583630672169804,
+  "n": 1530521
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0604254968861986,
+  "n": 9371674
+ },
+ {
+  "subject": "21608",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 3.296399447953482,
+  "n": 9371674
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.29645048322311063,
+  "n": 29252734
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -681.6936418660902,
+  "n": 29252734
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.2862939100484711,
+  "n": 29252734
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.002240206409140694,
+  "n": 130306
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -911.4637161757709,
+  "n": 130306
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.007465650493247166,
+  "n": 130306
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0585771495018255,
+  "n": 589979
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 20.1857574591638,
+  "n": 589979
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0600089627461846,
+  "n": 589979
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.058585628628846,
+  "n": 2295797
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -14.847205567391194,
+  "n": 2295797
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0482855397769408,
+  "n": 2295797
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.060542488880794,
+  "n": 130138
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -79.08535554565154,
+  "n": 130138
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.049792088194359,
+  "n": 130138
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9138644971275044,
+  "n": 267483
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 138.87344616293373,
+  "n": 267483
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.907307861475075,
+  "n": 267483
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9338193878695868,
+  "n": 247337
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 136.3468749115579,
+  "n": 247337
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9273793017440527,
+  "n": 247337
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.008449154538538,
+  "n": 926200
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 71.57977326711294,
+  "n": 926200
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.998392139188519,
+  "n": 926200
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9498797714618745,
+  "n": 618910
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 180.86287828601897,
+  "n": 618910
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.934841116053576,
+  "n": 618910
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0585879969430072,
+  "n": 1444884
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 13.301224181318362,
+  "n": 1444884
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0503335142166905,
+  "n": 1444884
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0582569723384851,
+  "n": 7544213
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -27.260926487627007,
+  "n": 7544213
+ },
+ {
+  "subject": "21899",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0477300895934862,
+  "n": 7544213
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30477806469630114,
+  "n": 19893064
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -687.4111230929534,
+  "n": 19893064
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0022761252457433184,
+  "n": 47337
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -933.8568350339058,
+  "n": 47337
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.053647612381817,
+  "n": 477015
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 36.03241197865895,
+  "n": 477015
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.043944701140002,
+  "n": 1899262
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 28.11049923601904,
+  "n": 1899262
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0623406822674724,
+  "n": 66519
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 37.82114884469099,
+  "n": 66519
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9240126110438901,
+  "n": 181305
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 190.528645100797,
+  "n": 181305
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9320058728455314,
+  "n": 382780
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 196.02158158733477,
+  "n": 382780
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0068426393507552,
+  "n": 922961
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 168.7214313497537,
+  "n": 922961
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9373290298105329,
+  "n": 589324
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 199.1793410755374,
+  "n": 589324
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.043855574378834,
+  "n": 1355757
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 29.37634104046669,
+  "n": 1355757
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0438922073257781,
+  "n": 4916697
+ },
+ {
+  "subject": "22437",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 29.1822866041979,
+  "n": 4916697
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.23653561924278182,
+  "n": 20456848
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -744.402643505979,
+  "n": 20456848
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001636609827496403,
+  "n": 61820
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -938.1168553866063,
+  "n": 61820
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.067756635992527,
+  "n": 388730
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 33.30569804234302,
+  "n": 388730
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0507540484889932,
+  "n": 2573189
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 8.053029917351582,
+  "n": 2573189
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0566357472087557,
+  "n": 54456
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -16.479304392537095,
+  "n": 54456
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9140940363677588,
+  "n": 140308
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 146.90771018046013,
+  "n": 140308
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9401849386047106,
+  "n": 276543
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 191.88900460326244,
+  "n": 276543
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0121061163761775,
+  "n": 1027412
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 135.85626116883975,
+  "n": 1027412
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9381771460208658,
+  "n": 424871
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 201.40886763276382,
+  "n": 424871
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0427462163553485,
+  "n": 933604
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 9.46038256048603,
+  "n": 933604
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0507563758701237,
+  "n": 3135474
+ },
+ {
+  "subject": "22728",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 28.611361153050545,
+  "n": 3135474
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3112774326337571,
+  "n": 19681813
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -670.6009229434301,
+  "n": 19681813
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0014687464211390845,
+  "n": 109781
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -919.3370528597845,
+  "n": 109781
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0699867193046984,
+  "n": 532384
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 28.59400169802248,
+  "n": 532384
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0624884443294431,
+  "n": 2161116
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 4.848153454048742,
+  "n": 2161116
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.055115800604465,
+  "n": 64189
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -50.442318777360605,
+  "n": 64189
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9104261599719321,
+  "n": 235857
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 126.5445163806883,
+  "n": 235857
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9340408830325625,
+  "n": 348445
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 173.10884070656775,
+  "n": 348445
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0082739850476405,
+  "n": 946015
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 106.09848998165991,
+  "n": 946015
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9295061335343897,
+  "n": 568549
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 190.4473651347553,
+  "n": 568549
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0619477530207813,
+  "n": 1248456
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 16.661735776030554,
+  "n": 1248456
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0622278346361298,
+  "n": 4982423
+ },
+ {
+  "subject": "22841",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 12.37594238787032,
+  "n": 4982423
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2699462469715018,
+  "n": 30226096
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -703.0575452417011,
+  "n": 30226096
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0017195208292065298,
+  "n": 89346
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -927.3464172990397,
+  "n": 89346
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0621503245724073,
+  "n": 791539
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 22.439587941971272,
+  "n": 791539
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0458980967331244,
+  "n": 2410120
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -24.422657792972963,
+  "n": 2410120
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0639789984862287,
+  "n": 132430
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -59.03698557728611,
+  "n": 132430
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9113239211747972,
+  "n": 248611
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 113.55806460695625,
+  "n": 248611
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9462327432693937,
+  "n": 534299
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 171.3994261640018,
+  "n": 534299
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0035997149442353,
+  "n": 1068371
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 101.9675496620556,
+  "n": 1068371
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9465571325867382,
+  "n": 776503
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 163.33223567713196,
+  "n": 776503
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.045418120054185,
+  "n": 1990635
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -1.1301599740786232,
+  "n": 1990635
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0457477336271048,
+  "n": 6066818
+ },
+ {
+  "subject": "23043",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 1.0182243805566609,
+  "n": 6066818
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.2420512573210711,
+  "n": 36198581
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -748.4811343295473,
+  "n": 36198581
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0013213894874460686,
+  "n": 118184
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -934.8294439179584,
+  "n": 118184
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0626704206669506,
+  "n": 971155
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 43.264792952721244,
+  "n": 971155
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0419881200870342,
+  "n": 3489650
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 23.500553350622557,
+  "n": 3489650
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0541235865904943,
+  "n": 138365
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 6.8562425468868575,
+  "n": 138365
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9107758640859014,
+  "n": 313883
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 150.71933809731652,
+  "n": 313883
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9314931492739895,
+  "n": 403145
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 158.44138461347654,
+  "n": 403145
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9974281637588625,
+  "n": 1354025
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 134.440912833958,
+  "n": 1354025
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9433336858027134,
+  "n": 701653
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 164.3808649004565,
+  "n": 701653
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0413589838127872,
+  "n": 2325493
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 19.906726874688506,
+  "n": 2325493
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.041826779378861,
+  "n": 6734718
+ },
+ {
+  "subject": "23235",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 15.908932192854994,
+  "n": 6734718
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.19149503635888246,
+  "n": 24286823
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -777.081815023727,
+  "n": 24286823
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.006174828294783595,
+  "n": 48189
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -921.5250368341323,
+  "n": 48189
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0505433106947315,
+  "n": 400581
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 15.859953417660847,
+  "n": 400581
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0449196175700006,
+  "n": 2046627
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -7.009844490471395,
+  "n": 2046627
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.061885859662613,
+  "n": 68723
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -62.26627184494274,
+  "n": 68723
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9220132464857044,
+  "n": 155152
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 38.79923558832628,
+  "n": 155152
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9354790947541378,
+  "n": 352479
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 118.98015768315275,
+  "n": 352479
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9957793077568468,
+  "n": 1102754
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 96.15789287547359,
+  "n": 1102754
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9472625622081119,
+  "n": 365080
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 164.4337542456448,
+  "n": 365080
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0424386790260598,
+  "n": 1579803
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -28.744668164321755,
+  "n": 1579803
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0447804179533628,
+  "n": 6830761
+ },
+ {
+  "subject": "23342",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -39.11222468477524,
+  "n": 6830761
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3157112196972249,
+  "n": 29749847
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -653.3723758982693,
+  "n": 29749847
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0019605756983856106,
+  "n": 116893
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -854.0634426355728,
+  "n": 116893
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0552098044259262,
+  "n": 904829
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": -21.057880549805542,
+  "n": 904829
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0478447808888276,
+  "n": 2606356
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -64.06634396836043,
+  "n": 2606356
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0409180912467118,
+  "n": 114799
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -134.68607740485544,
+  "n": 114799
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9163254087439107,
+  "n": 308940
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 88.93629831035152,
+  "n": 308940
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9450023663585675,
+  "n": 161616
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 84.17227254727254,
+  "n": 161616
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0216004131266294,
+  "n": 484826
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 27.090514947630698,
+  "n": 484826
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9500106782398258,
+  "n": 598298
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 125.9649723047712,
+  "n": 598298
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0388902297125695,
+  "n": 1063605
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -8.62172234993254,
+  "n": 1063605
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0476947712215103,
+  "n": 8909570
+ },
+ {
+  "subject": "24701",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -70.31197723346918,
+  "n": 8909570
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.28036787529120716,
+  "n": 16691842
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -696.3812761946824,
+  "n": 16691842
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.2641365709183472,
+  "n": 16691842
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001476464627978269,
+  "n": 76014
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -880.3053253348068,
+  "n": 76014
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.011663419775288229,
+  "n": 76014
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.062323929664663,
+  "n": 781695
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 9.332120584115287,
+  "n": 781695
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0579094191698408,
+  "n": 781695
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.046869244165162,
+  "n": 2303454
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -11.83492659284709,
+  "n": 2303454
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.048653378295228,
+  "n": 2303454
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0353243115922095,
+  "n": 94288
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -53.15304174444256,
+  "n": 94288
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.045760256516272,
+  "n": 94288
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9267746239918372,
+  "n": 174296
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 124.53067196034333,
+  "n": 174296
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9134521736505355,
+  "n": 174296
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9400495654259325,
+  "n": 205458
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 126.33104089400267,
+  "n": 205458
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9372280822563188,
+  "n": 205458
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 1.0053718423333589,
+  "n": 419412
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 72.03920965542235,
+  "n": 419412
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 1.0006093515110142,
+  "n": 419412
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9398187561693984,
+  "n": 264030
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 173.049426201568,
+  "n": 264030
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.9465704858201482,
+  "n": 264030
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.042699659287056,
+  "n": 501421
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -6.017972920958636,
+  "n": 501421
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.0533142533529085,
+  "n": 501421
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0466919542123254,
+  "n": 5793531
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": -19.586875085332245,
+  "n": 5793531
+ },
+ {
+  "subject": "24803",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0557354494520215,
+  "n": 5793531
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.3184342150317147,
+  "n": 19803553
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -674.4910560746347,
+  "n": 19803553
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "lungs",
+  "quantity": "u5a_wide",
+  "mean": 0.3058748898875253,
+  "n": 19803553
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.0025215276862681126,
+  "n": 70070
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -931.1585985443128,
+  "n": 70070
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "trachea",
+  "quantity": "u5a_wide",
+  "mean": 0.003441459802208638,
+  "n": 70070
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0740703861001257,
+  "n": 576967
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 57.51722368870317,
+  "n": 576967
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "aorta",
+  "quantity": "u5a_wide",
+  "mean": 1.0633279844888226,
+  "n": 576967
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.057617573787563,
+  "n": 2730317
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": 42.97529810641036,
+  "n": 2730317
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "heart",
+  "quantity": "u5a_wide",
+  "mean": 1.0494660896404153,
+  "n": 2730317
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0556054663381391,
+  "n": 80980
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": 35.40898987404297,
+  "n": 80980
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "esophagus",
+  "quantity": "u5a_wide",
+  "mean": 1.0467032815297759,
+  "n": 80980
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9229808996823868,
+  "n": 270199
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 216.08447477599844,
+  "n": 270199
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "sternum",
+  "quantity": "u5a_wide",
+  "mean": 0.9113619404991784,
+  "n": 270199
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9322321313881994,
+  "n": 510404
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 196.19937735597682,
+  "n": 510404
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "scapula",
+  "quantity": "u5a_wide",
+  "mean": 0.9288003179068689,
+  "n": 510404
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9953652007235424,
+  "n": 1143791
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 157.9792663170107,
+  "n": 1143791
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "spine",
+  "quantity": "u5a_wide",
+  "mean": 0.9928062380660015,
+  "n": 1143791
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9432358281639744,
+  "n": 800203
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 213.638034348784,
+  "n": 800203
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "ribs",
+  "quantity": "u5a_wide",
+  "mean": 0.93062910249903,
+  "n": 800203
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.0576172028992774,
+  "n": 1521987
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": 44.99689090642693,
+  "n": 1521987
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "autochthon",
+  "quantity": "u5a_wide",
+  "mean": 1.048951326277138,
+  "n": 1521987
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.0576116867525291,
+  "n": 5028791
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 45.61760112917797,
+  "n": 5028791
+ },
+ {
+  "subject": "25816",
+  "split": "val",
+  "structure": "liver",
+  "quantity": "u5a_wide",
+  "mean": 1.0489080035200682,
+  "n": 5028791
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "gt",
+  "mean": 0.30322353478413494,
+  "n": 20406195
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "lungs",
+  "quantity": "hu",
+  "mean": -661.21444958259,
+  "n": 20406195
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "gt",
+  "mean": 0.001398633909713693,
+  "n": 117200
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "trachea",
+  "quantity": "hu",
+  "mean": -917.0564505119454,
+  "n": 117200
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "gt",
+  "mean": 1.0552452895721436,
+  "n": 1043729
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "aorta",
+  "quantity": "hu",
+  "mean": 16.21306488561686,
+  "n": 1043729
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "gt",
+  "mean": 1.0400215999725606,
+  "n": 2962426
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "heart",
+  "quantity": "hu",
+  "mean": -12.67494209138051,
+  "n": 2962426
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "gt",
+  "mean": 1.0437610281236631,
+  "n": 158942
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "esophagus",
+  "quantity": "hu",
+  "mean": -31.120024914748775,
+  "n": 158942
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "gt",
+  "mean": 0.9130062977351275,
+  "n": 324643
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "sternum",
+  "quantity": "hu",
+  "mean": 79.7800722639946,
+  "n": 324643
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "gt",
+  "mean": 0.9434059688413682,
+  "n": 627954
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "scapula",
+  "quantity": "hu",
+  "mean": 152.55387655783704,
+  "n": 627954
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "gt",
+  "mean": 0.9974082832398197,
+  "n": 1166563
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "spine",
+  "quantity": "hu",
+  "mean": 92.89563015456517,
+  "n": 1166563
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "gt",
+  "mean": 0.9435715496932825,
+  "n": 768969
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "ribs",
+  "quantity": "hu",
+  "mean": 158.65550756922582,
+  "n": 768969
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "gt",
+  "mean": 1.038108767436871,
+  "n": 2042959
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "autochthon",
+  "quantity": "hu",
+  "mean": -8.419818508349898,
+  "n": 2042959
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "gt",
+  "mean": 1.039947474957971,
+  "n": 8189713
+ },
+ {
+  "subject": "25950",
+  "split": "train",
+  "structure": "liver",
+  "quantity": "hu",
+  "mean": 6.491240779744052,
+  "n": 8189713
+ }
+]

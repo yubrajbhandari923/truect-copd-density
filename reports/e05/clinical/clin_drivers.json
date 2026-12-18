@@ -1,0 +1,53 @@
+{
+ "spearman_aortaHU_vs_aorta_dice": [
+  -0.10095145944202547,
+  0.4719847355607817,
+  53
+ ],
+ "spearman_aortaHU_vs_esophagus_dice": [
+  -0.07434284792775359,
+  0.5967697042579672,
+  53
+ ],
+ "spearman_aortaHU_vs_aorta_density": [
+  0.1427995484599258,
+  0.30770648478160545,
+  53
+ ],
+ "aorta_hu_clinical_median": 198.2346649169922,
+ "aorta_hu_synthetic_range": [
+  -21.057880549805542,
+  57.51722368870317
+ ],
+ "heart_hu_clinical_median": 154.69081115722656,
+ "lungs_slope_phantom": 0.0009327460838831737,
+ "lungs_slope_clinical": 0.0007025849269959759,
+ "lungs_clinical_frac_hu_outside_train_range": 0.20370370370370372,
+ "lungs_slope_clinical_inside_range": 0.0005549672642765556,
+ "lungs_resid_clinical_vs_phantom_line_median": 0.05980726847753487,
+ "autochthon_slope_phantom": 0.00023774498888385736,
+ "autochthon_slope_clinical": -1.509622680563856e-06,
+ "autochthon_clinical_frac_hu_outside_train_range": 0.2407407407407407,
+ "autochthon_slope_clinical_inside_range": -0.00010470352399671641,
+ "autochthon_resid_clinical_vs_phantom_line_median": -0.049346308638041236,
+ "spearman_frac_body_outside_thorax_vs_mean7_dice": [
+  -0.3531541833428625,
+  0.008808112542149105,
+  54
+ ],
+ "spearman_source_slice_mm_vs_mean7_dice": [
+  -0.12431196687176725,
+  0.3704618322628584,
+  54
+ ],
+ "spearman_lung_hu_mean_vs_mean7_dice": [
+  -0.3924147131694301,
+  0.0033366780511321845,
+  54
+ ],
+ "spearman_lung_hu_vs_lung_dice": [
+  -0.7562035448827901,
+  3.793468755612449e-11,
+  54
+ ]
+}

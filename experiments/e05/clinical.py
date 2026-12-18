@@ -225,7 +225,7 @@ def case(aid, pdir):
         fig = plt.figure(figsize=(6, 6)); ax = fig.add_subplot(1, 1, 1, projection="3d")
         draw(ax, parts, (np.zeros(3), np.array(r2.shape) * sp * 2), (5, -90)); fig.subplots_adjust(0, 0, 1, 1)
         for tr, suf in ((True, "_transparent.png"), (False, ".png")):
-            fig.savefig(out / f"disagreement3d_{k}{suf}", dpi=300, transparent=tr, facecolor="white")
+            fig.savefig(out / f"disagreement3d_{k}{suf}", dpi=300, transparent=tr, **({} if tr else {"facecolor": "white"}))
         plt.close(fig)
     # 3D anatomy: TS vs prediction (same groups, camera and scale)
     vols_ts = {g: np.isin(lab, [i for i, n in nm.items() if f(n)]) & body for g, f in TS_GROUPS.items()}
