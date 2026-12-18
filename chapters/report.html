@@ -335,9 +335,10 @@ window.Quarto = {
   <li><a href="#sec-cvit-dataset" id="toc-sec-cvit-dataset" class="nav-link" data-scroll-target="#sec-cvit-dataset"><span class="header-section-number">11.2</span> The TrueCT phantom populations</a></li>
   <li><a href="#sec-cvit-icru" id="toc-sec-cvit-icru" class="nav-link" data-scroll-target="#sec-cvit-icru"><span class="header-section-number">11.3</span> Tissue densities against ICRU Report 46</a></li>
   <li><a href="#sec-cvit-qualitative" id="toc-sec-cvit-qualitative" class="nav-link" data-scroll-target="#sec-cvit-qualitative"><span class="header-section-number">11.4</span> Cross-cohort predictions, including failures</a></li>
-  <li><a href="#sec-cvit-clinical" id="toc-sec-cvit-clinical" class="nav-link" data-scroll-target="#sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</a>
+  <li><a href="#sec-cvit-gt3d" id="toc-sec-cvit-gt3d" class="nav-link" data-scroll-target="#sec-cvit-gt3d"><span class="header-section-number">11.5</span> Ground-truth phantom in 3D: material type and mass density</a></li>
+  <li><a href="#sec-cvit-clinical" id="toc-sec-cvit-clinical" class="nav-link" data-scroll-target="#sec-cvit-clinical"><span class="header-section-number">11.6</span> Clinical chest CT</a>
   <ul class="collapse">
-  <li><a href="#clinical-analysis-figures-aggregate-anonymised-for-slides" id="toc-clinical-analysis-figures-aggregate-anonymised-for-slides" class="nav-link" data-scroll-target="#clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.5.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</a></li>
+  <li><a href="#clinical-analysis-figures-aggregate-anonymised-for-slides" id="toc-clinical-analysis-figures-aggregate-anonymised-for-slides" class="nav-link" data-scroll-target="#clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.6.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">12</span> Appendix: archived 2D experiments</a></li>
@@ -3921,8 +3922,264 @@ Figure&nbsp;13: Subject-level mean density per tissue. Dashed line: ICRU Report 
 </ul></li>
 </ul>
 </section>
-<section id="sec-cvit-clinical" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</h2>
+<section id="sec-cvit-gt3d" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-cvit-gt3d"><span class="header-section-number">11.5</span> Ground-truth phantom in 3D: material type and mass density</h2>
+<p>These are two renders of the <strong>same</strong> COPD validation phantom (<strong>21400</strong>), from <strong>phantom ground truth only</strong>; no U-Net prediction is involved. Camera, orientation, cutaway and scale are identical, and both images have the same pixel size.</p>
+<ul>
+<li><strong>Render:</strong> the phantom is drawn as 1.2 mm voxels. An anterior-left block above mid-height is removed, so the axial, coronal and sagittal cut faces show the interior. The top slice of the scanned slab is shown as an axial section too.</li>
+<li><strong>Outer surface:</strong> smoothed. It is drawn in the skin material colour, and in the colour of the skin density.</li>
+<li><strong>Gaps:</strong> internal air (trachea and bronchi) is not drawn and shows as holes.</li>
+<li><strong>Left: material map.</strong> Each voxel is coloured by its <strong>simulator material</strong> (DukeSim Monte-Carlo material ID, 9 types), not by anatomical structure. Lung parenchyma and emphysema are one material; the heart is soft tissue.</li>
+<li><strong>Right: mass density.</strong> The same voxels are coloured by true mass density (2×2×2 mean of the 0.6 mm ground truth), on the density scale used throughout this section. Lung texture, the low-density emphysema regions and the vessel tree all show on the cut faces.</li>
+</ul>
+<p><img src="../figures/cvit/s6_gt_render/gt_material3d_transparent.png" class="img-fluid" style="width:45.0%"> <img src="../figures/cvit/s6_gt_render/gt_density3d_transparent.png" class="img-fluid" style="width:45.0%"></p>
+<p><img src="../figures/cvit/s6_gt_render/legend_materials.png" class="img-fluid" style="width:70.0%"></p>
+<p><img src="../figures/cvit/s6_gt_render/colorbar_density.png" class="img-fluid" style="width:35.0%"></p>
+<p>Downloads:</p>
+<ul>
+<li>Material map: <a href="../figures/cvit/s6_gt_render/gt_material3d.png">PNG</a>, <a href="../figures/cvit/s6_gt_render/gt_material3d_transparent.png">transparent PNG</a></li>
+<li>Density field: <a href="../figures/cvit/s6_gt_render/gt_density3d.png">PNG</a>, <a href="../figures/cvit/s6_gt_render/gt_density3d_transparent.png">transparent PNG</a></li>
+<li>Material legend: <a href="../figures/cvit/s6_gt_render/legend_materials.png">PNG</a>, <a href="../figures/cvit/s6_gt_render/legend_materials_transparent.png">transparent PNG</a></li>
+<li>Density colour bar: <a href="../figures/cvit/s6_gt_render/colorbar_density.png">PNG</a>, <a href="../figures/cvit/s6_gt_render/colorbar_density_transparent.png">transparent PNG</a></li>
+<li>Composition table: <a href="../figures/cvit/s6_gt_render/material_composition.csv">CSV</a></li>
+</ul>
+<p><strong>The nine simulator materials and their elemental mass fractions (%)</strong>, read from the TrueCT material table of subject 21400 (<code>phantoms/COPD/material_tables/challenge_materials_copd_smeared_21400.xlsx</code>):</p>
+<ul>
+<li><strong>Same in every subject:</strong> the composition of each material is identical in all 67 COPD subjects (E00, <code>reports/e00/dukesim_contract.md</code>). Only the densities vary, by subject and by density bin.</li>
+<li><strong>Density column:</strong> the range across the labels of that material in subject 21400.</li>
+<li><strong>Not shown:</strong> iodine (53) is zero in every COPD material, so its column is left out.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>MC</th>
+<th>Material</th>
+<th>Labels</th>
+<th>ρ in 21400 (g/cm³)</th>
+<th>H</th>
+<th>C</th>
+<th>N</th>
+<th>O</th>
+<th>Na</th>
+<th>Mg</th>
+<th>P</th>
+<th>S</th>
+<th>Cl</th>
+<th>K</th>
+<th>Ca</th>
+<th>Fe</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>air</td>
+<td>air</td>
+<td>0.0012–0.0012</td>
+<td>–</td>
+<td>0.01</td>
+<td>75.53</td>
+<td>23.18</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>1.28</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>100.0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>body_fat</td>
+<td>body</td>
+<td>0.9250–0.9250</td>
+<td>12</td>
+<td>64</td>
+<td>0.8</td>
+<td>22.9</td>
+<td>–</td>
+<td>–</td>
+<td>0.2</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>99.9</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>sternum_bone</td>
+<td>sternum, sternum_trabecular</td>
+<td>0.8324–1.1694</td>
+<td>3.4</td>
+<td>15.5</td>
+<td>4.2</td>
+<td>43.5</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>10.3</td>
+<td>0.3</td>
+<td>–</td>
+<td>–</td>
+<td>22.5</td>
+<td>–</td>
+<td>100.0</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>soft_tissue</td>
+<td>esophagus, fissure, muscle</td>
+<td>1.0351–1.0610</td>
+<td>10.2</td>
+<td>14.3</td>
+<td>3.4</td>
+<td>71</td>
+<td>0.1</td>
+<td>–</td>
+<td>0.2</td>
+<td>0.3</td>
+<td>0.1</td>
+<td>0.4</td>
+<td>–</td>
+<td>–</td>
+<td>100.0</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>lung</td>
+<td>emphysema, lung, lung_parenchyma</td>
+<td>0.0226–0.9413</td>
+<td>9.9</td>
+<td>10</td>
+<td>2.8</td>
+<td>74</td>
+<td>–</td>
+<td>–</td>
+<td>0.1</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>96.8</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>rib_scapula_bone</td>
+<td>ribs_cortical, ribs_trabecular, scapulas, scapulas_trabecular</td>
+<td>0.8719–1.1168</td>
+<td>3.4</td>
+<td>15.5</td>
+<td>4.2</td>
+<td>43.5</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>10.3</td>
+<td>0.3</td>
+<td>–</td>
+<td>–</td>
+<td>22.5</td>
+<td>–</td>
+<td>100.0</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>spine_bone</td>
+<td>spine_cortical, spine_trabecular</td>
+<td>0.9396–1.3942</td>
+<td>6.3</td>
+<td>26.1</td>
+<td>3.9</td>
+<td>43.6</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>6.1</td>
+<td>0.3</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>13.3</td>
+<td>–</td>
+<td>100.0</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>skin</td>
+<td>skin</td>
+<td>1.0911–1.0911</td>
+<td>10</td>
+<td>20.4</td>
+<td>0.42</td>
+<td>64.5</td>
+<td>0.2</td>
+<td>–</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>0.3</td>
+<td>0.1</td>
+<td>–</td>
+<td>–</td>
+<td>96.2</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>blood</td>
+<td>aorta, vessel</td>
+<td>1.0529–1.0565</td>
+<td>10.2</td>
+<td>11</td>
+<td>3.3</td>
+<td>74.5</td>
+<td>0.1</td>
+<td>–</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>0.3</td>
+<td>0.2</td>
+<td>–</td>
+<td>0.1</td>
+<td>100.0</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table:</p>
+<ul>
+<li><strong>Air:</strong> the 1.28 % in the Cl column is almost certainly argon. Dry air contains 1.28 % Ar by mass, and the spreadsheet has no argon column.</li>
+<li><strong>Two compositions do not sum to 100 %:</strong> lung (96.8 %) and skin (96.2 %).
+<ul>
+<li>For skin, nitrogen is 0.42 %, where tissue tables give about 4 %; it looks like a typo.</li>
+<li>DukeSim only prints a warning when a sum is outside [0.999, 1.001].</li>
+<li>Whether the simulator renormalises these two was not checked.</li>
+</ul></li>
+<li><strong>Bone:</strong> the rib/scapula bone (MC 6) and the sternum bone (MC 3) share one composition, identical to ICRU 46 cortical bone (as quoted by Sinclair et al., OSTI 978474, Table 2). Their densities, however, are 0.83–1.17 g/cm³, not cortical bone’s 1.92 (<a href="#sec-cvit-icru" class="quarto-xref">Section&nbsp;11.3</a>).</li>
+<li><strong>Soft tissue and blood:</strong> soft tissue (MC 4) matches ICRU 46 skeletal muscle and blood (MC 9) matches ICRU 46 whole blood (FitzGerald et al.&nbsp;2017, Table 1).</li>
+<li><strong>Fat:</strong> body fat (MC 2) matches neither ICRU 46 adipose #2 nor adipose #3.</li>
+</ul>
+</section>
+<section id="sec-cvit-clinical" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-cvit-clinical"><span class="header-section-number">11.6</span> Clinical chest CT</h2>
 <p>The full clinical analysis is in <a href="#sec-clinical-why" class="quarto-xref">Section&nbsp;7.4</a>: what “thorax only” means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.</p>
 <p>TotalSegmentator is an <strong>anatomical comparator, not density ground truth</strong>. These results show anatomical agreement and plausibility on 54 anonymised DUHS chest CT scans. They do not show density accuracy.</p>
 <p><img src="../figures/cvit/s5_clinical/clinical_dice.png" class="img-fluid" style="width:48.0%"> <img src="../figures/cvit/s5_clinical/clinical_density.png" class="img-fluid" style="width:48.0%"></p>
@@ -3972,8 +4229,8 @@ The liver is only partly inside the chest field of view.</li>
 </ul>
 <p><code>$W</code> is <code>/scratch/railabs/yb107/research-output/truect-copd-density</code>.</p>
 <p>Both 3D renders of a case use the same groups (lungs, airways = trachea, large vessels, bone), the same camera and the same scale. TotalSegmentator has no bronchi, so its airway tree stops at the trachea.</p>
-<section id="clinical-analysis-figures-aggregate-anonymised-for-slides" class="level3" data-number="11.5.1">
-<h3 data-number="11.5.1" class="anchored" data-anchor-id="clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.5.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</h3>
+<section id="clinical-analysis-figures-aggregate-anonymised-for-slides" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.6.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
