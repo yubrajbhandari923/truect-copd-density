@@ -320,7 +320,8 @@ window.Quarto = {
   <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">10.7</span> Data protection</a></li>
   </ul></li>
   <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">11</span> Appendix: archived 2D experiments</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">12</span> References</a></li>
+  <li><a href="#sec-slide-assets" id="toc-sec-slide-assets" class="nav-link" data-scroll-target="#sec-slide-assets"><span class="header-section-number">12</span> Appendix: slide assets</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">13</span> References</a></li>
   </ul>
 </nav>
     </div>
@@ -2663,14 +2664,65 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li><strong>On clinical contrast CT</strong> the 2D models failed on blood vessels.</li>
 </ul>
 </section>
-<section id="references" class="level1" data-number="12">
+<section id="sec-slide-assets" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Appendix: slide assets</h1>
+<p>These are single images for the slide “CT → learned material map + learned density map”. The slice comes from COPD validation phantom 16747, which has 34 % emphysema by volume. The CT is the simulated scan. The material and density maps are what the frozen <code>u5a_wide</code> 3D U-Net predicts for it; they are not the phantom’s ground truth. Material classes are merged into 7 groups plus air. In the phantom, the heart wall is labelled muscle. The background is everything outside the phantom body and the reconstructed slab.</p>
+<p>Each asset comes in four files. <code>_transparent</code> has a transparent background. <code>_bare</code> is the image alone, with a transparent background and no label, legend or colourbar, at 4× pixel size. All four files of one view share the same crop, so they line up when placed side by side.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>CT</th>
+<th>Material map</th>
+<th>Density map</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coronal</td>
+<td><img src="../figures/slide/coronal_ct.png" class="img-fluid"></td>
+<td><img src="../figures/slide/coronal_materials.png" class="img-fluid"></td>
+<td><img src="../figures/slide/coronal_density.png" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td>Axial</td>
+<td><img src="../figures/slide/axial_ct.png" class="img-fluid"></td>
+<td><img src="../figures/slide/axial_materials.png" class="img-fluid"></td>
+<td><img src="../figures/slide/axial_density.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p>Download (PNG, 300 dpi):</p>
+<ul>
+<li><strong>Coronal:</strong>
+<ul>
+<li>CT: <a href="../figures/slide/coronal_ct.png">white</a>, <a href="../figures/slide/coronal_ct_transparent.png">transparent</a>, <a href="../figures/slide/coronal_ct_bare.png">bare</a></li>
+<li>Material map: <a href="../figures/slide/coronal_materials.png">white</a>, <a href="../figures/slide/coronal_materials_transparent.png">transparent</a>, <a href="../figures/slide/coronal_materials_bare.png">bare</a></li>
+<li>Density map: <a href="../figures/slide/coronal_density.png">white</a>, <a href="../figures/slide/coronal_density_transparent.png">transparent</a>, <a href="../figures/slide/coronal_density_bare.png">bare</a></li>
+</ul></li>
+<li><strong>Axial:</strong>
+<ul>
+<li>CT: <a href="../figures/slide/axial_ct.png">white</a>, <a href="../figures/slide/axial_ct_transparent.png">transparent</a>, <a href="../figures/slide/axial_ct_bare.png">bare</a></li>
+<li>Material map: <a href="../figures/slide/axial_materials.png">white</a>, <a href="../figures/slide/axial_materials_transparent.png">transparent</a>, <a href="../figures/slide/axial_materials_bare.png">bare</a></li>
+<li>Density map: <a href="../figures/slide/axial_density.png">white</a>, <a href="../figures/slide/axial_density_transparent.png">transparent</a>, <a href="../figures/slide/axial_density_bare.png">bare</a></li>
+</ul></li>
+</ul>
+<p>The code is in <code>experiments/e05/slide/</code> on branch <code>experiment/e05-anatomy</code>, and the extracted slices are in <code>reports/e05/slide/</code>.</p>
+</section>
+<section id="references" class="level1" data-number="13">
 
 
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">12 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">13 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-dukesim" class="csl-entry" role="listitem">
 Abadi, Ehsan, Brian Harrawood, Shobhit Sharma, Anuj Kapadia, W. Paul Segars, and Ehsan Samei. 2019. <span>“<span>DukeSim</span>: A Realistic, Rapid, and Scanner-Specific Simulation Framework in Computed Tomography.”</span> <em>IEEE Transactions on Medical Imaging</em> 38 (6): 1457–65. <a href="https://doi.org/10.1109/TMI.2018.2886530">https://doi.org/10.1109/TMI.2018.2886530</a>.
 </div>
@@ -2760,7 +2812,7 @@ Song, Jiaming, Chenlin Meng, and Stefano Ermon. 2021. <span>“Denoising Diffusi
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/yubrajbhandari923\.github\.io\/truect-copd-density\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
