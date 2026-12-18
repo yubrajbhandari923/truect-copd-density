@@ -4,6 +4,7 @@ project:
   resources:
     - figures/present/*
     - figures/hetero/*
+    - figures/slide/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:

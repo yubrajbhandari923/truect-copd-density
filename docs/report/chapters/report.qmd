@@ -589,4 +589,28 @@ These runs came first and informed the 3D design. They are not a contribution of
 - **Seeds** 11, 22 and 33 gave a spread of about 0.0005 in MAE.
 - **On clinical contrast CT** the 2D models failed on blood vessels.
 
+# Appendix: slide assets {#sec-slide-assets}
+
+These are single images for the slide "CT → learned material map + learned density map". The slice comes from COPD validation phantom 16747, which has 34 % emphysema by volume. The CT is the simulated scan. The material and density maps are what the frozen `u5a_wide` 3D U-Net predicts for it; they are not the phantom's ground truth. Material classes are merged into 7 groups plus air. In the phantom, the heart wall is labelled muscle. The background is everything outside the phantom body and the reconstructed slab.
+
+Each asset comes in four files. `_transparent` has a transparent background. `_bare` is the image alone, with a transparent background and no label, legend or colourbar, at 4× pixel size. All four files of one view share the same crop, so they line up when placed side by side.
+
+| | CT | Material map | Density map |
+|---|---|---|---|
+| Coronal | ![](../figures/slide/coronal_ct.png) | ![](../figures/slide/coronal_materials.png) | ![](../figures/slide/coronal_density.png) |
+| Axial | ![](../figures/slide/axial_ct.png) | ![](../figures/slide/axial_materials.png) | ![](../figures/slide/axial_density.png) |
+
+Download (PNG, 300 dpi):
+
+- **Coronal:**
+  - CT: [white](../figures/slide/coronal_ct.png), [transparent](../figures/slide/coronal_ct_transparent.png), [bare](../figures/slide/coronal_ct_bare.png)
+  - Material map: [white](../figures/slide/coronal_materials.png), [transparent](../figures/slide/coronal_materials_transparent.png), [bare](../figures/slide/coronal_materials_bare.png)
+  - Density map: [white](../figures/slide/coronal_density.png), [transparent](../figures/slide/coronal_density_transparent.png), [bare](../figures/slide/coronal_density_bare.png)
+- **Axial:**
+  - CT: [white](../figures/slide/axial_ct.png), [transparent](../figures/slide/axial_ct_transparent.png), [bare](../figures/slide/axial_ct_bare.png)
+  - Material map: [white](../figures/slide/axial_materials.png), [transparent](../figures/slide/axial_materials_transparent.png), [bare](../figures/slide/axial_materials_bare.png)
+  - Density map: [white](../figures/slide/axial_density.png), [transparent](../figures/slide/axial_density_transparent.png), [bare](../figures/slide/axial_density_bare.png)
+
+The code is in `experiments/e05/slide/` on branch `experiment/e05-anatomy`, and the extracted slices are in `reports/e05/slide/`.
+
 # References
