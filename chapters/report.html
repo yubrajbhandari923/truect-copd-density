@@ -296,6 +296,16 @@ window.Quarto = {
   <li><a href="#other-phantom-populations-no-retraining-groups-c1c3" id="toc-other-phantom-populations-no-retraining-groups-c1c3" class="nav-link" data-scroll-target="#other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">7.1</span> Other phantom populations, no retraining (groups C1–C3)</a></li>
   <li><a href="#imaging-protocol-group-e" id="toc-imaging-protocol-group-e" class="nav-link" data-scroll-target="#imaging-protocol-group-e"><span class="header-section-number">7.2</span> Imaging protocol (group E)</a></li>
   <li><a href="#clinical-chest-ct-groups-f-and-h-plausibility-only" id="toc-clinical-chest-ct-groups-f-and-h-plausibility-only" class="nav-link" data-scroll-target="#clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">7.3</span> Clinical chest CT (groups F and H): plausibility only</a></li>
+  <li><a href="#sec-clinical-why" id="toc-sec-clinical-why" class="nav-link" data-scroll-target="#sec-clinical-why"><span class="header-section-number">7.4</span> Clinical CT: what transfers, what fails, and why</a>
+  <ul class="collapse">
+  <li><a href="#sec-thorax-only" id="toc-sec-thorax-only" class="nav-link" data-scroll-target="#sec-thorax-only"><span class="header-section-number">7.4.1</span> What “thorax only” means</a></li>
+  <li><a href="#sec-clin-agreement" id="toc-sec-clin-agreement" class="nav-link" data-scroll-target="#sec-clin-agreement"><span class="header-section-number">7.4.2</span> From synthetic COPD to clinical CT: anatomical agreement</a></li>
+  <li><a href="#sec-clin-confusion" id="toc-sec-clin-confusion" class="nav-link" data-scroll-target="#sec-clin-confusion"><span class="header-section-number">7.4.3</span> What does the model predict instead?</a></li>
+  <li><a href="#sec-clin-cases" id="toc-sec-clin-cases" class="nav-link" data-scroll-target="#sec-clin-cases"><span class="header-section-number">7.4.4</span> Representative cases (private, not published)</a></li>
+  <li><a href="#sec-clin-density" id="toc-sec-clin-density" class="nav-link" data-scroll-target="#sec-clin-density"><span class="header-section-number">7.4.5</span> Are the predicted densities physically plausible?</a></li>
+  <li><a href="#sec-clin-drivers" id="toc-sec-clin-drivers" class="nav-link" data-scroll-target="#sec-clin-drivers"><span class="header-section-number">7.4.6</span> Why does transfer fail?</a></li>
+  <li><a href="#sec-clin-next" id="toc-sec-clin-next" class="nav-link" data-scroll-target="#sec-clin-next"><span class="header-section-number">7.4.7</span> What could be improved next</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#scientific-findings-and-their-limits" id="toc-scientific-findings-and-their-limits" class="nav-link" data-scroll-target="#scientific-findings-and-their-limits"><span class="header-section-number">8</span> Scientific findings and their limits</a>
   <ul class="collapse">
@@ -325,7 +335,10 @@ window.Quarto = {
   <li><a href="#sec-cvit-dataset" id="toc-sec-cvit-dataset" class="nav-link" data-scroll-target="#sec-cvit-dataset"><span class="header-section-number">11.2</span> The TrueCT phantom populations</a></li>
   <li><a href="#sec-cvit-icru" id="toc-sec-cvit-icru" class="nav-link" data-scroll-target="#sec-cvit-icru"><span class="header-section-number">11.3</span> Tissue densities against ICRU Report 46</a></li>
   <li><a href="#sec-cvit-qualitative" id="toc-sec-cvit-qualitative" class="nav-link" data-scroll-target="#sec-cvit-qualitative"><span class="header-section-number">11.4</span> Cross-cohort predictions, including failures</a></li>
-  <li><a href="#sec-cvit-clinical" id="toc-sec-cvit-clinical" class="nav-link" data-scroll-target="#sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</a></li>
+  <li><a href="#sec-cvit-clinical" id="toc-sec-cvit-clinical" class="nav-link" data-scroll-target="#sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</a>
+  <ul class="collapse">
+  <li><a href="#clinical-analysis-figures-aggregate-anonymised-for-slides" id="toc-clinical-analysis-figures-aggregate-anonymised-for-slides" class="nav-link" data-scroll-target="#clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.5.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">12</span> Appendix: archived 2D experiments</a></li>
   <li><a href="#sec-slide-assets" id="toc-sec-slide-assets" class="nav-link" data-scroll-target="#sec-slide-assets"><span class="header-section-number">13</span> Appendix: slide assets</a></li>
@@ -2096,6 +2109,548 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li><strong>Round trip (preliminary).</strong> Predicted phantoms were put through a LEAP-based simulator, not DukeSim. Muscle came out about 66 HU darker than the real scan: about 40 HU from the predicted density, the rest from the simulator.</li>
 </ul>
 </section>
+<section id="sec-clinical-why" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-clinical-why"><span class="header-section-number">7.4</span> Clinical CT: what transfers, what fails, and why</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Validated phantom results vs clinical plausibility
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Everything in this subsection is <strong>plausibility and anatomical agreement on clinical CT, not validated accuracy</strong>.</p>
+<ul>
+<li><strong>Model and data:</strong> the model (<code>u5a_wide</code>) was trained only on 46 synthetic COPD phantoms. Clinical scans have no physical density ground truth.</li>
+<li><strong>TotalSegmentator (TS)</strong> is used as an anatomical comparator. It is itself a model, and its label definitions differ from the phantom’s.</li>
+<li><strong>Validated results</strong> (phantom ground truth) are in “Verified results on COPD validation phantoms” and “Patient-specific physics: what the CT determines” (<a href="#sec-physics" class="quarto-xref">Section&nbsp;6</a>).</li>
+</ul>
+</div>
+</div>
+<p><strong>Data.</strong></p>
+<ul>
+<li>54 anonymised DUHS chest CT scans, all contrast-enhanced (aorta lumen at least 119 HU in all 53 scans where it can be measured), against the saved 3D U-Net predictions and saved TS segmentations. Nothing was retrained.</li>
+<li>Code: <code>experiments/e05/clinical.py</code> (cluster job 214318, snapshot <code>code/clin-775b26e</code>) and <code>experiments/e05/clinical_figs.py</code>, on branch <code>experiment/e05-anatomy</code>.</li>
+<li>Per-scan, anonymised numbers: <code>reports/e05/clinical/</code>.</li>
+</ul>
+<section id="sec-thorax-only" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="sec-thorax-only"><span class="header-section-number">7.4.1</span> What “thorax only” means</h3>
+<p>This is the definition in <code>experiments/e05/realct_thorax.py</code>, which <code>clinical.py</code> reproduces exactly; the per-scan Dice values match to the third decimal.</p>
+<ol type="1">
+<li><strong>Find the lung slab.</strong> Take TotalSegmentator’s lung labels (<code>lung_*</code>, all five lobes) on the clinical CT, inside the TS body mask, after resampling to the 0.6 mm training grid. The thorax is every axial slice from the most superior to the most inferior slice that contains any lung voxel, plus all slices in between.</li>
+<li><strong>Keep the full in-plane field of view.</strong> No in-plane mask is applied: arms, shoulders and the chest wall stay in.</li>
+<li><strong>Cut both sides to the slab.</strong> The prediction and the TS reference are both cut to these slices before Dice is computed.</li>
+<li><strong>Same slab for densities.</strong> The organ density and HU statistics in this subsection use organ cores (TS organ, eroded by 2 voxels) inside the same slab.</li>
+</ol>
+<p>So it is a <strong>slice-range heuristic taken from the reference’s lung extent</strong>. It is not based on the model’s prediction, on a fixed slice index, or on a body-region classifier.</p>
+<p><strong>Why it exists.</strong> The training phantoms cover only the thorax, but clinical series often continue into the abdomen. A median of 21 % of each scan’s body volume lies outside the slab (IQR 15–27 %, maximum 57 %). Outside it, the model meets anatomy it has never seen, such as contrast-enhanced kidneys and bowel gas.</p>
+<p><strong>For a slide:</strong> <em>“Thorax only = the axial slices between the top and the bottom of the lungs, as found by TotalSegmentator. Everything above and below is ignored for both the model and the reference.”</em></p>
+</section>
+<section id="sec-clin-agreement" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="sec-clin-agreement"><span class="header-section-number">7.4.2</span> From synthetic COPD to clinical CT: anatomical agreement</h3>
+<div id="fig-clin-agreement" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clin-agreement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/clinical/clin_agreement.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clin-agreement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Left: Dice between the 3D U-Net and TotalSegmentator, on synthetic COPD validation CT (blue; in-domain) and on clinical CT (purple; thorax slab). Right: per structure, the share of the TotalSegmentator volume the model agrees on (grey), misses (red), and the extra volume it predicts outside it (blue), each the median over scans.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Dice, synthetic val (in-domain)</th>
+<th>TS vs phantom labels (definition ceiling)</th>
+<th>Dice, clinical (median)</th>
+<th>Missed (of TS volume)</th>
+<th>Extra (of TS volume)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lungs</td>
+<td>0.97</td>
+<td>0.97</td>
+<td>0.94</td>
+<td>5%</td>
+<td>6%</td>
+</tr>
+<tr class="even">
+<td>Aorta</td>
+<td>0.87</td>
+<td>0.81</td>
+<td>0.77</td>
+<td>33%</td>
+<td>5%</td>
+</tr>
+<tr class="odd">
+<td>Spine</td>
+<td>0.65</td>
+<td>0.72</td>
+<td>0.73</td>
+<td>36%</td>
+<td>11%</td>
+</tr>
+<tr class="even">
+<td>Ribs</td>
+<td>0.65</td>
+<td>0.65</td>
+<td>0.70</td>
+<td>24%</td>
+<td>41%</td>
+</tr>
+<tr class="odd">
+<td>Esophagus</td>
+<td>0.79</td>
+<td>0.78</td>
+<td>0.36</td>
+<td>76%</td>
+<td>4%</td>
+</tr>
+<tr class="even">
+<td>Sternum</td>
+<td>0.92</td>
+<td>0.92</td>
+<td>0.40</td>
+<td>37%</td>
+<td>138%</td>
+</tr>
+<tr class="odd">
+<td>Scapula</td>
+<td>0.54</td>
+<td>0.58</td>
+<td>0.24</td>
+<td>84%</td>
+<td>22%</td>
+</tr>
+<tr class="even">
+<td>Trachea</td>
+<td>0.37</td>
+<td>0.36</td>
+<td>0.33</td>
+<td>9%</td>
+<td>358%</td>
+</tr>
+</tbody>
+</table>
+<p>The in-domain column is the key control. On synthetic CT, the model matches the phantom labels almost perfectly (Dice ≥ 0.97 for every bone group). Its Dice against TS there shows how far TS and the phantom simply <em>define</em> each structure differently. Read the clinical Dice against that control, not against 1.0.</p>
+<ul>
+<li><strong>Transfers:</strong> lungs, 0.94 on clinical CT against 0.97 in-domain.</li>
+<li><strong>Limited by definitions, not transfer failures:</strong> spine (0.73), ribs (0.70) and trachea (0.33) agree with TS as well on clinical CT as on synthetic CT.
+<ul>
+<li>TS vertebrae and ribs do not match the phantom’s bone labels (0.72 and 0.65, TS against phantom).</li>
+<li>TS has no bronchi, so the predicted bronchial tree counts as “extra” (+358 % of the TS trachea volume).</li>
+</ul></li>
+<li><strong>Real transfer failures:</strong>
+<ul>
+<li>sternum: 0.92 → 0.40</li>
+<li>esophagus: 0.79 → 0.36</li>
+<li>scapula: 0.54 → 0.24</li>
+<li>aorta: 0.87 → 0.77, a moderate drop.</li>
+</ul></li>
+<li><strong>How they fail differs.</strong>
+<ul>
+<li><em>Esophagus and scapula</em> are mostly <strong>missed</strong>: 76 % and 84 % of the TS volume.</li>
+<li>The <em>sternum</em> is mostly <strong>over-predicted</strong>: the extra volume is 138 % of the TS sternum.</li>
+<li>The <em>aorta</em> loses a third of its lumen (33 % missed).</li>
+</ul></li>
+</ul>
+</section>
+<section id="sec-clin-confusion" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="sec-clin-confusion"><span class="header-section-number">7.4.3</span> What does the model predict instead?</h3>
+<div id="fig-clin-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clin-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/clinical/clin_confusion.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clin-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Which predicted class fills each TotalSegmentator structure (thorax slab, mean over scans). Grey: the structure itself. The heart counts as correct when it is labelled muscle, because the phantom labels the whole heart, including chamber blood, as muscle.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>TS structure</th>
+<th>Scans</th>
+<th>Predicted as itself (mean)</th>
+<th>Most common wrong prediction</th>
+<th>Its share (mean)</th>
+<th>Scans where it is the top error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lungs</td>
+<td>54</td>
+<td>91%</td>
+<td>Soft tissue</td>
+<td>4%</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Aorta (enhanced)</td>
+<td>53</td>
+<td>64%</td>
+<td>Soft tissue</td>
+<td>28%</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>Heart (enhanced)</td>
+<td>54</td>
+<td>90%</td>
+<td>Fat</td>
+<td>6%</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Esophagus</td>
+<td>54</td>
+<td>25%</td>
+<td>Fat</td>
+<td>35%</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Sternum</td>
+<td>53</td>
+<td>60%</td>
+<td>Soft tissue</td>
+<td>22%</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Scapula</td>
+<td>54</td>
+<td>18%</td>
+<td>Soft tissue</td>
+<td>31%</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td>Spine</td>
+<td>54</td>
+<td>62%</td>
+<td>Rib / scapula bone</td>
+<td>13%</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>Where the extra (false-positive) voxels of each predicted structure lie, by TotalSegmentator label (mean share per scan):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predicted structure</th>
+<th>#1</th>
+<th>#2</th>
+<th>#3</th>
+<th>#4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sternum</td>
+<td>scapula (34%)</td>
+<td>clavicula (23%)</td>
+<td>unlabelled (18%)</td>
+<td>costal (13%)</td>
+</tr>
+<tr class="even">
+<td>Scapula</td>
+<td>humerus (36%)</td>
+<td>vertebrae (16%)</td>
+<td>heart (15%)</td>
+<td>unlabelled (13%)</td>
+</tr>
+<tr class="odd">
+<td>Ribs</td>
+<td>unlabelled (72%)</td>
+<td>scapula (11%)</td>
+<td>vertebrae (9%)</td>
+<td>costal (3%)</td>
+</tr>
+<tr class="even">
+<td>Spine</td>
+<td>unlabelled (65%)</td>
+<td>scapula (16%)</td>
+<td>heart (8%)</td>
+<td>humerus (5%)</td>
+</tr>
+<tr class="odd">
+<td>Aorta</td>
+<td>heart (65%)</td>
+<td>unlabelled (31%)</td>
+<td>spleen (1%)</td>
+<td>liver (1%)</td>
+</tr>
+<tr class="even">
+<td>Trachea</td>
+<td>unlabelled (75%)</td>
+<td>lung (13%)</td>
+<td>stomach (6%)</td>
+<td>colon (5%)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The failures are systematic, not random.</strong> In almost every scan the main error is the same:
+<ul>
+<li>enhanced aorta lumen becomes soft tissue: 28 % of the lumen, top error in 53 of 53 scans;</li>
+<li>scapula becomes soft tissue: top error in 52 of 54;</li>
+<li>sternum becomes soft tissue: top error in 45 of 53.</li>
+</ul></li>
+<li><strong>Bone collapses to soft tissue,</strong> and the esophagus to fat or soft tissue (35 % and 34 %). The model does not invent exotic classes; it falls back to the most common tissues in its training data.</li>
+<li><strong>Missing anatomy is absorbed into the nearest known class.</strong>
+<ul>
+<li>Predicted “sternum” lands on clavicle (23 %), costal cartilage (13 %), humerus (7 %) and scapula (34 %). Predicted “scapula” lands on the humerus (36 %).</li>
+<li>The 19-class phantom label set has no clavicle, humerus or costal-cartilage class. Whether the training phantoms contain arms at all was not checked.</li>
+</ul></li>
+<li><strong>Extra aorta is enhanced blood in the heart</strong> (65 % of the extra volume). The phantom labels the heart muscle, so enhanced chamber blood is out of distribution too.</li>
+</ul>
+</section>
+<section id="sec-clin-cases" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="sec-clin-cases"><span class="header-section-number">7.4.4</span> Representative cases (private, not published)</h3>
+<p>The two cases were chosen by mean thorax Dice over seven structures (lungs, aorta, spine, ribs, esophagus, sternum, scapula):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Role</th>
+<th>Mean Dice</th>
+<th>Lungs</th>
+<th>Aorta</th>
+<th>Esophagus</th>
+<th>Sternum</th>
+<th>Scapula</th>
+<th>Mean lung HU</th>
+<th>Body outside thorax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RealCT-P43-s04</td>
+<td>relatively successful (highest mean Dice)</td>
+<td>0.67</td>
+<td>0.96</td>
+<td>0.81</td>
+<td>0.44</td>
+<td>0.51</td>
+<td>0.40</td>
+<td>−815</td>
+<td>20 %</td>
+</tr>
+<tr class="even">
+<td>RealCT-P18-s03</td>
+<td>failure (lowest mean Dice)</td>
+<td>0.45</td>
+<td>0.60</td>
+<td>0.33</td>
+<td>0.16</td>
+<td>0.46</td>
+<td>0.33</td>
+<td><strong>−352</strong></td>
+<td>32 %</td>
+</tr>
+</tbody>
+</table>
+<p>The failure case has very dense lungs: a mean HU of −352 inside the TS lungs, against a median of −776 over the 54 scans. That is consistent with consolidation, effusion, atelectasis or an expiratory scan; I did not inspect the scan itself to say which. No COPD phantom has lungs like this. Its predicted lung density (0.61 g/cm³) and its loss of lung, aorta and esophagus agreement follow from that, not from contrast: its aorta enhancement, 148 HU, is ordinary.</p>
+<p><strong>Clinical images are private.</strong> There is no explicit permission to publish images of patient CT, and the project rule is that they are never committed or put on this site. They were made for internal use only.</p>
+<ul>
+<li><strong>Location:</strong> <code>$W/private/clinical/&lt;case&gt;/</code>, where <code>$W</code> = <code>/scratch/railabs/yb107/research-output/truect-copd-density</code>.</li>
+<li><strong>Format:</strong> each image is a PNG on white plus <code>_transparent.png</code>. Every 3D render is anterior, and the TS and prediction renders use the same scale.</li>
+<li><strong>Files per case:</strong>
+<ul>
+<li>Input CT: <code>axial_ct</code>, <code>coronal_ct</code>.</li>
+<li>Predicted material map: <code>axial_material_pred</code>, <code>coronal_material_pred</code> (the material palette of this report).</li>
+<li>Predicted density: <code>axial_density_pred</code> with a colour bar; <code>_bare</code> without.</li>
+<li>TotalSegmentator labels in the same material palette: <code>axial_totalseg_material</code>, <code>coronal_totalseg_material</code>. TS labels with no phantom equivalent are drawn as soft tissue; light grey means not labelled by TS.</li>
+<li>3D anatomy: <code>totalseg3d</code> and <code>structures3d_pred</code> (lungs, airways, large vessels, bone), plus <code>legend_3d</code>.</li>
+<li>2D disagreement on lightened CT: <code>{axial,coronal}_disagreement_{all,lungs,aorta,sternum,scapula,esophagus}</code>. Grey = agreement, red = missed by the model, blue = extra prediction.</li>
+<li>3D disagreement: <code>disagreement3d_{lungs,aorta,sternum,scapula,esophagus}</code>, same colours.</li>
+</ul></li>
+<li><strong>Slices:</strong> the axial slice is the slab slice where most of the five structures appear (ties broken by lung area). The coronal slice passes through the centre of the aorta.</li>
+<li><strong>Not yet looked at:</strong> I checked only image sizes and coverage. Please review the images before using them on a slide.</li>
+</ul>
+<p>To copy one case to your own machine (internal use only):</p>
+<pre><code>scp -r plp-drcc-login2:/scratch/railabs/yb107/research-output/truect-copd-density/private/clinical/RealCT-P43-s04 .</code></pre>
+</section>
+<section id="sec-clin-density" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="sec-clin-density"><span class="header-section-number">7.4.5</span> Are the predicted densities physically plausible?</h3>
+<div id="fig-clin-density" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clin-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/clinical/clin_density_plausibility.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clin-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Mean predicted density in organ cores (TotalSegmentator, eroded by 2 voxels; clinical: thorax slab), with COPD phantom truth and COPD validation predictions in the same organ definition. Dashed lines: ICRU 46 references (<a href="#sec-cvit-icru" class="quarto-xref">Section&nbsp;11.3</a>). Clinical values are plausibility only.
+</figcaption>
+</figure>
+</div>
+<p>Medians, in g/cm³:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th>COPD truth (46 train)</th>
+<th>COPD U-Net (10 val)</th>
+<th>Clinical U-Net (54)</th>
+<th>ICRU 46</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lungs</td>
+<td>0.295</td>
+<td>0.282</td>
+<td>0.275</td>
+<td>0.26 (inflated)</td>
+</tr>
+<tr class="even">
+<td>Back muscle</td>
+<td>1.046</td>
+<td>1.050</td>
+<td><strong>1.006</strong></td>
+<td>1.05</td>
+</tr>
+<tr class="odd">
+<td>Aorta / blood</td>
+<td>1.060</td>
+<td>1.061</td>
+<td>1.048</td>
+<td>1.06</td>
+</tr>
+<tr class="even">
+<td>Vertebrae</td>
+<td>1.003</td>
+<td>0.998</td>
+<td>0.967</td>
+<td>1.18 (spongiosa)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Lungs and aorta are plausible.</strong> Both lie within or next to the training range and near the ICRU value. Iodine adds little mass density: in the contrast-enhanced LiverLesions phantoms, the true aorta density is 1.065–1.074, against about 1.060 without contrast. So an aorta near 1.05 is not implausible as a density, even though the <em>material</em> (iodinated blood) is not one the model knows.</li>
+<li><strong>Back muscle is implausibly low.</strong> At 1.006 it is 4 % below ICRU and below every training phantom, although clinical back muscle has normal HU (median 43 HU, within the training range).</li>
+<li><strong>Vertebrae follow the phantom convention</strong> (0.96–1.00), which is far below ICRU bone (<a href="#sec-cvit-icru" class="quarto-xref">Section&nbsp;11.3</a>). Neither the phantom nor the model has physically realistic bone density.</li>
+</ul>
+</section>
+<section id="sec-clin-drivers" class="level3" data-number="7.4.6">
+<h3 data-number="7.4.6" class="anchored" data-anchor-id="sec-clin-drivers"><span class="header-section-number">7.4.6</span> Why does transfer fail?</h3>
+<div id="fig-clin-contrast" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clin-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/clinical/clin_drivers_contrast.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clin-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Contrast enhancement. Clinical aorta HU (lumen core) against aorta Dice, esophagus Dice and predicted aorta density. Grey band: aorta HU range of the synthetic COPD training CT.
+</figcaption>
+</figure>
+</div>
+<div id="fig-clin-shift" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clin-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/clinical/clin_drivers_shift.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clin-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU percentiles per organ core, synthetic COPD CT against clinical CT. Middle and right: mean HU against mean density per subject or scan. Open circles: phantom truth (the synthetic physics); purple: clinical predictions. Grey band: HU range of the training subjects.
+</figcaption>
+</figure>
+</div>
+<p>The four hypotheses, each tested with data that already existed:</p>
+<ol type="1">
+<li><strong>Contrast enhancement and iodine: supported as a categorical shift, not as a dose effect.</strong>
+<ul>
+<li>Every clinical aorta is enhanced: median 198 HU, against −21 to 58 HU in the training CT. The heart is enhanced too (median 155 HU).</li>
+<li>The model has never seen iodine. In 53 of 53 scans, part of the lumen (28 %) becomes soft tissue, and the extra aorta lies in the heart.</li>
+<li><em>Within</em> the clinical scans, however, the degree of enhancement does not predict aorta Dice (Spearman ρ = −0.10, p = 0.47), esophagus Dice (ρ = −0.07) or predicted aorta density (ρ = 0.14, p = 0.31).</li>
+<li>So enhancement explains the aorta and heart errors, but not why some scans fail more than others.</li>
+</ul></li>
+<li><strong>Anatomical domain shift: supported.</strong>
+<ul>
+<li>Bones and cartilage with no phantom class (clavicle, humerus, costal cartilage) are absorbed into sternum and scapula.</li>
+<li>Scans with more body outside the thorax agree worse overall (ρ = −0.35, p = 0.009).</li>
+<li>Scans with denser lungs agree much worse on the lungs (ρ = −0.76, p &lt; 10⁻¹⁰; also ρ = −0.39 for the seven-structure mean). The COPD phantoms contain no consolidation, effusion or atelectasis.</li>
+<li>Source slice thickness (0.5–0.625 mm) shows no effect (ρ = −0.12, p = 0.37).</li>
+</ul></li>
+<li><strong>CT intensity shift: supported, and largest for bone and blood.</strong>
+<ul>
+<li>Clinical bone is far brighter than synthetic bone:
+<ul>
+<li>vertebrae: median 243 HU and 95th percentile 808 HU, against 118 and 243 HU;</li>
+<li>scapula: 383 against 168 HU.</li>
+</ul></li>
+<li>This is the counterpart of the phantom’s low bone densities (<a href="#sec-cvit-icru" class="quarto-xref">Section&nbsp;11.3</a>): the model never saw real cortical bone.</li>
+<li>Blood is shifted by contrast. Clinical lungs are darker (median −828 against −703 HU), and soft tissue is close (back muscle 43 against 8 HU).</li>
+</ul></li>
+<li><strong>Regression to the learned prior: supported for lung, and for muscle in a different form.</strong>
+<ul>
+<li><em>Lung:</em> predicted density rises with HU at 0.70 g/cm³ per 1000 HU, against the phantom slope of 0.93 (0.55 within the training HU range). Clinical lungs sit a median of +0.06 g/cm³ above the phantom HU-to-density line. The darkest clinical lungs, below the training range, are predicted denser than the phantom physics implies: they are pulled towards the training mean.</li>
+<li><em>Back muscle:</em> the prediction does not follow HU at all (slope ≈ 0, against 0.24 in phantoms) and sits 0.05 g/cm³ below the phantom line at the same HU. HU calibration was ruled out earlier (group H), so the offset comes from image context rather than intensity.</li>
+<li><em>Caveat:</em> the phantom line is the synthetic scanner’s HU-to-density relation, and it may not hold for clinical scanners and reconstructions. The residuals therefore mix model shrinkage with calibration differences.</li>
+</ul></li>
+</ol>
+</section>
+<section id="sec-clin-next" class="level3" data-number="7.4.7">
+<h3 data-number="7.4.7" class="anchored" data-anchor-id="sec-clin-next"><span class="header-section-number">7.4.7</span> What could be improved next</h3>
+<ul>
+<li><strong>Contrast:</strong> train with contrast-enhanced blood. The LiverLesions phantoms already carry iodine; contrast could also be simulated by raising blood attenuation in the forward model.</li>
+<li><strong>Anatomy:</strong> add the missing classes (clavicle, humerus, costal cartilage, bronchi), or an explicit “other bone” class, so that unseen bones are not forced into sternum or scapula. Include arms and shoulders in the training field of view.</li>
+<li><strong>Lung pathology:</strong> add consolidation, effusion and atelectasis, or expiratory states, to the phantoms, because the worst clinical failures are dense lungs.</li>
+<li><strong>Bone:</strong> realistic bone densities need different phantom material definitions; the TrueCT bone labels are about 0.96–1.0 g/cm³. Without them, no bone-density claim on patients is possible.</li>
+<li><strong>Intensity robustness:</strong> randomise HU calibration, noise, kernel and slice thickness during training. At inference, cut the input to the thorax, or train on the full field of view.</li>
+<li><strong>Clinical validation:</strong> what would actually validate density on patients is phantom inserts with known density scanned clinically, dual-energy CT material decomposition, or repeat scans of the same patient. TotalSegmentator agreement cannot do it.</li>
+</ul>
+</section>
+</section>
 </section>
 <section id="scientific-findings-and-their-limits" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Scientific findings and their limits</h1>
@@ -2452,17 +3007,17 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </section>
 <section id="check-the-numbers-no-cluster-needed" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="check-the-numbers-no-cluster-needed"><span class="header-section-number">10.4</span> Check the numbers (no cluster needed)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build_registry.py     <span class="co"># recompute every registered value and compare with the docs</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> matplotlib <span class="at">--with</span> numpy python scripts/registry_figs.py</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> numpy <span class="at">--with</span> pytest python <span class="at">-m</span> pytest tests</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> docs/report <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render       <span class="co"># from the main checkout, not a worktree</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build_registry.py     <span class="co"># recompute every registered value and compare with the docs</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> matplotlib <span class="at">--with</span> numpy python scripts/registry_figs.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> numpy <span class="at">--with</span> pytest python <span class="at">-m</span> pytest tests</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> docs/report <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render       <span class="co"># from the main checkout, not a worktree</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="rerun-training-or-evaluation-cluster" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="rerun-training-or-evaluation-cluster"><span class="header-section-number">10.5</span> Rerun training or evaluation (cluster)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add ../e02 experiment/e02-unet          <span class="co"># code lives on experiment branches</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># copy that folder to $W/code/&lt;name&gt;, then from inside it:</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>gpu:4 <span class="at">--cpus-per-task</span><span class="op">=</span>64 experiments/e02/run.sbatch <span class="dt">\</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  torchrun <span class="at">--standalone</span> <span class="at">--nproc_per_node</span><span class="op">=</span>4 train3d.py configs/u5a_wide.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add ../e02 experiment/e02-unet          <span class="co"># code lives on experiment branches</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># copy that folder to $W/code/&lt;name&gt;, then from inside it:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>gpu:4 <span class="at">--cpus-per-task</span><span class="op">=</span>64 experiments/e02/run.sbatch <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  torchrun <span class="at">--standalone</span> <span class="at">--nproc_per_node</span><span class="op">=</span>4 train3d.py configs/u5a_wide.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A run resumes from <code>last.pt</code> if one exists, so use a new config name for a fresh run.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2516,9 +3071,9 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </tbody>
 </table>
 <p>For one new volume, use the functions in <code>train3d.py</code>. This outline follows the code but was not executed here:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> torch.load(<span class="st">"last.pt"</span>, map_location<span class="op">=</span><span class="st">"cpu"</span>, weights_only<span class="op">=</span><span class="va">False</span>)   <span class="co"># trusted file</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> build(s[<span class="st">"cfg"</span>]).cuda().<span class="bu">eval</span>()<span class="op">;</span> model.load_state_dict(s[<span class="st">"model"</span>])</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>density, cls <span class="op">=</span> predict_volume(model, ct, s[<span class="st">"cfg"</span>], s[<span class="st">"norm"</span>], (<span class="dv">0</span>, ct.shape[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> torch.load(<span class="st">"last.pt"</span>, map_location<span class="op">=</span><span class="st">"cpu"</span>, weights_only<span class="op">=</span><span class="va">False</span>)   <span class="co"># trusted file</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> build(s[<span class="st">"cfg"</span>]).cuda().<span class="bu">eval</span>()<span class="op">;</span> model.load_state_dict(s[<span class="st">"model"</span>])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>density, cls <span class="op">=</span> predict_volume(model, ct, s[<span class="st">"cfg"</span>], s[<span class="st">"norm"</span>], (<span class="dv">0</span>, ct.shape[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ct</code> must be a [slice, row, column] array in HU-like units on a 0.6 mm grid, in the training orientation (axes increasing toward inferior, posterior, left). Class numbers index <code>truect.data.CLASSES</code>.</p>
 </section>
 <section id="to-finish-the-study-e04" class="level2" data-number="10.6">
@@ -2636,7 +3191,7 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <img src="../figures/cvit/s3_icru/icru_comparison.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cvit-icru-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Subject-level mean density per tissue. Dashed line: ICRU Report 46 adult reference. Open markers are phantom ground truth and filled markers are the 3D U-Net. Box: interquartile range; whiskers: full range.
+Figure&nbsp;13: Subject-level mean density per tissue. Dashed line: ICRU Report 46 adult reference. Open markers are phantom ground truth and filled markers are the 3D U-Net. Box: interquartile range; whiskers: full range.
 </figcaption>
 </figure>
 </div>
@@ -3368,6 +3923,7 @@ Figure&nbsp;8: Subject-level mean density per tissue. Dashed line: ICRU Report 4
 </section>
 <section id="sec-cvit-clinical" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</h2>
+<p>The full clinical analysis is in <a href="#sec-clinical-why" class="quarto-xref">Section&nbsp;7.4</a>: what “thorax only” means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.</p>
 <p>TotalSegmentator is an <strong>anatomical comparator, not density ground truth</strong>. These results show anatomical agreement and plausibility on 54 anonymised DUHS chest CT scans. They do not show density accuracy.</p>
 <p><img src="../figures/cvit/s5_clinical/clinical_dice.png" class="img-fluid" style="width:48.0%"> <img src="../figures/cvit/s5_clinical/clinical_density.png" class="img-fluid" style="width:48.0%"></p>
 <ul>
@@ -3416,6 +3972,50 @@ The liver is only partly inside the chest field of view.</li>
 </ul>
 <p><code>$W</code> is <code>/scratch/railabs/yb107/research-output/truect-copd-density</code>.</p>
 <p>Both 3D renders of a case use the same groups (lungs, airways = trachea, large vessels, bone), the same camera and the same scale. TotalSegmentator has no bronchi, so its airway tree stops at the trachea.</p>
+<section id="clinical-analysis-figures-aggregate-anonymised-for-slides" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="clinical-analysis-figures-aggregate-anonymised-for-slides"><span class="header-section-number">11.5.1</span> Clinical analysis figures (aggregate, anonymised; for slides)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Slide</th>
+<th>Figure</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Where does anatomical recovery fail?</td>
+<td>Agreement vs in-domain control, missed/extra</td>
+<td><a href="../figures/clinical/clin_agreement.png">PNG</a>, <a href="../figures/clinical/clin_agreement.pdf">PDF</a>, <a href="../figures/clinical/clin_agreement.svg">SVG</a>, <a href="../figures/clinical/clin_agreement.csv">CSV</a></td>
+</tr>
+<tr class="even">
+<td>What does it predict instead?</td>
+<td>Predicted class inside each TS structure</td>
+<td><a href="../figures/clinical/clin_confusion.png">PNG</a>, <a href="../figures/clinical/clin_confusion.pdf">PDF</a>, <a href="../figures/clinical/clin_confusion.svg">SVG</a>, <a href="../figures/clinical/clin_confusion.csv">CSV</a>, <a href="../figures/clinical/clin_false_positive_location.csv">false-positive locations CSV</a></td>
+</tr>
+<tr class="odd">
+<td>Are predicted densities plausible?</td>
+<td>Organ density: phantom truth, validation prediction, clinical prediction, ICRU 46</td>
+<td><a href="../figures/clinical/clin_density_plausibility.png">PNG</a>, <a href="../figures/clinical/clin_density_plausibility.pdf">PDF</a>, <a href="../figures/clinical/clin_density_plausibility.svg">SVG</a>, <a href="../figures/clinical/clin_density_plausibility.csv">CSV</a></td>
+</tr>
+<tr class="even">
+<td>Why does transfer fail? (contrast)</td>
+<td>Aorta HU against Dice and density</td>
+<td><a href="../figures/clinical/clin_drivers_contrast.png">PNG</a>, <a href="../figures/clinical/clin_drivers_contrast.pdf">PDF</a>, <a href="../figures/clinical/clin_drivers_contrast.svg">SVG</a></td>
+</tr>
+<tr class="odd">
+<td>Why does transfer fail? (shift, prior)</td>
+<td>HU shift per organ; HU against density</td>
+<td><a href="../figures/clinical/clin_drivers_shift.png">PNG</a>, <a href="../figures/clinical/clin_drivers_shift.pdf">PDF</a>, <a href="../figures/clinical/clin_drivers_shift.svg">SVG</a>, <a href="../figures/clinical/clin_hu_quantiles.csv">HU quantiles CSV</a></td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Per-scan covariates and metrics (anonymous IDs)</td>
+<td><a href="../figures/clinical/clin_per_scan.csv">CSV</a>, <a href="../figures/clinical/clin_drivers.json">statistics JSON</a></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 </section>
 <section id="sec-archive" class="level1" data-number="12">
