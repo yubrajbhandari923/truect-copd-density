@@ -577,6 +577,10 @@ density, cls = predict_volume(model, ct, s["cfg"], s["norm"], (0, ct.shape[0] - 
 
 The repository and website are public. Clinical scans appear only under anonymous IDs. In this audit I compared every branch with the private ID map and found no match. Eight cluster code snapshots (`realct-*`, 17–18 November) come from commits that are on no branch. Leave them unpublished: at least one of their commit messages contains what look like clinical series numbers.
 
+# CVIT Presentation Assets {#sec-cvit-assets}
+
+{{< include _present/cvit_assets.md >}}
+
 # Appendix: archived 2D experiments {#sec-archive}
 
 These runs came first and informed the 3D design. They are not a contribution of the project.

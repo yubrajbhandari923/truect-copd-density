@@ -5,6 +5,11 @@ project:
     - figures/present/*
     - figures/hetero/*
     - figures/slide/*
+    - figures/cvit/s1_motivation/*
+    - figures/cvit/s2_dataset/*
+    - figures/cvit/s3_icru/*
+    - figures/cvit/s4_qualitative/*
+    - figures/cvit/s5_clinical/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:
