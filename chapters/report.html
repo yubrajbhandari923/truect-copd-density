@@ -319,9 +319,17 @@ window.Quarto = {
   <li><a href="#to-finish-the-study-e04" id="toc-to-finish-the-study-e04" class="nav-link" data-scroll-target="#to-finish-the-study-e04"><span class="header-section-number">10.6</span> To finish the study: E04</a></li>
   <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">10.7</span> Data protection</a></li>
   </ul></li>
-  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">11</span> Appendix: archived 2D experiments</a></li>
-  <li><a href="#sec-slide-assets" id="toc-sec-slide-assets" class="nav-link" data-scroll-target="#sec-slide-assets"><span class="header-section-number">12</span> Appendix: slide assets</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">13</span> References</a></li>
+  <li><a href="#sec-cvit-assets" id="toc-sec-cvit-assets" class="nav-link" data-scroll-target="#sec-cvit-assets"><span class="header-section-number">11</span> CVIT Presentation Assets</a>
+  <ul class="collapse">
+  <li><a href="#sec-cvit-motivation" id="toc-sec-cvit-motivation" class="nav-link" data-scroll-target="#sec-cvit-motivation"><span class="header-section-number">11.1</span> Motivation: CT → physical properties</a></li>
+  <li><a href="#sec-cvit-dataset" id="toc-sec-cvit-dataset" class="nav-link" data-scroll-target="#sec-cvit-dataset"><span class="header-section-number">11.2</span> The TrueCT phantom populations</a></li>
+  <li><a href="#sec-cvit-icru" id="toc-sec-cvit-icru" class="nav-link" data-scroll-target="#sec-cvit-icru"><span class="header-section-number">11.3</span> Tissue densities against ICRU Report 46</a></li>
+  <li><a href="#sec-cvit-qualitative" id="toc-sec-cvit-qualitative" class="nav-link" data-scroll-target="#sec-cvit-qualitative"><span class="header-section-number">11.4</span> Cross-cohort predictions, including failures</a></li>
+  <li><a href="#sec-cvit-clinical" id="toc-sec-cvit-clinical" class="nav-link" data-scroll-target="#sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</a></li>
+  </ul></li>
+  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">12</span> Appendix: archived 2D experiments</a></li>
+  <li><a href="#sec-slide-assets" id="toc-sec-slide-assets" class="nav-link" data-scroll-target="#sec-slide-assets"><span class="header-section-number">13</span> Appendix: slide assets</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">14</span> References</a></li>
   </ul>
 </nav>
     </div>
@@ -838,7 +846,7 @@ v_t = \sqrt{\bar\alpha_t}\,\epsilon - \sqrt{1-\bar\alpha_t}\,x_0
 </section>
 <section id="d-models" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="d-models"><span class="header-section-number">4.4</span> 2D models</h2>
-<p>2D and 2.5D U-Nets (7.8M parameters) were the first networks trained. They are kept as an archive in <a href="#sec-archive" class="quarto-xref">Section&nbsp;11</a>.</p>
+<p>2D and 2.5D U-Nets (7.8M parameters) were the first networks trained. They are kept as an archive in <a href="#sec-archive" class="quarto-xref">Section&nbsp;12</a>.</p>
 </section>
 </section>
 <section id="verified-results-on-copd-validation-phantoms" class="level1" data-number="5">
@@ -2527,8 +2535,891 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <p>The repository and website are public. Clinical scans appear only under anonymous IDs. In this audit I compared every branch with the private ID map and found no match. Eight cluster code snapshots (<code>realct-*</code>, 17–18 November) come from commits that are on no branch. Leave them unpublished: at least one of their commit messages contains what look like clinical series numbers.</p>
 </section>
 </section>
-<section id="sec-archive" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Appendix: archived 2D experiments</h1>
+<section id="sec-cvit-assets" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> CVIT Presentation Assets</h1>
+<p>These are standalone images for the CVIT talk, to be placed into Google Slides one at a time. All come from data and predictions that already existed; nothing was retrained.</p>
+<ul>
+<li><strong>Model:</strong> the frozen 3D U-Net <code>u5a_wide</code>.</li>
+<li><strong>Subjects:</strong> COPD validation subjects only, so the COPD test set is untouched. LungLesions and LiverLesions are zero-shot.</li>
+<li><strong>Colour scales:</strong> the same density scale is used everywhere (magma, 0–1.6 g/cm³, square-root stretch so lung detail stays visible). Every material map uses the material palette of the earlier presentation figures.</li>
+<li><strong>Files:</strong> each image comes as a PNG on white and a PNG with a transparent background. Plots also come as PDF and SVG, and every number in them is in a CSV.</li>
+<li><strong>Code:</strong> <code>experiments/e05/cvit_assets.py</code> on branch <code>experiment/e05-anatomy</code> (commit 5ad75cd). The CSVs are also in <code>reports/e05/cvit/</code>.</li>
+</ul>
+<section id="sec-cvit-motivation" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-cvit-motivation"><span class="header-section-number">11.1</span> Motivation: CT → physical properties</h2>
+<p>The subject is COPD validation phantom <strong>21400</strong>, with severe emphysema (61 % of the lung). All three images show the 3D U-Net run on the simulated CT.</p>
+<ul>
+<li><strong>CT:</strong> the coronal slice through the middle of the body.</li>
+<li><strong>3D structures:</strong> the predicted lungs, airways, aorta and vessels, and bone, as surfaces (marching cubes on the 1.2 mm grid).</li>
+<li><strong>Density:</strong> the same coronal slice of the predicted mass density, shown with a colour bar.</li>
+</ul>
+<p><img src="../figures/cvit/s1_motivation/copd21400_ct_coronal.png" class="img-fluid" style="width:30.0%"> <img src="../figures/cvit/s1_motivation/copd21400_structures3d_pred_transparent.png" class="img-fluid" style="width:30.0%"> <img src="../figures/cvit/s1_motivation/copd21400_density_pred_coronal.png" class="img-fluid" style="width:30.0%"></p>
+<p>Downloads:</p>
+<ul>
+<li>CT, coronal: <a href="../figures/cvit/s1_motivation/copd21400_ct_coronal.png">PNG</a>, <a href="../figures/cvit/s1_motivation/copd21400_ct_coronal_transparent.png">transparent PNG</a></li>
+<li>3D predicted structures: <a href="../figures/cvit/s1_motivation/copd21400_structures3d_pred.png">PNG</a>, <a href="../figures/cvit/s1_motivation/copd21400_structures3d_pred_transparent.png">transparent PNG</a></li>
+<li>Predicted density, with colour bar: <a href="../figures/cvit/s1_motivation/copd21400_density_pred_coronal.png">PNG</a>, <a href="../figures/cvit/s1_motivation/copd21400_density_pred_coronal_transparent.png">transparent PNG</a></li>
+<li>Predicted density, image only: <a href="../figures/cvit/s1_motivation/copd21400_density_pred_coronal_bare.png">no colourbar</a>, <a href="../figures/cvit/s1_motivation/copd21400_density_pred_coronal_bare_transparent.png">no colourbar, transparent</a></li>
+<li>3D legend: <a href="../figures/cvit/s1_motivation/legend_3d.png">PNG</a>, <a href="../figures/cvit/s1_motivation/legend_3d_transparent.png">transparent PNG</a></li>
+<li>Density colour bar: <a href="../figures/cvit/s1_motivation/colorbar_density.png">PNG</a>, <a href="../figures/cvit/s1_motivation/colorbar_density_transparent.png">transparent PNG</a></li>
+</ul>
+<p>An earlier one-slice version of this slide (phantom 16747, axial and coronal, with a 7-group material map) is in <a href="#sec-slide-assets" class="quarto-xref">Section&nbsp;13</a>.</p>
+</section>
+<section id="sec-cvit-dataset" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-cvit-dataset"><span class="header-section-number">11.2</span> The TrueCT phantom populations</h2>
+<p>There is one phantom per population. The truth 3D renders use the same camera (anterior, 8° elevation) and the same millimetres per pixel, so relative sizes are real. LiverLesions phantoms cover the upper abdomen, which is why that render is smaller and shows the liver.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Population</th>
+<th>Subject</th>
+<th>Ground-truth phantom (3D)</th>
+<th>Reconstructed CT (coronal)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPD (validation)</td>
+<td>21400</td>
+<td><img src="../figures/cvit/s2_dataset/copd_phantom3d_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s2_dataset/copd_ct_coronal.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+<tr class="even">
+<td>LungLesions (zero-shot)</td>
+<td>22405</td>
+<td><img src="../figures/cvit/s2_dataset/lunglesions_phantom3d_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s2_dataset/lunglesions_ct_coronal.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+<tr class="odd">
+<td>LiverLesions (zero-shot)</td>
+<td>pt89</td>
+<td><img src="../figures/cvit/s2_dataset/liverlesions_phantom3d_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s2_dataset/liverlesions_ct_coronal.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>COPD:</strong> the coronal slice is the middle of the volume.</li>
+<li><strong>Lesion cohorts:</strong> the coronal slice passes through the largest lesion.</li>
+<li><strong>Colours:</strong>
+<ul>
+<li>lungs: translucent blue</li>
+<li>airways: dark grey</li>
+<li>aorta and vessels: red</li>
+<li>bone: translucent beige</li>
+<li>lesions: green</li>
+<li>liver: translucent brown</li>
+</ul></li>
+</ul>
+<p>Downloads:</p>
+<ul>
+<li>COPD 21400 ground-truth 3D: <a href="../figures/cvit/s2_dataset/copd_phantom3d_truth.png">PNG</a>, <a href="../figures/cvit/s2_dataset/copd_phantom3d_truth_transparent.png">transparent PNG</a></li>
+<li>LungLesions 22405 ground-truth 3D: <a href="../figures/cvit/s2_dataset/lunglesions_phantom3d_truth.png">PNG</a>, <a href="../figures/cvit/s2_dataset/lunglesions_phantom3d_truth_transparent.png">transparent PNG</a></li>
+<li>LiverLesions pt89 ground-truth 3D: <a href="../figures/cvit/s2_dataset/liverlesions_phantom3d_truth.png">PNG</a>, <a href="../figures/cvit/s2_dataset/liverlesions_phantom3d_truth_transparent.png">transparent PNG</a></li>
+<li>COPD 21400 CT, coronal: <a href="../figures/cvit/s2_dataset/copd_ct_coronal.png">PNG</a>, <a href="../figures/cvit/s2_dataset/copd_ct_coronal_transparent.png">transparent PNG</a></li>
+<li>LungLesions 22405 CT, coronal: <a href="../figures/cvit/s2_dataset/lunglesions_ct_coronal.png">PNG</a>, <a href="../figures/cvit/s2_dataset/lunglesions_ct_coronal_transparent.png">transparent PNG</a></li>
+<li>LiverLesions pt89 CT, coronal: <a href="../figures/cvit/s2_dataset/liverlesions_ct_coronal.png">PNG</a>, <a href="../figures/cvit/s2_dataset/liverlesions_ct_coronal_transparent.png">transparent PNG</a></li>
+<li>3D legend: <a href="../figures/cvit/s2_dataset/legend_3d.png">PNG</a>, <a href="../figures/cvit/s2_dataset/legend_3d_transparent.png">transparent PNG</a></li>
+</ul>
+</section>
+<section id="sec-cvit-icru" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-cvit-icru"><span class="header-section-number">11.3</span> Tissue densities against ICRU Report 46</h2>
+<div id="fig-cvit-icru" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cvit-icru-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/cvit/s3_icru/icru_comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cvit-icru-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Subject-level mean density per tissue. Dashed line: ICRU Report 46 adult reference. Open markers are phantom ground truth and filled markers are the 3D U-Net. Box: interquartile range; whiskers: full range.
+</figcaption>
+</figure>
+</div>
+<p>Three different things are compared here, and they should not be confused:</p>
+<ul>
+<li><strong>Physical ground truth</strong> (open markers): the density the phantom was built with.</li>
+<li><strong>A reference value</strong> (dashed line): ICRU 46’s adult population value, which is not a measurement of these subjects.</li>
+<li><strong>Clinical plausibility</strong> (purple): the U-Net’s prediction on clinical CT, which has no density truth.</li>
+</ul>
+<p>How each source was measured:</p>
+<ul>
+<li><strong>Phantoms:</strong> one value per subject per tissue. It is the mean over <em>pure</em> voxels of the tissue label (purity 255: the 0.6 mm voxel lies entirely inside the label, so there is no partial volume). The prediction is averaged over the same voxels. A subject needs at least 100 such voxels.</li>
+<li><strong>Clinical CT</strong> (54 scans, anonymous IDs): the mean predicted density inside the TotalSegmentator organ, eroded by 2 voxels.</li>
+<li><strong>Tissue mapping:</strong>
+<ul>
+<li>muscle = phantom <code>muscle</code> / clinical back muscle (TotalSegmentator <code>autochthon</code>)</li>
+<li>adipose = <code>body</code></li>
+<li>blood = aorta</li>
+<li>lung = parenchyma + emphysema + lung</li>
+<li>liver and kidney: LiverLesions phantoms and clinical CT only</li>
+</ul></li>
+<li><strong>Not comparable</strong> (marked “no such tissue”): the COPD and LungLesions phantoms have no liver or kidney label. Clinical CT has no adipose mask in TotalSegmentator’s <code>total</code> task.</li>
+</ul>
+<p><strong>Reference values and how they were checked.</strong> I could not read ICRU Report 46 itself (ICRU 1992, Table A1), because it is paywalled. Each value was taken from a source that quotes it as ICRU 46, and no value was taken from another reference:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue</th>
+<th>ICRU 46 entry</th>
+<th>ρ (g/cm³)</th>
+<th>Checked against</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Skeletal muscle</td>
+<td>Muscle, skeletal (adult #2)</td>
+<td>1.05</td>
+<td>FitzGerald et al.&nbsp;2017, <em>Med Phys</em>, doi:10.1002/mp.12617, Table 1 (“all data from ICRU Report 46”)</td>
+</tr>
+<tr class="even">
+<td>Adipose</td>
+<td>Adipose tissue (adult #2)</td>
+<td>0.95</td>
+<td>same; adult #3 is 0.93</td>
+</tr>
+<tr class="odd">
+<td>Blood</td>
+<td>Blood, whole (adult)</td>
+<td>1.06</td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td>Liver</td>
+<td>Liver (adult #2)</td>
+<td>1.06</td>
+<td>same</td>
+</tr>
+<tr class="odd">
+<td>Kidney</td>
+<td>Kidney (adult #2)</td>
+<td>1.05</td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td>Cortical bone</td>
+<td>Cortical bone (adult)</td>
+<td>1.92</td>
+<td>ICRP Publication 110 (2009), Table 4.1: mineral bone 1.92 g/cm³, densities from ICRU (1992)</td>
+</tr>
+<tr class="odd">
+<td>Spongiosa</td>
+<td>Spongiosa (adult); 33 % cortical bone + 67 % marrow by mass</td>
+<td>1.18</td>
+<td>Sinclair, Pafundi &amp; Bolch, DOE NEER final report (2010), OSTI 978474: “In ICRU Report 46, Table A1, the only reference spongiosa density listed is that for the adult, namely 1.18 g cm⁻³”</td>
+</tr>
+<tr class="even">
+<td>Lung</td>
+<td>Lung tissue (adult, healthy)</td>
+<td>1.05</td>
+<td>ICRU 44/46 tables; this is tissue without air, so it is <strong>not comparable</strong> to a CT lung voxel</td>
+</tr>
+<tr class="odd">
+<td>Lung, inflated</td>
+<td>—</td>
+<td>0.26</td>
+<td>Tabulated “according to ICRU 44 and 46” (QRM ICRU-tissue catalogue). <strong>Not confirmed in Report 46 itself.</strong> It is shown only as an orientation line.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Are the tissue definitions comparable?</strong></p>
+<ul>
+<li><strong>Lung:</strong> a phantom or CT lung voxel is a mix of air and tissue, so only an inflated-lung value is comparable at all. ICRU’s lung <em>tissue</em> density (1.05) is not. The inflated value depends on breath-hold and disease, so it is a weak reference.</li>
+<li><strong>Bone:</strong> the phantom’s bone labels are not ICRU cortical bone:
+<ul>
+<li>The phantom tables (E00, <code>reports/e00/dukesim_contract.md</code>) give rib cortex 0.96, spine cortex 1.38 and sternum 1.18 g/cm³. The trabecular bins are about 0.90–1.01.</li>
+<li>At 0.6 mm, only the rib cortex has pure voxels. So the “cortical” panel is rib cortex, and spine cortex (1.38) does not enter it.</li>
+<li>The clinical “trabecular” value is the whole eroded vertebra, which is mostly cancellous bone.</li>
+</ul></li>
+<li><strong>Muscle:</strong> in the COPD and LungLesions phantoms, <code>muscle</code> also contains heart and other unlabelled viscera.</li>
+<li><strong>Contrast:</strong> the LiverLesions phantoms and the clinical aorta and liver are contrast-enhanced. Iodine raises attenuation without matching the ICRU blood composition.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue</th>
+<th>Source</th>
+<th>n</th>
+<th>Mean</th>
+<th>SD</th>
+<th>Median</th>
+<th>ICRU 46</th>
+<th>Mean − ICRU</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Skeletal muscle</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>1.050</td>
+<td>0.007</td>
+<td>1.051</td>
+<td>1.05</td>
+<td>+0.0%</td>
+</tr>
+<tr class="even">
+<td>Skeletal muscle</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>1.050</td>
+<td>0.004</td>
+<td>1.048</td>
+<td>1.05</td>
+<td>-0.0%</td>
+</tr>
+<tr class="odd">
+<td>Skeletal muscle</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>1.053</td>
+<td>0.008</td>
+<td>1.054</td>
+<td>1.05</td>
+<td>+0.3%</td>
+</tr>
+<tr class="even">
+<td>Skeletal muscle</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>1.052</td>
+<td>0.005</td>
+<td>1.051</td>
+<td>1.05</td>
+<td>+0.2%</td>
+</tr>
+<tr class="odd">
+<td>Skeletal muscle</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>1.053</td>
+<td>0.010</td>
+<td>1.059</td>
+<td>1.05</td>
+<td>+0.3%</td>
+</tr>
+<tr class="even">
+<td>Skeletal muscle</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>1.048</td>
+<td>0.004</td>
+<td>1.050</td>
+<td>1.05</td>
+<td>-0.2%</td>
+</tr>
+<tr class="odd">
+<td>Skeletal muscle</td>
+<td>Clinical CT · 3D U-Net</td>
+<td>54</td>
+<td>0.996</td>
+<td>0.042</td>
+<td>1.008</td>
+<td>1.05</td>
+<td>-5.1%</td>
+</tr>
+<tr class="even">
+<td>Adipose tissue</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>0.922</td>
+<td>0.010</td>
+<td>0.926</td>
+<td>0.95</td>
+<td>-3.0%</td>
+</tr>
+<tr class="odd">
+<td>Adipose tissue</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>0.921</td>
+<td>0.004</td>
+<td>0.922</td>
+<td>0.95</td>
+<td>-3.0%</td>
+</tr>
+<tr class="even">
+<td>Adipose tissue</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>0.923</td>
+<td>0.009</td>
+<td>0.923</td>
+<td>0.95</td>
+<td>-2.9%</td>
+</tr>
+<tr class="odd">
+<td>Adipose tissue</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>0.920</td>
+<td>0.003</td>
+<td>0.920</td>
+<td>0.95</td>
+<td>-3.2%</td>
+</tr>
+<tr class="even">
+<td>Adipose tissue</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>0.917</td>
+<td>0.006</td>
+<td>0.918</td>
+<td>0.95</td>
+<td>-3.4%</td>
+</tr>
+<tr class="odd">
+<td>Adipose tissue</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>0.916</td>
+<td>0.005</td>
+<td>0.916</td>
+<td>0.95</td>
+<td>-3.6%</td>
+</tr>
+<tr class="even">
+<td>Blood (aorta)</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>1.062</td>
+<td>0.008</td>
+<td>1.060</td>
+<td>1.06</td>
+<td>+0.2%</td>
+</tr>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>1.061</td>
+<td>0.002</td>
+<td>1.061</td>
+<td>1.06</td>
+<td>+0.1%</td>
+</tr>
+<tr class="even">
+<td>Blood (aorta)</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>1.059</td>
+<td>0.011</td>
+<td>1.056</td>
+<td>1.06</td>
+<td>-0.1%</td>
+</tr>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>1.061</td>
+<td>0.002</td>
+<td>1.062</td>
+<td>1.06</td>
+<td>+0.1%</td>
+</tr>
+<tr class="even">
+<td>Blood (aorta)</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>1.065</td>
+<td>0.007</td>
+<td>1.068</td>
+<td>1.06</td>
+<td>+0.5%</td>
+</tr>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>1.048</td>
+<td>0.003</td>
+<td>1.048</td>
+<td>1.06</td>
+<td>-1.1%</td>
+</tr>
+<tr class="even">
+<td>Blood (aorta)</td>
+<td>Clinical CT · 3D U-Net</td>
+<td>53</td>
+<td>1.045</td>
+<td>0.009</td>
+<td>1.047</td>
+<td>1.06</td>
+<td>-1.4%</td>
+</tr>
+<tr class="odd">
+<td>Lung (parenchyma + emphysema)</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>0.249</td>
+<td>0.051</td>
+<td>0.273</td>
+<td>0.26</td>
+<td>-4.1%</td>
+</tr>
+<tr class="even">
+<td>Lung (parenchyma + emphysema)</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>0.242</td>
+<td>0.045</td>
+<td>0.262</td>
+<td>0.26</td>
+<td>-7.0%</td>
+</tr>
+<tr class="odd">
+<td>Lung (parenchyma + emphysema)</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>0.284</td>
+<td>0.005</td>
+<td>0.286</td>
+<td>0.26</td>
+<td>+9.4%</td>
+</tr>
+<tr class="even">
+<td>Lung (parenchyma + emphysema)</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>0.272</td>
+<td>0.001</td>
+<td>0.273</td>
+<td>0.26</td>
+<td>+4.8%</td>
+</tr>
+<tr class="odd">
+<td>Lung (parenchyma + emphysema)</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>0.304</td>
+<td>0.008</td>
+<td>0.306</td>
+<td>0.26</td>
+<td>+17.1%</td>
+</tr>
+<tr class="even">
+<td>Lung (parenchyma + emphysema)</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>0.262</td>
+<td>0.007</td>
+<td>0.261</td>
+<td>0.26</td>
+<td>+0.6%</td>
+</tr>
+<tr class="odd">
+<td>Lung (parenchyma + emphysema)</td>
+<td>Clinical CT · 3D U-Net</td>
+<td>54</td>
+<td>0.298</td>
+<td>0.083</td>
+<td>0.275</td>
+<td>0.26</td>
+<td>+14.8%</td>
+</tr>
+<tr class="even">
+<td>Liver</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>1.061</td>
+<td>0.006</td>
+<td>1.060</td>
+<td>1.06</td>
+<td>+0.1%</td>
+</tr>
+<tr class="odd">
+<td>Liver</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>1.056</td>
+<td>0.003</td>
+<td>1.056</td>
+<td>1.06</td>
+<td>-0.4%</td>
+</tr>
+<tr class="even">
+<td>Liver</td>
+<td>Clinical CT · 3D U-Net</td>
+<td>54</td>
+<td>1.043</td>
+<td>0.007</td>
+<td>1.044</td>
+<td>1.06</td>
+<td>-1.6%</td>
+</tr>
+<tr class="odd">
+<td>Kidney</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>1.057</td>
+<td>0.009</td>
+<td>1.059</td>
+<td>1.05</td>
+<td>+0.7%</td>
+</tr>
+<tr class="even">
+<td>Kidney</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>1.037</td>
+<td>0.007</td>
+<td>1.034</td>
+<td>1.05</td>
+<td>-1.3%</td>
+</tr>
+<tr class="odd">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>0.962</td>
+<td>0.005</td>
+<td>0.963</td>
+<td>1.92</td>
+<td>-49.9%</td>
+</tr>
+<tr class="even">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>0.961</td>
+<td>0.003</td>
+<td>0.962</td>
+<td>1.92</td>
+<td>-49.9%</td>
+</tr>
+<tr class="odd">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>0.959</td>
+<td>0.007</td>
+<td>0.959</td>
+<td>1.92</td>
+<td>-50.1%</td>
+</tr>
+<tr class="even">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>0.961</td>
+<td>0.003</td>
+<td>0.959</td>
+<td>1.92</td>
+<td>-50.0%</td>
+</tr>
+<tr class="odd">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>0.960</td>
+<td>0.008</td>
+<td>0.958</td>
+<td>1.92</td>
+<td>-50.0%</td>
+</tr>
+<tr class="even">
+<td>Cortical bone labels (pure voxels: rib cortex)</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>0.987</td>
+<td>0.007</td>
+<td>0.983</td>
+<td>1.92</td>
+<td>-48.6%</td>
+</tr>
+<tr class="odd">
+<td>Trabecular bone / spongiosa</td>
+<td>COPD · phantom truth</td>
+<td>10</td>
+<td>0.966</td>
+<td>0.006</td>
+<td>0.967</td>
+<td>1.18</td>
+<td>-18.1%</td>
+</tr>
+<tr class="even">
+<td>Trabecular bone / spongiosa</td>
+<td>COPD · 3D U-Net</td>
+<td>10</td>
+<td>0.963</td>
+<td>0.004</td>
+<td>0.961</td>
+<td>1.18</td>
+<td>-18.4%</td>
+</tr>
+<tr class="odd">
+<td>Trabecular bone / spongiosa</td>
+<td>LungLesions · phantom truth</td>
+<td>10</td>
+<td>0.967</td>
+<td>0.005</td>
+<td>0.966</td>
+<td>1.18</td>
+<td>-18.1%</td>
+</tr>
+<tr class="even">
+<td>Trabecular bone / spongiosa</td>
+<td>LungLesions · 3D U-Net</td>
+<td>10</td>
+<td>0.964</td>
+<td>0.006</td>
+<td>0.964</td>
+<td>1.18</td>
+<td>-18.3%</td>
+</tr>
+<tr class="odd">
+<td>Trabecular bone / spongiosa</td>
+<td>LiverLesions · phantom truth</td>
+<td>9</td>
+<td>0.988</td>
+<td>0.011</td>
+<td>0.993</td>
+<td>1.18</td>
+<td>-16.3%</td>
+</tr>
+<tr class="even">
+<td>Trabecular bone / spongiosa</td>
+<td>LiverLesions · 3D U-Net</td>
+<td>9</td>
+<td>0.978</td>
+<td>0.007</td>
+<td>0.978</td>
+<td>1.18</td>
+<td>-17.1%</td>
+</tr>
+<tr class="odd">
+<td>Trabecular bone / spongiosa</td>
+<td>Clinical CT · 3D U-Net</td>
+<td>54</td>
+<td>0.957</td>
+<td>0.039</td>
+<td>0.967</td>
+<td>1.18</td>
+<td>-18.9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the comparison shows.</strong></p>
+<ol type="1">
+<li><strong>Phantom soft tissue follows ICRU 46.</strong>
+<ul>
+<li>Phantom truth for muscle (1.050–1.053), blood (1.059–1.065), liver (1.061) and kidney (1.057) is within 1 % of ICRU 46 in every cohort.</li>
+<li>Phantom adipose is 0.917–0.923, which is 3 % below ICRU adipose #2 (0.95) and also below adult #3 (0.93).</li>
+<li>This agrees with the challenge description: densities from ICRU 46, varied between patients by about ±15 HU.</li>
+</ul></li>
+<li><strong>Phantom bone is not ICRU bone.</strong>
+<ul>
+<li>Pure rib-cortex voxels are 0.96 g/cm³, half of ICRU cortical bone (1.92).</li>
+<li>Trabecular labels are 0.97–0.99 g/cm³, 16–18 % below ICRU spongiosa (1.18).</li>
+<li>TrueCT’s bone labels behave like bone–marrow mixtures at much lower density. They get their high attenuation from composition (calcium), not density.</li>
+<li>So a bone density learned from TrueCT is the phantom’s convention, not a physical bone density. This is a limitation of the dataset, not of the model.</li>
+</ul></li>
+<li><strong>On phantoms, the U-Net reproduces the phantom values,</strong> including the zero-shot cohorts: the subject mean is within 0.01 g/cm³ for most tissues. The exceptions are in LiverLesions:
+<ul>
+<li>lung: 0.262 vs 0.304</li>
+<li>kidney: 1.037 vs 1.057</li>
+<li>contrast-enhanced aorta: 1.048 vs 1.065</li>
+</ul></li>
+<li><strong>On clinical CT the predictions are plausible but not validated.</strong>
+<ul>
+<li><strong>Plausible:</strong> median aorta 1.047, liver 1.044 and lung 0.275 g/cm³.</li>
+<li><strong>Below every phantom value:</strong>
+<ul>
+<li>Back muscle: median 1.008, which is 4 % below ICRU and below every phantom. Fatty infiltration of real paraspinal muscle is one possible explanation; this was not checked.</li>
+<li>Vertebrae: 0.967, which matches the phantom bone convention, not ICRU spongiosa.</li>
+</ul></li>
+<li>Nothing here measures accuracy on patients.</li>
+</ul></li>
+</ol>
+<p>Downloads:</p>
+<ul>
+<li>Figure: <a href="../figures/cvit/s3_icru/icru_comparison.png">PNG</a>, <a href="../figures/cvit/s3_icru/icru_comparison.pdf">PDF</a>, <a href="../figures/cvit/s3_icru/icru_comparison.svg">SVG</a></li>
+<li>Data: <a href="../figures/cvit/s3_icru/icru_subject_values.csv">icru_subject_values.csv</a>, <a href="../figures/cvit/s3_icru/icru_summary.csv">icru_summary.csv</a>, <a href="../figures/cvit/s3_icru/icru46_reference.csv">icru46_reference.csv</a></li>
+</ul>
+</section>
+<section id="sec-cvit-qualitative" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-cvit-qualitative"><span class="header-section-number">11.4</span> Cross-cohort predictions, including failures</h2>
+<p>There are five images per case, all from the same axial slice: input CT, true material, predicted material, true density and predicted density. Colours and density scale are the same across cohorts, and the legend and colour bars are separate files.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Input CT</th>
+<th>Material: truth</th>
+<th>Material: U-Net</th>
+<th>Density: truth</th>
+<th>Density: U-Net</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPD 21400 (validation, severe emphysema)</td>
+<td><img src="../figures/cvit/s4_qualitative/copd_21400_ax_ct_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_21400_ax_material_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_21400_ax_material_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_21400_ax_density_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_21400_ax_density_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+<tr class="even">
+<td>COPD 14023 (validation, the highest density MAE of the 10)</td>
+<td><img src="../figures/cvit/s4_qualitative/copd_14023_ax_ct_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_14023_ax_material_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_14023_ax_material_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_14023_ax_density_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/copd_14023_ax_density_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+<tr class="odd">
+<td>LungLesions 22405 (zero-shot; slice through the largest lesion)</td>
+<td><img src="../figures/cvit/s4_qualitative/lunglesions_22405_ax_ct_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+<tr class="even">
+<td>LiverLesions pt89 (zero-shot; slice through the largest liver lesion)</td>
+<td><img src="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_ct_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_truth_transparent.png" class="img-fluid" style="width:100.0%"></td>
+<td><img src="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_pred_transparent.png" class="img-fluid" style="width:100.0%"></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../figures/cvit/s4_qualitative/legend_materials.png" class="img-fluid" style="width:70.0%"></p>
+<p><img src="../figures/cvit/s4_qualitative/colorbar_density.png" class="img-fluid" style="width:35.0%"> <img src="../figures/cvit/s4_qualitative/colorbar_ct.png" class="img-fluid" style="width:35.0%"></p>
+<ul>
+<li><strong>COPD 21400 (validation, severe emphysema):</strong> The model gets the large emphysematous regions and the vessel tree right in both material and density.</li>
+<li><strong>COPD 14023 (validation, the highest density MAE of the 10):</strong> The materials look right. The error is in density: the predicted parenchyma is smoother than the true texture.</li>
+<li><strong>LungLesions 22405 (zero-shot; slice through the largest lesion):</strong> <strong>Failure:</strong> a lung lesion is not a tissue the model knows (grey in the truth). It is labelled as blood/vessel; across all LungLesions subjects, 84 % of lesion voxels are labelled as vessel. Its density is roughly preserved, because density is predicted separately.</li>
+<li><strong>LiverLesions pt89 (zero-shot; slice through the largest liver lesion):</strong> <strong>Failures:</strong><br>- Abdominal organs (grey: liver, kidney, bowel) are outside the COPD material set. The liver becomes muscle/soft tissue, and in this slice parts of the contrast-enhanced kidney cortex become rib/scapula bone.<br>- In the predicted density, the contrast enhancement is lost (see the iodine check).</li>
+</ul>
+<p>Downloads (each as a white-background PNG and a transparent PNG):</p>
+<ul>
+<li><strong>COPD 21400 (validation, severe emphysema)</strong>
+<ul>
+<li>Input CT: <a href="../figures/cvit/s4_qualitative/copd_21400_ax_ct.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_21400_ax_ct_transparent.png">transparent PNG</a></li>
+<li>Material: truth: <a href="../figures/cvit/s4_qualitative/copd_21400_ax_material_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_21400_ax_material_truth_transparent.png">transparent PNG</a></li>
+<li>Material: U-Net: <a href="../figures/cvit/s4_qualitative/copd_21400_ax_material_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_21400_ax_material_pred_transparent.png">transparent PNG</a></li>
+<li>Density: truth: <a href="../figures/cvit/s4_qualitative/copd_21400_ax_density_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_21400_ax_density_truth_transparent.png">transparent PNG</a></li>
+<li>Density: U-Net: <a href="../figures/cvit/s4_qualitative/copd_21400_ax_density_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_21400_ax_density_pred_transparent.png">transparent PNG</a></li>
+</ul></li>
+<li><strong>COPD 14023 (validation, the highest density MAE of the 10)</strong>
+<ul>
+<li>Input CT: <a href="../figures/cvit/s4_qualitative/copd_14023_ax_ct.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_14023_ax_ct_transparent.png">transparent PNG</a></li>
+<li>Material: truth: <a href="../figures/cvit/s4_qualitative/copd_14023_ax_material_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_14023_ax_material_truth_transparent.png">transparent PNG</a></li>
+<li>Material: U-Net: <a href="../figures/cvit/s4_qualitative/copd_14023_ax_material_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_14023_ax_material_pred_transparent.png">transparent PNG</a></li>
+<li>Density: truth: <a href="../figures/cvit/s4_qualitative/copd_14023_ax_density_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_14023_ax_density_truth_transparent.png">transparent PNG</a></li>
+<li>Density: U-Net: <a href="../figures/cvit/s4_qualitative/copd_14023_ax_density_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/copd_14023_ax_density_pred_transparent.png">transparent PNG</a></li>
+</ul></li>
+<li><strong>LungLesions 22405 (zero-shot; slice through the largest lesion)</strong>
+<ul>
+<li>Input CT: <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_ct.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_ct_transparent.png">transparent PNG</a></li>
+<li>Material: truth: <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_truth_transparent.png">transparent PNG</a></li>
+<li>Material: U-Net: <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_material_pred_transparent.png">transparent PNG</a></li>
+<li>Density: truth: <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_truth_transparent.png">transparent PNG</a></li>
+<li>Density: U-Net: <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/lunglesions_22405_ax_density_pred_transparent.png">transparent PNG</a></li>
+</ul></li>
+<li><strong>LiverLesions pt89 (zero-shot; slice through the largest liver lesion)</strong>
+<ul>
+<li>Input CT: <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_ct.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_ct_transparent.png">transparent PNG</a></li>
+<li>Material: truth: <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_truth_transparent.png">transparent PNG</a></li>
+<li>Material: U-Net: <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_material_pred_transparent.png">transparent PNG</a></li>
+<li>Density: truth: <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_truth.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_truth_transparent.png">transparent PNG</a></li>
+<li>Density: U-Net: <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_pred.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/liverlesions_pt89_ax_density_pred_transparent.png">transparent PNG</a></li>
+</ul></li>
+<li><strong>Shared:</strong>
+<ul>
+<li>Material legend: <a href="../figures/cvit/s4_qualitative/legend_materials.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/legend_materials_transparent.png">transparent PNG</a></li>
+<li>Density colour bar: <a href="../figures/cvit/s4_qualitative/colorbar_density.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/colorbar_density_transparent.png">transparent PNG</a></li>
+<li>CT colour bar: <a href="../figures/cvit/s4_qualitative/colorbar_ct.png">PNG</a>, <a href="../figures/cvit/s4_qualitative/colorbar_ct_transparent.png">transparent PNG</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="sec-cvit-clinical" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-cvit-clinical"><span class="header-section-number">11.5</span> Clinical chest CT</h2>
+<p>TotalSegmentator is an <strong>anatomical comparator, not density ground truth</strong>. These results show anatomical agreement and plausibility on 54 anonymised DUHS chest CT scans. They do not show density accuracy.</p>
+<p><img src="../figures/cvit/s5_clinical/clinical_dice.png" class="img-fluid" style="width:48.0%"> <img src="../figures/cvit/s5_clinical/clinical_density.png" class="img-fluid" style="width:48.0%"></p>
+<ul>
+<li><strong>Left: agreement with TotalSegmentator.</strong> Dice between the 3D U-Net and TotalSegmentator, per scan, on thorax slices only. Medians:
+<ul>
+<li>lungs 0.94</li>
+<li>aorta 0.77</li>
+<li>spine 0.73</li>
+<li>ribs 0.70</li>
+<li>sternum 0.40</li>
+<li>esophagus 0.36</li>
+<li>scapula 0.25</li>
+</ul></li>
+<li><strong>Right: predicted density per organ.</strong> The mean predicted density inside each eroded TotalSegmentator organ, per scan. Dashed lines: ICRU 46, where a comparable entry exists. Medians:
+<ul>
+<li>lungs 0.275</li>
+<li>back muscle 1.008</li>
+<li>aorta 1.047</li>
+<li>heart 1.038</li>
+<li>liver 1.044</li>
+<li>esophagus 0.950</li>
+<li>vertebrae 0.967</li>
+<li>ribs 0.912</li>
+</ul>
+The liver is only partly inside the chest field of view.</li>
+<li><strong>Model:</strong> these are the 3D U-Net only, replacing the earlier plots that also showed the synthetic training truth.</li>
+</ul>
+<p>Downloads:</p>
+<ul>
+<li>Dice figure: <a href="../figures/cvit/s5_clinical/clinical_dice.png">PNG</a>, <a href="../figures/cvit/s5_clinical/clinical_dice.pdf">PDF</a>, <a href="../figures/cvit/s5_clinical/clinical_dice.svg">SVG</a></li>
+<li>Density figure: <a href="../figures/cvit/s5_clinical/clinical_density.png">PNG</a>, <a href="../figures/cvit/s5_clinical/clinical_density.pdf">PDF</a>, <a href="../figures/cvit/s5_clinical/clinical_density.svg">SVG</a></li>
+<li>Data: <a href="../figures/cvit/s5_clinical/clinical_dice.csv">clinical_dice.csv</a>, <a href="../figures/cvit/s5_clinical/clinical_density.csv">clinical_density.csv</a></li>
+</ul>
+<p><strong>Clinical renders are private.</strong> There is no explicit permission to share these images publicly, and the project rule is that images of real patient CT are never committed or published. So the images below are <strong>not</strong> on this site. Each case has these files, as PNG on white and transparent PNG:</p>
+<ul>
+<li>input CT, coronal</li>
+<li>TotalSegmentator 3D anatomy</li>
+<li>3D U-Net structures</li>
+<li>predicted density, coronal: with colour bar, and image only</li>
+<li>predicted material, coronal</li>
+</ul>
+<p>They are on the cluster:</p>
+<ul>
+<li><code>$W/private/cvit_pres/RealCT-P26-s04/cvit_assets/</code>: a typical case.</li>
+<li><code>$W/private/cvit_pres/RealCT-P51-s04/cvit_assets/</code>: the case where the model predicts lung on the last scan slice, an edge effect.</li>
+</ul>
+<p><code>$W</code> is <code>/scratch/railabs/yb107/research-output/truect-copd-density</code>.</p>
+<p>Both 3D renders of a case use the same groups (lungs, airways = trachea, large vessels, bone), the same camera and the same scale. TotalSegmentator has no bronchi, so its airway tree stops at the trachea.</p>
+</section>
+</section>
+<section id="sec-archive" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Appendix: archived 2D experiments</h1>
 <p>These runs came first and informed the 3D design. They are not a contribution of the project.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2664,8 +3555,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li><strong>On clinical contrast CT</strong> the 2D models failed on blood vessels.</li>
 </ul>
 </section>
-<section id="sec-slide-assets" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Appendix: slide assets</h1>
+<section id="sec-slide-assets" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Appendix: slide assets</h1>
 <p>These are single images for the slide “CT → learned material map + learned density map”. The slice comes from COPD validation phantom 16747, which has 34 % emphysema by volume. The CT is the simulated scan. The material and density maps are what the frozen <code>u5a_wide</code> 3D U-Net predicts for it; they are not the phantom’s ground truth. Material classes are merged into 7 groups plus air. In the phantom, the heart wall is labelled muscle. The background is everything outside the phantom body and the reconstructed slab.</p>
 <p>Each asset comes in four files. <code>_transparent</code> has a transparent background. <code>_bare</code> is the image alone, with a transparent background and no label, legend or colourbar, at 4× pixel size. All four files of one view share the same crop, so they line up when placed side by side.</p>
 <table class="caption-top table">
@@ -2715,14 +3606,14 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </ul>
 <p>The code is in <code>experiments/e05/slide/</code> on branch <code>experiment/e05-anatomy</code>, and the extracted slices are in <code>reports/e05/slide/</code>.</p>
 </section>
-<section id="references" class="level1" data-number="13">
+<section id="references" class="level1" data-number="14">
 
 
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">13 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">14 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-dukesim" class="csl-entry" role="listitem">
 Abadi, Ehsan, Brian Harrawood, Shobhit Sharma, Anuj Kapadia, W. Paul Segars, and Ehsan Samei. 2019. <span>“<span>DukeSim</span>: A Realistic, Rapid, and Scanner-Specific Simulation Framework in Computed Tomography.”</span> <em>IEEE Transactions on Medical Imaging</em> 38 (6): 1457–65. <a href="https://doi.org/10.1109/TMI.2018.2886530">https://doi.org/10.1109/TMI.2018.2886530</a>.
 </div>
