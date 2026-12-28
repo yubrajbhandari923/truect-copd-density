@@ -16,7 +16,7 @@ known exactly.
 
 ## Start here (handover, 2026-12-15)
 - Findings on one page: `docs/report/chapters/findings.qmd`
-- Full consolidated report, with reproduction steps and known discrepancies: `docs/report/chapters/report.qmd`
+- Main report (what the wide 3D U-Net recovers, by question): `docs/report/chapters/report.qmd`; supplement with full tables, earlier analyses, reproduction steps and known discrepancies: `docs/report/chapters/supplement.qmd`; slide images: `docs/report/chapters/assets.qmd`
 - Registries: `reports/registry/` (`experiments.tsv`, `results.csv`, `runs.csv`, `figures.tsv`, environment lists).
   `python3 scripts/build_registry.py` recomputes every registered value from the saved evidence.
 - **No held-out test result exists** (E04 not started). All COPD numbers are from 10 validation subjects.

@@ -5,7 +5,7 @@ Everything in this subsection is **plausibility and anatomical agreement on clin
 
 - **Model and data:** the model (`u5a_wide`) was trained only on 46 synthetic COPD phantoms. Clinical scans have no physical density ground truth.
 - **TotalSegmentator (TS)** is used as an anatomical comparator. It is itself a model, and its label definitions differ from the phantom's.
-- **Validated results** (phantom ground truth) are in "Verified results on COPD validation phantoms" and "Patient-specific physics: what the CT determines" (@sec-physics).
+- **Validated results** (phantom ground truth) are in the [report](report.qmd) and in @sec-physics.
 :::
 
 **Data.**
@@ -105,7 +105,7 @@ scp -r plp-drcc-login2:/scratch/railabs/yb107/research-output/truect-copd-densit
 
 ### Are the predicted densities physically plausible? {#sec-clin-density}
 
-![Mean predicted density in organ cores (TotalSegmentator, eroded by 2 voxels; clinical: thorax slab), with COPD phantom truth and COPD validation predictions in the same organ definition. Dashed lines: ICRU 46 references (@sec-cvit-icru). Clinical values are plausibility only.](../figures/clinical/clin_density_plausibility.png){#fig-clin-density}
+![Mean predicted density in organ cores (TotalSegmentator, eroded by 2 voxels; clinical: thorax slab), with COPD phantom truth and COPD validation predictions in the same organ definition. Dashed lines: ICRU 46 references ([ICRU comparison](assets.qmd#sec-cvit-icru)). Clinical values are plausibility only.](../figures/clinical/clin_density_plausibility.png){#fig-clin-density}
 
 Medians, in g/cm³:
 
@@ -118,7 +118,7 @@ Medians, in g/cm³:
 
 - **Lungs and aorta are plausible.** Both lie within or next to the training range and near the ICRU value. Iodine adds little mass density: in the contrast-enhanced LiverLesions phantoms, the true aorta density is 1.065–1.074, against about 1.060 without contrast. So an aorta near 1.05 is not implausible as a density, even though the *material* (iodinated blood) is not one the model knows.
 - **Back muscle is implausibly low.** At 1.006 it is 4 % below ICRU and below every training phantom, although clinical back muscle has normal HU (median 43 HU, within the training range).
-- **Vertebrae follow the phantom convention** (0.96–1.00), which is far below ICRU bone (@sec-cvit-icru). Neither the phantom nor the model has physically realistic bone density.
+- **Vertebrae follow the phantom convention** (0.96–1.00), which is far below ICRU bone ([ICRU comparison](assets.qmd#sec-cvit-icru)). Neither the phantom nor the model has physically realistic bone density.
 
 ### Why does transfer fail? {#sec-clin-drivers}
 
@@ -142,7 +142,7 @@ The four hypotheses, each tested with data that already existed:
    - Clinical bone is far brighter than synthetic bone:
      - vertebrae: median 243 HU and 95th percentile 808 HU, against 118 and 243 HU;
      - scapula: 383 against 168 HU.
-   - This is the counterpart of the phantom's low bone densities (@sec-cvit-icru): the model never saw real cortical bone.
+   - This is the counterpart of the phantom's low bone densities ([ICRU comparison](assets.qmd#sec-cvit-icru)): the model never saw real cortical bone.
    - Blood is shifted by contrast. Clinical lungs are darker (median −828 against −703 HU), and soft tissue is close (back muscle 43 against 8 HU).
 4. **Regression to the learned prior: supported for lung, and for muscle in a different form.**
    - *Lung:* predicted density rises with HU at 0.70 g/cm³ per 1000 HU, against the phantom slope of 0.93 (0.55 within the training HU range). Clinical lungs sit a median of +0.06 g/cm³ above the phantom HU-to-density line. The darkest clinical lungs, below the training range, are predicted denser than the phantom physics implies: they are pulled towards the training mean.

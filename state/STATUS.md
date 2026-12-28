@@ -1,8 +1,21 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-17.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-28.
 
 ## Current phase
+
+**Phase II (owner request 2026-12-27): characterise the wide 3D U-Net on existing predictions. Done.** Report restructured:
+`docs/report/chapters/report.qmd` (question-organised), `supplement.qmd` (old sections, full tables), `assets.qmd` (slides).
+Evidence `reports/e05/phase2/` (branch `experiment/e05-anatomy`); journal `experiments/e05.md` (Phase II section).
+
+- Key results: grid floor dominates textured-tissue error vs the 0.25 mm phantom; patient differences shrunk (emphysema slope
+  0.46, soft tissue 0-0.3) although raw CT carries them (fat, emphysema slope ~1); constant beats U-Net inside uniform tissue;
+  small lesions lose contrast; CT-RATE: ~16% of normal lung labelled emphysema (phantom lung HU calibration); Merlin: steatosis
+  lowers liver HU by 25 but not predicted density.
+- **Next:** test shrinkage fixes without new architecture (post-hoc calibration of subject means, organ-mean loss term,
+  label-aware smoothing) on saved predictions; then freeze and run E04.
+
+## Earlier phase
 
 **Consolidation (owner request 2026-12-15): done.** No new experiments. Start from `docs/report/chapters/report.qmd`
 (full report) and `findings.qmd`; registries in `reports/registry/`. Site rendered locally; not yet published.

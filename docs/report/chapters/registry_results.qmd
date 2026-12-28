@@ -20,6 +20,6 @@ Groups differ in subjects, region or metric definition. The same network scores 
 
 **Methods:** `u5…` are 3D U-Nets, `D1` is diffusion, `B0`–`B4` are intensity baselines (`B3B4` = B3 for density, B4 for material), and `u1`–`u4` are archived 2D models.
 
-**Outcome:** two values disagree with the older text. Both are explained in the [report](report.qmd#sec-errata).
+**Outcome:** two values disagree with the older text. Both are explained in the [supplement](supplement.qmd#sec-errata).
 
 {{< include _registry/results.md >}}

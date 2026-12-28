@@ -238,7 +238,7 @@ Notes on the table:
 
 ## Clinical chest CT {#sec-cvit-clinical}
 
-The full clinical analysis is in @sec-clinical-why: what "thorax only" means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.
+The full clinical analysis is in the [supplement](supplement.qmd#sec-clinical-why): what "thorax only" means, agreement against an in-domain control, what the model predicts instead, density plausibility, failure drivers and the two private cases. Its figures are listed again at the end of this section.
 
 TotalSegmentator is an **anatomical comparator, not density ground truth**. These results show anatomical agreement and plausibility on 54 anonymised DUHS chest CT scans. They do not show density accuracy.
 

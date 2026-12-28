@@ -12,23 +12,30 @@ project:
     - figures/cvit/s5_clinical/*
     - figures/clinical/*
     - figures/cvit/s6_gt_render/*
+    - figures/phase2/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:
     left:
       - href: index.qmd
         text: Overview
+      - href: chapters/report.qmd
+        text: Report
+      - href: chapters/supplement.qmd
+        text: Supplement
       - href: chapters/findings.qmd
         text: Findings
-      - href: chapters/report.qmd
-        text: Full report
-      - href: chapters/registry_experiments.qmd
-        text: Experiments
-      - href: chapters/registry_results.qmd
-        text: Results registry
-      - href: chapters/gallery.qmd
-        text: Figures
-      - text: Earlier pages
+      - text: Registries
+        menu:
+          - href: chapters/registry_experiments.qmd
+            text: Experiments
+          - href: chapters/registry_results.qmd
+            text: Results registry
+          - href: chapters/gallery.qmd
+            text: Figure gallery
+      - href: chapters/assets.qmd
+        text: Presentation assets
+      - text: Archive
         menu:
           - href: chapters/e00.qmd
             text: Dataset and geometry
@@ -39,9 +46,9 @@ website:
           - href: chapters/anatomy.qmd
             text: Anatomy & generalisation (E05)
           - href: chapters/presentation.qmd
-            text: CVIT presentation
+            text: CVIT presentation page
           - href: chapters/limitations.qmd
-            text: Limitations
+            text: Limitations (old)
 format:
   html:
     toc: true

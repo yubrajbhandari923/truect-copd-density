@@ -1,0 +1,348 @@
+---
+title: "Supplement"
+subtitle: "Detailed and earlier results behind the main report"
+number-sections: true
+toc-depth: 2
+bibliography: ../references.bib
+---
+
+Material moved here from the main [report](report.qmd) on 2026-12-27. The text is as it was, apart from heading levels. Phase II tables and figures come first.
+
+# Phase II detailed results {#sec-s-phase2}
+
+All values are on the CT grid, median subject unless stated, in g/cm³. Methods: [report](report.qmd#sec-grids).
+
+## Organ tables by cohort
+
+**COPD** (10 validation subjects)
+
+{{< include _phase2/p2_organs_copd.md >}}
+
+**LungLesions** (10 validation subjects, zero-shot)
+
+{{< include _phase2/p2_organs_lunglesions.md >}}
+
+**LiverLesions** (9 validation subjects, zero-shot). Organs without a model class have no Dice.
+
+{{< include _phase2/p2_organs_liverlesions.md >}}
+
+## Subject means, all cohorts (> 1.2 mm inside)
+
+{{< include _phase2/p2_interpatient.md >}}
+
+## Within-organ distributions (> 1.2 mm inside)
+
+{{< include _phase2/p2_distributions.md >}}
+
+*Only tissues with real texture are listed; elsewhere the truth is one value per subject.*
+
+## Spatial autocorrelation
+
+![Autocorrelation of the organ-centred density, interior voxels, COPD. The U-Net field is smoother than the truth at every lag. [PNG](../figures/phase2/p2_acf.png) · [PDF](../figures/phase2/p2_acf.pdf)](../figures/phase2/p2_acf.png)
+
+## Liver lesions
+
+![Lesion minus surrounding liver density (1.2–3.0 mm ring), per lesion. [PNG](../figures/phase2/p2_liver_lesions.png) · [PDF](../figures/phase2/p2_liver_lesions.pdf)](../figures/phase2/p2_liver_lesions.png){width=50%}
+
+## Evidence files
+
+`reports/e05/phase2/` on branch `experiment/e05-anatomy`: `organ_subject.csv` (every subject × organ × erosion × method), `organ_patient.csv`, `organ_distribution.csv`, `spatial_bands.csv`, `spatial_acf.csv`, `lesions.csv`, `native_resampling.csv`, `joint_lungs.npz`, `external_measures.csv`, `phase2_derived.json`. Cluster jobs: 214975 (phantom analyses, node003), 214979–214985 (external inference), 214986 (measures and summary); code snapshot `p2-da7872b`.
+
+
+# Training choices for the 3D U-Net {#sec-s-ablation}
+
+{{< include _registry/e02_3d.md >}}
+
+![Paired change from the 75k-step reference.](../figures/registry/e02_3d_ablations.png){#fig-abl}
+
+- **Capacity is the clearest lever.** Widening helped all 10 subjects on both primary metrics. Halving the filters hurt all 10.
+- **Most other changes did not help.** Dice loss improved the 19-class score but worsened density and material scores.
+- **Small gaps are not conclusive.** The reference run itself moved by about 0.0007 in MAE between late checkpoints (@fig-curves). Differences of that size, such as class weight 0.3, 150k steps and residual blocks, could be training noise. There are no repeat seeds for any 3D model.
+
+![Validation during training.](../figures/registry/e02_3d_curves.png){#fig-curves}
+
+**On 3D against 2D.** The 3D base network beats the 2D joint model on density in 10/10 subjects and on material in 9/10. The two differ in network design, normalisation, patch sampling and parameter count, so this is not a clean test of dimensionality. At equal parameter count, 3D was better on material Dice (8/10) but *worse* on density (0/10 better). The supported claim is "3D context plus capacity", not "3D alone".
+
+
+# Diffusion against the 3D U-Net {#sec-diffres}
+
+Scored on a 64-slice slab, density only. These values must not be set against the group A table: the same U-Net scores 0.0232 here and 0.0207 there (which also differ in using the mean and the median over subjects).
+
+| Method | MAE | RMSE | Boundary MAE | Histogram distance | Sharpness (1 = truth) | Seconds per slab |
+|---|---|---|---|---|---|---|
+| 3D U-Net (`u5_s11`) | **0.0232** | **0.0451** | **0.0581** | 0.0119 | 0.76 | 4 |
+| D1b, 1 sample, 100 steps | 0.0318 | 0.0599 | 0.0795 | **0.0093** | 1.11 | 544 |
+| D1b, mean of 4, 100 steps | 0.0258 | 0.0494 | 0.0665 | 0.0106 | **0.90** | about 2,180 |
+| D1 pilot, mean of 4 | 0.374 | – | – | – | – | – |
+
+![Effect of sampling steps.](../figures/registry/e03_diffusion.png)
+
+- **Voxel accuracy favours the U-Net.** It has lower MAE in 9/10 subjects against the 4-sample mean and in 10/10 against a single sample.
+- **Distribution and texture favour diffusion.** One D1b sample has a closer density histogram in 9/10 subjects and closer sharpness in 9/10. This matches the expected trade-off between distortion and realism [@blau_2018]. The values were already in the saved file, but the journals listed them as pending, so **this is their first report**. They were analysed after the fact: treat the finding as preliminary.
+- **Samples do vary:** mean between-sample SD is 0.025 g/cm³. Whether that spread is a calibrated uncertainty was not tested.
+- **The comparison is incomplete.** D1b had half the batch size, smaller patches and no tuning; it was never scored against `u5a_wide`; and more than 100 steps might help further.
+
+
+# First patient-specific analysis (December 17) {#sec-physics}
+
+Superseded in scope by the main report's Phase II analysis, which repeats these tests on all cohorts with erosion in millimetres. Kept because the emphysema-burden test and the centred maps are not repeated there.
+
+*Exploratory analysis, 2026-12-17. No retraining. Saved 3D U-Net (u5a_wide) predictions on the 10 COPD validation subjects. Thresholds and population means come from the 46 training subjects only. No test subject was opened.*
+
+**Question.** When the network gets a patient's density right, is it reading that patient's physics from the CT, or returning a typical value for the tissue it has recognised? Three tests address this, each on the same ground-truth organ masks for every method, so segmentation errors are left out.
+
+**Methods compared.** 3D U-Net; the frozen E01 intensity lookup B3 (isotonic map of σ = 1 voxel smoothed CT); raw CT as $1+\mathrm{HU}/1000$; and a constant equal to the training-population mean. *Interior* voxels have purity 1 and all six neighbours in the same organ, which removes partial-volume boundaries. The unit of analysis is the subject; intervals are 10,000-sample bootstraps over subjects (n = 10, so they are wide).
+
+**One design fact decides the interpretation.** In the phantoms, density is constant inside each label. Muscle, fat, aorta and emphysema therefore have a single true density per subject away from boundaries. Only lung parenchyma and trabecular bone carry real internal texture, from density bins at 0.25 mm (checked on 10313: interior emphysema and muscle SD < 10⁻⁴ g/cm³, which is float16 storage noise).
+
+### Interpatient variation: recovered, shrunk, or not at all
+
+![Subject-mean density, predicted against true, on ground-truth masks. Grey: identity. Dashed: training-population mean. Blue line: least-squares fit to the 10 subjects. Emphysema uses interior voxels. [PNG](../figures/hetero/het1_interpatient_scatter.png) · [PDF](../figures/hetero/het1_interpatient_scatter.pdf)](../figures/hetero/het1_interpatient_scatter.png){#fig-het1}
+
+{{< include _hetero/het1.md >}}
+
+- **Whole-lung density tracks the patient (r 1.00, slope 0.89), but what varies is emphysema extent, not tissue density.** Across subjects, whole-lung mean density correlates −0.99 with emphysema burden. Parenchyma density itself varies by only 0.004 g/cm³ between subjects. There the U-Net is *worse* than the constant (MAE 0.010 vs 0.004), because of a −0.010 g/cm³ bias.
+- **Emphysema density is in the CT, and the network ranks it but halves its range.** On interior voxels: r 0.98, slope 0.44 [0.38, 0.52], SD ratio 0.45. MAE is 0.014, against 0.021 for the constant. Raw CT over the same voxels gives r 0.88 and slope 0.91 (n = 9; subject 19228 has only 266 interior emphysema voxels), but is offset by +0.04 g/cm³. So the signal is present and the network shrinks it toward the population mean. Emphysema density is unrelated to emphysema extent (r −0.07 over 46 training subjects; partial r of the prediction with truth, given extent, 0.98), so the network is not inferring density from extent.
+- **Tissues that vary by about 1% between subjects are mostly not individualised.** Muscle, aorta, esophagus and rib bone have slopes of −0.3 to 0.2. Their MAE equals the constant's, so the prediction is the population value. Fat and spine trabecular bone are partly individualised: r 0.62 and 0.76, slopes 0.22 and 0.28, MAE about 25% below the constant.
+- **The intensity baselines are biased, not individualising.** B3 and raw CT are offset by 0.02–0.10 g/cm³ in soft tissue and bone. Subject-level differences that small cannot be read off an uncalibrated intensity.
+
+### Intra-organ heterogeneity: in the right place, at reduced amplitude
+
+Each field minus its own organ mean (truth and every estimate separately), compared voxel by voxel inside the ground-truth mask. Pearson r measures whether the pattern is in the right place; the SD ratio measures its amplitude. To find which spatial scales are recoverable, both fields are smoothed by the same Gaussian (σ = 0.6, 1.2 and 2.4 mm), restricted to interior voxels so that nothing leaks across the boundary.
+
+![Mean-centred density, same colour scale (±0.1 g/cm³) in every panel. Subject 10379 has the median lung-parenchyma r, so it is a typical subject, not the best. Grey: outside the displayed organs. [PNG](../figures/hetero/het2_centred_maps.png) · [PDF](../figures/hetero/het2_centred_maps.pdf)](../figures/hetero/het2_centred_maps.png){#fig-het2maps}
+
+![Agreement of mean-centred fields on interior voxels as a function of smoothing. Thin lines: subjects; thick: mean. [PNG](../figures/hetero/het2_spatial_scales.png) · [PDF](../figures/hetero/het2_spatial_scales.pdf)](../figures/hetero/het2_spatial_scales.png){#fig-het2scales}
+
+{{< include _hetero/het2.md >}}
+
+- **The texture is put in the right place.** At the voxel scale on interior voxels, U-Net r is 0.45 (lung parenchyma), 0.49 (spine) and 0.42 (ribs). Raw CT gives 0.15–0.18 and B3 0.02–0.09. At 1.2 mm, U-Net reaches 0.68–0.77 against 0.29–0.37 for equally smoothed CT. The U-Net beats both baselines in every subject at every scale up to 1.2 mm (and in 29 of 30 subject-organ pairs at 2.4 mm). A population prior cannot place a pattern at a particular location in a particular patient, so this agreement comes from the patient's CT. The network acts as a better denoiser and deblurrer than smoothing.
+- **The amplitude is underestimated.** The U-Net's interior SD is 0.49–0.62 of the true SD at the voxel scale and 0.74–0.92 at 1.2 mm. This is the conditional-mean smoothing expected from an L1 loss. Detail finer than about 1 mm is mostly lost.
+- **Constant tissue gets spurious texture.** Interior muscle and emphysema have no true variation, yet the U-Net puts 0.010 and 0.013 g/cm³ of SD there. That is about a fifth of the real texture amplitude in lung and bone.
+- **Boundaries inflate the scores.** Over all voxels, r is higher (lung 0.65, muscle 0.76) because partial volume at organ edges is easy to reproduce. Interior-only values are the honest measure of internal heterogeneity.
+
+### Emphysema burden: extent is recovered, density is compressed
+
+**Definitions.** The truth is the fraction of ground-truth lung voxels (lungs = parenchyma + emphysema + 'lung' + fissure, inside the evaluation region) whose label is emphysema. Every method is scored inside the same ground-truth lung mask, and none uses the emphysema mask. One extra row uses the U-Net's own lung mask, which makes it fully automatic.
+
+**Thresholds, set on training data only.**
+
+- ρ\* is the density below which the pooled training *truth* density has the same lung fraction as the pooled training emphysema label (16.8%). This gives ρ\* = 0.173 g/cm³, applied to U-Net and B3 density.
+- CT\* is the same rule applied to training CT: CT\* = −821 HU.
+- The conventional LAA−950 uses the textbook −950 HU.
+
+![Emphysema burden per validation subject, against truth. Grey line: identity. [PNG](../figures/hetero/het3_emphysema_burden.png) · [PDF](../figures/hetero/het3_emphysema_burden.pdf)](../figures/hetero/het3_emphysema_burden.png){#fig-het3}
+
+![Density inside emphysema (interior voxels of the true mask): what the burden does not show. [PNG](../figures/hetero/het3_emphysema_density.png) · [PDF](../figures/hetero/het3_emphysema_density.pdf)](../figures/hetero/het3_emphysema_density.png){#fig-het3d width=55%}
+
+{{< include _hetero/het3.md >}}
+
+- **Extent is recovered almost perfectly** by the U-Net, through either its density (MAE 0.08 percentage points) or its emphysema class (0.06 pp). With its own lung mask the error is still 0.12 pp.
+- **Conventional LAA−950 fails on these images** (bias −10 pp, slope 0.46). The simulated reconstruction is not HU-calibrated ($y \approx 4820\,\mu_{70} - 963$), so emphysema sits near −890 HU. The same CT with a threshold calibrated on training data has an MAE of 0.9 pp, so the extent information was already in the CT. B3 over-counts by +3.9 pp. The likely cause, its lookup mapping low-HU parenchyma below ρ\*, was not checked.
+- **Extent and density are separate results.** Burden is excellent, yet the density inside emphysema is compressed to 44% of its true range (@fig-het3d). A burden score alone would hide that.
+- **This test is easy by design.** Phantom emphysema is a discrete label at 0.02–0.08 g/cm³ inside parenchyma at about 0.28 g/cm³. That density gap does not exist in real lungs, where emphysema is a continuum. Near-perfect burden here says nothing about burden on clinical CT.
+
+### What this answers, and what it does not
+
+**Supported, in these phantoms.**
+
+- The CT determines where texture sits inside lung and trabecular bone, at about 1 mm and coarser.
+- The CT determines the extent of emphysema, and the subject rank of its density.
+- The network recovers all three far better than intensity mappings.
+
+**Not recovered.**
+
+- Subject differences of about 1% in soft tissue and parenchyma density. For these the network returns the population value.
+- The full amplitude of any variation. Emphysema density, trabecular density and texture are all shrunk toward the mean, by factors of about 0.3–0.6.
+
+These are prediction results. They are not evidence of physical identifiability.
+
+**Open alternatives.**
+
+- The shrinkage could be a loss and capacity effect (L1, few high-emphysema training subjects) rather than missing information. Raw CT keeps slope 0.91 for emphysema density, which argues for the former, but no model change was tested.
+- The phantom's density model (fixed compositions, about 16 factors per subject, discrete texture bins) is far simpler than tissue. Agreement here is an upper bound on what is possible with patients.
+
+**Limits of this analysis.** n = 10, so slope CIs are wide. One model and one seed. Ground-truth masks are used throughout, which is optimistic for the U-Net where segmentation fails. The truth density is stored as float16 (resolution about 0.0005 g/cm³ near 1).
+
+**Evidence.**
+
+- Code: `experiments/e05/hetero.py` (cluster job 214296, node004, snapshot `het-97198af`) and `experiments/e05/hetero_figs.py`.
+- Per-subject data and summary: `reports/e05/hetero/`.
+
+
+
+# Other cohorts, imaging protocol and the first clinical summary {#sec-s-gen}
+
+### Other phantom populations, no retraining (groups C1–C3)
+
+| Cohort | n | Density MAE, U-Net | Density MAE, intensity map | Material Dice, U-Net |
+|---|---|---|---|---|
+| COPD | 10 | 0.0200 | 0.0527 | 0.964 |
+| LungLesions | 10 | 0.0214 | 0.0486 | 0.956 |
+| LiverLesions | 9 | 0.0174 | 0.0300 | 0.728 (75% of voxels) |
+
+These cohorts differ in anatomy and region, so ranking models *across* rows is not meaningful. In particular, the liver MAE is low because uniform abdomen is easy, not because the model is better there.
+
+![The same structures in three cohorts.](../figures/present/fig4_cohorts_structures.png)
+
+- **New patients, same scan type: it holds.** LungLesions matches COPD on shared organs. Lesions have no class and become "vessel" (84% of voxels), with density 0.058 g/cm³ too low.
+- **New anatomy: identity fails.** Every unseen abdominal organ becomes "muscle". The iodinated blood pool is also called muscle (Dice 0.06).
+- **The good abdominal density is mostly luck of the label.** Organ means do not follow the truth: the slope is −0.005 over 98 subject–organ points. Predictions sit near muscle density, and these organs happen to be within a few percent of it. For the untextured liver-cohort lung and for fat, the network does worse than simply assigning the predicted class its average density.
+- **Iodine is invisible (group G).** Mass density is right to about 0.02 g/cm³, but a simulated scan of the predicted phantom would be 78–132 HU too dark in enhanced organs. No COPD material contains iodine.
+
+### Imaging protocol (group E)
+
+| Change to the input CT | 3D U-Net | 2D U-Net | Intensity map |
+|---|---|---|---|
+| Recalibrated HU (about +35 HU in soft tissue) | 0.003 | 0.014 | 0.024 |
+| +40 HU above −500 HU | 0.009 | 0.020 | 0.043 |
+| White noise, SD 20 HU | 0.001 | 0.004 | < 0.001 |
+
+Values are the largest shift in mean predicted density (g/cm³) in any organ. The 3D model is insensitive to global HU shifts and white noise. **Blur, kernel, correlated noise, dose and slice thickness were not tested in isolation.** Each subject has one official reconstruction, so robustness to reconstruction is an open question.
+
+### Clinical chest CT (groups F and H): plausibility only
+
+| Structure | Agreement, whole scan (F1) | Agreement, thorax only (F2) | Ceiling on phantoms |
+|---|---|---|---|
+| Lungs | 0.926 | 0.940 | 0.965 |
+| Aorta | 0.758 | 0.767 | 0.807 |
+| Spine | 0.691 | 0.730 | 0.723 |
+| Ribs | 0.666 | 0.695 | 0.655 |
+| Sternum | 0.349 | 0.402 | 0.919 |
+| Esophagus | 0.369 | 0.363 | 0.782 |
+| Scapula | 0.212 | 0.245 | 0.585 |
+
+Agreement is Dice against TotalSegmentator, which is itself a model. The ceiling is how well TotalSegmentator matches phantom truth on simulated CT.
+
+- **The 3D models transfer far better than 2D on contrast scans.** For the aorta, 0.76 against 0.11: the 2D model calls enhanced blood bone. Lungs are the exception, at 0.944 for 2D and 0.926 for 3D wide.
+- **The best model on phantoms is not the best here.** The smaller 3D networks agree slightly more on the aorta (0.774 and 0.787 against 0.758).
+- **Sternum, esophagus and scapula fail,** mostly inside the thorax.
+- **Soft tissue and bone come out lighter than in training** (back muscle 0.99 against 1.05 g/cm³ as a mean; 1.018 against 1.047 as a median of voxels). HU calibration has been ruled out as the cause. Anatomy, contrast and reconstruction remain candidates.
+- **Round trip (preliminary).** Predicted phantoms were put through a LEAP-based simulator, not DukeSim. Muscle came out about 66 HU darker than the real scan: about 40 HU from the predicted density, the rest from the simulator.
+
+
+# Clinical CT: what transfers, what fails, and why {#sec-clinical-why}
+
+{{< include _present/clinical_why.md >}}
+
+
+# Discrepancies found in this audit {#sec-errata}
+
+The older pages were left as they are. Where they disagree with this list, use this list.
+
+| Where | Says | Evidence shows |
+|---|---|---|
+| `state/experiments/e02.md`, batch 3 | "Keep lr 1e-4" | The reference rate is **1e-3**; the rejected one is 3e-4 |
+| `STATUS.md` and `e03.md` before this audit | Diffusion diversity, boundary and histogram metrics pending | All are in `d1b_eval_80000.json`; see @sec-diffres |
+| [Anatomy](anatomy.qmd), stress test | 2D shifts by 0.003–0.006 under recalibration | True for most organs; emphysema shifts −0.014, vessels +0.009, skin −0.007 |
+| [Anatomy](anatomy.qmd), part 1 | Emphysema variation 0.47, cited to E00 | 0.47 is for the 10 validation subjects; over all 67 it is 0.35 |
+| [Anatomy](anatomy.qmd), text and two figures | Airway boundary fraction 30%, bias +0.032 | Values from before the correction; now 22% and +0.025 |
+| [Results](results.qmd) | 2.5D listed beside the 2D model | They used different loss regions. Compare `u4f_s11` with `u3f_s11` |
+| [Results](results.qmd) | 2.5D 19-class Dice 0.758 | 0.757 (rounded twice) |
+| COPD material Dice | 0.961 in one place, 0.964 in another | Both correct: original and corrected airway scoring |
+| `README.md` before this audit | Repository is private, and public | It is **public** |
+
+## Planned deliverables that do not exist
+
+`reports/run_manifest.json`, `reports/decisions.md`, `reports/ablation_registry.json`, the frozen-model files for E02 and E03, and everything in E04. `reports/runs/` holds only a README. The registries on this site now fill the first three roles; freezing models is still to do.
+
+
+# Reproducing and handing over {#sec-repro}
+
+## Where things are
+
+`$W` = `/scratch/railabs/yb107/research-output/truect-copd-density` on the cluster.
+
+| What | Where |
+|---|---|
+| Source data (read-only) | `/scratch/railabs/yb107/Datasets/TrueCT` |
+| NIfTI version of the COPD pairs | `.../TrueCT/derived/copd_nifti/` |
+| CT-grid targets, 67 subjects (163 GB) | `$W/results/e00/targets/<id>/` |
+| Lung and liver targets | `$W/results/e05/cohorts/<cohort>/targets/` |
+| 3D training cache (48 GB) | `$W/cache/e02_3d/` |
+| **Best model** | `$W/checkpoints/e02/u5a_wide/last.pt` |
+| Diffusion model | `$W/checkpoints/e03/d1b/last.pt` |
+| Saved COPD predictions | `$W/results/e05/organ_eval/pred/<model>/` |
+| Exact code of each job | `$W/code/<snapshot>/` |
+| Clinical data and ID map (**private**) | `.../Datasets/DUHS_CT_CHEST_thin`, `$W/private/` |
+
+`$W` is on scratch storage. I did not find a record of a backup of the checkpoints (7.4 GB).
+
+## 3D runs and checkpoints
+
+{{< include _registry/runs.md >}}
+
+Full hashes and all settings: `reports/registry/runs.csv`. Only the final checkpoint of each run was kept.
+
+## Environment
+
+- Use `reports/registry/environment_main.txt`, read from the cluster environment during this audit (Python 3.11, torch 2.14.1+cu126, MONAI 1.6.1).
+- **Do not rely on `pyproject.toml` or `uv.lock`.** They predate training and omit torch, MONAI, scikit-learn, einops and nibabel on `main`.
+- TotalSegmentator has its own environment: `reports/registry/environment_totalseg.txt`.
+
+## Check the numbers (no cluster needed)
+
+```bash
+python3 scripts/build_registry.py     # recompute every registered value and compare with the docs
+uv run --no-project --with matplotlib --with numpy python scripts/registry_figs.py
+uv run --no-project --with numpy --with pytest python -m pytest tests
+cd docs/report && quarto render       # from the main checkout, not a worktree
+```
+
+## Rerun training or evaluation (cluster)
+
+```bash
+git worktree add ../e02 experiment/e02-unet          # code lives on experiment branches
+# copy that folder to $W/code/<name>, then from inside it:
+sbatch --gres=gpu:4 --cpus-per-task=64 experiments/e02/run.sbatch \
+  torchrun --standalone --nproc_per_node=4 train3d.py configs/u5a_wide.json
+```
+
+A run resumes from `last.pt` if one exists, so use a new config name for a fresh run.
+
+| Task | Script | Branch |
+|---|---|---|
+| Registration, targets | `experiments/e00/align.py`, `build_targets.py` | `e00-alignment`, `e00-qualification`; `e05-cohorts` for lung and liver |
+| Intensity baselines | `experiments/e01/baselines.py` | `e01-baselines` |
+| 3D U-Net | `experiments/e02/prep3d.py`, `train3d.py` | `e02-unet` |
+| Diffusion | `experiments/e03/ddpm3d.py train` or `eval` | `e03-diffusion` |
+| Organs, cohorts, stress test | `experiments/e05/organ_eval.py`, `cohort_eval.py`, `calib_stress.py` | `e05-anatomy` |
+| Clinical inference, simulation | `experiments/realct/infer.py`, `simct/simct.py` | `realct-inference` |
+| Export and validator | `experiments/e00/dukesim_export.py` | `e00-export` |
+
+For one new volume, use the functions in `train3d.py`. This outline follows the code but was not executed here:
+
+```python
+s = torch.load("last.pt", map_location="cpu", weights_only=False)   # trusted file
+model = build(s["cfg"]).cuda().eval(); model.load_state_dict(s["model"])
+density, cls = predict_volume(model, ct, s["cfg"], s["norm"], (0, ct.shape[0] - 1))
+```
+
+`ct` must be a [slice, row, column] array in HU-like units on a 0.6 mm grid, in the training orientation (axes increasing toward inferior, posterior, left). Class numbers index `truect.data.CLASSES`.
+
+## To finish the study: E04
+
+1. Write down the frozen choices before looking: `u5a_wide`, `u5_s11`, D1b (100 steps, mean of 4), B3 and B4, and the corrected airway definition.
+2. Run each once on the 11 test subjects. Report the rim of subject 18762 separately, because its body is cut off by the field of view.
+3. Export the predicted phantoms and run the validator on them.
+4. Report subject-level bootstrap intervals, and accept the result.
+
+## Data protection
+
+The repository and website are public. Clinical scans appear only under anonymous IDs. In this audit I compared every branch with the private ID map and found no match. Eight cluster code snapshots (`realct-*`, 17–18 November) come from commits that are on no branch. Leave them unpublished: at least one of their commit messages contains what look like clinical series numbers.
+
+
+# Archived 2D experiments {#sec-archive}
+
+These runs came first and informed the 3D design. They are not a contribution of the project.
+
+{{< include _registry/e02_2d.md >}}
+
+- **Joint heads** matched or slightly beat separate density and class networks.
+- **Training on outside air** (`fov`) cost 0.024 material Dice in 10/10 subjects, so later models train inside the body only.
+- **Adjacent slices** helped: `u4f_s11` beat `u3f_s11` in 10/10 subjects.
+- **Seeds** 11, 22 and 33 gave a spread of about 0.0005 in MAE.
+- **On clinical contrast CT** the 2D models failed on blood vessels.
+
+
+# References
