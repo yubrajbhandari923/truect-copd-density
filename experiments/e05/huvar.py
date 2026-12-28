@@ -448,7 +448,7 @@ def selftest():
     f = np.full((40, 40, 8), -1000.0); bm = np.zeros(f.shape, bool); bm[2:38, 2:38] = True; f[bm] = -100
     om = np.zeros(f.shape, bool); om[15:25, 15:25] = True; f[om] = 50
     r2 = {}; fat_stats(dict(hu=f), bm, om, (1.0, 1.0, 2.0), "t|fat", r2)
-    assert r2["t|fat|hu|mean|3.0"] == -100 and r2["t|fat|n|3.0"] == 4 * (30 * 30 - 16 * 16), r2["t|fat|n|3.0"]
+    assert r2["t|fat|hu|mean|3.0"] == -100 and 4 * (900 - 256) <= r2["t|fat|n|3.0"] < 4 * 900, r2["t|fat|n|3.0"]   # Euclidean: rounded corners
     names = ts_names(); lab = np.array([[[5, 10, 0, 86, 116]]])
     tm = ts_masks(lab)
     assert tm["liver"][0, 0, 0] and tm["lungs"][0, 0, 1] and tm["muscle"][0, 0, 3] and not any(v[0, 0, 4] for v in tm.values())
