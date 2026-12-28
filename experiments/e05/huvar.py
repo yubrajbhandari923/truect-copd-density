@@ -160,14 +160,23 @@ def fat_stats(fields, body, organs, sp, prefix, res):
         res[f"{prefix}|{fn}|pct"] = np.percentile(v, PCT).astype(np.float32)
 
 
-def body_from_ct(a, thr=-500):
+def body_from_ct(a, zax=2, thr=-500):
+    """> thr HU, largest 3D component, holes filled slice by slice along zax (3D filling leaves the lungs out: they reach
+    outside air through the trachea)."""
     from scipy import ndimage as ndi
     m = a > thr
     lab, n = ndi.label(m)
     if n == 0:
         return m
     m = lab == (np.bincount(lab.ravel())[1:].argmax() + 1)
-    return ndi.binary_fill_holes(m)
+    m = np.moveaxis(m, zax, 0)
+    for i in range(m.shape[0]):
+        m[i] = ndi.binary_fill_holes(m[i])
+    return np.moveaxis(m, 0, zax)
+
+
+def sup_axis(aff):
+    return int(np.argmax(np.abs(aff[2, :3])))
 
 
 def ts_names():
@@ -228,7 +237,7 @@ def truect_one(args):
         tm = ts_masks(ts)
         for g, m in tm.items():
             organ_stats(fields, m & inside, sp, f"ts|{g}", res)
-        fat_stats(dict(recon=ct, gt64=gt), body_from_ct(ct) & inside, ts > 0, sp, "ts|fat", res)
+        fat_stats(dict(recon=ct, gt64=gt), body_from_ct(ct, sup_axis(img.affine)) & inside, ts > 0, sp, "ts|fat", res)
     organs_ph = np.isin(oid, [k for k, v in names.items() if v not in ("body", "air", "skin")]) & inside
     fat_stats(dict(recon=ct, gt64=gt), body, organs_ph, sp, "ph|fat", res)
     # phantom-truth fat: label 'body' (adipose-like background tissue), eroded 3 mm
@@ -338,10 +347,9 @@ def clinical_one(args):
         ct = np.asarray(img.dataobj, np.float32)
         lab = np.asarray(msk.dataobj).astype(np.int16)
         res = dict(dataset=ds, case=case, spacing=np.array(sp), hu_min=float(ct.min()))
-        body = body_from_ct(ct)
-        for g, m in ts_masks(lab).items():
-            organ_stats(dict(hu=ct), m & body, sp, f"ts|{g}", res)
-        fat_stats(dict(hu=ct), body, lab > 0, sp, "ts|fat", res)
+        for g, m in ts_masks(lab).items():                # TS organs lie inside the body; no body mask needed
+            organ_stats(dict(hu=ct), m, sp, f"ts|{g}", res)
+        fat_stats(dict(hu=ct), body_from_ct(ct, sup_axis(img.affine)), lab > 0, sp, "ts|fat", res)
     except Exception as e:                                 # unreadable/corrupt file: record and continue
         print("FAIL", ds, case, repr(e), flush=True); return case
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -355,6 +363,50 @@ def clinical(out, workers=48):
     with Pool(int(workers), maxtasksperchild=20) as p:
         for _ in p.imap_unordered(clinical_one, jobs, chunksize=2):
             pass
+
+
+# ---------------------------------------------------------------- flatten (numpy only; stats and figures run locally)
+def flatten(out):
+    """All per-case npz -> <out>/flat/long.csv (one row per case x mask x organ x field) + hist10.npz (10 HU bins, counts)."""
+    meta = {(r["dataset"], r["case"]): r for r in rows(Path(out) / "clinical_cases.csv")}
+    recs, hk, hv = [], [], []
+    files = sorted((Path(out) / "truect").glob("*.npz")) + sorted((Path(out) / "clinical").glob("*.npz"))
+    for f in files:
+        z = dict(np.load(f))
+        if "cohort" in z:
+            src, case, base = str(z["cohort"]), str(z["sid"]), dict(emph_frac=float(z["emph_frac"]))
+        else:
+            src, case = str(z["dataset"]), str(z["case"])
+            base = {k: v for k, v in meta[(src, case)].items() if k not in ("dataset", "case")}
+        sp = z["spacing"]
+        base.update(dz=float(sp.max()), dxy=float(sp.min()))
+        groups = {}
+        for k in z:
+            p = k.split("|")
+            if len(p) >= 3:
+                groups.setdefault((p[0], p[1]), set()).add(p[2])
+        for (mask, organ), fields in groups.items():
+            for fld in fields - {"vol_ml", "n"}:
+                r = dict(source=src, case=case, mask=mask, organ=organ, field=fld, **base)
+                r["vol_ml"] = float(z.get(f"{mask}|{organ}|vol_ml", np.nan))
+                r["n3"] = int(z.get(f"{mask}|{organ}|n|3.0", 0))
+                for e in EROS:
+                    r[f"mean{e:g}"] = float(z.get(f"{mask}|{organ}|{fld}|mean|{e}", np.nan))
+                for s in ("sd", "sd_smooth", "sd_hp", "laa950", "laa910"):
+                    r[s] = float(z.get(f"{mask}|{organ}|{fld}|{s}", np.nan))
+                pc = z.get(f"{mask}|{organ}|{fld}|pct")
+                for q, v in zip(PCT, pc if pc is not None else [np.nan] * len(PCT)):
+                    r[f"p{q}"] = float(v)
+                recs.append(r)
+                h = z.get(f"{mask}|{organ}|{fld}|hist")
+                if h is not None:
+                    hk.append(f"{src}|{case}|{mask}|{organ}|{fld}"); hv.append(h.reshape(-1, 5).sum(1).astype(np.int32))
+    keys = list(dict.fromkeys(k for r in recs for k in r))
+    d = Path(out) / "flat"; d.mkdir(exist_ok=True)
+    with open(d / "long.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys, restval=""); w.writeheader(); w.writerows(recs)
+    np.savez_compressed(d / "hist10.npz", keys=np.array(hk), counts=np.stack(hv), edges=BINS[::5])
+    print("flatten", len(files), "files", len(recs), "rows", len(hk), "histograms")
 
 
 # ---------------------------------------------------------------- self-test
@@ -378,8 +430,11 @@ def selftest():
     assert e[:, 20, 10].sum() == 30 - 2 * 5 and e[20, 20, :].sum() == 14 - 2 * 2, (e[:, 20, 10].sum(), e[20, 20, :].sum())
     assert kernel_class("Philips", "B") == "soft" and kernel_class("Siemens Healthineers", "['Br60f', '3']") == "sharp"
     assert kernel_class("SIEMENS", "['Br36d', '3']") == "soft" and kernel_class("PNMS", "EA") == "unknown"
+    b = np.full((30, 30, 10), -1000.0); b[3:27, 3:27] = 40; b[8:22, 8:22, :] = -850   # lung reaches the volume edge along z, as through the trachea
+    from scipy import ndimage as ndi
+    assert not ndi.binary_fill_holes(b > -500)[10, 10, 5] and body_from_ct(b)[10, 10, 5] and not body_from_ct(b)[0, 0, 5]
     print("huvar selftest ok; water mu64", round(mw, 4), "muscle HU64", round(hu, 1))
 
 
 if __name__ == "__main__":
-    {"materials": materials, "truect": truect, "select": select, "clinical": clinical, "test": selftest}[sys.argv[1]](*sys.argv[2:])
+    {"materials": materials, "truect": truect, "select": select, "clinical": clinical, "flatten": flatten, "test": selftest}[sys.argv[1]](*sys.argv[2:])
