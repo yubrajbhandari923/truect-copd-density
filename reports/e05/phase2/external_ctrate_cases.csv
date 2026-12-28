@@ -1,0 +1,31 @@
+case,group,pid,manufacturer,kernel,sex,age,dz,dxy,pair
+valid_198_a_1,emphysema,valid_198,Siemens Healthineers,"['Bl56f', '3']",M,33,1.25,"[0.72693359375, 0.72693359375]",0
+valid_731_a_1,control,valid_731,Siemens Healthineers,"['Bl56f', '3']",M,31,1.25,"[0.70703125, 0.70703125]",0
+valid_517_a_1,emphysema,valid_517,Siemens Healthineers,"['Br40f', '3']",M,37,1.0,"[0.7109375, 0.7109375]",1
+valid_92_a_1,control,valid_92,Siemens Healthineers,"['Br40f', '3']",M,33,1.0,"[0.64038671875, 0.64038671875]",1
+valid_795_a_1,emphysema,valid_795,Siemens Healthineers,"['Bl56f', '3']",M,66,1.25,"[0.68771484375, 0.68771484375]",2
+valid_1246_a_1,control,valid_1246,Siemens Healthineers,"['Bl56f', '3']",M,67,1.25,"[0.7712734375, 0.7712734375]",2
+valid_183_a_1,emphysema,valid_183,Philips,YA,M,41,1.5,"[0.325195312, 0.325195312]",3
+valid_1210_a_1,control,valid_1210,Philips,YA,M,38,1.5,"[0.352539062, 0.352539062]",3
+valid_117_a_1,emphysema,valid_117,Philips,YA,M,45,1.5,"[0.48828125, 0.48828125]",4
+valid_368_a_1,control,valid_368,Philips,YA,M,41,1.5,"[0.4140625, 0.4140625]",4
+valid_581_a_1,emphysema,valid_581,Philips,YA,M,74,1.5,"[0.41015625, 0.41015625]",5
+valid_772_a_1,control,valid_772,Philips,YA,M,74,1.5,"[0.45703125, 0.45703125]",5
+valid_1259_a_1,emphysema,valid_1259,Siemens Healthineers,"['Br40f', '3']",M,46,1.0,"[0.75895703125, 0.75895703125]",6
+valid_485_a_1,control,valid_485,Siemens Healthineers,"['Br40f', '3']",M,49,1.0,"[0.8054609375, 0.8054609375]",6
+valid_350_a_1,emphysema,valid_350,Siemens Healthineers,"['Br40f', '3']",F,64,1.0,"[0.619140625, 0.619140625]",7
+valid_721_a_1,control,valid_721,Siemens Healthineers,"['Br40f', '3']",F,62,1.0,"[0.775390625, 0.775390625]",7
+valid_79_a_1,emphysema,valid_79,Philips,YA,M,80,1.5,"[0.374023438, 0.374023438]",8
+valid_355_a_1,control,valid_355,Philips,YA,M,84,1.5,"[0.344726562, 0.344726562]",8
+valid_761_a_1,emphysema,valid_761,Philips,YA,M,53,1.5,"[0.396484375, 0.396484375]",9
+valid_158_a_1,control,valid_158,Philips,YA,M,58,1.5,"[0.37109375, 0.37109375]",9
+valid_492_a_1,emphysema,valid_492,Siemens Healthineers,"['Br40f', '3']",M,70,1.0,"[0.66796875, 0.66796875]",10
+valid_787_a_1,control,valid_787,Siemens Healthineers,"['Br40f', '3']",M,68,1.0,"[0.63083984375, 0.63083984375]",10
+valid_80_a_1,emphysema,valid_80,Philips,YA,M,33,1.5,"[0.341796875, 0.341796875]",11
+valid_1224_a_1,control,valid_1224,Philips,YA,M,29,1.5,"[0.3671875, 0.3671875]",11
+valid_585_a_1,emphysema,valid_585,Philips,YA,M,46,1.5,"[0.341796875, 0.341796875]",12
+valid_791_a_1,control,valid_791,Philips,YA,M,51,1.5,"[0.409179688, 0.409179688]",12
+valid_74_a_1,emphysema,valid_74,Philips,YA,F,32,1.5,"[0.341796875, 0.341796875]",13
+valid_259_a_1,control,valid_259,Philips,YA,F,36,1.5,"[0.341796875, 0.341796875]",13
+valid_97_a_1,emphysema,valid_97,Siemens Healthineers,"['Br40f', '3']",F,55,1.0,"[0.69283203125, 0.69283203125]",14
+valid_5_a_1,control,valid_5,Siemens Healthineers,"['Br40f', '3']",F,60,1.0,"[0.83984375, 0.83984375]",14

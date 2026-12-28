@@ -1,0 +1,252 @@
+{
+ "disease": {
+  "copd_r_severity_lungmae": -0.7736356182736578,
+  "copd_r_density_bias": -0.9730312401811592,
+  "copd_slope_bias": -0.538013027690047,
+  "lung_lesions": 42,
+  "lung_large_ratio": 0.9380228031929727,
+  "lung_small_ratio": 0.45853649688796316,
+  "lung_n_small": 12,
+  "lung_vessel_frac": 0.8388455,
+  "liver_lesions": 30,
+  "liver_true_contrast_range": [
+   -0.016529999999999934,
+   0.015170000000000128
+  ],
+  "liver_r_unet_true": 0.7289619214232261,
+  "liver_r_unet_ct": 0.6304612043398266,
+  "liver_mean_abs_true": 0.007652999999999977,
+  "liver_mean_abs_unet": 0.016433633333333347,
+  "liver_mean_unet_minus_true": -0.01426530000000001
+ },
+ "external": {
+  "ctrate|lungs|laa950": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "laa950",
+   "ctl": 0.0135944,
+   "pos": 0.0336483,
+   "diff": 0.0200539,
+   "ci": "[-0.04608, 0.06559]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|pred_low": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "pred_low",
+   "ctl": 0.238707,
+   "pos": 0.218455,
+   "diff": -0.020251999999999992,
+   "ci": "[-0.1736, 0.167]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|pred_emph_class": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "pred_emph_class",
+   "ctl": 0.154314,
+   "pos": 0.166688,
+   "diff": 0.012373999999999996,
+   "ci": "[-0.1465, 0.1728]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|hu_mean": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "hu_mean",
+   "ctl": -810.336,
+   "pos": -826.979,
+   "diff": -16.64300000000003,
+   "ci": "[-56.85, 28.44]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|rho_mean": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "rho_mean",
+   "ctl": 0.24054,
+   "pos": 0.238834,
+   "diff": -0.001706000000000013,
+   "ci": "[-0.02138, 0.04167]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|hu_p15": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "hu_p15",
+   "ctl": -900.0,
+   "pos": -913.0,
+   "diff": -13.0,
+   "ci": "[-45, 17]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|slope_rho_hu": {
+   "cohort": "CT-RATE",
+   "organ": "lungs",
+   "measure": "slope_rho_hu",
+   "ctl": -0.000136442,
+   "pos": -0.000138685,
+   "diff": -2.2429999999999987e-06,
+   "ci": "[-2.8e-05, 1.963e-05]",
+   "n": "15/15"
+  },
+  "ctrate|muscle|hu_median": {
+   "cohort": "CT-RATE",
+   "organ": "muscle",
+   "measure": "hu_median",
+   "ctl": 41.0,
+   "pos": 42.0,
+   "diff": 1.0,
+   "ci": "[-17, 11]",
+   "n": "15/15"
+  },
+  "ctrate|muscle|rho_median": {
+   "cohort": "CT-RATE",
+   "organ": "muscle",
+   "measure": "rho_median",
+   "ctl": 1.01855,
+   "pos": 1.01855,
+   "diff": 0.0,
+   "ci": "[-0.00586, 0.00684]",
+   "n": "15/15"
+  },
+  "ctrate|aorta|hu_median": {
+   "cohort": "CT-RATE",
+   "organ": "aorta",
+   "measure": "hu_median",
+   "ctl": 46.0,
+   "pos": 45.0,
+   "diff": -1.0,
+   "ci": "[-4, 2]",
+   "n": "15/15"
+  },
+  "ctrate|aorta|rho_median": {
+   "cohort": "CT-RATE",
+   "organ": "aorta",
+   "measure": "rho_median",
+   "ctl": 1.05273,
+   "pos": 1.0498,
+   "diff": -0.002929999999999877,
+   "ci": "[-0.00683, 0.00488]",
+   "n": "15/15"
+  },
+  "ctrate|liver|hu_median": {
+   "cohort": "CT-RATE",
+   "organ": "liver",
+   "measure": "hu_median",
+   "ctl": 61.0,
+   "pos": 60.0,
+   "diff": -1.0,
+   "ci": "[-9, 8]",
+   "n": "15/15"
+  },
+  "ctrate|liver|rho_median": {
+   "cohort": "CT-RATE",
+   "organ": "liver",
+   "measure": "rho_median",
+   "ctl": 1.04688,
+   "pos": 1.04688,
+   "diff": 0.0,
+   "ci": "[0, 0.00097]",
+   "n": "15/15"
+  },
+  "merlin|liver|hu_median": {
+   "cohort": "Merlin",
+   "organ": "liver",
+   "measure": "hu_median",
+   "ctl": 115.0,
+   "pos": 90.0,
+   "diff": -25.0,
+   "ci": "[-39, -6]",
+   "n": "15/15"
+  },
+  "merlin|liver|rho_median": {
+   "cohort": "Merlin",
+   "organ": "liver",
+   "measure": "rho_median",
+   "ctl": 1.04688,
+   "pos": 1.0459,
+   "diff": -0.0009799999999999809,
+   "ci": "[-0.00586, 0.00196]",
+   "n": "15/15"
+  },
+  "merlin|liver|slope_rho_hu": {
+   "cohort": "Merlin",
+   "organ": "liver",
+   "measure": "slope_rho_hu",
+   "ctl": 0.00445192,
+   "pos": 0.00502688,
+   "diff": 0.0005749600000000002,
+   "ci": "[0.0001301, 0.001758]",
+   "n": "15/15"
+  },
+  "merlin|spleen|hu_median": {
+   "cohort": "Merlin",
+   "organ": "spleen",
+   "measure": "hu_median",
+   "ctl": 118.0,
+   "pos": 124.0,
+   "diff": 6.0,
+   "ci": "[-8, 18]",
+   "n": "15/15"
+  },
+  "merlin|spleen|rho_median": {
+   "cohort": "Merlin",
+   "organ": "spleen",
+   "measure": "rho_median",
+   "ctl": 1.04492,
+   "pos": 1.04688,
+   "diff": 0.0019599999999999618,
+   "ci": "[-0.00488, 0.00879]",
+   "n": "15/15"
+  },
+  "merlin|aorta|hu_median": {
+   "cohort": "Merlin",
+   "organ": "aorta",
+   "measure": "hu_median",
+   "ctl": 150.0,
+   "pos": 167.0,
+   "diff": 17.0,
+   "ci": "[-7, 29]",
+   "n": "15/15"
+  },
+  "merlin|aorta|rho_median": {
+   "cohort": "Merlin",
+   "organ": "aorta",
+   "measure": "rho_median",
+   "ctl": 1.04688,
+   "pos": 1.04688,
+   "diff": 0.0,
+   "ci": "[0, 0.01368]",
+   "n": "15/15"
+  },
+  "merlin|muscle|hu_median": {
+   "cohort": "Merlin",
+   "organ": "muscle",
+   "measure": "hu_median",
+   "ctl": 54.0,
+   "pos": 50.0,
+   "diff": -4.0,
+   "ci": "[-15, 8]",
+   "n": "15/15"
+  },
+  "merlin|muscle|rho_median": {
+   "cohort": "Merlin",
+   "organ": "muscle",
+   "measure": "rho_median",
+   "ctl": 1.01562,
+   "pos": 0.999023,
+   "diff": -0.016596999999999973,
+   "ci": "[-0.06005, 0.02295]",
+   "n": "15/15"
+  },
+  "ctrate|lungs|across_case_slope_per_100HU": 0.03727152496641841,
+  "ctrate|lungs|across_case_r": 0.7492726094676714,
+  "merlin|liver|across_case_slope_per_100HU": 0.006296153980507998,
+  "merlin|liver|across_case_r": 0.3192367387701565,
+  "merlin|spleen|across_case_slope_per_100HU": 0.027023373890769406,
+  "merlin|spleen|across_case_r": 0.3983255209603989,
+  "ctrate|muscle|across_case_slope_per_100HU": -0.002708684782680855,
+  "ctrate|muscle|across_case_r": -0.03659225921136443
+ }
+}
