@@ -218,6 +218,7 @@ div.csl-indent {
   <li><a href="#sec-res-hetero" id="toc-sec-res-hetero" class="nav-link" data-scroll-target="#sec-res-hetero"><span class="header-section-number">4.4</span> Does it keep heterogeneity within organs?</a></li>
   <li><a href="#sec-res-disease" id="toc-sec-res-disease" class="nav-link" data-scroll-target="#sec-res-disease"><span class="header-section-number">4.5</span> Is disease pulled toward normal?</a></li>
   <li><a href="#sec-clinical" id="toc-sec-clinical" class="nav-link" data-scroll-target="#sec-clinical"><span class="header-section-number">4.6</span> Clinical CT</a></li>
+  <li><a href="#sec-huvar" id="toc-sec-huvar" class="nav-link" data-scroll-target="#sec-huvar"><span class="header-section-number">4.7</span> Does TrueCT cover the HU variability of real patients?</a></li>
   </ul></li>
   <li><a href="#sec-synthesis" id="toc-sec-synthesis" class="nav-link" data-scroll-target="#sec-synthesis"><span class="header-section-number">5</span> Synthesis: where the error comes from</a></li>
   <li><a href="#sec-recommend" id="toc-sec-recommend" class="nav-link" data-scroll-target="#sec-recommend"><span class="header-section-number">6</span> Recommendations</a></li>
@@ -347,9 +348,21 @@ div.csl-indent {
 <td>CT-RATE: 16% of normal lung labelled emphysema; Merlin: liver HU −25 with steatosis, density −0.001 (<a href="#sec-clinical" class="quarto-xref">Section&nbsp;4.6</a>)</td>
 <td>Preliminary</td>
 </tr>
+<tr class="odd">
+<td><strong>Training data</strong></td>
+<td>TrueCT follows its ±15 HU rule, but real patients vary differently</td>
+<td>Between-patient SD: clinical/TrueCT 0.6–0.7 for blood, spleen, kidney; 1.5–1.9 for fat, muscle, lungs; 6.6 for bone. No steatosis, fixed iodine (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>)</td>
+<td>Verified (n = 1,180 and 2,590 patients)</td>
+</tr>
+<tr class="even">
+<td><strong>Training data</strong></td>
+<td>Phantom lungs too dense; reconstruction shifts soft tissue and bone</td>
+<td>Clinical lungs 150 HU less dense at matched volume; reconstruction reads soft tissue 31–35 HU and bone 142 HU below its own truth (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>)</td>
+<td>Verified</td>
+</tr>
 </tbody>
 </table>
-<p><strong>What to do next</strong> (<a href="#sec-recommend" class="quarto-xref">Section&nbsp;6</a>). The evidence does not yet call for patient conditioning or a bigger model. The CT already holds the information that the network shrinks. First fix the shrinkage and the noise in uniform tissue, with a loss or calibration change, and score at the phantom’s native resolution. Contrast, missing anatomy and bone realism decide clinical use; see <a href="#sec-recommend" class="quarto-xref">Section&nbsp;6</a>.</p>
+<p><strong>What to do next</strong> (<a href="#sec-recommend" class="quarto-xref">Section&nbsp;6</a>). The evidence does not yet call for patient conditioning or a bigger model. The CT already holds the information that the network shrinks. First fix the shrinkage and the noise in uniform tissue, with a loss or calibration change, and score at the phantom’s native resolution. For clinical use, the training phantoms themselves must change: lung density calibration, wider bone and muscle variation, fatty liver and variable contrast (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>).</p>
 </section>
 <section id="question-and-approach" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Question and approach</h1>
@@ -410,6 +423,12 @@ div.csl-indent {
 <td>15 steatosis + 15 controls</td>
 <td>Report labels</td>
 <td>Hepatic steatosis on abdominal CT</td>
+</tr>
+<tr class="odd">
+<td>CT-RATE and Merlin, HU only</td>
+<td>1,180 non-contrast chest patients; 2,590 portal-venous abdominal studies</td>
+<td>Report labels</td>
+<td>Clinical HU variability (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>); no model involved</td>
 </tr>
 </tbody>
 </table>
@@ -1542,6 +1561,503 @@ Figure&nbsp;7: Left: CT-RATE, emphysema fraction by CT (LAA−950) against the U
 <p>The earlier DUHS analysis (agreement with TotalSegmentator, failure drivers, contrast) is in the <a href="../chapters/supplement.html#sec-clinical-why">supplement</a>. In brief: lungs transfer; sternum, esophagus and scapula fail; enhanced blood becomes soft tissue in every scan.</p>
 </section>
 </section>
+<section id="sec-huvar" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-huvar"><span class="header-section-number">4.7</span> Does TrueCT cover the HU variability of real patients?</h2>
+<p>The TrueCT paper <span class="citation" data-cites="truect_challenge">(<a href="#ref-truect_challenge" role="doc-biblioref">Abadi et al. 2025</a>)</span> says patient-to-patient variability was added “by varying the average density values (per ICRU report) in the range of ±15 HU”, with emphysema at −950 ± 17 HU. Its ground truth is a 64 keV HU map. We ask three questions:</p>
+<ol type="1">
+<li>Do the phantoms follow that rule?</li>
+<li>Does the rule match real patients, organ by organ?</li>
+<li>Can gaps in the phantom tissue model explain the U-Net’s clinical failures?</li>
+</ol>
+<p><strong>Data.</strong> Nothing was trained and no test subject was used.</p>
+<ul>
+<li><strong>TrueCT truth:</strong>
+<ul>
+<li>64 keV HU of every train and validation phantom, from its own material table: 56 COPD, 55 LungLesions, 55 LiverLesions.</li>
+<li>The same truth on the CT grid, with organ masks, for 56 COPD and 10 LiverLesions phantoms.</li>
+</ul></li>
+<li><strong>TrueCT reconstruction:</strong> the challenge images of the same phantoms.</li>
+<li><strong>Clinical CT:</strong>
+<ul>
+<li>1,180 CT-RATE patients: non-contrast chest CT, one soft-kernel series each.</li>
+<li>2,590 Merlin studies: portal-venous abdominal CT.</li>
+<li>Contrast phase is set from the aorta and portal-vein HU. This classed 2,372 of 2,379 CT-RATE series as non-contrast, but only 4 Merlin studies, so non-contrast comparisons use CT-RATE and contrast comparisons use Merlin.</li>
+</ul></li>
+</ul>
+<p><strong>Measures.</strong></p>
+<ul>
+<li><strong>Masks:</strong> TotalSegmentator organs in every domain, including TrueCT COPD. Each organ is eroded by 3 mm, so boundaries do not count.</li>
+<li><strong>Patient level:</strong> the mean HU per organ. Between-patient spread is reported as SD and as robust SD (1.48 × MAD).</li>
+<li><strong>Within an organ:</strong> the SD after 1 mm Gaussian smoothing. In 1,067 paired reconstructions it changes by only 1–5 HU between soft and sharp kernels, while the raw SD changes by 37–79 HU.</li>
+<li><strong>Intervals:</strong> 95% bootstrap over patients.</li>
+</ul>
+<p>Code: <code>huvar.py</code> and <code>huvar_summary.py</code> (branch <code>experiment/e05-anatomy</code>). Evidence: <code>reports/e05/huvar/</code>. Full tables: <a href="../chapters/supplement.html#sec-s-huvar">supplement</a>.</p>
+<section id="the-phantoms-follow-the-15-hu-rule" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="the-phantoms-follow-the-15-hu-rule"><span class="header-section-number">4.7.1</span> The phantoms follow the ±15 HU rule</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th>Material</th>
+<th>n</th>
+<th>Median HU (64 keV)</th>
+<th>SD</th>
+<th>Min, max (from median)</th>
+<th>Density CV %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPD</td>
+<td>aorta</td>
+<td>56</td>
+<td>59</td>
+<td>6.7</td>
+<td>-16, +13</td>
+<td>0.6</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>aorta</td>
+<td>55</td>
+<td>221</td>
+<td>9.1</td>
+<td>-17, +12</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>body</td>
+<td>56</td>
+<td>-111</td>
+<td>8.4</td>
+<td>-16, +14</td>
+<td>0.9</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>body</td>
+<td>55</td>
+<td>-114</td>
+<td>7.8</td>
+<td>-12, +17</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>emphysema</td>
+<td>56</td>
+<td>-947</td>
+<td>17.9</td>
+<td>-31, +29</td>
+<td>35.2</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>emphysema</td>
+<td>55</td>
+<td>-954</td>
+<td>17.6</td>
+<td>-23, +37</td>
+<td>35.5</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>kidney</td>
+<td>55</td>
+<td>199</td>
+<td>9.1</td>
+<td>-16, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>liver</td>
+<td>55</td>
+<td>171</td>
+<td>9.1</td>
+<td>-14, +15</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>lung</td>
+<td>56</td>
+<td>-707</td>
+<td>9.4</td>
+<td>-12, +19</td>
+<td>3.2</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>lung</td>
+<td>55</td>
+<td>-705</td>
+<td>9.6</td>
+<td>-14, +16</td>
+<td>3.3</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>muscle</td>
+<td>56</td>
+<td>44</td>
+<td>7.8</td>
+<td>-13, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>muscle</td>
+<td>55</td>
+<td>50</td>
+<td>8.3</td>
+<td>-19, +10</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>skin</td>
+<td>56</td>
+<td>78</td>
+<td>9.0</td>
+<td>-16, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>skin</td>
+<td>55</td>
+<td>74</td>
+<td>9.1</td>
+<td>-11, +19</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>spine_cortical</td>
+<td>56</td>
+<td>723</td>
+<td>12.1</td>
+<td>-19, +20</td>
+<td>0.7</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>spine_cortical</td>
+<td>55</td>
+<td>725</td>
+<td>12.4</td>
+<td>-20, +19</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>spleen</td>
+<td>55</td>
+<td>163</td>
+<td>7.6</td>
+<td>-13, +13</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table>
+<p><em>64 keV HU from each phantom’s own material table. Min and max are deviations from the median. The density CV is the coefficient of variation of the material’s mass density.</em></p>
+<ul>
+<li><strong>Every soft tissue spans about 30 HU,</strong> with SD 6.7–9.6 HU. A uniform ±15 HU spread would give SD 8.7.</li>
+<li><strong>Organs vary independently.</strong> Within a phantom, organ offsets are unrelated (|r| ≤ 0.31).</li>
+<li><strong>Emphysema follows −950 ± 17 HU</strong> (range −978 to −918). In 57% of phantoms it lies <em>above</em> −950 HU. LAA−950 of the truth therefore tracks the emphysema draw, not only its extent (r with extent 0.59).</li>
+<li><strong>Iodine is the same in every LiverLesions phantom</strong> (SD 0). Enhancement never varies between patients.</li>
+<li><strong>No fatty liver is modelled.</strong> With iodine removed, liver truth is 42–67 HU.</li>
+</ul>
+</section>
+<section id="real-patients-vary-differently-organ-by-organ" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="real-patients-vary-differently-organ-by-organ"><span class="header-section-number">4.7.2</span> Real patients vary differently, organ by organ</h3>
+<div id="fig-hv-means" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-means-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_patient_means.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-means-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Patient-mean HU per organ, 3 mm inside the organ. Grey band: TrueCT truth median ± 15 HU. Light blue: TrueCT truth; dark blue: TrueCT reconstruction; orange: clinical. <a href="../figures/huvar/hv_patient_means.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<div id="fig-hv-sd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-sd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_between_sd.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-sd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Between-patient robust SD with 95% bootstrap intervals. Dashed line: a uniform ±15 HU spread. <a href="../figures/huvar/hv_between_sd.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p>Non-contrast CT-RATE (n = 1,180) against TrueCT truth (n = 55–56):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th style="text-align: right;">Clinical median HU</th>
+<th style="text-align: right;">Clinical − TrueCT truth [95% CI]</th>
+<th style="text-align: right;">Between-patient SD ratio, clinical / TrueCT [95% CI]</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">−15 [−17, −12]</td>
+<td style="text-align: right;">0.6 [0.5, 0.8]</td>
+<td>Phantom too bright, spread too wide</td>
+</tr>
+<tr class="even">
+<td>Spleen</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">−6 [−9, −4]</td>
+<td style="text-align: right;">0.7 [0.6, 0.8]</td>
+<td>Spread too wide</td>
+</tr>
+<tr class="odd">
+<td>Kidney</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">−11 [−14, −7]</td>
+<td style="text-align: right;">0.6 [0.5, 0.7]</td>
+<td>Spread too wide</td>
+</tr>
+<tr class="even">
+<td>Liver</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">+5 [−1, 8]</td>
+<td style="text-align: right;">1.2 [1.1, 1.4]</td>
+<td>About right, but no fatty liver</td>
+</tr>
+<tr class="odd">
+<td>Muscle</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">0 [−5, 3]</td>
+<td style="text-align: right;">1.9 [1.6, 2.2]</td>
+<td>Spread too narrow (long low tail in patients)</td>
+</tr>
+<tr class="even">
+<td>Fat</td>
+<td style="text-align: right;">−97</td>
+<td style="text-align: right;">+14 [10, 17]</td>
+<td style="text-align: right;">1.5 [1.3, 1.8]</td>
+<td>Phantom too dark, spread too narrow</td>
+</tr>
+<tr class="odd">
+<td>Lungs</td>
+<td style="text-align: right;">−800</td>
+<td style="text-align: right;">−94 [−104, −83]</td>
+<td style="text-align: right;">1.8 [1.5, 2.4]</td>
+<td>Phantom lungs too dense</td>
+</tr>
+<tr class="even">
+<td>Vertebral bone</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">−24 [−30, −19]</td>
+<td style="text-align: right;">6.6 [5.6, 8.3]</td>
+<td>Spread far too narrow</td>
+</tr>
+</tbody>
+</table>
+<p><em>Liver, spleen and kidney truth: LiverLesions tables with iodine removed. Other organs: COPD truth on the CT grid. Per-patient SDs and robust SDs are in the <a href="../chapters/supplement.html#sec-s-huvar">supplement</a>.</em></p>
+<ul>
+<li><strong>±15 HU is too wide for blood, spleen and kidney.</strong> Patients differ by only 3–5 HU (robust SD). This holds within one scanner and kernel too (Philips YA, n = 659: SD 4.5–5.0 HU).</li>
+<li><strong>±15 HU is about right for liver and fat.</strong></li>
+<li><strong>±15 HU is too narrow for muscle, lungs and bone.</strong>
+<ul>
+<li><strong>Muscle:</strong> robust SD is similar (11.5 vs 10.2 HU), but patients have a long low tail, probably fatty infiltration.</li>
+<li><strong>Lungs:</strong> inflation and disease spread patients far more than the phantoms (robust SD 66 vs 23 HU).</li>
+<li><strong>Vertebral bone:</strong> patients’ spread is 6.6 times wider (SD 61 vs 9 HU). Bone mineral density varies between people; the phantoms vary bone only through one ±1.5% scale factor.</li>
+</ul></li>
+<li><strong>Under contrast the mismatch is larger.</strong> Merlin venous liver, spleen, kidney and aorta vary 2.7–4.2 times more between patients than TrueCT (SD 25–36 vs 8–9 HU), because enhancement varies with timing and dose. TrueCT contrast organs are also 30–66 HU brighter than clinical portal-venous ones (liver 171 vs 105 HU). The 64 keV truth and the 120 kVp clinical scans are not on exactly the same energy scale, but that difference is far smaller than 60 HU.</li>
+</ul>
+</section>
+<section id="the-truect-reconstruction-adds-its-own-offsets-and-spread" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="the-truect-reconstruction-adds-its-own-offsets-and-spread"><span class="header-section-number">4.7.3</span> The TrueCT reconstruction adds its own offsets and spread</h3>
+<div id="fig-hv-controls" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-controls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_controls.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-controls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Left: lung mean HU against lung volume. Right: between-phantom SD of the truth (tissue model) and of reconstruction minus truth (imaging chain), same voxels. <a href="../figures/huvar/hv_controls.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p>The reconstruction is what the U-Net sees. Compared with its own 64 keV truth on the same voxels (COPD, n = 56):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th style="text-align: right;">Reconstruction − truth, median HU</th>
+<th style="text-align: right;">SD of the truth between phantoms</th>
+<th style="text-align: right;">SD of (reconstruction − truth)</th>
+<th style="text-align: right;">r, truth vs reconstruction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aorta</td>
+<td style="text-align: right;">−31</td>
+<td style="text-align: right;">7.7</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td style="text-align: right;">−35</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">17.2</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr class="odd">
+<td>Vertebral bone</td>
+<td style="text-align: right;">−142</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="even">
+<td>Lungs</td>
+<td style="text-align: right;">+21</td>
+<td style="text-align: right;">52.0</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="odd">
+<td>Fat</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">0.62</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Soft tissue reads about 35 HU low, and bone 142 HU low.</strong> Clinical non-contrast soft tissue is 17–43 HU brighter than the TrueCT reconstruction (blood, muscle, heart), and bone 113 HU brighter (<a href="../chapters/supplement.html#sec-s-huvar">supplement</a>). These are offsets of the imaging chain, not of the tissue model: the truth itself is close to clinical values.</li>
+<li><strong>Imaging adds more spread than the tissue model.</strong> Reconstruction-minus-truth varies by 14–17 HU between phantoms in soft tissue and 38 HU in bone, against about 8 HU of modelled tissue spread. So the patient differences the reconstruction shows in soft tissue and bone are mostly imaging, not tissue (r 0.42–0.56 for soft tissue, 0.01 for bone). This is why mean CT did not track bone density in <a href="#sec-res-interpatient" class="quarto-xref">Section&nbsp;4.3</a>.</li>
+<li><strong>Contrast organs read 56–114 HU low</strong> (LiverLesions, n = 10), with SD 28–70 HU between phantoms.</li>
+<li><strong>Noise is 3–4 times clinical soft-kernel noise</strong> (high-pass SD 52–62 vs 13–19 HU). It lies between clinical soft and sharp kernels (sharp adds 75–86 HU).</li>
+</ul>
+</section>
+<section id="lung-density-not-explained-by-inflation" class="level3" data-number="4.7.4">
+<h3 data-number="4.7.4" class="anchored" data-anchor-id="lung-density-not-explained-by-inflation"><span class="header-section-number">4.7.4</span> Lung density: not explained by inflation</h3>
+<ul>
+<li><strong>TrueCT lungs are larger but denser.</strong> Median volume is 5.6 L against 4.1 L for clinical lungs.</li>
+<li><strong>At matched volume, clinical lungs are 150 HU less dense</strong> than the TrueCT reconstruction (−150 [−156, −140], n = 505).</li>
+<li><strong>Inflation does change density,</strong> by −42 HU per litre in patients (r −0.61), but it does not close this gap.</li>
+</ul>
+<p>The likely cause is the phantom’s lung parenchyma density: about 0.30 g/cm³, which is −706 HU at 64 keV. Healthy inflated lung is about −800 to −850 HU. This is why normal clinical lungs look like phantom emphysema to the U-Net (<a href="#sec-clinical" class="quarto-xref">Section&nbsp;4.6</a>).</p>
+</section>
+<section id="heterogeneity-within-organs" class="level3" data-number="4.7.5">
+<h3 data-number="4.7.5" class="anchored" data-anchor-id="heterogeneity-within-organs"><span class="header-section-number">4.7.5</span> Heterogeneity within organs</h3>
+<div id="fig-hv-within" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-within-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_within_sd.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-within-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Within-organ SD after 1 mm smoothing (left) and high-pass noise SD (right). <a href="../figures/huvar/hv_within_sd.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<div id="fig-hv-hist" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_histograms.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Mean per-patient HU histograms. All panels except the first are centred on each patient’s median. <a href="../figures/huvar/hv_histograms.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Soft tissue in the phantoms has no internal variation</strong> (smoothed SD 0–5 HU). Clinical liver, spleen, kidney and blood show about 7–9 HU, and muscle 18 HU. Part of that is residual noise, so this is an upper bound on real tissue variation.</li>
+<li><strong>Lung texture is about right in width.</strong> After centring, the truth and clinical histograms overlap (smoothed SD 111 vs 99 HU).</li>
+<li><strong>Vertebral bone texture is too uniform.</strong> Smoothed SD is 29 HU in the truth against 100 HU in patients. Patients’ vertebrae include sclerosis and fatty marrow, which the phantoms do not model.</li>
+</ul>
+</section>
+<section id="disease" class="level3" data-number="4.7.6">
+<h3 data-number="4.7.6" class="anchored" data-anchor-id="disease"><span class="header-section-number">4.7.6</span> Disease</h3>
+<div id="fig-hv-disease" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hv-disease-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/huvar/hv_disease.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hv-disease-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Left three: lung mean HU, P15 and LAA−950 for TrueCT (emphysema &lt; 1% or ≥ 5% of lung) and CT-RATE (report-labelled emphysema or clean controls). Right: liver HU in CT-RATE (non-contrast) and Merlin (venous, by steatosis label), against the TrueCT liver truth range. <a href="../figures/huvar/hv_disease.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Hepatic steatosis is a large clinical effect that TrueCT lacks.</strong>
+<ul>
+<li><strong>Merlin venous phase:</strong> steatosis lowers liver HU by 32 [27, 35] HU (Hedges g −1.4) and liver-minus-spleen by 30 HU (g −1.6; 1,239 vs 186 studies). That is twice the full ±15 HU range.</li>
+<li><strong>Non-contrast:</strong> 6.5% of CT-RATE livers are below 40 HU, a common steatosis threshold, and 8% fall below the TrueCT minimum.</li>
+</ul></li>
+<li><strong>Emphysema severity is not comparable between the two datasets.</strong>
+<ul>
+<li><strong>TrueCT:</strong> emphysema is COPDGene-derived and often severe. P15 is 163 HU lower in phantoms with ≥ 5% emphysema than in those with &lt; 1%.</li>
+<li><strong>CT-RATE:</strong> report-labelled emphysema is mild. Lung density barely differs from clean controls: P15 +8 [−7, 19] HU; the mean lung HU is even 18 HU higher after adjusting for lung volume. The positive patients are also older (median 54 vs 34 years).</li>
+<li><strong>What does separate them:</strong> only texture, with smoothed SD +10 HU (g 0.7). CT-RATE labels therefore cannot test whether TrueCT emphysema density is realistic. COPDGene would be needed.</li>
+</ul></li>
+</ul>
+</section>
+<section id="answer" class="level3" data-number="4.7.7">
+<h3 data-number="4.7.7" class="anchored" data-anchor-id="answer"><span class="header-section-number">4.7.7</span> Answer</h3>
+<p>TrueCT does follow its stated ±15 HU rule, but the rule does not describe real patients:</p>
+<ul>
+<li><strong>Too wide</strong> for blood, spleen and kidney.</li>
+<li><strong>About right</strong> for liver and fat levels.</li>
+<li><strong>Too narrow</strong> for muscle, lungs and especially bone.</li>
+<li><strong>Missing:</strong> steatosis and variable contrast enhancement entirely.</li>
+</ul>
+<p>Two further problems are not in the tissue model:</p>
+<ul>
+<li><strong>Lungs:</strong> they are about 100–150 HU too dense.</li>
+<li><strong>Reconstruction:</strong> it shifts soft tissue and bone by 30–140 HU and adds more between-patient spread than the tissue model.</li>
+</ul>
+<p><strong>What this means for the U-Net.</strong></p>
+<ul>
+<li><strong>Training-data limits</strong> explain much of the clinical failure:
+<ul>
+<li><strong>False emphysema in normal lungs:</strong> lung density calibration.</li>
+<li><strong>Steatosis invisible:</strong> no fatty liver in training.</li>
+<li><strong>Bone:</strong> narrow and offset.</li>
+<li><strong>Enhanced organs:</strong> no variable contrast.</li>
+</ul></li>
+<li><strong>The network has its own limit as well.</strong> On the phantoms, raw CT kept patient differences in emphysema and fat at slope about 1, while the U-Net shrank them (<a href="#sec-res-interpatient" class="quarto-xref">Section&nbsp;4.3</a>).</li>
+<li><strong>Both need fixing.</strong> A wider and better-calibrated phantom population is needed before clinical density can be trusted. Loss or calibration changes are needed to stop shrinkage.</li>
+</ul>
+</section>
+</section>
 </section>
 <section id="sec-synthesis" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Synthesis: where the error comes from</h1>
@@ -1591,6 +2107,18 @@ Figure&nbsp;7: Left: CT-RATE, emphysema fraction by CT (LAA−950) against the U
 <td>Up to 0.05 g/cm³ local contrast</td>
 <td>A composition (iodine) channel</td>
 </tr>
+<tr class="even">
+<td>Training population too narrow or miscalibrated</td>
+<td>Lungs, bone, muscle, fatty liver, contrast</td>
+<td>Lungs 100–150 HU too dense; bone spread 6.6× too narrow; steatosis −32 HU absent (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>)</td>
+<td>New or re-parameterised phantoms</td>
+</tr>
+<tr class="odd">
+<td>TrueCT reconstruction offsets</td>
+<td>Soft tissue, bone, iodinated organs</td>
+<td>−31 to −142 HU against the 64 keV truth; adds 14–38 HU between-phantom spread</td>
+<td>Calibrate or harmonise input HU; simulate with clinical-like reconstruction</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1606,7 +2134,8 @@ Figure&nbsp;7: Left: CT-RATE, emphysema fraction by CT (LAA−950) against the U
 <li>a distribution-matching term.</li>
 </ul></li>
 <li><strong>Stop the network adding texture to uniform tissue.</strong> A constant beats it inside muscle and blood. Label-aware smoothing of predicted density, or a total-variation term inside predicted labels, can be tested on saved predictions.</li>
-<li><strong>Do not expect phantom training to teach soft-tissue individuality.</strong> Phantom subjects differ by about 1% in soft tissue. To learn and test that, training data needs a wider range (for example steatotic liver, or varied muscle density), not a new architecture.</li>
+<li><strong>Re-parameterise the phantom population before clinical claims</strong> (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>). Use organ-specific spreads taken from clinical data instead of a common ±15 HU: narrower for blood, spleen and kidney; wider for muscle (including a low tail), lungs and bone. Add fatty liver (down to about 0 HU), vary iodine uptake, and lower lung parenchyma density by about 100 HU. This is a data change, not an architecture change.</li>
+<li><strong>Check the input HU scale.</strong> The TrueCT reconstruction reads soft tissue about 35 HU and bone about 140 HU below its own truth, and below clinical scans. A simple HU harmonisation of clinical input, or training on reconstructions that match clinical calibration, should be tested before blaming the network for clinical bias.</li>
 <li><strong>For clinical use, the blockers are contrast, missing anatomy and bone realism, not resolution</strong> (see the <a href="../chapters/supplement.html#sec-clinical-why">clinical analysis</a>). An iodine channel and contrast-enhanced phantoms are the largest single gap.</li>
 <li><strong>Lesions need a class or a continuous composition output.</strong> Small lesions fade by partial volume; large lesions keep density but are called vessel.</li>
 </ol>
@@ -1619,6 +2148,7 @@ Figure&nbsp;7: Left: CT-RATE, emphysema fraction by CT (LAA−950) against the U
 <li><strong>The phantom’s density model is simple:</strong> uniform labels, discrete texture bins and about 16 density factors per subject. Results are an upper bound for patients.</li>
 <li><strong>The native audit is COPD only,</strong> on every 8th slice, using voxel centres rather than exact box weights.</li>
 <li><strong>Clinical labels come from reports</strong> and are not measurements. Clinical “density” has no truth.</li>
+<li><strong>HU comparison (<a href="#sec-huvar" class="quarto-xref">Section&nbsp;4.7</a>):</strong> clinical between-patient spread mixes tissue with scanner and protocol, so it is an upper bound on tissue spread (single-scanner strata give the same answer). Contrast phase is inferred from HU. TrueCT reconstruction statistics with contrast rest on 10 phantoms. The kernel of the TrueCT reconstruction is unknown. CT-RATE emphysema labels mark mild disease, so emphysema severity could not be compared.</li>
 <li><strong>Open:</strong> does shrinkage come from the loss or from the few high-emphysema training subjects? Does calibration recover slope without adding noise? What is the held-out (E04) performance?</li>
 </ul>
 </section>

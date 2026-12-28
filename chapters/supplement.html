@@ -272,27 +272,38 @@ window.Quarto = {
   <li><a href="#liver-lesions" id="toc-liver-lesions" class="nav-link" data-scroll-target="#liver-lesions"><span class="header-section-number">1.5</span> Liver lesions</a></li>
   <li><a href="#evidence-files" id="toc-evidence-files" class="nav-link" data-scroll-target="#evidence-files"><span class="header-section-number">1.6</span> Evidence files</a></li>
   </ul></li>
-  <li><a href="#sec-s-ablation" id="toc-sec-s-ablation" class="nav-link" data-scroll-target="#sec-s-ablation"><span class="header-section-number">2</span> Training choices for the 3D U-Net</a></li>
-  <li><a href="#sec-diffres" id="toc-sec-diffres" class="nav-link" data-scroll-target="#sec-diffres"><span class="header-section-number">3</span> Diffusion against the 3D U-Net</a></li>
-  <li><a href="#sec-physics" id="toc-sec-physics" class="nav-link" data-scroll-target="#sec-physics"><span class="header-section-number">4</span> First patient-specific analysis (December 17)</a></li>
-  <li><a href="#sec-s-gen" id="toc-sec-s-gen" class="nav-link" data-scroll-target="#sec-s-gen"><span class="header-section-number">5</span> Other cohorts, imaging protocol and the first clinical summary</a></li>
-  <li><a href="#sec-clinical-why" id="toc-sec-clinical-why" class="nav-link" data-scroll-target="#sec-clinical-why"><span class="header-section-number">6</span> Clinical CT: what transfers, what fails, and why</a></li>
-  <li><a href="#sec-errata" id="toc-sec-errata" class="nav-link" data-scroll-target="#sec-errata"><span class="header-section-number">7</span> Discrepancies found in this audit</a>
+  <li><a href="#sec-s-huvar" id="toc-sec-s-huvar" class="nav-link" data-scroll-target="#sec-s-huvar"><span class="header-section-number">2</span> HU variability: TrueCT against clinical CT (details)</a>
   <ul class="collapse">
-  <li><a href="#planned-deliverables-that-do-not-exist" id="toc-planned-deliverables-that-do-not-exist" class="nav-link" data-scroll-target="#planned-deliverables-that-do-not-exist"><span class="header-section-number">7.1</span> Planned deliverables that do not exist</a></li>
+  <li><a href="#method-details" id="toc-method-details" class="nav-link" data-scroll-target="#method-details"><span class="header-section-number">2.1</span> Method details</a></li>
+  <li><a href="#phantom-material-spread" id="toc-phantom-material-spread" class="nav-link" data-scroll-target="#phantom-material-spread"><span class="header-section-number">2.2</span> Phantom material spread</a></li>
+  <li><a href="#all-populations" id="toc-all-populations" class="nav-link" data-scroll-target="#all-populations"><span class="header-section-number">2.3</span> All populations</a></li>
+  <li><a href="#differences-between-populations" id="toc-differences-between-populations" class="nav-link" data-scroll-target="#differences-between-populations"><span class="header-section-number">2.4</span> Differences between populations</a></li>
+  <li><a href="#truect-reconstruction-against-its-own-truth" id="toc-truect-reconstruction-against-its-own-truth" class="nav-link" data-scroll-target="#truect-reconstruction-against-its-own-truth"><span class="header-section-number">2.5</span> TrueCT reconstruction against its own truth</a></li>
+  <li><a href="#kernel-effect-paired-same-ct-rate-acquisition" id="toc-kernel-effect-paired-same-ct-rate-acquisition" class="nav-link" data-scroll-target="#kernel-effect-paired-same-ct-rate-acquisition"><span class="header-section-number">2.6</span> Kernel effect (paired, same CT-RATE acquisition)</a></li>
+  <li><a href="#disease-effect-sizes" id="toc-disease-effect-sizes" class="nav-link" data-scroll-target="#disease-effect-sizes"><span class="header-section-number">2.7</span> Disease effect sizes</a></li>
+  <li><a href="#other-controls" id="toc-other-controls" class="nav-link" data-scroll-target="#other-controls"><span class="header-section-number">2.8</span> Other controls</a></li>
   </ul></li>
-  <li><a href="#sec-repro" id="toc-sec-repro" class="nav-link" data-scroll-target="#sec-repro"><span class="header-section-number">8</span> Reproducing and handing over</a>
+  <li><a href="#sec-s-ablation" id="toc-sec-s-ablation" class="nav-link" data-scroll-target="#sec-s-ablation"><span class="header-section-number">3</span> Training choices for the 3D U-Net</a></li>
+  <li><a href="#sec-diffres" id="toc-sec-diffres" class="nav-link" data-scroll-target="#sec-diffres"><span class="header-section-number">4</span> Diffusion against the 3D U-Net</a></li>
+  <li><a href="#sec-physics" id="toc-sec-physics" class="nav-link" data-scroll-target="#sec-physics"><span class="header-section-number">5</span> First patient-specific analysis (December 17)</a></li>
+  <li><a href="#sec-s-gen" id="toc-sec-s-gen" class="nav-link" data-scroll-target="#sec-s-gen"><span class="header-section-number">6</span> Other cohorts, imaging protocol and the first clinical summary</a></li>
+  <li><a href="#sec-clinical-why" id="toc-sec-clinical-why" class="nav-link" data-scroll-target="#sec-clinical-why"><span class="header-section-number">7</span> Clinical CT: what transfers, what fails, and why</a></li>
+  <li><a href="#sec-errata" id="toc-sec-errata" class="nav-link" data-scroll-target="#sec-errata"><span class="header-section-number">8</span> Discrepancies found in this audit</a>
   <ul class="collapse">
-  <li><a href="#where-things-are" id="toc-where-things-are" class="nav-link" data-scroll-target="#where-things-are"><span class="header-section-number">8.1</span> Where things are</a></li>
-  <li><a href="#d-runs-and-checkpoints" id="toc-d-runs-and-checkpoints" class="nav-link" data-scroll-target="#d-runs-and-checkpoints"><span class="header-section-number">8.2</span> 3D runs and checkpoints</a></li>
-  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">8.3</span> Environment</a></li>
-  <li><a href="#check-the-numbers-no-cluster-needed" id="toc-check-the-numbers-no-cluster-needed" class="nav-link" data-scroll-target="#check-the-numbers-no-cluster-needed"><span class="header-section-number">8.4</span> Check the numbers (no cluster needed)</a></li>
-  <li><a href="#rerun-training-or-evaluation-cluster" id="toc-rerun-training-or-evaluation-cluster" class="nav-link" data-scroll-target="#rerun-training-or-evaluation-cluster"><span class="header-section-number">8.5</span> Rerun training or evaluation (cluster)</a></li>
-  <li><a href="#to-finish-the-study-e04" id="toc-to-finish-the-study-e04" class="nav-link" data-scroll-target="#to-finish-the-study-e04"><span class="header-section-number">8.6</span> To finish the study: E04</a></li>
-  <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">8.7</span> Data protection</a></li>
+  <li><a href="#planned-deliverables-that-do-not-exist" id="toc-planned-deliverables-that-do-not-exist" class="nav-link" data-scroll-target="#planned-deliverables-that-do-not-exist"><span class="header-section-number">8.1</span> Planned deliverables that do not exist</a></li>
   </ul></li>
-  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">9</span> Archived 2D experiments</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10</span> References</a></li>
+  <li><a href="#sec-repro" id="toc-sec-repro" class="nav-link" data-scroll-target="#sec-repro"><span class="header-section-number">9</span> Reproducing and handing over</a>
+  <ul class="collapse">
+  <li><a href="#where-things-are" id="toc-where-things-are" class="nav-link" data-scroll-target="#where-things-are"><span class="header-section-number">9.1</span> Where things are</a></li>
+  <li><a href="#d-runs-and-checkpoints" id="toc-d-runs-and-checkpoints" class="nav-link" data-scroll-target="#d-runs-and-checkpoints"><span class="header-section-number">9.2</span> 3D runs and checkpoints</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">9.3</span> Environment</a></li>
+  <li><a href="#check-the-numbers-no-cluster-needed" id="toc-check-the-numbers-no-cluster-needed" class="nav-link" data-scroll-target="#check-the-numbers-no-cluster-needed"><span class="header-section-number">9.4</span> Check the numbers (no cluster needed)</a></li>
+  <li><a href="#rerun-training-or-evaluation-cluster" id="toc-rerun-training-or-evaluation-cluster" class="nav-link" data-scroll-target="#rerun-training-or-evaluation-cluster"><span class="header-section-number">9.5</span> Rerun training or evaluation (cluster)</a></li>
+  <li><a href="#to-finish-the-study-e04" id="toc-to-finish-the-study-e04" class="nav-link" data-scroll-target="#to-finish-the-study-e04"><span class="header-section-number">9.6</span> To finish the study: E04</a></li>
+  <li><a href="#data-protection" id="toc-data-protection" class="nav-link" data-scroll-target="#data-protection"><span class="header-section-number">9.7</span> Data protection</a></li>
+  </ul></li>
+  <li><a href="#sec-archive" id="toc-sec-archive" class="nav-link" data-scroll-target="#sec-archive"><span class="header-section-number">10</span> Archived 2D experiments</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11</span> References</a></li>
   </ul>
 </nav>
     </div>
@@ -1700,8 +1711,1648 @@ window.Quarto = {
 <p><code>reports/e05/phase2/</code> on branch <code>experiment/e05-anatomy</code>: <code>organ_subject.csv</code> (every subject × organ × erosion × method), <code>organ_patient.csv</code>, <code>organ_distribution.csv</code>, <code>spatial_bands.csv</code>, <code>spatial_acf.csv</code>, <code>lesions.csv</code>, <code>native_resampling.csv</code>, <code>joint_lungs.npz</code>, <code>external_measures.csv</code>, <code>phase2_derived.json</code>. Cluster jobs: 214975 (phantom analyses, node003), 214979–214985 (external inference), 214986 (measures and summary); code snapshot <code>p2-da7872b</code>.</p>
 </section>
 </section>
-<section id="sec-s-ablation" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Training choices for the 3D U-Net</h1>
+<section id="sec-s-huvar" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> HU variability: TrueCT against clinical CT (details)</h1>
+<p>Main text: <a href="../chapters/report.html#sec-huvar">report</a>. Code: <code>experiments/e05/huvar.py</code> (measurement) and <code>huvar_summary.py</code> (statistics and figures), branch <code>experiment/e05-anatomy</code>. Evidence: <code>reports/e05/huvar/</code>.</p>
+<section id="method-details" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="method-details"><span class="header-section-number">2.1</span> Method details</h2>
+<ul>
+<li><strong>64 keV truth.</strong> Each organ ID’s linear attenuation at 64 keV is taken from the phantom’s own DukeSim table (<code>lin_att_120kV_121materials.bin</code>, column 64). It includes iodine where present. HU = 1000 (μ/μ_water − 1), with μ_water = 0.2001 cm⁻¹ (xraylib). On the CT grid the truth is ρ × (μ/ρ) of the voxel’s organ ID. This is exact for single-material voxels, which covers every voxel 3 mm inside an organ.</li>
+<li><strong>Iodine-free truth.</strong> HU64 − 1000 ρ w_I (μ/ρ)_I / μ_water, where w_I is the iodine mass fraction from the material spreadsheet and (μ/ρ)_I = 6.37 cm²/g at 64 keV.</li>
+<li><strong>Masks.</strong>
+<ul>
+<li><strong>Clinical:</strong> TotalSegmentator v2 <code>total</code>, precomputed by ld258.</li>
+<li><strong>TrueCT COPD:</strong> TotalSegmentator on the reconstruction (<code>results/e05/totalseg_copd</code>).</li>
+<li><strong>TrueCT LiverLesions and LungLesions:</strong> phantom labels.</li>
+<li><strong>Erosion:</strong> 3 mm, Euclidean, using the voxel spacing. Means at 0 mm are kept to check boundaries.</li>
+<li><strong>Muscle:</strong> paraspinal (autochthon) in TotalSegmentator; all skeletal muscle with phantom labels.</li>
+</ul></li>
+<li><strong>Fat.</strong>
+<ul>
+<li><strong>Clinical and reconstruction:</strong> voxels more than 3 mm (in-plane) from any segmented organ and from the body surface, with HU between −250 and −20, on every second slice. The median is reported.</li>
+<li><strong>Truth:</strong> the phantom’s adipose label (“body”).</li>
+</ul></li>
+<li><strong>Contrast phase.</strong>
+<ul>
+<li><strong>CT-RATE:</strong> aorta &lt; 80 HU is non-contrast and &gt; 150 HU is contrast; anything in between is excluded.</li>
+<li><strong>Merlin:</strong> aorta &lt; 80 and portal vein &lt; 80 HU is non-contrast. Aorta ≥ 200 and ≥ 80 HU above the portal vein is arterial. Portal vein ≥ 120 HU otherwise is venous.</li>
+</ul></li>
+<li><strong>Samples.</strong>
+<ul>
+<li><strong>CT-RATE:</strong> every validation patient’s first scan, every series with slices ≤ 1.5 mm (2,379 series; 1,180 patients with a soft-kernel series).</li>
+<li><strong>Merlin:</strong> all steatosis-positive (1,315) and steatosis-negative (192) studies, plus 1,200 random studies with steatosis “not mentioned” (seed 20261228).</li>
+<li><strong>Kernel classes:</strong>
+<ul>
+<li><em>Soft:</em> Philips A/B/C, Siemens Br ≤ 44.</li>
+<li><em>Sharp:</em> Philips YA/YB/L/D/E/UB, Siemens &gt; 44.</li>
+<li><em>Unknown:</em> PNMS EA.</li>
+</ul></li>
+</ul></li>
+<li><strong>COPD phantoms have no liver, spleen, kidney or heart.</strong> TotalSegmentator finds these regions, but the phantom fills them with generic tissue. They are excluded from organ comparisons, except the heart, whose fill (44 HU) happens to equal blood.</li>
+<li><strong>Runs.</strong> Slurm jobs 215002 (TrueCT, node003), 215003 and 215004 (clinical, node004 and node001), and 215005 (helper pool, node003). The code snapshot is <code>$W/code/huv-9b87a78</code>. Outputs are in <code>$W/results/e05/huvar/</code>. There were no failures among 5,086 clinical series.</li>
+</ul>
+</section>
+<section id="phantom-material-spread" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="phantom-material-spread"><span class="header-section-number">2.2</span> Phantom material spread</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th>Material</th>
+<th>n</th>
+<th>Median HU (64 keV)</th>
+<th>SD</th>
+<th>Min, max (from median)</th>
+<th>Density CV %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPD</td>
+<td>aorta</td>
+<td>56</td>
+<td>59</td>
+<td>6.7</td>
+<td>-16, +13</td>
+<td>0.6</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>aorta</td>
+<td>55</td>
+<td>221</td>
+<td>9.1</td>
+<td>-17, +12</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>body</td>
+<td>56</td>
+<td>-111</td>
+<td>8.4</td>
+<td>-16, +14</td>
+<td>0.9</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>body</td>
+<td>55</td>
+<td>-114</td>
+<td>7.8</td>
+<td>-12, +17</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>emphysema</td>
+<td>56</td>
+<td>-947</td>
+<td>17.9</td>
+<td>-31, +29</td>
+<td>35.2</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>emphysema</td>
+<td>55</td>
+<td>-954</td>
+<td>17.6</td>
+<td>-23, +37</td>
+<td>35.5</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>kidney</td>
+<td>55</td>
+<td>199</td>
+<td>9.1</td>
+<td>-16, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>liver</td>
+<td>55</td>
+<td>171</td>
+<td>9.1</td>
+<td>-14, +15</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>lung</td>
+<td>56</td>
+<td>-707</td>
+<td>9.4</td>
+<td>-12, +19</td>
+<td>3.2</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>lung</td>
+<td>55</td>
+<td>-705</td>
+<td>9.6</td>
+<td>-14, +16</td>
+<td>3.3</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>muscle</td>
+<td>56</td>
+<td>44</td>
+<td>7.8</td>
+<td>-13, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>muscle</td>
+<td>55</td>
+<td>50</td>
+<td>8.3</td>
+<td>-19, +10</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>skin</td>
+<td>56</td>
+<td>78</td>
+<td>9.0</td>
+<td>-16, +14</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>skin</td>
+<td>55</td>
+<td>74</td>
+<td>9.1</td>
+<td>-11, +19</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>spine_cortical</td>
+<td>56</td>
+<td>723</td>
+<td>12.1</td>
+<td>-19, +20</td>
+<td>0.7</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>spine_cortical</td>
+<td>55</td>
+<td>725</td>
+<td>12.4</td>
+<td>-20, +19</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>spleen</td>
+<td>55</td>
+<td>163</td>
+<td>7.6</td>
+<td>-13, +13</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="all-populations" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="all-populations"><span class="header-section-number">2.3</span> All populations</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th>Population</th>
+<th>n</th>
+<th>Median HU [95% CI]</th>
+<th>Between-patient SD [95% CI]</th>
+<th>Robust SD [95% CI]</th>
+<th>P5–P95 of patient means</th>
+<th>Within SD (1 mm smooth)</th>
+<th>Noise SD (high-pass)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lungs</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>-706 [-716, -699]</td>
+<td>52.0 [38.8, 61.3]</td>
+<td>23.3 [13.2, 34.8]</td>
+<td>-842 to -685</td>
+<td>111</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>-686 [-695, -681]</td>
+<td>55.4 [41.8, 65.6]</td>
+<td>23.3 [16.1, 39.8]</td>
+<td>-825 to -656</td>
+<td>102</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>lungs</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>9</td>
+<td>-692 [-705, -682]</td>
+<td>11.0 [5.0, 14.1]</td>
+<td>13.9 [0.4, 17.1]</td>
+<td>-709 to -682</td>
+<td>41</td>
+<td>39</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>TC-abdomen(+C) recon</td>
+<td>9</td>
+<td>-666 [-682, -629]</td>
+<td>20.1 [8.7, 24.9]</td>
+<td>14.1 [0.1, 38.2]</td>
+<td>-682 to -629</td>
+<td>42</td>
+<td>39</td>
+</tr>
+<tr class="odd">
+<td>lungs</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>-800 [-805, -794]</td>
+<td>94.2 [87.0, 101.2]</td>
+<td>65.8 [61.2, 71.2]</td>
+<td>-867 to -600</td>
+<td>99</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>Merlin venous</td>
+<td>2586</td>
+<td>-759 [-762, -757]</td>
+<td>92.1 [87.7, 96.7]</td>
+<td>67.6 [64.2, 70.8]</td>
+<td>-838 to -555</td>
+<td>118</td>
+<td>63</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>59 [55, 61]</td>
+<td>7.7 [5.7, 9.9]</td>
+<td>7.6 [5.3, 9.1]</td>
+<td>46 to 68</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>26 [22, 31]</td>
+<td>15.3 [12.2, 18.3]</td>
+<td>14.1 [9.6, 19.5]</td>
+<td>5 to 51</td>
+<td>19</td>
+<td>61</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>222 [209, 224]</td>
+<td>8.6 [5.2, 10.2]</td>
+<td>8.3 [0.8, 13.3]</td>
+<td>206 to 228</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>103 [68, 160]</td>
+<td>67.0 [28.3, 94.5]</td>
+<td>60.5 [2.6, 96.5]</td>
+<td>-8 to 162</td>
+<td>48</td>
+<td>58</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>59 [53, 62]</td>
+<td>7.9 [6.9, 8.7]</td>
+<td>10.6 [6.5, 12.4]</td>
+<td>45 to 70</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>TC table +C</td>
+<td>55</td>
+<td>221 [213, 224]</td>
+<td>9.1 [8.0, 10.0]</td>
+<td>12.3 [7.4, 14.4]</td>
+<td>205 to 232</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>43 [43, 44]</td>
+<td>4.5 [4.2, 4.7]</td>
+<td>4.3 [4.0, 4.5]</td>
+<td>36 to 50</td>
+<td>9</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>Merlin venous</td>
+<td>2590</td>
+<td>159 [158, 160]</td>
+<td>30.5 [29.4, 31.6]</td>
+<td>28.8 [27.6, 30.3]</td>
+<td>120 to 216</td>
+<td>14</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>heart</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>44 [40, 47]</td>
+<td>7.9 [6.8, 8.7]</td>
+<td>10.1 [7.2, 12.2]</td>
+<td>33 to 56</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>heart</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>0 [-6, 11]</td>
+<td>25.0 [20.7, 29.0]</td>
+<td>24.1 [16.1, 35.5]</td>
+<td>-29 to 42</td>
+<td>20</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td>heart</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>43 [43, 44]</td>
+<td>4.1 [3.9, 4.3]</td>
+<td>3.9 [3.5, 4.1]</td>
+<td>37 to 50</td>
+<td>9</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>heart</td>
+<td>Merlin venous</td>
+<td>2585</td>
+<td>146 [145, 147]</td>
+<td>28.0 [23.2, 35.1]</td>
+<td>23.0 [21.8, 23.9]</td>
+<td>113 to 190</td>
+<td>28</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>40 [38, 45]</td>
+<td>8.3 [7.1, 9.3]</td>
+<td>10.2 [5.4, 12.5]</td>
+<td>30 to 56</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>6 [-0, 15]</td>
+<td>20.5 [17.3, 23.1]</td>
+<td>20.2 [14.3, 30.1]</td>
+<td>-18 to 43</td>
+<td>27</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>53 [38, 55]</td>
+<td>9.8 [4.0, 11.6]</td>
+<td>5.8 [1.4, 15.1]</td>
+<td>34 to 58</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>24 [9, 45]</td>
+<td>25.3 [12.5, 34.7]</td>
+<td>22.6 [2.5, 42.8]</td>
+<td>-16 to 47</td>
+<td>30</td>
+<td>44</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>49 [47, 51]</td>
+<td>8.3 [6.9, 9.3]</td>
+<td>6.7 [4.2, 12.1]</td>
+<td>32 to 58</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>41 [40, 41]</td>
+<td>15.4 [14.4, 16.6]</td>
+<td>11.5 [10.5, 12.5]</td>
+<td>5 to 53</td>
+<td>18</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>Merlin venous</td>
+<td>2590</td>
+<td>47 [46, 48]</td>
+<td>19.0 [18.1, 19.9]</td>
+<td>15.7 [15.0, 16.6]</td>
+<td>8 to 68</td>
+<td>22</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>-111 [-114, -108]</td>
+<td>8.4 [7.1, 9.4]</td>
+<td>8.0 [5.6, 12.6]</td>
+<td>-126 to -100</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>-100 [-102, -98]</td>
+<td>8.3 [6.5, 9.9]</td>
+<td>8.2 [5.9, 10.4]</td>
+<td>-112 to -89</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>-114 [-118, -111]</td>
+<td>5.8 [2.4, 8.0]</td>
+<td>4.5 [0.3, 10.1]</td>
+<td>-123 to -106</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>-106 [-117, -102]</td>
+<td>8.9 [4.9, 11.1]</td>
+<td>8.2 [2.2, 16.3]</td>
+<td>-121 to -96</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>-114 [-116, -111]</td>
+<td>7.8 [6.5, 8.9]</td>
+<td>8.2 [5.1, 10.6]</td>
+<td>-125 to -98</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>-97 [-98, -97]</td>
+<td>12.7 [11.9, 13.5]</td>
+<td>8.9 [8.9, 10.4]</td>
+<td>-110 to -66</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>Merlin venous</td>
+<td>2590</td>
+<td>-96 [-97, -96]</td>
+<td>12.9 [12.4, 13.5]</td>
+<td>8.9 [8.9, 10.4]</td>
+<td>-110 to -68</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>vertebrae</td>
+<td>TC-chest truth 64 keV</td>
+<td>56</td>
+<td>248 [247, 253]</td>
+<td>9.1 [7.4, 10.7]</td>
+<td>9.3 [6.9, 12.6]</td>
+<td>236 to 262</td>
+<td>29</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>vertebrae</td>
+<td>TC-chest recon</td>
+<td>56</td>
+<td>112 [98, 127]</td>
+<td>36.5 [31.6, 40.5]</td>
+<td>52.0 [34.4, 57.4]</td>
+<td>56 to 163</td>
+<td>41</td>
+<td>51</td>
+</tr>
+<tr class="odd">
+<td>vertebrae</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>251 [244, 263]</td>
+<td>11.8 [7.4, 14.5]</td>
+<td>16.0 [1.9, 19.1]</td>
+<td>237 to 268</td>
+<td>28</td>
+<td>37</td>
+</tr>
+<tr class="even">
+<td>vertebrae</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>89 [51, 161]</td>
+<td>55.6 [35.4, 65.5]</td>
+<td>62.8 [5.9, 90.8]</td>
+<td>28 to 166</td>
+<td>46</td>
+<td>66</td>
+</tr>
+<tr class="odd">
+<td>vertebrae</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>225 [220, 229]</td>
+<td>60.8 [57.8, 64.2]</td>
+<td>59.3 [54.1, 64.5]</td>
+<td>122 to 317</td>
+<td>100</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>vertebrae</td>
+<td>Merlin venous</td>
+<td>2590</td>
+<td>241 [238, 245]</td>
+<td>64.3 [62.6, 66.0]</td>
+<td>65.5 [62.9, 68.6]</td>
+<td>140 to 348</td>
+<td>120</td>
+<td>46</td>
+</tr>
+<tr class="odd">
+<td>liver</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>168 [164, 176]</td>
+<td>8.2 [4.8, 10.4]</td>
+<td>10.4 [0.0, 13.5]</td>
+<td>159 to 180</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>liver</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>70 [26, 110]</td>
+<td>66.4 [31.3, 89.9]</td>
+<td>60.5 [17.6, 105.3]</td>
+<td>-45 to 132</td>
+<td>33</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td>liver</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>54 [51, 59]</td>
+<td>8.2 [7.2, 9.0]</td>
+<td>11.8 [7.9, 13.1]</td>
+<td>42 to 66</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>liver</td>
+<td>TC table +C</td>
+<td>55</td>
+<td>171 [167, 176]</td>
+<td>9.1 [8.0, 10.0]</td>
+<td>13.1 [8.8, 14.5]</td>
+<td>157 to 184</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>liver</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1180</td>
+<td>59 [58, 59]</td>
+<td>10.2 [9.6, 10.9]</td>
+<td>8.1 [7.4, 8.7]</td>
+<td>38 to 69</td>
+<td>8</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>liver</td>
+<td>Merlin venous</td>
+<td>2590</td>
+<td>105 [104, 106]</td>
+<td>24.9 [24.1, 25.7]</td>
+<td>24.5 [23.3, 25.5]</td>
+<td>61 to 140</td>
+<td>13</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>spleen</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>160 [154, 165]</td>
+<td>7.9 [4.4, 10.3]</td>
+<td>7.9 [2.4, 13.4]</td>
+<td>150 to 172</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>103 [69, 124]</td>
+<td>29.6 [20.2, 33.3]</td>
+<td>38.0 [2.2, 45.6]</td>
+<td>62 to 131</td>
+<td>21</td>
+<td>47</td>
+</tr>
+<tr class="odd">
+<td>spleen</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>57 [55, 60]</td>
+<td>6.9 [5.9, 7.7]</td>
+<td>8.3 [5.4, 10.5]</td>
+<td>46 to 68</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>TC table +C</td>
+<td>55</td>
+<td>163 [160, 166]</td>
+<td>7.6 [6.5, 8.4]</td>
+<td>9.1 [6.0, 11.6]</td>
+<td>151 to 174</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>spleen</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1177</td>
+<td>51 [51, 51]</td>
+<td>4.7 [4.2, 5.3]</td>
+<td>3.3 [3.1, 3.6]</td>
+<td>44 to 57</td>
+<td>7</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>Merlin venous</td>
+<td>2554</td>
+<td>120 [119, 121]</td>
+<td>31.7 [19.4, 47.2]</td>
+<td>17.8 [17.0, 18.7]</td>
+<td>93 to 155</td>
+<td>9</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>TC-abdomen(+C) truth 64 keV</td>
+<td>10</td>
+<td>200 [191, 212]</td>
+<td>10.0 [6.5, 11.5]</td>
+<td>14.8 [0.0, 17.3]</td>
+<td>188 to 212</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>kidney</td>
+<td>TC-abdomen(+C) recon</td>
+<td>10</td>
+<td>111 [57, 143]</td>
+<td>48.6 [30.4, 57.8]</td>
+<td>51.5 [3.2, 85.6]</td>
+<td>34 to 146</td>
+<td>24</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>TC table, iodine removed</td>
+<td>55</td>
+<td>45 [41, 47]</td>
+<td>8.0 [6.9, 8.8]</td>
+<td>11.1 [6.9, 13.7]</td>
+<td>34 to 57</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>kidney</td>
+<td>TC table +C</td>
+<td>55</td>
+<td>199 [194, 202]</td>
+<td>9.1 [7.9, 10.1]</td>
+<td>12.7 [8.0, 15.5]</td>
+<td>187 to 213</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>CT-RATE non-contrast, soft kernel</td>
+<td>1150</td>
+<td>34 [34, 34]</td>
+<td>4.8 [4.2, 5.4]</td>
+<td>3.2 [2.9, 3.5]</td>
+<td>27 to 40</td>
+<td>8</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>kidney</td>
+<td>Merlin venous</td>
+<td>2588</td>
+<td>169 [168, 171]</td>
+<td>35.9 [34.7, 37.0]</td>
+<td>33.9 [32.5, 35.6]</td>
+<td>116 to 232</td>
+<td>22</td>
+<td>22</td>
+</tr>
+</tbody>
+</table>
+<p><em>Within SD: median over patients of the within-organ SD after 1 mm Gaussian smoothing. Noise SD: median high-pass residual SD. TrueCT “table” populations have no voxel statistics. Truth fat has no smoothed SD (uniform label).</em></p>
+</section>
+<section id="differences-between-populations" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="differences-between-populations"><span class="header-section-number">2.4</span> Differences between populations</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th>Clinical</th>
+<th>TrueCT</th>
+<th>Median difference, HU [95% CI]</th>
+<th>SD ratio clinical/TrueCT [95% CI]</th>
+<th>Clinical outside TrueCT range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lungs</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>-114 [-122, -104]</td>
+<td>1.7 [1.4, 2.2]</td>
+<td>14%</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>17 [12, 22]</td>
+<td>0.3 [0.2, 0.4]</td>
+<td>0%</td>
+</tr>
+<tr class="odd">
+<td>heart</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>43 [32, 49]</td>
+<td>0.2 [0.1, 0.2]</td>
+<td>22%</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>34 [26, 41]</td>
+<td>0.8 [0.7, 0.9]</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>4 [0, 5]</td>
+<td>1.5 [1.3, 2.0]</td>
+<td>9%</td>
+</tr>
+<tr class="even">
+<td>vertebrae</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest recon (n=56)</td>
+<td>113 [97, 129]</td>
+<td>1.7 [1.5, 1.9]</td>
+<td>79%</td>
+</tr>
+<tr class="odd">
+<td>liver</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>35 [-5, 79]</td>
+<td>0.4 [0.3, 0.8]</td>
+<td>6%</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>Merlin venous (n=2554)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>17 [-4, 52]</td>
+<td>1.1 [0.6, 1.9]</td>
+<td>21%</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>Merlin venous (n=2588)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>58 [27, 113]</td>
+<td>0.7 [0.6, 1.2]</td>
+<td>75%</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>56 [-1, 92]</td>
+<td>0.5 [0.3, 1.1]</td>
+<td>45%</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>24 [1, 38]</td>
+<td>0.8 [0.6, 1.5]</td>
+<td>48%</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>10 [6, 21]</td>
+<td>1.4 [1.2, 2.6]</td>
+<td>38%</td>
+</tr>
+<tr class="odd">
+<td>vertebrae</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) recon (n=10)</td>
+<td>152 [79, 193]</td>
+<td>1.2 [1.0, 1.8]</td>
+<td>87%</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>-94 [-104, -83]</td>
+<td>1.8 [1.5, 2.5]</td>
+<td>16%</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>-15 [-17, -12]</td>
+<td>0.6 [0.4, 0.8]</td>
+<td>43%</td>
+</tr>
+<tr class="even">
+<td>heart</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>-1 [-4, 4]</td>
+<td>0.5 [0.5, 0.6]</td>
+<td>0%</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>0 [-4, 3]</td>
+<td>1.9 [1.6, 2.2]</td>
+<td>21%</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>14 [10, 17]</td>
+<td>1.5 [1.3, 1.8]</td>
+<td>50%</td>
+</tr>
+<tr class="odd">
+<td>vertebrae</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC-chest truth 64 keV (n=56)</td>
+<td>-24 [-30, -19]</td>
+<td>6.6 [5.5, 8.3]</td>
+<td>72%</td>
+</tr>
+<tr class="even">
+<td>liver</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-63 [-71, -58]</td>
+<td>3.0 [2.4, 5.1]</td>
+<td>99%</td>
+</tr>
+<tr class="odd">
+<td>spleen</td>
+<td>Merlin venous (n=2554)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-40 [-46, -34]</td>
+<td>4.0 [2.1, 8.3]</td>
+<td>93%</td>
+</tr>
+<tr class="even">
+<td>kidney</td>
+<td>Merlin venous (n=2588)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-30 [-43, -21]</td>
+<td>3.6 [3.1, 5.7]</td>
+<td>82%</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-63 [-65, -50]</td>
+<td>3.6 [3.0, 5.8]</td>
+<td>92%</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-6 [-9, 9]</td>
+<td>1.9 [1.6, 5.4]</td>
+<td>41%</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>18 [15, 21]</td>
+<td>2.2 [1.6, 5.2]</td>
+<td>76%</td>
+</tr>
+<tr class="even">
+<td>vertebrae</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC-abdomen(+C) truth 64 keV (n=10)</td>
+<td>-9 [-23, -2]</td>
+<td>5.4 [4.4, 8.8]</td>
+<td>79%</td>
+</tr>
+<tr class="odd">
+<td>liver</td>
+<td>CT-RATE non-contrast, soft kernel (n=1180)</td>
+<td>TC table, iodine removed (n=55)</td>
+<td>5 [-1, 8]</td>
+<td>1.2 [1.1, 1.4]</td>
+<td>16%</td>
+</tr>
+<tr class="even">
+<td>spleen</td>
+<td>CT-RATE non-contrast, soft kernel (n=1177)</td>
+<td>TC table, iodine removed (n=55)</td>
+<td>-6 [-9, -4]</td>
+<td>0.7 [0.6, 0.8]</td>
+<td>7%</td>
+</tr>
+<tr class="odd">
+<td>kidney</td>
+<td>CT-RATE non-contrast, soft kernel (n=1150)</td>
+<td>TC table, iodine removed (n=55)</td>
+<td>-11 [-13, -7]</td>
+<td>0.6 [0.5, 0.7]</td>
+<td>22%</td>
+</tr>
+<tr class="even">
+<td>liver</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC table +C (n=55)</td>
+<td>-66 [-72, -62]</td>
+<td>2.7 [2.5, 3.1]</td>
+<td>99%</td>
+</tr>
+<tr class="odd">
+<td>spleen</td>
+<td>Merlin venous (n=2554)</td>
+<td>TC table +C (n=55)</td>
+<td>-43 [-46, -40]</td>
+<td>4.2 [2.4, 6.7]</td>
+<td>93%</td>
+</tr>
+<tr class="even">
+<td>kidney</td>
+<td>Merlin venous (n=2588)</td>
+<td>TC table +C (n=55)</td>
+<td>-30 [-33, -25]</td>
+<td>3.9 [3.6, 4.5]</td>
+<td>77%</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>Merlin venous (n=2590)</td>
+<td>TC table +C (n=55)</td>
+<td>-62 [-65, -54]</td>
+<td>3.3 [3.0, 3.9]</td>
+<td>91%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Median difference = clinical − TrueCT (bootstrap over patients in both groups). “Clinical outside TrueCT range” = the share of clinical patients whose mean lies outside the TrueCT min–max.</em></p>
+</section>
+<section id="truect-reconstruction-against-its-own-truth" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="truect-reconstruction-against-its-own-truth"><span class="header-section-number">2.5</span> TrueCT reconstruction against its own truth</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th>Organ</th>
+<th>n</th>
+<th>Recon − truth, median HU</th>
+<th>SD truth</th>
+<th>SD recon</th>
+<th>SD (recon − truth)</th>
+<th>r truth–recon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPD</td>
+<td>aorta</td>
+<td>56</td>
+<td>-31</td>
+<td>7.7</td>
+<td>15.3</td>
+<td>14.0</td>
+<td>0.42</td>
+</tr>
+<tr class="even">
+<td>COPD</td>
+<td>lungs</td>
+<td>56</td>
+<td>+21</td>
+<td>52.0</td>
+<td>55.4</td>
+<td>9.2</td>
+<td>0.99</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>muscle</td>
+<td>56</td>
+<td>-35</td>
+<td>8.3</td>
+<td>20.5</td>
+<td>17.2</td>
+<td>0.56</td>
+</tr>
+<tr class="even">
+<td>COPD</td>
+<td>vertebrae</td>
+<td>56</td>
+<td>-142</td>
+<td>9.1</td>
+<td>36.5</td>
+<td>37.5</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<td>COPD</td>
+<td>fatlabel</td>
+<td>56</td>
+<td>+2</td>
+<td>8.4</td>
+<td>13.8</td>
+<td>10.8</td>
+<td>0.62</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>aorta</td>
+<td>10</td>
+<td>-114</td>
+<td>8.6</td>
+<td>67.0</td>
+<td>65.6</td>
+<td>0.22</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>fatlabel</td>
+<td>10</td>
+<td>+7</td>
+<td>5.8</td>
+<td>10.0</td>
+<td>6.1</td>
+<td>0.82</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>kidney</td>
+<td>10</td>
+<td>-95</td>
+<td>10.0</td>
+<td>48.6</td>
+<td>48.7</td>
+<td>0.09</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>liver</td>
+<td>10</td>
+<td>-101</td>
+<td>8.2</td>
+<td>66.4</td>
+<td>69.6</td>
+<td>-0.34</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>lungs</td>
+<td>9</td>
+<td>+30</td>
+<td>11.0</td>
+<td>20.1</td>
+<td>15.6</td>
+<td>0.64</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>muscle</td>
+<td>10</td>
+<td>-19</td>
+<td>9.8</td>
+<td>25.3</td>
+<td>25.6</td>
+<td>0.16</td>
+</tr>
+<tr class="even">
+<td>LiverLesions</td>
+<td>spleen</td>
+<td>10</td>
+<td>-56</td>
+<td>7.9</td>
+<td>29.6</td>
+<td>28.2</td>
+<td>0.31</td>
+</tr>
+<tr class="odd">
+<td>LiverLesions</td>
+<td>vertebrae</td>
+<td>10</td>
+<td>-166</td>
+<td>11.8</td>
+<td>55.6</td>
+<td>53.4</td>
+<td>0.29</td>
+</tr>
+<tr class="even">
+<td>LungLesions</td>
+<td>aorta</td>
+<td>10</td>
+<td>-32</td>
+<td>11.5</td>
+<td>29.1</td>
+<td>29.1</td>
+<td>0.20</td>
+</tr>
+<tr class="odd">
+<td>LungLesions</td>
+<td>fatlabel</td>
+<td>10</td>
+<td>+4</td>
+<td>8.7</td>
+<td>9.5</td>
+<td>6.5</td>
+<td>0.75</td>
+</tr>
+<tr class="even">
+<td>LungLesions</td>
+<td>lungs</td>
+<td>10</td>
+<td>+13</td>
+<td>6.0</td>
+<td>9.4</td>
+<td>5.5</td>
+<td>0.83</td>
+</tr>
+<tr class="odd">
+<td>LungLesions</td>
+<td>muscle</td>
+<td>10</td>
+<td>-27</td>
+<td>8.4</td>
+<td>23.0</td>
+<td>20.2</td>
+<td>0.49</td>
+</tr>
+<tr class="even">
+<td>LungLesions</td>
+<td>vertebrae</td>
+<td>10</td>
+<td>-123</td>
+<td>12.7</td>
+<td>42.2</td>
+<td>43.4</td>
+<td>0.06</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="kernel-effect-paired-same-ct-rate-acquisition" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="kernel-effect-paired-same-ct-rate-acquisition"><span class="header-section-number">2.6</span> Kernel effect (paired, same CT-RATE acquisition)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th>Metric</th>
+<th>Pairs</th>
+<th>Sharp − soft, median [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lungs</td>
+<td>mean3</td>
+<td>1067</td>
+<td>-0.0 [-0.1, 0.1]</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>sd</td>
+<td>1067</td>
+<td>37.0 [36.3, 37.7]</td>
+</tr>
+<tr class="odd">
+<td>lungs</td>
+<td>sd_smooth</td>
+<td>1067</td>
+<td>5.0 [4.9, 5.1]</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>sd_hp</td>
+<td>1067</td>
+<td>56.7 [55.7, 57.6]</td>
+</tr>
+<tr class="odd">
+<td>lungs</td>
+<td>p15</td>
+<td>1067</td>
+<td>-43.0 [-44.0, -43.0]</td>
+</tr>
+<tr class="even">
+<td>lungs</td>
+<td>laa950</td>
+<td>1067</td>
+<td>0.081 [0.077, 0.088]</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>mean3</td>
+<td>1067</td>
+<td>-0.2 [-0.2, -0.1]</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>sd</td>
+<td>1067</td>
+<td>78.6 [77.7, 79.9]</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>sd_smooth</td>
+<td>1067</td>
+<td>1.7 [1.6, 1.8]</td>
+</tr>
+<tr class="even">
+<td>muscle</td>
+<td>sd_hp</td>
+<td>1067</td>
+<td>86.0 [84.3, 87.1]</td>
+</tr>
+<tr class="odd">
+<td>muscle</td>
+<td>p15</td>
+<td>1067</td>
+<td>-82.0 [-84.0, -81.0]</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>mean3</td>
+<td>1067</td>
+<td>0.4 [0.3, 0.4]</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>sd</td>
+<td>1067</td>
+<td>72.2 [70.2, 73.8]</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>sd_smooth</td>
+<td>1067</td>
+<td>0.9 [0.9, 1.0]</td>
+</tr>
+<tr class="odd">
+<td>aorta</td>
+<td>sd_hp</td>
+<td>1067</td>
+<td>74.6 [72.9, 76.3]</td>
+</tr>
+<tr class="even">
+<td>aorta</td>
+<td>p15</td>
+<td>1067</td>
+<td>-69.0 [-71.0, -68.0]</td>
+</tr>
+<tr class="odd">
+<td>fat</td>
+<td>mean3</td>
+<td>1067</td>
+<td>-6.0 [-6.0, -5.0]</td>
+</tr>
+<tr class="even">
+<td>fat</td>
+<td>p15</td>
+<td>1067</td>
+<td>-52.0 [-53.0, -51.0]</td>
+</tr>
+</tbody>
+</table>
+<p><em>1,067 non-contrast acquisitions with both a soft and a sharp series. Means do not depend on the kernel. SDs, P15 and LAA−950 depend on it strongly. The 1 mm smoothed SD changes by only 1–5 HU, so it is the heterogeneity measure used for cross-domain comparison.</em></p>
+</section>
+<section id="disease-effect-sizes" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="disease-effect-sizes"><span class="header-section-number">2.7</span> Disease effect sizes</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Metric</th>
+<th>Positive (n)</th>
+<th>Control (n)</th>
+<th>Difference [95% CI]</th>
+<th>Hedges g [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CT-RATE emphysema vs clean controls</td>
+<td>mean3</td>
+<td>-804 (85)</td>
+<td>-823 (298)</td>
+<td>19 [4, 39]</td>
+<td>0.3 [0.1, 0.6]</td>
+</tr>
+<tr class="even">
+<td>TrueCT recon emph ≥5% vs &lt;1%</td>
+<td>mean3</td>
+<td>-728 (28)</td>
+<td>-673 (11)</td>
+<td>-55 [-96, -24]</td>
+<td>-1.4 [-1.9, -1.1]</td>
+</tr>
+<tr class="odd">
+<td>TrueCT truth emph ≥5% vs &lt;1%</td>
+<td>mean3</td>
+<td>-737 (28)</td>
+<td>-693 (11)</td>
+<td>-44 [-88, -27]</td>
+<td>-1.5 [-1.9, -1.2]</td>
+</tr>
+<tr class="even">
+<td>CT-RATE emphysema vs clean controls</td>
+<td>p15</td>
+<td>-878 (85)</td>
+<td>-886 (298)</td>
+<td>8 [-7, 19]</td>
+<td>0.1 [-0.2, 0.3]</td>
+</tr>
+<tr class="odd">
+<td>TrueCT recon emph ≥5% vs &lt;1%</td>
+<td>p15</td>
+<td>-871 (28)</td>
+<td>-750 (11)</td>
+<td>-121 [-188, -49]</td>
+<td>-1.7 [-2.4, -1.3]</td>
+</tr>
+<tr class="even">
+<td>TrueCT truth emph ≥5% vs &lt;1%</td>
+<td>p15</td>
+<td>-932 (28)</td>
+<td>-769 (11)</td>
+<td>-163 [-178, -19]</td>
+<td>-1.6 [-2.5, -1.2]</td>
+</tr>
+<tr class="odd">
+<td>CT-RATE emphysema vs clean controls</td>
+<td>laa950</td>
+<td>0.001 (85)</td>
+<td>0.001 (298)</td>
+<td>0.001 [0.000, 0.002]</td>
+<td>0.5 [0.3, 0.8]</td>
+</tr>
+<tr class="even">
+<td>TrueCT recon emph ≥5% vs &lt;1%</td>
+<td>laa950</td>
+<td>0.038 (28)</td>
+<td>0.002 (11)</td>
+<td>0.036 [0.012, 0.086]</td>
+<td>0.9 [0.7, 1.3]</td>
+</tr>
+<tr class="odd">
+<td>TrueCT truth emph ≥5% vs &lt;1%</td>
+<td>laa950</td>
+<td>0.009 (28)</td>
+<td>0.009 (11)</td>
+<td>0.001 [-0.008, 0.097]</td>
+<td>0.7 [0.4, 1.0]</td>
+</tr>
+<tr class="even">
+<td>CT-RATE emphysema vs clean controls</td>
+<td>sd_smooth</td>
+<td>100 (85)</td>
+<td>90 (298)</td>
+<td>10 [6, 14]</td>
+<td>0.7 [0.4, 1.0]</td>
+</tr>
+<tr class="odd">
+<td>TrueCT recon emph ≥5% vs &lt;1%</td>
+<td>sd_smooth</td>
+<td>117 (28)</td>
+<td>82 (11)</td>
+<td>35 [16, 52]</td>
+<td>1.9 [1.5, 2.6]</td>
+</tr>
+<tr class="even">
+<td>TrueCT truth emph ≥5% vs &lt;1%</td>
+<td>sd_smooth</td>
+<td>127 (28)</td>
+<td>92 (11)</td>
+<td>34 [16, 50]</td>
+<td>1.8 [1.3, 2.4]</td>
+</tr>
+<tr class="odd">
+<td>Merlin venous steatosis vs none</td>
+<td>liver</td>
+<td>89 (1239)</td>
+<td>121 (186)</td>
+<td>-32 [-34, -27]</td>
+<td>-1.4 [-1.6, -1.3]</td>
+</tr>
+<tr class="even">
+<td>Merlin venous steatosis vs none</td>
+<td>l_s</td>
+<td>-30 (1239)</td>
+<td>-0 (186)</td>
+<td>-30 [-32, -27]</td>
+<td>-1.6 [-1.8, -1.5]</td>
+</tr>
+</tbody>
+</table>
+<p><em>TrueCT groups: emphysema ≥ 5% vs &lt; 1% of lung (phantom truth extent). CT-RATE: report-labelled emphysema without consolidation, effusion or fibrosis, against controls without any parenchymal finding. Volume-adjusted CT-RATE effect on mean lung HU: +18 [8, 27] HU; on P15: +5 [−2, 12] HU. Merlin: no metastatic disease.</em></p>
+</section>
+<section id="other-controls" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="other-controls"><span class="header-section-number">2.8</span> Other controls</h2>
+<ul>
+<li><strong>Boundary:</strong> going from 3 mm to 0 mm erosion moves organ means by less than 5 HU in soft tissue. Lungs move by +7 to +18 HU, from vessels and pleura at the edge. Enhanced organs move by up to −18 HU in the TrueCT reconstruction (<code>derived.json</code>, <code>controls.boundary_shift</code>).</li>
+<li><strong>Mask definition</strong> (COPD reconstruction, TotalSegmentator minus phantom label, median): lungs +6 HU, fat +7, muscle +1, vertebrae +1, aorta +18. The TotalSegmentator aorta on the phantom includes neighbouring material.</li>
+<li><strong>Resolution:</strong> CT-RATE strata by slice spacing are in <code>control_resolution.csv</code>. Patient means do not depend on spacing.</li>
+<li><strong>Single scanner:</strong> Philips YA alone (n = 659) gives the same between-patient SDs as all scanners (<code>derived.json</code>, <code>controls.single_scanner_stratum</code>).</li>
+</ul>
+</section>
+</section>
+<section id="sec-s-ablation" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Training choices for the 3D U-Net</h1>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 10%">
@@ -1867,8 +3518,8 @@ Figure&nbsp;2: Validation during training.
 </div>
 <p><strong>On 3D against 2D.</strong> The 3D base network beats the 2D joint model on density in 10/10 subjects and on material in 9/10. The two differ in network design, normalisation, patch sampling and parameter count, so this is not a clean test of dimensionality. At equal parameter count, 3D was better on material Dice (8/10) but <em>worse</em> on density (0/10 better). The supported claim is “3D context plus capacity”, not “3D alone”.</p>
 </section>
-<section id="sec-diffres" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Diffusion against the 3D U-Net</h1>
+<section id="sec-diffres" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Diffusion against the 3D U-Net</h1>
 <p>Scored on a 64-slice slab, density only. These values must not be set against the group A table: the same U-Net scores 0.0232 here and 0.0207 there (which also differ in using the mean and the median over subjects).</p>
 <table class="caption-top table">
 <colgroup>
@@ -1943,15 +3594,15 @@ Figure&nbsp;2: Validation during training.
 <li><strong>The comparison is incomplete.</strong> D1b had half the batch size, smaller patches and no tuning; it was never scored against <code>u5a_wide</code>; and more than 100 steps might help further.</li>
 </ul>
 </section>
-<section id="sec-physics" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> First patient-specific analysis (December 17)</h1>
+<section id="sec-physics" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> First patient-specific analysis (December 17)</h1>
 <p>Superseded in scope by the main report’s Phase II analysis, which repeats these tests on all cohorts with erosion in millimetres. Kept because the emphysema-burden test and the centred maps are not repeated there.</p>
 <p><em>Exploratory analysis, 2026-12-17. No retraining. Saved 3D U-Net (u5a_wide) predictions on the 10 COPD validation subjects. Thresholds and population means come from the 46 training subjects only. No test subject was opened.</em></p>
 <p><strong>Question.</strong> When the network gets a patient’s density right, is it reading that patient’s physics from the CT, or returning a typical value for the tissue it has recognised? Three tests address this, each on the same ground-truth organ masks for every method, so segmentation errors are left out.</p>
 <p><strong>Methods compared.</strong> 3D U-Net; the frozen E01 intensity lookup B3 (isotonic map of σ = 1 voxel smoothed CT); raw CT as <span class="math inline">\(1+\mathrm{HU}/1000\)</span>; and a constant equal to the training-population mean. <em>Interior</em> voxels have purity 1 and all six neighbours in the same organ, which removes partial-volume boundaries. The unit of analysis is the subject; intervals are 10,000-sample bootstraps over subjects (n = 10, so they are wide).</p>
 <p><strong>One design fact decides the interpretation.</strong> In the phantoms, density is constant inside each label. Muscle, fat, aorta and emphysema therefore have a single true density per subject away from boundaries. Only lung parenchyma and trabecular bone carry real internal texture, from density bins at 0.25 mm (checked on 10313: interior emphysema and muscle SD &lt; 10⁻⁴ g/cm³, which is float16 storage noise).</p>
-<section id="interpatient-variation-recovered-shrunk-or-not-at-all" class="level3" data-number="4.0.1">
-<h3 data-number="4.0.1" class="anchored" data-anchor-id="interpatient-variation-recovered-shrunk-or-not-at-all"><span class="header-section-number">4.0.1</span> Interpatient variation: recovered, shrunk, or not at all</h3>
+<section id="interpatient-variation-recovered-shrunk-or-not-at-all" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="interpatient-variation-recovered-shrunk-or-not-at-all"><span class="header-section-number">5.0.1</span> Interpatient variation: recovered, shrunk, or not at all</h3>
 <div id="fig-het1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-het1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2206,8 +3857,8 @@ Figure&nbsp;3: Subject-mean density, predicted against true, on ground-truth mas
 <li><strong>The intensity baselines are biased, not individualising.</strong> B3 and raw CT are offset by 0.02–0.10 g/cm³ in soft tissue and bone. Subject-level differences that small cannot be read off an uncalibrated intensity.</li>
 </ul>
 </section>
-<section id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude" class="level3" data-number="4.0.2">
-<h3 data-number="4.0.2" class="anchored" data-anchor-id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude"><span class="header-section-number">4.0.2</span> Intra-organ heterogeneity: in the right place, at reduced amplitude</h3>
+<section id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude" class="level3" data-number="5.0.2">
+<h3 data-number="5.0.2" class="anchored" data-anchor-id="intra-organ-heterogeneity-in-the-right-place-at-reduced-amplitude"><span class="header-section-number">5.0.2</span> Intra-organ heterogeneity: in the right place, at reduced amplitude</h3>
 <p>Each field minus its own organ mean (truth and every estimate separately), compared voxel by voxel inside the ground-truth mask. Pearson r measures whether the pattern is in the right place; the SD ratio measures its amplitude. To find which spatial scales are recoverable, both fields are smoothed by the same Gaussian (σ = 0.6, 1.2 and 2.4 mm), restricted to interior voxels so that nothing leaks across the boundary.</p>
 <div id="fig-het2maps" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2448,8 +4099,8 @@ Figure&nbsp;5: Agreement of mean-centred fields on interior voxels as a function
 <li><strong>Boundaries inflate the scores.</strong> Over all voxels, r is higher (lung 0.65, muscle 0.76) because partial volume at organ edges is easy to reproduce. Interior-only values are the honest measure of internal heterogeneity.</li>
 </ul>
 </section>
-<section id="emphysema-burden-extent-is-recovered-density-is-compressed" class="level3" data-number="4.0.3">
-<h3 data-number="4.0.3" class="anchored" data-anchor-id="emphysema-burden-extent-is-recovered-density-is-compressed"><span class="header-section-number">4.0.3</span> Emphysema burden: extent is recovered, density is compressed</h3>
+<section id="emphysema-burden-extent-is-recovered-density-is-compressed" class="level3" data-number="5.0.3">
+<h3 data-number="5.0.3" class="anchored" data-anchor-id="emphysema-burden-extent-is-recovered-density-is-compressed"><span class="header-section-number">5.0.3</span> Emphysema burden: extent is recovered, density is compressed</h3>
 <p><strong>Definitions.</strong> The truth is the fraction of ground-truth lung voxels (lungs = parenchyma + emphysema + ‘lung’ + fissure, inside the evaluation region) whose label is emphysema. Every method is scored inside the same ground-truth lung mask, and none uses the emphysema mask. One extra row uses the U-Net’s own lung mask, which makes it fully automatic.</p>
 <p><strong>Thresholds, set on training data only.</strong></p>
 <ul>
@@ -2555,8 +4206,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li><strong>This test is easy by design.</strong> Phantom emphysema is a discrete label at 0.02–0.08 g/cm³ inside parenchyma at about 0.28 g/cm³. That density gap does not exist in real lungs, where emphysema is a continuum. Near-perfect burden here says nothing about burden on clinical CT.</li>
 </ul>
 </section>
-<section id="what-this-answers-and-what-it-does-not" class="level3" data-number="4.0.4">
-<h3 data-number="4.0.4" class="anchored" data-anchor-id="what-this-answers-and-what-it-does-not"><span class="header-section-number">4.0.4</span> What this answers, and what it does not</h3>
+<section id="what-this-answers-and-what-it-does-not" class="level3" data-number="5.0.4">
+<h3 data-number="5.0.4" class="anchored" data-anchor-id="what-this-answers-and-what-it-does-not"><span class="header-section-number">5.0.4</span> What this answers, and what it does not</h3>
 <p><strong>Supported, in these phantoms.</strong></p>
 <ul>
 <li>The CT determines where texture sits inside lung and trabecular bone, at about 1 mm and coarser.</li>
@@ -2582,10 +4233,10 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </ul>
 </section>
 </section>
-<section id="sec-s-gen" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Other cohorts, imaging protocol and the first clinical summary</h1>
-<section id="other-phantom-populations-no-retraining-groups-c1c3" class="level3" data-number="5.0.1">
-<h3 data-number="5.0.1" class="anchored" data-anchor-id="other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">5.0.1</span> Other phantom populations, no retraining (groups C1–C3)</h3>
+<section id="sec-s-gen" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Other cohorts, imaging protocol and the first clinical summary</h1>
+<section id="other-phantom-populations-no-retraining-groups-c1c3" class="level3" data-number="6.0.1">
+<h3 data-number="6.0.1" class="anchored" data-anchor-id="other-phantom-populations-no-retraining-groups-c1c3"><span class="header-section-number">6.0.1</span> Other phantom populations, no retraining (groups C1–C3)</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -2641,8 +4292,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li><strong>Iodine is invisible (group G).</strong> Mass density is right to about 0.02 g/cm³, but a simulated scan of the predicted phantom would be 78–132 HU too dark in enhanced organs. No COPD material contains iodine.</li>
 </ul>
 </section>
-<section id="imaging-protocol-group-e" class="level3" data-number="5.0.2">
-<h3 data-number="5.0.2" class="anchored" data-anchor-id="imaging-protocol-group-e"><span class="header-section-number">5.0.2</span> Imaging protocol (group E)</h3>
+<section id="imaging-protocol-group-e" class="level3" data-number="6.0.2">
+<h3 data-number="6.0.2" class="anchored" data-anchor-id="imaging-protocol-group-e"><span class="header-section-number">6.0.2</span> Imaging protocol (group E)</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -2681,8 +4332,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </table>
 <p>Values are the largest shift in mean predicted density (g/cm³) in any organ. The 3D model is insensitive to global HU shifts and white noise. <strong>Blur, kernel, correlated noise, dose and slice thickness were not tested in isolation.</strong> Each subject has one official reconstruction, so robustness to reconstruction is an open question.</p>
 </section>
-<section id="clinical-chest-ct-groups-f-and-h-plausibility-only" class="level3" data-number="5.0.3">
-<h3 data-number="5.0.3" class="anchored" data-anchor-id="clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">5.0.3</span> Clinical chest CT (groups F and H): plausibility only</h3>
+<section id="clinical-chest-ct-groups-f-and-h-plausibility-only" class="level3" data-number="6.0.3">
+<h3 data-number="6.0.3" class="anchored" data-anchor-id="clinical-chest-ct-groups-f-and-h-plausibility-only"><span class="header-section-number">6.0.3</span> Clinical chest CT (groups F and H): plausibility only</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -2753,8 +4404,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 </ul>
 </section>
 </section>
-<section id="sec-clinical-why" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Clinical CT: what transfers, what fails, and why</h1>
+<section id="sec-clinical-why" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Clinical CT: what transfers, what fails, and why</h1>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2769,7 +4420,7 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <ul>
 <li><strong>Model and data:</strong> the model (<code>u5a_wide</code>) was trained only on 46 synthetic COPD phantoms. Clinical scans have no physical density ground truth.</li>
 <li><strong>TotalSegmentator (TS)</strong> is used as an anatomical comparator. It is itself a model, and its label definitions differ from the phantom’s.</li>
-<li><strong>Validated results</strong> (phantom ground truth) are in the <a href="../chapters/report.html">report</a> and in <a href="#sec-physics" class="quarto-xref">Section&nbsp;4</a>.</li>
+<li><strong>Validated results</strong> (phantom ground truth) are in the <a href="../chapters/report.html">report</a> and in <a href="#sec-physics" class="quarto-xref">Section&nbsp;5</a>.</li>
 </ul>
 </div>
 </div>
@@ -2779,8 +4430,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <li>Code: <code>experiments/e05/clinical.py</code> (cluster job 214318, snapshot <code>code/clin-775b26e</code>) and <code>experiments/e05/clinical_figs.py</code>, on branch <code>experiment/e05-anatomy</code>.</li>
 <li>Per-scan, anonymised numbers: <code>reports/e05/clinical/</code>.</li>
 </ul>
-<section id="sec-thorax-only" class="level3" data-number="6.0.1">
-<h3 data-number="6.0.1" class="anchored" data-anchor-id="sec-thorax-only"><span class="header-section-number">6.0.1</span> What “thorax only” means</h3>
+<section id="sec-thorax-only" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="sec-thorax-only"><span class="header-section-number">7.0.1</span> What “thorax only” means</h3>
 <p>This is the definition in <code>experiments/e05/realct_thorax.py</code>, which <code>clinical.py</code> reproduces exactly; the per-scan Dice values match to the third decimal.</p>
 <ol type="1">
 <li><strong>Find the lung slab.</strong> Take TotalSegmentator’s lung labels (<code>lung_*</code>, all five lobes) on the clinical CT, inside the TS body mask, after resampling to the 0.6 mm training grid. The thorax is every axial slice from the most superior to the most inferior slice that contains any lung voxel, plus all slices in between.</li>
@@ -2792,8 +4443,8 @@ Figure&nbsp;7: Density inside emphysema (interior voxels of the true mask): what
 <p><strong>Why it exists.</strong> The training phantoms cover only the thorax, but clinical series often continue into the abdomen. A median of 21 % of each scan’s body volume lies outside the slab (IQR 15–27 %, maximum 57 %). Outside it, the model meets anatomy it has never seen, such as contrast-enhanced kidneys and bowel gas.</p>
 <p><strong>For a slide:</strong> <em>“Thorax only = the axial slices between the top and the bottom of the lungs, as found by TotalSegmentator. Everything above and below is ignored for both the model and the reference.”</em></p>
 </section>
-<section id="sec-clin-agreement" class="level3" data-number="6.0.2">
-<h3 data-number="6.0.2" class="anchored" data-anchor-id="sec-clin-agreement"><span class="header-section-number">6.0.2</span> From synthetic COPD to clinical CT: anatomical agreement</h3>
+<section id="sec-clin-agreement" class="level3" data-number="7.0.2">
+<h3 data-number="7.0.2" class="anchored" data-anchor-id="sec-clin-agreement"><span class="header-section-number">7.0.2</span> From synthetic COPD to clinical CT: anatomical agreement</h3>
 <div id="fig-clin-agreement" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clin-agreement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2913,8 +4564,8 @@ Figure&nbsp;8: Left: Dice between the 3D U-Net and TotalSegmentator, on syntheti
 </ul></li>
 </ul>
 </section>
-<section id="sec-clin-confusion" class="level3" data-number="6.0.3">
-<h3 data-number="6.0.3" class="anchored" data-anchor-id="sec-clin-confusion"><span class="header-section-number">6.0.3</span> What does the model predict instead?</h3>
+<section id="sec-clin-confusion" class="level3" data-number="7.0.3">
+<h3 data-number="7.0.3" class="anchored" data-anchor-id="sec-clin-confusion"><span class="header-section-number">7.0.3</span> What does the model predict instead?</h3>
 <div id="fig-clin-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clin-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3082,8 +4733,8 @@ Figure&nbsp;9: Which predicted class fills each TotalSegmentator structure (thor
 <li><strong>Extra aorta is enhanced blood in the heart</strong> (65 % of the extra volume). The phantom labels the heart muscle, so enhanced chamber blood is out of distribution too.</li>
 </ul>
 </section>
-<section id="sec-clin-cases" class="level3" data-number="6.0.4">
-<h3 data-number="6.0.4" class="anchored" data-anchor-id="sec-clin-cases"><span class="header-section-number">6.0.4</span> Representative cases (private, not published)</h3>
+<section id="sec-clin-cases" class="level3" data-number="7.0.4">
+<h3 data-number="7.0.4" class="anchored" data-anchor-id="sec-clin-cases"><span class="header-section-number">7.0.4</span> Representative cases (private, not published)</h3>
 <p>The two cases were chosen by mean thorax Dice over seven structures (lungs, aorta, spine, ribs, esophagus, sternum, scapula):</p>
 <table class="caption-top table">
 <colgroup>
@@ -3160,8 +4811,8 @@ Figure&nbsp;9: Which predicted class fills each TotalSegmentator structure (thor
 <p>To copy one case to your own machine (internal use only):</p>
 <pre><code>scp -r plp-drcc-login2:/scratch/railabs/yb107/research-output/truect-copd-density/private/clinical/RealCT-P43-s04 .</code></pre>
 </section>
-<section id="sec-clin-density" class="level3" data-number="6.0.5">
-<h3 data-number="6.0.5" class="anchored" data-anchor-id="sec-clin-density"><span class="header-section-number">6.0.5</span> Are the predicted densities physically plausible?</h3>
+<section id="sec-clin-density" class="level3" data-number="7.0.5">
+<h3 data-number="7.0.5" class="anchored" data-anchor-id="sec-clin-density"><span class="header-section-number">7.0.5</span> Are the predicted densities physically plausible?</h3>
 <div id="fig-clin-density" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clin-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3227,8 +4878,8 @@ Figure&nbsp;10: Mean predicted density in organ cores (TotalSegmentator, eroded 
 <li><strong>Vertebrae follow the phantom convention</strong> (0.96–1.00), which is far below ICRU bone (<a href="../chapters/assets.html#sec-cvit-icru">ICRU comparison</a>). Neither the phantom nor the model has physically realistic bone density.</li>
 </ul>
 </section>
-<section id="sec-clin-drivers" class="level3" data-number="6.0.6">
-<h3 data-number="6.0.6" class="anchored" data-anchor-id="sec-clin-drivers"><span class="header-section-number">6.0.6</span> Why does transfer fail?</h3>
+<section id="sec-clin-drivers" class="level3" data-number="7.0.6">
+<h3 data-number="7.0.6" class="anchored" data-anchor-id="sec-clin-drivers"><span class="header-section-number">7.0.6</span> Why does transfer fail?</h3>
 <div id="fig-clin-contrast" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clin-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3283,8 +4934,8 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 </ul></li>
 </ol>
 </section>
-<section id="sec-clin-next" class="level3" data-number="6.0.7">
-<h3 data-number="6.0.7" class="anchored" data-anchor-id="sec-clin-next"><span class="header-section-number">6.0.7</span> What could be improved next</h3>
+<section id="sec-clin-next" class="level3" data-number="7.0.7">
+<h3 data-number="7.0.7" class="anchored" data-anchor-id="sec-clin-next"><span class="header-section-number">7.0.7</span> What could be improved next</h3>
 <ul>
 <li><strong>Contrast:</strong> train with contrast-enhanced blood. The LiverLesions phantoms already carry iodine; contrast could also be simulated by raising blood attenuation in the forward model.</li>
 <li><strong>Anatomy:</strong> add the missing classes (clavicle, humerus, costal cartilage, bronchi), or an explicit “other bone” class, so that unseen bones are not forced into sternum or scapula. Include arms and shoulders in the training field of view.</li>
@@ -3295,8 +4946,8 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 </ul>
 </section>
 </section>
-<section id="sec-errata" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Discrepancies found in this audit</h1>
+<section id="sec-errata" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Discrepancies found in this audit</h1>
 <p>The older pages were left as they are. Where they disagree with this list, use this list.</p>
 <table class="caption-top table">
 <thead>
@@ -3315,7 +4966,7 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 <tr class="even">
 <td><code>STATUS.md</code> and <code>e03.md</code> before this audit</td>
 <td>Diffusion diversity, boundary and histogram metrics pending</td>
-<td>All are in <code>d1b_eval_80000.json</code>; see <a href="#sec-diffres" class="quarto-xref">Section&nbsp;3</a></td>
+<td>All are in <code>d1b_eval_80000.json</code>; see <a href="#sec-diffres" class="quarto-xref">Section&nbsp;4</a></td>
 </tr>
 <tr class="odd">
 <td><a href="../chapters/anatomy.html">Anatomy</a>, stress test</td>
@@ -3354,15 +5005,15 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 </tr>
 </tbody>
 </table>
-<section id="planned-deliverables-that-do-not-exist" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="planned-deliverables-that-do-not-exist"><span class="header-section-number">7.1</span> Planned deliverables that do not exist</h2>
+<section id="planned-deliverables-that-do-not-exist" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="planned-deliverables-that-do-not-exist"><span class="header-section-number">8.1</span> Planned deliverables that do not exist</h2>
 <p><code>reports/run_manifest.json</code>, <code>reports/decisions.md</code>, <code>reports/ablation_registry.json</code>, the frozen-model files for E02 and E03, and everything in E04. <code>reports/runs/</code> holds only a README. The registries on this site now fill the first three roles; freezing models is still to do.</p>
 </section>
 </section>
-<section id="sec-repro" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Reproducing and handing over</h1>
-<section id="where-things-are" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="where-things-are"><span class="header-section-number">8.1</span> Where things are</h2>
+<section id="sec-repro" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Reproducing and handing over</h1>
+<section id="where-things-are" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="where-things-are"><span class="header-section-number">9.1</span> Where things are</h2>
 <p><code>$W</code> = <code>/scratch/railabs/yb107/research-output/truect-copd-density</code> on the cluster.</p>
 <table class="caption-top table">
 <colgroup>
@@ -3420,8 +5071,8 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 </table>
 <p><code>$W</code> is on scratch storage. I did not find a record of a backup of the checkpoints (7.4 GB).</p>
 </section>
-<section id="d-runs-and-checkpoints" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="d-runs-and-checkpoints"><span class="header-section-number">8.2</span> 3D runs and checkpoints</h2>
+<section id="d-runs-and-checkpoints" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="d-runs-and-checkpoints"><span class="header-section-number">9.2</span> 3D runs and checkpoints</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -3547,23 +5198,23 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 </table>
 <p>Full hashes and all settings: <code>reports/registry/runs.csv</code>. Only the final checkpoint of each run was kept.</p>
 </section>
-<section id="environment" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="environment"><span class="header-section-number">8.3</span> Environment</h2>
+<section id="environment" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="environment"><span class="header-section-number">9.3</span> Environment</h2>
 <ul>
 <li>Use <code>reports/registry/environment_main.txt</code>, read from the cluster environment during this audit (Python 3.11, torch 2.14.1+cu126, MONAI 1.6.1).</li>
 <li><strong>Do not rely on <code>pyproject.toml</code> or <code>uv.lock</code>.</strong> They predate training and omit torch, MONAI, scikit-learn, einops and nibabel on <code>main</code>.</li>
 <li>TotalSegmentator has its own environment: <code>reports/registry/environment_totalseg.txt</code>.</li>
 </ul>
 </section>
-<section id="check-the-numbers-no-cluster-needed" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="check-the-numbers-no-cluster-needed"><span class="header-section-number">8.4</span> Check the numbers (no cluster needed)</h2>
+<section id="check-the-numbers-no-cluster-needed" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="check-the-numbers-no-cluster-needed"><span class="header-section-number">9.4</span> Check the numbers (no cluster needed)</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build_registry.py     <span class="co"># recompute every registered value and compare with the docs</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> matplotlib <span class="at">--with</span> numpy python scripts/registry_figs.py</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> numpy <span class="at">--with</span> pytest python <span class="at">-m</span> pytest tests</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> docs/report <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render       <span class="co"># from the main checkout, not a worktree</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="rerun-training-or-evaluation-cluster" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="rerun-training-or-evaluation-cluster"><span class="header-section-number">8.5</span> Rerun training or evaluation (cluster)</h2>
+<section id="rerun-training-or-evaluation-cluster" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="rerun-training-or-evaluation-cluster"><span class="header-section-number">9.5</span> Rerun training or evaluation (cluster)</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add ../e02 experiment/e02-unet          <span class="co"># code lives on experiment branches</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># copy that folder to $W/code/&lt;name&gt;, then from inside it:</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>gpu:4 <span class="at">--cpus-per-task</span><span class="op">=</span>64 experiments/e02/run.sbatch <span class="dt">\</span></span>
@@ -3626,8 +5277,8 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>density, cls <span class="op">=</span> predict_volume(model, ct, s[<span class="st">"cfg"</span>], s[<span class="st">"norm"</span>], (<span class="dv">0</span>, ct.shape[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ct</code> must be a [slice, row, column] array in HU-like units on a 0.6 mm grid, in the training orientation (axes increasing toward inferior, posterior, left). Class numbers index <code>truect.data.CLASSES</code>.</p>
 </section>
-<section id="to-finish-the-study-e04" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="to-finish-the-study-e04"><span class="header-section-number">8.6</span> To finish the study: E04</h2>
+<section id="to-finish-the-study-e04" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="to-finish-the-study-e04"><span class="header-section-number">9.6</span> To finish the study: E04</h2>
 <ol type="1">
 <li>Write down the frozen choices before looking: <code>u5a_wide</code>, <code>u5_s11</code>, D1b (100 steps, mean of 4), B3 and B4, and the corrected airway definition.</li>
 <li>Run each once on the 11 test subjects. Report the rim of subject 18762 separately, because its body is cut off by the field of view.</li>
@@ -3635,13 +5286,13 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 <li>Report subject-level bootstrap intervals, and accept the result.</li>
 </ol>
 </section>
-<section id="data-protection" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="data-protection"><span class="header-section-number">8.7</span> Data protection</h2>
+<section id="data-protection" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="data-protection"><span class="header-section-number">9.7</span> Data protection</h2>
 <p>The repository and website are public. Clinical scans appear only under anonymous IDs. In this audit I compared every branch with the private ID map and found no match. Eight cluster code snapshots (<code>realct-*</code>, 17–18 November) come from commits that are on no branch. Leave them unpublished: at least one of their commit messages contains what look like clinical series numbers.</p>
 </section>
 </section>
-<section id="sec-archive" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Archived 2D experiments</h1>
+<section id="sec-archive" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Archived 2D experiments</h1>
 <p>These runs came first and informed the 3D design. They are not a contribution of the project.</p>
 <table class="caption-top table">
 <colgroup>
@@ -3777,14 +5428,14 @@ Figure&nbsp;12: Intensity shift and regression to the training prior. Left: HU p
 <li><strong>On clinical contrast CT</strong> the 2D models failed on blood vessels.</li>
 </ul>
 </section>
-<section id="references" class="level1" data-number="10">
+<section id="references" class="level1" data-number="11">
 
 
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">10 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">11 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-blau_2018" class="csl-entry" role="listitem">
 Blau, Yochai, and Tomer Michaeli. 2018. <span>“The Perception-Distortion Tradeoff.”</span> <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 6228–37. <a href="https://doi.org/10.1109/CVPR.2018.00652">https://doi.org/10.1109/CVPR.2018.00652</a>.
 </div>
