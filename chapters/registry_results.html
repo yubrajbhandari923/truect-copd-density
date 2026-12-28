@@ -101,30 +101,45 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../chapters/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/supplement.html"> 
+<span class="menu-text">Supplement</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../chapters/findings.html"> 
 <span class="menu-text">Findings</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../chapters/report.html"> 
-<span class="menu-text">Full report</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-registries" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Registries</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-registries">    
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_experiments.html">
+ <span class="dropdown-text">Experiments</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../chapters/registry_experiments.html"> 
-<span class="menu-text">Experiments</span></a>
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_results.html">
+ <span class="dropdown-text">Results registry</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../chapters/registry_results.html" aria-current="page"> 
-<span class="menu-text">Results registry</span></a>
+        <li>
+    <a class="dropdown-item" href="../chapters/gallery.html">
+ <span class="dropdown-text">Figure gallery</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/gallery.html"> 
-<span class="menu-text">Figures</span></a>
+    <a class="nav-link" href="../chapters/assets.html"> 
+<span class="menu-text">Presentation assets</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-earlier-pages" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Earlier pages</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-archive" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Archive</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-earlier-pages">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-archive">    
         <li>
     <a class="dropdown-item" href="../chapters/e00.html">
  <span class="dropdown-text">Dataset and geometry</span></a>
@@ -143,11 +158,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/presentation.html">
- <span class="dropdown-text">CVIT presentation</span></a>
+ <span class="dropdown-text">CVIT presentation page</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/limitations.html">
- <span class="dropdown-text">Limitations</span></a>
+ <span class="dropdown-text">Limitations (old)</span></a>
   </li>  
     </ul>
   </li>
@@ -230,7 +245,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Range:</strong> minimum to maximum over subjects.</li>
 </ul>
 <p><strong>Methods:</strong> <code>u5…</code> are 3D U-Nets, <code>D1</code> is diffusion, <code>B0</code>–<code>B4</code> are intensity baselines (<code>B3B4</code> = B3 for density, B4 for material), and <code>u1</code>–<code>u4</code> are archived 2D models.</p>
-<p><strong>Outcome:</strong> two values disagree with the older text. Both are explained in the <a href="../chapters/report.html#sec-errata">report</a>.</p>
+<p><strong>Outcome:</strong> two values disagree with the older text. Both are explained in the <a href="../chapters/supplement.html#sec-errata">supplement</a>.</p>
 <section id="sec-group-a" class="level2">
 <h2 class="anchored" data-anchor-id="sec-group-a">Group A</h2>
 <p>COPD VAL, 10 subjects, whole valid volume, original evaluation mask (E01/E02 definition). Development data: also used for model and filter selection.</p>

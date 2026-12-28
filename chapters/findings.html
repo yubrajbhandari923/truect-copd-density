@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-15">
+<meta name="dcterms.date" content="2026-12-28">
 
 <title>Findings summary – TrueCT COPD — physical density recovery</title>
 <style>
@@ -100,30 +100,45 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../chapters/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/supplement.html"> 
+<span class="menu-text">Supplement</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="../chapters/findings.html" aria-current="page"> 
 <span class="menu-text">Findings</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../chapters/report.html"> 
-<span class="menu-text">Full report</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-registries" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Registries</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-registries">    
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_experiments.html">
+ <span class="dropdown-text">Experiments</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../chapters/registry_experiments.html"> 
-<span class="menu-text">Experiments</span></a>
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_results.html">
+ <span class="dropdown-text">Results registry</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../chapters/registry_results.html"> 
-<span class="menu-text">Results registry</span></a>
+        <li>
+    <a class="dropdown-item" href="../chapters/gallery.html">
+ <span class="dropdown-text">Figure gallery</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/gallery.html"> 
-<span class="menu-text">Figures</span></a>
+    <a class="nav-link" href="../chapters/assets.html"> 
+<span class="menu-text">Presentation assets</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-earlier-pages" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Earlier pages</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-archive" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Archive</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-earlier-pages">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-archive">    
         <li>
     <a class="dropdown-item" href="../chapters/e00.html">
  <span class="dropdown-text">Dataset and geometry</span></a>
@@ -142,11 +157,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/presentation.html">
- <span class="dropdown-text">CVIT presentation</span></a>
+ <span class="dropdown-text">CVIT presentation page</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/limitations.html">
- <span class="dropdown-text">Limitations</span></a>
+ <span class="dropdown-text">Limitations (old)</span></a>
   </li>  
     </ul>
   </li>
@@ -161,17 +176,8 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link active" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#what-we-cannot-say" id="toc-what-we-cannot-say" class="nav-link" data-scroll-target="#what-we-cannot-say">What we cannot say</a></li>
-  <li><a href="#what-to-do-next" id="toc-what-to-do-next" class="nav-link" data-scroll-target="#what-to-do-next">What to do next</a></li>
-  <li><a href="#best-model" id="toc-best-model" class="nav-link" data-scroll-target="#best-model">Best model</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +195,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 15, 2026</p>
+      <p class="date">December 28, 2026</p>
     </div>
   </div>
   
@@ -201,16 +207,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>The question.</strong> Can a network turn a reconstructed CT back into the density and material phantom that produced it?</p>
-<p><strong>The answer so far.</strong> On simulated COPD chest CT, largely yes: a 3D U-Net reaches a density error of 0.020 g/cm³ and a material Dice of 0.96. These are validation numbers. <strong>The blinded test has not been run.</strong></p>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<p><strong>Question.</strong> Can a network turn a reconstructed CT back into the patient’s own density and material phantom, or does it return population-average tissue values?</p>
+<p><strong>Answer so far.</strong> On simulated chest CT, the wide 3D U-Net gets materials and large patient differences right. It pulls small differences and unusual tissue toward the mean, even though the CT holds them. These are validation numbers; <strong>the blinded test has not been run.</strong></p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Finding</th>
@@ -220,83 +219,67 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>The 3D U-Net beats intensity mapping</td>
-<td>Density MAE 0.020 vs 0.053; material Dice 0.96 vs 0.35 (10 subjects)</td>
-<td>Verified, development data</td>
-</tr>
-<tr class="even">
-<td>Bigger 3D networks help; most other changes do not</td>
-<td>Wider network better in 10/10, smaller worse in 10/10</td>
-<td>Verified, single seed</td>
-</tr>
-<tr class="odd">
-<td>Errors sit in thin structures and fine texture</td>
-<td>Vessels 0.073, skin 0.062, airways 0.047; aorta and muscle about 0.01</td>
+<td>Beats intensity mapping by far</td>
+<td>Density MAE 0.020 vs 0.053; material Dice 0.96 vs 0.35</td>
 <td>Verified</td>
 </tr>
 <tr class="even">
-<td>Lung density is patient-specific</td>
-<td>Subject-mean error 0.009 vs 0.035 for a constant</td>
+<td>Lung density is individual, through emphysema extent</td>
+<td>Subject-mean slope 0.89, R² 0.95</td>
 <td>Verified</td>
 </tr>
 <tr class="odd">
-<td><strong>Emphysema density is not recovered</strong></td>
-<td>0.019 vs 0.018 for a constant</td>
-<td>Verified, negative</td>
+<td>Emphysema density is ranked but halved</td>
+<td>r 0.96, slope 0.46; raw CT slope 0.99</td>
+<td>Verified</td>
 </tr>
 <tr class="even">
-<td>It transfers to new patients with the same scan type</td>
-<td>LungLesions MAE 0.021 vs 0.020</td>
-<td>Verified, exploratory</td>
+<td>Soft tissue, fat and bone stay near the population value</td>
+<td>Slopes 0.0–0.3; fat CT slope 1.1</td>
+<td>Verified; n = 10, wide intervals</td>
 </tr>
 <tr class="odd">
-<td>It does not transfer to abdominal anatomy or contrast</td>
-<td>LiverLesions material Dice 0.73; iodine lost (78–132 HU too dark)</td>
-<td>Verified, negative</td>
+<td>Texture is placed right at 1–5 mm, shrunk below</td>
+<td>Band r 0.66–0.82; SD kept 0.2–0.6 below 1.2 mm</td>
+<td>Verified</td>
 </tr>
 <tr class="even">
-<td>Global HU shifts barely affect it</td>
-<td>Density change ≤ 0.003 g/cm³ after recalibration</td>
-<td>Verified, exploratory</td>
+<td>Uniform tissue gets noise</td>
+<td>Constant beats U-Net inside muscle (0.005 vs 0.008)</td>
+<td>Verified</td>
 </tr>
 <tr class="odd">
-<td>Diffusion is less accurate but more realistic in texture</td>
-<td>MAE 0.026 vs 0.023; histogram closer in 9/10 (single sample)</td>
-<td>Preliminary pilot</td>
+<td>In textured tissue, most error is set by the grid</td>
+<td>Perfect 0.6 mm map: MAE 0.060 in lung vs U-Net 0.063, against the 0.25 mm phantom</td>
+<td>Verified, COPD</td>
 </tr>
 <tr class="even">
-<td>On patient CT, lungs and aorta look right; sternum, scapula and esophagus fail</td>
-<td>Agreement 0.94 and 0.77; 0.25–0.40</td>
+<td>Small lesions fade; lesions become “vessel”</td>
+<td>Contrast kept 46% (&lt; 30 mm³) vs 94% (larger)</td>
+<td>Verified</td>
+</tr>
+<tr class="odd">
+<td>New patients with the same scan type: holds</td>
+<td>LungLesions matches COPD organ by organ</td>
+<td>Verified, zero-shot</td>
+</tr>
+<tr class="even">
+<td>Abdomen and contrast: labels fail, iodine read as density</td>
+<td>Organs → muscle; liver-lesion contrast tracks CT</td>
+<td>Verified, zero-shot</td>
+</tr>
+<tr class="odd">
+<td>Clinical CT</td>
+<td>See <a href="../chapters/report.html#sec-clinical">report</a></td>
 <td>Plausibility only</td>
 </tr>
 </tbody>
 </table>
-<p>Density values are in g/cm³. The diffusion row uses a different region from the others, so compare only within that row.</p>
-</section>
-<section id="what-we-cannot-say" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-cannot-say">What we cannot say</h2>
-<ul>
-<li>How well the model does on held-out subjects.</li>
-<li>That its phantoms work in DukeSim: none was exported or simulated.</li>
-<li>That density is correct on patients: there is no truth.</li>
-<li>That it tolerates other kernels, doses or scanners: not tested.</li>
-</ul>
-</section>
-<section id="what-to-do-next" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-do-next">What to do next</h2>
-<ol type="1">
-<li><strong>Run E04 once</strong> on the 11 blinded subjects, with models and metrics fixed in writing first.</li>
-<li><strong>Export predicted phantoms and simulate them</strong>, then compare with the input CT.</li>
-<li><strong>Study emphysema density</strong> as its own problem.</li>
-</ol>
-</section>
-<section id="best-model" class="level2">
-<h2 class="anchored" data-anchor-id="best-model">Best model</h2>
-<p><code>u5a_wide</code>: 3D U-Net, 70.2M parameters, 75,000 steps, 62.6 GPU-hours. Checkpoint: <code>/scratch/railabs/yb107/research-output/truect-copd-density/checkpoints/e02/u5a_wide/last.pt</code></p>
-<p>Details: <a href="../chapters/report.html">full report</a> · <a href="../chapters/registry_experiments.html">experiments</a> · <a href="../chapters/registry_results.html">results</a> · <a href="../chapters/gallery.html">figures</a></p>
+<p><strong>What we cannot say.</strong> Held-out performance. That predicted phantoms work in DukeSim (none was simulated). That density is right on patients (no truth exists).</p>
+<p><strong>Next.</strong> Fix shrinkage and noise in uniform tissue (calibration or loss; no new architecture yet), score at native resolution, then run E04 once. Details: <a href="../chapters/report.html#sec-recommend">report</a>.</p>
+<p><strong>Model.</strong> <code>u5a_wide</code>: 3D U-Net, 70.2M parameters, 75,000 steps. Checkpoint <code>$W/checkpoints/e02/u5a_wide/last.pt</code>.</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

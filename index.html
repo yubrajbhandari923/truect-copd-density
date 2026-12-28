@@ -99,30 +99,45 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./chapters/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./chapters/supplement.html"> 
+<span class="menu-text">Supplement</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./chapters/findings.html"> 
 <span class="menu-text">Findings</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./chapters/report.html"> 
-<span class="menu-text">Full report</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-registries" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Registries</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-registries">    
+        <li>
+    <a class="dropdown-item" href="./chapters/registry_experiments.html">
+ <span class="dropdown-text">Experiments</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./chapters/registry_experiments.html"> 
-<span class="menu-text">Experiments</span></a>
+        <li>
+    <a class="dropdown-item" href="./chapters/registry_results.html">
+ <span class="dropdown-text">Results registry</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./chapters/registry_results.html"> 
-<span class="menu-text">Results registry</span></a>
+        <li>
+    <a class="dropdown-item" href="./chapters/gallery.html">
+ <span class="dropdown-text">Figure gallery</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="./chapters/gallery.html"> 
-<span class="menu-text">Figures</span></a>
+    <a class="nav-link" href="./chapters/assets.html"> 
+<span class="menu-text">Presentation assets</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-earlier-pages" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Earlier pages</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-archive" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Archive</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-earlier-pages">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-archive">    
         <li>
     <a class="dropdown-item" href="./chapters/e00.html">
  <span class="dropdown-text">Dataset and geometry</span></a>
@@ -141,11 +156,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./chapters/presentation.html">
- <span class="dropdown-text">CVIT presentation</span></a>
+ <span class="dropdown-text">CVIT presentation page</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./chapters/limitations.html">
- <span class="dropdown-text">Limitations</span></a>
+ <span class="dropdown-text">Limitations (old)</span></a>
   </li>  
     </ul>
   </li>
@@ -185,8 +200,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The project asks whether physical <strong>mass density (g/cm³)</strong> and tissue material can be recovered voxel by voxel from a reconstructed chest CT. It trains on the 67 TrueCT COPD virtual-patient phantoms, whose density and labels are known exactly. The scientific plan is <code>plans/plan-001.yaml</code>; the current status is in <code>state/STATUS.md</code>.</p>
-<p><strong>Start here</strong></p>
+<p>Can a network turn a reconstructed chest CT into the <strong>mass density (g/cm³)</strong> and <strong>material</strong> map that produced it? The project trains on the 67 TrueCT COPD virtual-patient phantoms, whose density and labels are known exactly. Plan: <code>plans/plan-001.yaml</code>. Status: <code>state/STATUS.md</code>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -196,65 +210,32 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="./chapters/findings.html">Findings summary</a></td>
-<td>One page: what was found and how strong the evidence is</td>
+<td><a href="./chapters/report.html">Report</a></td>
+<td>What the wide 3D U-Net recovers and where it fails, organised by question</td>
 </tr>
 <tr class="even">
-<td><a href="./chapters/report.html">Full report</a></td>
-<td>Objectives, mathematics, data, methods, results, limits, reproduction</td>
+<td><a href="./chapters/supplement.html">Supplement</a></td>
+<td>Full tables, earlier analyses, training choices, diffusion, clinical details, errata, reproduction</td>
 </tr>
 <tr class="odd">
-<td><a href="./chapters/registry_experiments.html">Experiment registry</a></td>
-<td>Everything tried, including failed and cancelled work</td>
+<td><a href="./chapters/findings.html">Findings</a></td>
+<td>One-page summary</td>
 </tr>
 <tr class="even">
-<td><a href="./chapters/registry_results.html">Results registry</a></td>
-<td>Every value with its cohort and source file</td>
+<td>Registries</td>
+<td>Every experiment, every registered value, every figure</td>
 </tr>
 <tr class="odd">
-<td><a href="./chapters/gallery.html">Figure gallery</a></td>
-<td>All figures</td>
+<td><a href="./chapters/assets.html">Presentation assets</a></td>
+<td>Slide images (CVIT talk, single-slice assets, 3D renders)</td>
+</tr>
+<tr class="even">
+<td>Archive</td>
+<td>Earlier pages, kept as written; corrections are in the <a href="./chapters/supplement.html#sec-errata">supplement</a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Earlier pages</strong>, kept as written; corrections are listed in the <a href="./chapters/report.html#sec-errata">full report</a></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Page</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="./chapters/literature.html">Literature</a></td>
-<td>Density estimation, phantoms and simulators</td>
-</tr>
-<tr class="even">
-<td><a href="./chapters/results.html">Results (November)</a></td>
-<td>First comparison of baselines, U-Nets and diffusion</td>
-</tr>
-<tr class="odd">
-<td><a href="./chapters/anatomy.html">Anatomy &amp; generalisation</a></td>
-<td>Detailed E05 results</td>
-</tr>
-<tr class="even">
-<td><a href="./chapters/presentation.html">CVIT presentation</a></td>
-<td>Presentation figures</td>
-</tr>
-<tr class="odd">
-<td><a href="./chapters/limitations.html">Limitations</a></td>
-<td>Earlier limitations page</td>
-</tr>
-</tbody>
-</table>
-<p>Main points so far (all on validation, which is development data; the test split is still blinded):</p>
-<ul>
-<li><strong>A 3D U-Net recovers density to about 0.020 g/cm³ MAE with 0.96 material Dice.</strong> An intensity lookup table manages 0.053 and 0.35.</li>
-<li><strong>Organ by organ, errors sit at boundaries and in texture finer than a voxel.</strong> Each subject’s own density offset is largely not recovered: soft tissue comes out near the population mean, and emphysema density is only about one-third recovered.</li>
-<li><strong>Other TrueCT cohorts (official recons, zero-shot):</strong> new COPDGene patients (LungLesions) match COPD performance. Abdominal XCAT phantoms (LiverLesions) keep soft-tissue density within about 0.01–0.02 g/cm³, but organ labels collapse (abdominal aorta, kidneys, cartilage). A controlled test shows the 3D model is insensitive to global HU calibration offsets.</li>
-<li><strong>On real contrast-enhanced chest CT, the 3D models give anatomically sensible output.</strong> Densities are mostly within the training range, with systematic shifts traced partly to HU calibration differences. Nothing on real CT has been validated against true density.</li>
-</ul>
+<p><strong>In one paragraph.</strong> On simulated chest CT, a 3D U-Net recovers materials (Dice about 0.96) and density (MAE 0.020 g/cm³) far better than intensity mapping. It keeps large differences between patients, such as emphysema extent. It places texture correctly at 1–5 mm. It pulls small differences (about 1% in soft tissue, and emphysema density) toward the population mean, although the CT holds them. It adds noise inside uniform tissue. In textured tissue, most of the remaining error against the 0.25 mm phantom is set by the 0.6 mm grid. All numbers are validation numbers; the blinded test has not been run.</p>
 
 
 
