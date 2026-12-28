@@ -370,8 +370,8 @@ def clinical_one(args):
     return case
 
 
-def clinical(out, workers=48):
-    jobs = [(out, r["dataset"], r["case"]) for r in rows(Path(out) / "clinical_cases.csv")]
+def clinical(out, workers=48, rank=0, world=1):
+    jobs = [(out, r["dataset"], r["case"]) for r in rows(Path(out) / "clinical_cases.csv")][int(rank)::int(world)]
     with Pool(int(workers), maxtasksperchild=20) as p:
         for _ in p.imap_unordered(clinical_one, jobs, chunksize=2):
             pass
