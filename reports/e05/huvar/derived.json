@@ -1,0 +1,538 @@
+{
+ "materials": {
+  "soft_sd_range": [
+   6.716752071166995,
+   9.621333482110723
+  ],
+  "soft_range_max": 30.829422290287198,
+  "emph_sd": 17.848585704578227,
+  "uniform_sd": 8.660254037844387,
+  "cross_organ_r_abs_max": 0.2577088227435077
+ },
+ "iodine_mass_fraction_sd_across_subjects": {
+  "aorta": 0.0,
+  "kidney": 0.0,
+  "liver": 0.0,
+  "spleen": 0.0
+ },
+ "n": {
+  "TC-chest truth 64 keV": 56,
+  "TC-chest recon": 56,
+  "TC-abdomen(+C) truth 64 keV": 10,
+  "TC-abdomen(+C) recon": 10,
+  "TC table, iodine removed": 55,
+  "TC table +C": 55,
+  "CT-RATE non-contrast, soft kernel": 1180,
+  "Merlin venous": 2590,
+  "CT-RATE volumes measured": 2379,
+  "Merlin studies measured": 2707
+ },
+ "phase_counts": {
+  "ctrate": {
+   "nc": 2372,
+   "indet": 7
+  },
+  "merlin": {
+   "venous": 2590,
+   "other": 89,
+   "arterial": 24,
+   "nc": 4
+  }
+ },
+ "controls": {
+  "lung_gap_volume_matched": [
+   -149.92626953125,
+   -155.92594375610352,
+   -139.54949417114258
+  ],
+  "lung_gap_volume_matched_n": 505,
+  "lung_volume_tc_median_l": 5.630685578806122,
+  "lung_volume_clin_median_l": 4.1126538242352675,
+  "mask_ts_minus_ph": {
+   "aorta": [
+    17.85160541534424,
+    11.014727592468262,
+    27.103113800287247
+   ],
+   "fat": [
+    7.0,
+    6.0,
+    9.0
+   ],
+   "lungs": [
+    5.687255859375,
+    5.0003662109375,
+    6.48257522583008
+   ],
+   "muscle": [
+    0.8871421813964844,
+    -1.3918647766113281,
+    4.3634796142578125
+   ],
+   "vertebrae": [
+    0.5027389526367188,
+    -0.799163818359375,
+    5.562996864318848
+   ]
+  },
+  "boundary_shift": {
+   "aorta": {
+    "TC-chest truth 64 keV": -3.0,
+    "TC-chest recon": -3.8,
+    "TC-abdomen(+C) truth 64 keV": -2.0,
+    "TC-abdomen(+C) recon": -18.1,
+    "CT-RATE non-contrast, soft kernel": -4.3,
+    "Merlin venous": -16.2
+   },
+   "fat": {
+    "TC-chest truth 64 keV": 0.7,
+    "TC-chest recon": NaN,
+    "TC-abdomen(+C) truth 64 keV": 2.1,
+    "TC-abdomen(+C) recon": NaN,
+    "CT-RATE non-contrast, soft kernel": NaN,
+    "Merlin venous": NaN
+   },
+   "heart": {
+    "TC-chest truth 64 keV": -0.9,
+    "TC-chest recon": 0.7,
+    "TC-abdomen(+C) truth 64 keV": NaN,
+    "TC-abdomen(+C) recon": NaN,
+    "CT-RATE non-contrast, soft kernel": -4.0,
+    "Merlin venous": -8.7
+   },
+   "kidney": {
+    "TC-chest truth 64 keV": NaN,
+    "TC-chest recon": NaN,
+    "TC-abdomen(+C) truth 64 keV": -1.6,
+    "TC-abdomen(+C) recon": -14.6,
+    "CT-RATE non-contrast, soft kernel": -4.0,
+    "Merlin venous": -8.2
+   },
+   "liver": {
+    "TC-chest truth 64 keV": NaN,
+    "TC-chest recon": NaN,
+    "TC-abdomen(+C) truth 64 keV": -1.3,
+    "TC-abdomen(+C) recon": -2.6,
+    "CT-RATE non-contrast, soft kernel": -1.8,
+    "Merlin venous": -3.3
+   },
+   "lungs": {
+    "TC-chest truth 64 keV": 7.0,
+    "TC-chest recon": 9.3,
+    "TC-abdomen(+C) truth 64 keV": 4.2,
+    "TC-abdomen(+C) recon": 16.5,
+    "CT-RATE non-contrast, soft kernel": 13.7,
+    "Merlin venous": 18.2
+   },
+   "muscle": {
+    "TC-chest truth 64 keV": -0.4,
+    "TC-chest recon": -0.2,
+    "TC-abdomen(+C) truth 64 keV": -2.5,
+    "TC-abdomen(+C) recon": -5.8,
+    "CT-RATE non-contrast, soft kernel": -4.0,
+    "Merlin venous": -3.8
+   },
+   "spleen": {
+    "TC-chest truth 64 keV": NaN,
+    "TC-chest recon": NaN,
+    "TC-abdomen(+C) truth 64 keV": -2.3,
+    "TC-abdomen(+C) recon": -9.6,
+    "CT-RATE non-contrast, soft kernel": -3.5,
+    "Merlin venous": -6.3
+   },
+   "vertebrae": {
+    "TC-chest truth 64 keV": 3.8,
+    "TC-chest recon": 5.7,
+    "TC-abdomen(+C) truth 64 keV": 6.4,
+    "TC-abdomen(+C) recon": -0.6,
+    "CT-RATE non-contrast, soft kernel": 132.3,
+    "Merlin venous": 134.2
+   }
+  },
+  "single_scanner_stratum": {
+   "manufacturer": "Philips",
+   "kernel": "YA",
+   "sd_between": {
+    "aorta": [
+     4.542070651130343,
+     4.280611682810006,
+     4.798279457910227,
+     659
+    ],
+    "fat": [
+     10.375327291867658,
+     9.591816662113335,
+     11.11444177161115,
+     659
+    ],
+    "heart": [
+     4.342390901596582,
+     4.08165312934206,
+     4.597078042037101,
+     659
+    ],
+    "kidney": [
+     4.9446887523236285,
+     4.402486043864224,
+     5.517777361977061,
+     651
+    ],
+    "liver": [
+     10.150679185085666,
+     9.329053568636464,
+     10.923631501909501,
+     659
+    ],
+    "lungs": [
+     93.3983989630984,
+     84.51452506422017,
+     102.10618378348717,
+     659
+    ],
+    "muscle": [
+     15.81638865644716,
+     14.54100199233481,
+     17.024300517544322,
+     659
+    ],
+    "portal_vein": [
+     7.055988941919055,
+     6.090791079304794,
+     8.135752625014419,
+     378
+    ],
+    "spleen": [
+     5.023700961731063,
+     4.275109231498095,
+     5.745113320997489,
+     657
+    ],
+    "vertebrae": [
+     57.63578594858695,
+     53.18806694509842,
+     63.321922043652826,
+     659
+    ]
+   }
+  }
+ },
+ "disease": {
+  "ctrate_mean3_volume_adjusted": {
+   "effect": 17.85199496147591,
+   "lo": 8.40392194807719,
+   "hi": 27.175666946200185,
+   "slope_per_l": -26.187804523162814
+  },
+  "ctrate_p15_volume_adjusted": {
+   "effect": 5.331149255680642,
+   "lo": -1.5300715336776627,
+   "hi": 12.323785273161871,
+   "slope_per_l": -19.562990727252078
+  },
+  "ctrate_volume_l": {
+   "pos": 4.469312267266246,
+   "ctrl": 4.278887536525726,
+   "age_pos": 54.0,
+   "age_ctrl": 34.0
+  },
+  "ctrate_mean3": {
+   "pos": -804.1240844726562,
+   "ctrl": -823.3931579589844,
+   "n_pos": 85,
+   "n_ctrl": 298,
+   "diff": [
+    19.269073486328125,
+    4.4058837890625,
+    38.57063598632813
+   ],
+   "g": [
+    0.2982688519904951,
+    0.07193750206011208,
+    0.5691444840778607
+   ]
+  },
+  "tc_recon_mean3": {
+   "pos": -727.5789794921875,
+   "ctrl": -672.5225830078125,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    -55.056396484375,
+    -95.62158203125,
+    -23.65283203125
+   ],
+   "g": [
+    -1.4216769929706599,
+    -1.8887971704305053,
+    -1.0811956121271877
+   ]
+  },
+  "tc_truth_mean3": {
+   "pos": -737.1738891601562,
+   "ctrl": -693.2042236328125,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    -43.96966552734375,
+    -88.00795440673828,
+    -26.726943969726552
+   ],
+   "g": [
+    -1.4955974072787566,
+    -1.9291262736312076,
+    -1.216641933022043
+   ]
+  },
+  "ctrate_p15": {
+   "pos": -878.0,
+   "ctrl": -886.0,
+   "n_pos": 85,
+   "n_ctrl": 298,
+   "diff": [
+    8.0,
+    -7.0,
+    19.0
+   ],
+   "g": [
+    0.087362030771994,
+    -0.16939427953735237,
+    0.3433447611088583
+   ]
+  },
+  "tc_recon_p15": {
+   "pos": -871.0,
+   "ctrl": -750.0,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    -121.0,
+    -188.5,
+    -49.0
+   ],
+   "g": [
+    -1.7358873941528743,
+    -2.4102155891726564,
+    -1.3343507992932675
+   ]
+  },
+  "tc_truth_p15": {
+   "pos": -932.252685546875,
+   "ctrl": -768.8584594726562,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    -163.39422607421875,
+    -178.06625366210938,
+    -19.20159912109375
+   ],
+   "g": [
+    -1.6284824816697143,
+    -2.4787461485819504,
+    -1.169942698500229
+   ]
+  },
+  "ctrate_laa950": {
+   "pos": 0.001315080991313398,
+   "ctrl": 0.0006311066529141896,
+   "n_pos": 85,
+   "n_ctrl": 298,
+   "diff": [
+    0.0006839743383992085,
+    0.00020049629375576005,
+    0.002069974858559486
+   ],
+   "g": [
+    0.5257711207218075,
+    0.34300249310174674,
+    0.7855583652553351
+   ]
+  },
+  "tc_recon_laa950": {
+   "pos": 0.03765495397530234,
+   "ctrl": 0.0016189569935736268,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    0.03603599698172871,
+    0.011666313227219149,
+    0.0860870306005359
+   ],
+   "g": [
+    0.9278352599684908,
+    0.7288052425568207,
+    1.2749721685432873
+   ]
+  },
+  "tc_truth_laa950": {
+   "pos": 0.009342067988550494,
+   "ctrl": 0.008830267847978832,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    0.0005118001405716617,
+    -0.007607658823881553,
+    0.09707548367395355
+   ],
+   "g": [
+    0.6970344479296845,
+    0.43385080889069694,
+    0.9828079242403003
+   ]
+  },
+  "ctrate_sd_smooth": {
+   "pos": 99.80142211914062,
+   "ctrl": 89.77151107788086,
+   "n_pos": 85,
+   "n_ctrl": 298,
+   "diff": [
+    10.029911041259766,
+    6.436153411865234,
+    13.51890573501587
+   ],
+   "g": [
+    0.6818355572819339,
+    0.39848241669632123,
+    0.9687563587328418
+   ]
+  },
+  "tc_recon_sd_smooth": {
+   "pos": 117.03628158569336,
+   "ctrl": 82.33634185791016,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    34.6999397277832,
+    15.717864990234375,
+    51.64488983154297
+   ],
+   "g": [
+    1.9002044381055747,
+    1.4669509152716833,
+    2.5903509479061664
+   ]
+  },
+  "tc_truth_sd_smooth": {
+   "pos": 126.82232284545898,
+   "ctrl": 92.34330749511719,
+   "n_pos": 28,
+   "n_ctrl": 11,
+   "diff": [
+    34.4790153503418,
+    15.751671409606937,
+    49.66368045806887
+   ],
+   "g": [
+    1.7632267492939704,
+    1.2987635015587857,
+    2.408717117611425
+   ]
+  },
+  "merlin_nc_liver": {
+   "pos": 45.49426460266113,
+   "ctrl": NaN,
+   "unlabelled": 59.09678840637207,
+   "n_pos": 2,
+   "n_ctrl": 0,
+   "n_unl": 2,
+   "diff": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "g": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "sd_ctrl": NaN,
+   "frac_pos_liver_below_40": 0.5
+  },
+  "merlin_nc_l_s": {
+   "pos": -18.013587951660156,
+   "ctrl": NaN,
+   "unlabelled": 11.851127624511719,
+   "n_pos": 2,
+   "n_ctrl": 0,
+   "n_unl": 2,
+   "diff": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "g": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "sd_ctrl": NaN,
+   "frac_pos_liver_below_40": NaN
+  },
+  "merlin_venous_liver": {
+   "pos": 89.2240982055664,
+   "ctrl": 120.95941162109375,
+   "unlabelled": 115.40399932861328,
+   "n_pos": 1239,
+   "n_ctrl": 186,
+   "n_unl": 1121,
+   "diff": [
+    -31.735313415527344,
+    -34.36740493774414,
+    -26.87096195220947
+   ],
+   "g": [
+    -1.420940609507172,
+    -1.558039530183847,
+    -1.2980670375474896
+   ],
+   "sd_ctrl": 17.12762329316443,
+   "frac_pos_liver_below_40": 0.020984665052461663
+  },
+  "merlin_venous_l_s": {
+   "pos": -29.80120086669922,
+   "ctrl": -0.2797737121582031,
+   "unlabelled": -3.0818862915039062,
+   "n_pos": 1239,
+   "n_ctrl": 186,
+   "n_unl": 1121,
+   "diff": [
+    -29.521427154541016,
+    -32.09658803939819,
+    -26.532511711120605
+   ],
+   "g": [
+    -1.6078691150446396,
+    -1.7506024513958942,
+    -1.465039881775274
+   ],
+   "sd_ctrl": 16.7955121842151,
+   "frac_pos_liver_below_40": NaN
+  }
+ },
+ "truect_liver_table": {
+  "no_iodine": [
+   54.06981102016428,
+   41.51684749720275,
+   67.2347566656526
+  ],
+  "with_iodine": [
+   170.58097527876615,
+   156.64046410314626,
+   185.20109717467471
+  ],
+  "n": 55,
+  "ctrate_nc_liver_n": 1180,
+  "ctrate_nc_liver_below_40": 0.06525423728813559,
+  "ctrate_nc_liver_below_tc_min": 0.07627118644067797,
+  "ctrate_nc_liver_above_tc_max": 0.08813559322033898,
+  "merlin_venous_steatosis0_within_tc_plusC_range": 0.03225806451612903,
+  "merlin_venous_steatosis1_within_tc_plusC_range": 0.0008071025020177562
+ },
+ "tc_truth_laa950_vs_extent_r": 0.5881249213137002,
+ "tc_recon_laa950_vs_extent_r": 0.7647392278369596,
+ "tc_emphysema_hu64": [
+  -946.6209898231707,
+  -977.717609868666,
+  -917.7554830212632,
+  0.5714285714285714
+ ]
+}

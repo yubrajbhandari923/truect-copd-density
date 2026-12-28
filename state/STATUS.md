@@ -4,7 +4,18 @@
 
 ## Current phase
 
-**Phase II (owner request 2026-12-27): characterise the wide 3D U-Net on existing predictions. Done.** Report restructured:
+**HU variability, TrueCT vs clinical CT (owner request 2026-12-28): done.** Report `report.qmd#sec-huvar`, details
+`supplement.qmd#sec-s-huvar`, evidence `reports/e05/huvar/` (branch `experiment/e05-anatomy`, `huvar.py`, `huvar_summary.py`).
+- Phantoms follow "±15 HU" (soft tissue SD 7–10 HU, independent organs; emphysema −950 ± 18; iodine fixed; no fatty liver).
+- Clinical (CT-RATE NC n=1,180; Merlin venous n=2,590) differ by organ: blood/spleen/kidney spread 0.6–0.7× TrueCT,
+  muscle/fat/lungs 1.5–1.9×, bone 6.6×; steatosis −32 HU; phantom lungs ~150 HU too dense at matched volume;
+  TrueCT recon reads soft tissue −31 to −35 HU and bone −142 HU vs its own 64 keV truth and adds more spread than the
+  tissue model. Training-data limits explain much of the clinical failure; network shrinkage is a separate limit.
+- **Next:** decide between phantom re-parameterisation (lung density, bone/muscle spread, fatty liver, variable iodine)
+  and HU harmonisation of input; shrinkage fixes on saved predictions; then E04.
+
+
+**Earlier (Phase II, owner request 2026-12-27): characterise the wide 3D U-Net on existing predictions. Done.** Report restructured:
 `docs/report/chapters/report.qmd` (question-organised), `supplement.qmd` (old sections, full tables), `assets.qmd` (slides).
 Evidence `reports/e05/phase2/` (branch `experiment/e05-anatomy`); journal `experiments/e05.md` (Phase II section).
 

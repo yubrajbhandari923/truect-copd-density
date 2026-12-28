@@ -49,6 +49,75 @@ All values are on the CT grid, median subject unless stated, in g/cm³. Methods:
 `reports/e05/phase2/` on branch `experiment/e05-anatomy`: `organ_subject.csv` (every subject × organ × erosion × method), `organ_patient.csv`, `organ_distribution.csv`, `spatial_bands.csv`, `spatial_acf.csv`, `lesions.csv`, `native_resampling.csv`, `joint_lungs.npz`, `external_measures.csv`, `phase2_derived.json`. Cluster jobs: 214975 (phantom analyses, node003), 214979–214985 (external inference), 214986 (measures and summary); code snapshot `p2-da7872b`.
 
 
+# HU variability: TrueCT against clinical CT (details) {#sec-s-huvar}
+
+Main text: [report](report.qmd#sec-huvar). Code: `experiments/e05/huvar.py` (measurement) and `huvar_summary.py` (statistics and figures), branch `experiment/e05-anatomy`. Evidence: `reports/e05/huvar/`.
+
+## Method details
+
+- **64 keV truth.** Each organ ID's linear attenuation at 64 keV is taken from the phantom's own DukeSim table (`lin_att_120kV_121materials.bin`, column 64). It includes iodine where present. HU = 1000 (μ/μ_water − 1), with μ_water = 0.2001 cm⁻¹ (xraylib). On the CT grid the truth is ρ × (μ/ρ) of the voxel's organ ID. This is exact for single-material voxels, which covers every voxel 3 mm inside an organ.
+- **Iodine-free truth.** HU64 − 1000 ρ w_I (μ/ρ)_I / μ_water, where w_I is the iodine mass fraction from the material spreadsheet and (μ/ρ)_I = 6.37 cm²/g at 64 keV.
+- **Masks.**
+  - **Clinical:** TotalSegmentator v2 `total`, precomputed by ld258.
+  - **TrueCT COPD:** TotalSegmentator on the reconstruction (`results/e05/totalseg_copd`).
+  - **TrueCT LiverLesions and LungLesions:** phantom labels.
+  - **Erosion:** 3 mm, Euclidean, using the voxel spacing. Means at 0 mm are kept to check boundaries.
+  - **Muscle:** paraspinal (autochthon) in TotalSegmentator; all skeletal muscle with phantom labels.
+- **Fat.**
+  - **Clinical and reconstruction:** voxels more than 3 mm (in-plane) from any segmented organ and from the body surface, with HU between −250 and −20, on every second slice. The median is reported.
+  - **Truth:** the phantom's adipose label ("body").
+- **Contrast phase.**
+  - **CT-RATE:** aorta < 80 HU is non-contrast and > 150 HU is contrast; anything in between is excluded.
+  - **Merlin:** aorta < 80 and portal vein < 80 HU is non-contrast. Aorta ≥ 200 and ≥ 80 HU above the portal vein is arterial. Portal vein ≥ 120 HU otherwise is venous.
+- **Samples.**
+  - **CT-RATE:** every validation patient's first scan, every series with slices ≤ 1.5 mm (2,379 series; 1,180 patients with a soft-kernel series).
+  - **Merlin:** all steatosis-positive (1,315) and steatosis-negative (192) studies, plus 1,200 random studies with steatosis "not mentioned" (seed 20261228).
+  - **Kernel classes:**
+    - *Soft:* Philips A/B/C, Siemens Br ≤ 44.
+    - *Sharp:* Philips YA/YB/L/D/E/UB, Siemens > 44.
+    - *Unknown:* PNMS EA.
+- **COPD phantoms have no liver, spleen, kidney or heart.** TotalSegmentator finds these regions, but the phantom fills them with generic tissue. They are excluded from organ comparisons, except the heart, whose fill (44 HU) happens to equal blood.
+- **Runs.** Slurm jobs 215002 (TrueCT, node003), 215003 and 215004 (clinical, node004 and node001), and 215005 (helper pool, node003). The code snapshot is `$W/code/huv-9b87a78`. Outputs are in `$W/results/e05/huvar/`. There were no failures among 5,086 clinical series.
+
+## Phantom material spread
+
+{{< include _huvar/hv_materials.md >}}
+
+## All populations
+
+{{< include _huvar/hv_populations.md >}}
+
+*Within SD: median over patients of the within-organ SD after 1 mm Gaussian smoothing. Noise SD: median high-pass residual SD. TrueCT "table" populations have no voxel statistics. Truth fat has no smoothed SD (uniform label).*
+
+## Differences between populations
+
+{{< include _huvar/hv_gap.md >}}
+
+*Median difference = clinical − TrueCT (bootstrap over patients in both groups). "Clinical outside TrueCT range" = the share of clinical patients whose mean lies outside the TrueCT min–max.*
+
+## TrueCT reconstruction against its own truth
+
+{{< include _huvar/hv_imaging.md >}}
+
+## Kernel effect (paired, same CT-RATE acquisition)
+
+{{< include _huvar/hv_kernel.md >}}
+
+*1,067 non-contrast acquisitions with both a soft and a sharp series. Means do not depend on the kernel. SDs, P15 and LAA−950 depend on it strongly. The 1 mm smoothed SD changes by only 1–5 HU, so it is the heterogeneity measure used for cross-domain comparison.*
+
+## Disease effect sizes
+
+{{< include _huvar/hv_disease.md >}}
+
+*TrueCT groups: emphysema ≥ 5% vs < 1% of lung (phantom truth extent). CT-RATE: report-labelled emphysema without consolidation, effusion or fibrosis, against controls without any parenchymal finding. Volume-adjusted CT-RATE effect on mean lung HU: +18 [8, 27] HU; on P15: +5 [−2, 12] HU. Merlin: no metastatic disease.*
+
+## Other controls
+
+- **Boundary:** going from 3 mm to 0 mm erosion moves organ means by less than 5 HU in soft tissue. Lungs move by +7 to +18 HU, from vessels and pleura at the edge. Enhanced organs move by up to −18 HU in the TrueCT reconstruction (`derived.json`, `controls.boundary_shift`).
+- **Mask definition** (COPD reconstruction, TotalSegmentator minus phantom label, median): lungs +6 HU, fat +7, muscle +1, vertebrae +1, aorta +18. The TotalSegmentator aorta on the phantom includes neighbouring material.
+- **Resolution:** CT-RATE strata by slice spacing are in `control_resolution.csv`. Patient means do not depend on spacing.
+- **Single scanner:** Philips YA alone (n = 659) gives the same between-patient SDs as all scanners (`derived.json`, `controls.single_scanner_stratum`).
+
 # Training choices for the 3D U-Net {#sec-s-ablation}
 
 {{< include _registry/e02_3d.md >}}
