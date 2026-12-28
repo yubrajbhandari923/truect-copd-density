@@ -143,20 +143,26 @@ def organ_stats(fields, m0, sp, prefix, res):
                 res[f"{prefix}|{fn}|laa910"] = float((v < -910).mean())
 
 
-def fat_stats(fields, body, organs, sp, prefix, res):
-    """Clinical-style fat estimate, identical in every domain: body voxels > 3 mm from any segmented organ and from the
-    body surface, HU in [-250, -20] of the reference field; report median and IQR of each field on those voxels."""
+def fat_stats(fields, body, organs, sp, prefix, res, zax=2, step=2):
+    """Clinical-style fat estimate, identical in every domain: body voxels > 3 mm (in-plane) from any segmented organ and
+    from the body surface, HU in [-250, -20] of the reference field, every <step>-th axial slice (speed); report the median
+    (the window truncates the tails) and percentiles of each field on those voxels."""
     from scipy import ndimage as ndi
-    away = ndi.distance_transform_edt(~organs, sampling=sp) > 3.0
-    inner = ndi.distance_transform_edt(body, sampling=sp) > 3.0
-    ref = next(iter(fields.values()))
-    m = away & inner & (ref >= -250) & (ref <= -20)
+    spi = [s for i, s in enumerate(sp) if i != zax]
+    mv = lambda a: np.moveaxis(a, zax, 0)[::step]          # noqa: E731
+    ref = mv(next(iter(fields.values())))
+    org, bod = mv(organs), mv(body)
+    m = np.zeros(ref.shape, bool)
+    for i in range(len(ref)):
+        if bod[i].any():
+            m[i] = (ndi.distance_transform_edt(~org[i], sampling=spi) > 3.0) & (ndi.distance_transform_edt(bod[i], sampling=spi) > 3.0)
+    m &= (ref >= -250) & (ref <= -20)
     res[f"{prefix}|n|3.0"] = int(m.sum())
     if m.sum() < 1000:
         return
     for fn, a in fields.items():
-        v = a[m].astype(np.float32)
-        res[f"{prefix}|{fn}|mean|3.0"] = float(np.median(v))       # median: the [-250,-20] window truncates the tails
+        v = mv(a)[m].astype(np.float32)
+        res[f"{prefix}|{fn}|mean|3.0"] = float(np.median(v))
         res[f"{prefix}|{fn}|pct"] = np.percentile(v, PCT).astype(np.float32)
 
 
@@ -185,7 +191,11 @@ def ts_names():
 
 def ts_masks(lab):
     names = ts_names()
-    return {g: np.isin(lab, [k for k, v in names.items() if fn(v)]) for g, fn in TS_GROUPS.items()}
+    lut = np.zeros(max(names) + 1, np.int8)
+    for i, fn in enumerate(TS_GROUPS.values(), 1):
+        lut[[k for k, v in names.items() if fn(v)]] = i
+    grp = lut[np.clip(lab, 0, len(lut) - 1)]
+    return {g: grp == i for i, g in enumerate(TS_GROUPS, 1)}
 
 
 # ---------------------------------------------------------------- TrueCT
@@ -216,13 +226,14 @@ def truect_one(args):
         ts = np.asarray(nib.load(TS_COPD / sid / "total.nii.gz").dataobj, np.int16)
         assert ts.shape == ct.shape == oid.shape
         valid = np.ones(ct.shape, bool)
+        zax = sup_axis(img.affine)
     else:
         d = COH_T[cohort.lower()] / sid
         meta = json.load(open(d / "meta.json"))
         sp = tuple(0.6 * float(s) for s in meta["scale"])          # recon axis order; z of LiverLesions is 1.2 mm
         ct, oid, rho = (np.load(d / f"{k}.npy") for k in ("ct", "organ_pt", "density"))
         valid = np.zeros(ct.shape, bool); a, b = meta["valid_slices"]; valid[a:b + 1] = True
-        ts = None
+        ts, zax = None, 0                                          # recon arrays are (z, y, x)
     inside = (oid != 255) & valid
     gt = np.where(inside, 1000 * (rho * murho[oid] / mw - 1), -1000).astype(np.float32)
     fields = dict(gt64=gt, recon=ct)
@@ -237,9 +248,9 @@ def truect_one(args):
         tm = ts_masks(ts)
         for g, m in tm.items():
             organ_stats(fields, m & inside, sp, f"ts|{g}", res)
-        fat_stats(dict(recon=ct, gt64=gt), body_from_ct(ct, sup_axis(img.affine)) & inside, ts > 0, sp, "ts|fat", res)
+        fat_stats(dict(recon=ct, gt64=gt), body_from_ct(ct, zax) & inside, ts > 0, sp, "ts|fat", res, zax)
     organs_ph = np.isin(oid, [k for k, v in names.items() if v not in ("body", "air", "skin")]) & inside
-    fat_stats(dict(recon=ct, gt64=gt), body, organs_ph, sp, "ph|fat", res)
+    fat_stats(dict(recon=ct, gt64=gt), body, organs_ph, sp, "ph|fat", res, zax)
     # phantom-truth fat: label 'body' (adipose-like background tissue), eroded 3 mm
     organ_stats(dict(gt64=gt, recon=ct), (oid == 1) & inside, sp, "ph|fatlabel", res)
     lung = np.isin(oid, [k for k, v in names.items() if v in PH_GROUPS["lungs"]]) & inside
@@ -349,7 +360,8 @@ def clinical_one(args):
         res = dict(dataset=ds, case=case, spacing=np.array(sp), hu_min=float(ct.min()))
         for g, m in ts_masks(lab).items():                # TS organs lie inside the body; no body mask needed
             organ_stats(dict(hu=ct), m, sp, f"ts|{g}", res)
-        fat_stats(dict(hu=ct), body_from_ct(ct, sup_axis(img.affine)), lab > 0, sp, "ts|fat", res)
+        zax = sup_axis(img.affine)
+        fat_stats(dict(hu=ct), body_from_ct(ct, zax), lab > 0, sp, "ts|fat", res, zax)
     except Exception as e:                                 # unreadable/corrupt file: record and continue
         print("FAIL", ds, case, repr(e), flush=True); return case
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -433,6 +445,13 @@ def selftest():
     b = np.full((30, 30, 10), -1000.0); b[3:27, 3:27] = 40; b[8:22, 8:22, :] = -850   # lung reaches the volume edge along z, as through the trachea
     from scipy import ndimage as ndi
     assert not ndi.binary_fill_holes(b > -500)[10, 10, 5] and body_from_ct(b)[10, 10, 5] and not body_from_ct(b)[0, 0, 5]
+    f = np.full((40, 40, 8), -1000.0); bm = np.zeros(f.shape, bool); bm[2:38, 2:38] = True; f[bm] = -100
+    om = np.zeros(f.shape, bool); om[15:25, 15:25] = True; f[om] = 50
+    r2 = {}; fat_stats(dict(hu=f), bm, om, (1.0, 1.0, 2.0), "t|fat", r2)
+    assert r2["t|fat|hu|mean|3.0"] == -100 and r2["t|fat|n|3.0"] == 4 * (30 * 30 - 16 * 16), r2["t|fat|n|3.0"]
+    names = ts_names(); lab = np.array([[[5, 10, 0, 86, 116]]])
+    tm = ts_masks(lab)
+    assert tm["liver"][0, 0, 0] and tm["lungs"][0, 0, 1] and tm["muscle"][0, 0, 3] and not any(v[0, 0, 4] for v in tm.values())
     print("huvar selftest ok; water mu64", round(mw, 4), "muscle HU64", round(hu, 1))
 
 
