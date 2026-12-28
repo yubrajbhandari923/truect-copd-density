@@ -10,6 +10,11 @@ from pathlib import Path
 
 import numpy as np
 
+
+def pd_concat(x):
+    import pandas as pd
+    return pd.concat(x, ignore_index=True)
+
 B = 4000
 RNG = np.random.default_rng(20261228)
 UNIF_SD = 30 / np.sqrt(12)          # SD of a uniform +/-15 HU spread
@@ -104,18 +109,40 @@ def one_per_patient(df, prefer="soft"):
     return df[df.case.isin(first.case)]
 
 
-def populations(L):
-    """name -> (dataframe of rows for organ-level stats, field, mask, description). One row per patient per organ."""
+def table_pop(M1, spec, col="hu64"):
+    """Patient means of uniform organs straight from the material tables (exact for interior voxels; all train+val)."""
+    import pandas as pd
+    out = []
+    for coh, mat, organ in spec:
+        g = M1[(M1.cohort == coh) & (M1.name == mat)]
+        out.append(pd.DataFrame(dict(case=g.sid.astype(str), organ=organ, mean3=g[col].values, mean0=np.nan, n3=10 ** 6)))
+    return pd.concat(out, ignore_index=True)
+
+
+def populations(L, M1):
+    """name -> one row per patient per organ (columns as in long.csv)."""
     q = lambda d: d[(d.n3 >= MIN_N3) | d.organ.isin(["fat"])]          # noqa: E731
-    tc = L[L.source.isin(["COPD", "LungLesions", "LiverLesions"])]
+    tc = L[L.source.isin(["COPD", "LungLesions", "LiverLesions"])].copy()
+    # truth fat = the phantom adipose label ('body'), not the clinical-style window; COPD TS organs other than the chest
+    # set are not real organs in the COPD phantom (generic tissue fills them) and are kept out of the organ comparisons
+    fl = tc[(tc.organ == "fatlabel") & (tc.field == "gt64")].copy(); fl["organ"] = "fat"; fl["mask"] = "fattruth"
+    tc = pd_concat([tc, fl])
+    chest_t = tc[(tc.source == "COPD") & (((tc["mask"] == "ts") & tc.organ.isin(["lungs", "aorta", "heart", "muscle", "vertebrae"]))
+                                          | (tc["mask"] == "fattruth"))]
+    abd_t = tc[(tc.source == "LiverLesions") & (((tc["mask"] == "ph") & (tc.organ != "fat")) | (tc["mask"] == "fattruth"))]
     cr = L[(L.source == "ctrate") & (L["mask"] == "ts") & (L.field == "hu")]
     me = L[(L.source == "merlin") & (L["mask"] == "ts") & (L.field == "hu")]
     crs = one_per_patient(cr[cr.kernel_class == "soft"])
+    rc = tc[(tc.source == "COPD") & (tc["mask"] == "ts") & tc.organ.isin(["lungs", "aorta", "heart", "muscle", "vertebrae", "fat"])]
+    ra = tc[(tc.source == "LiverLesions") & (tc["mask"] == "ph") & (tc.organ != "fatlabel")]
     P = {
-        "TC-chest truth 64 keV": q(tc[(tc.source == "COPD") & (tc["mask"] == "ts") & (tc.field == "gt64")]),
-        "TC-chest recon": q(tc[(tc.source == "COPD") & (tc["mask"] == "ts") & (tc.field == "recon")]),
-        "TC-abdomen(+C) truth 64 keV": q(tc[(tc.source == "LiverLesions") & (tc["mask"] == "ph") & (tc.field == "gt64")]),
-        "TC-abdomen(+C) recon": q(tc[(tc.source == "LiverLesions") & (tc["mask"] == "ph") & (tc.field == "recon")]),
+        "TC-chest truth 64 keV": q(chest_t[chest_t.field == "gt64"]),
+        "TC-chest recon": q(rc[rc.field == "recon"]),
+        "TC-abdomen(+C) truth 64 keV": q(abd_t[abd_t.field == "gt64"]),
+        "TC-abdomen(+C) recon": q(ra[ra.field == "recon"]),
+        "TC table, iodine removed": table_pop(M1, [("LiverLesions", m, o) for m, o in (("liver", "liver"), ("spleen", "spleen"), ("kidney", "kidney"),
+                                                                                         ("aorta", "aorta"), ("muscle", "muscle"), ("body", "fat"))], "hu64_no_iodine"),
+        "TC table +C": table_pop(M1, [("LiverLesions", m, o) for m, o in (("liver", "liver"), ("spleen", "spleen"), ("kidney", "kidney"), ("aorta", "aorta"))]),
         "CT-RATE non-contrast, soft kernel": q(crs[crs.phase == "nc"]),
         "CT-RATE contrast, soft kernel": q(crs[crs.phase == "contrast"]),
         "Merlin non-contrast": q(me[me.phase == "nc"]),
@@ -145,7 +172,7 @@ def pop_table(P):
             r["range"] = m.max() - m.min()
             for s in ("sd", "sd_smooth", "sd_hp"):
                 r[f"within_{s}"] = float(np.nanmedian(x[s])) if s in x else np.nan
-            r["within_p5_p95"] = float(np.nanmedian(x.p95 - x.p5))
+            r["within_p5_p95"] = float(np.nanmedian(x.p95 - x.p5)) if "p95" in x else np.nan
             r["boundary_shift"] = float(np.nanmedian(x.mean0 - x.mean3))
             out.append(r)
     return pd.DataFrame(out)
@@ -178,7 +205,8 @@ def main(inp, rep, fig, tab):
 
     # ---- 2. organ statistics
     L = build(inp)
-    P, cr, me, tc = populations(L)
+    P, cr, me, tc = populations(L, M1)
+    D["iodine_mass_fraction_sd_across_subjects"] = M1[(M1.cohort == "LiverLesions") & M1.name.isin(["liver", "aorta", "spleen", "kidney"])].groupby("name").w_iodine.std().to_dict()
     PT = pop_table(P); PT.to_csv(Path(rep) / "population_organs.csv", index=False)
     D["n"] = {k: int(v.case.nunique()) for k, v in P.items()}
     D["n"]["CT-RATE volumes measured"] = int(cr.case.nunique()); D["n"]["Merlin studies measured"] = int(me.case.nunique())
@@ -202,7 +230,10 @@ def main(inp, rep, fig, tab):
     # ---- 3. domain gap (clinical - TrueCT recon) and spread ratio, matched contrast state
     pairs = [("CT-RATE non-contrast, soft kernel", "TC-chest recon", CHEST), ("Merlin venous", "TC-abdomen(+C) recon", ABD),
              ("CT-RATE non-contrast, soft kernel", "TC-chest truth 64 keV", CHEST), ("Merlin venous", "TC-abdomen(+C) truth 64 keV", ABD),
-             ("Merlin non-contrast", "TC-chest recon", ["aorta", "muscle", "fat", "vertebrae"])]
+             ("Merlin non-contrast", "TC-chest recon", ["aorta", "muscle", "fat", "vertebrae"]),
+             ("Merlin non-contrast", "TC table, iodine removed", ["liver", "spleen", "kidney", "aorta", "muscle", "fat"]),
+             ("CT-RATE non-contrast, soft kernel", "TC table, iodine removed", ["liver", "spleen", "aorta", "muscle", "fat"]),
+             ("Merlin venous", "TC table +C", ["liver", "spleen", "kidney", "aorta"])]
     gap = []
     for a, b, orgs in pairs:
         for o in orgs:
@@ -211,7 +242,7 @@ def main(inp, rep, fig, tab):
                 continue
             d_, lo, hi = boot_diff(xa, xb)
             r_, rlo, rhi = boot_sd_ratio(xa, xb)
-            w = P[a][P[a].organ == o].sd_smooth.median() / P[b][P[b].organ == o].sd_smooth.median()
+            w = P[a][P[a].organ == o].sd_smooth.median() / P[b][P[b].organ == o].sd_smooth.median() if "sd_smooth" in P[b] else np.nan
             gap.append(dict(clinical=a, truect=b, organ=o, n_clin=len(xa), n_tc=len(xb), median_diff=d_, lo=lo, hi=hi,
                             sd_ratio=r_, sd_ratio_lo=rlo, sd_ratio_hi=rhi, within_sd_smooth_ratio=float(w),
                             frac_clin_outside_tc_range=float(((xa < xb.min()) | (xa > xb.max())).mean())))
@@ -308,8 +339,13 @@ def main(inp, rep, fig, tab):
                                             frac_pos_liver_below_40=float((a.liver < 40).mean()) if m == "liver" else np.nan)
     D["disease"] = dis
     # TrueCT liver truth (non-contrast LungLesions and contrast LiverLesions material tables, n = 55 each)
-    lv = M1[M1.name == "liver"].groupby("cohort").hu64.agg(["median", "min", "max", "count"])
-    D["truect_liver_table"] = lv.to_dict()
+    lv = M1[(M1.name == "liver") & (M1.cohort == "LiverLesions")]
+    D["truect_liver_table"] = dict(no_iodine=[float(lv.hu64_no_iodine.median()), float(lv.hu64_no_iodine.min()), float(lv.hu64_no_iodine.max())],
+                                   with_iodine=[float(lv.hu64.median()), float(lv.hu64.min()), float(lv.hu64.max())], n=int(len(lv)))
+    g = mv[mv.phase == "nc"]
+    D["truect_liver_table"]["merlin_nc_steatosis_below_tc_min"] = float((g[g.hepatic_steatosis.astype(float) == 1].liver < lv.hu64_no_iodine.min()).mean())
+    D["truect_liver_table"]["merlin_nc_control_outside_tc"] = float(((g[g.hepatic_steatosis.astype(float) == 0].liver < lv.hu64_no_iodine.min()) |
+                                                                     (g[g.hepatic_steatosis.astype(float) == 0].liver > lv.hu64_no_iodine.max())).mean())
     json.dump(D, open(Path(rep) / "derived.json", "w"), indent=1, default=float)
     figures(P, PT, M1, gap, img, kp, infl, mv, pos, clean, tcl, tcg, inp, fig, TH)
     tables(PT, gap, img, mt, kp, D, tab)
@@ -319,11 +355,12 @@ def main(inp, rep, fig, tab):
 # ---------------------------------------------------------------- figures
 COL = {"TC-chest truth 64 keV": "#9ecae1", "TC-chest recon": "#2171b5", "TC-abdomen(+C) truth 64 keV": "#c6dbef",
        "TC-abdomen(+C) recon": "#08519c", "CT-RATE non-contrast, soft kernel": "#e6550d", "CT-RATE contrast, soft kernel": "#fdae6b",
-       "Merlin non-contrast": "#a63603", "Merlin venous": "#fd8d3c"}
+       "Merlin non-contrast": "#a63603", "Merlin venous": "#fd8d3c", "TC table, iodine removed": "#6baed6", "TC table +C": "#4292c6"}
 SHORT = {"TC-chest truth 64 keV": "TrueCT chest\ntruth 64 keV", "TC-chest recon": "TrueCT chest\nrecon",
          "TC-abdomen(+C) truth 64 keV": "TrueCT abd +C\ntruth 64 keV", "TC-abdomen(+C) recon": "TrueCT abd +C\nrecon",
          "CT-RATE non-contrast, soft kernel": "CT-RATE\nnon-contrast", "CT-RATE contrast, soft kernel": "CT-RATE\ncontrast",
-         "Merlin non-contrast": "Merlin\nnon-contrast", "Merlin venous": "Merlin\nvenous"}
+         "Merlin non-contrast": "Merlin\nnon-contrast", "Merlin venous": "Merlin\nvenous",
+         "TC table, iodine removed": "TrueCT truth\n(table, no iodine)", "TC table +C": "TrueCT truth\n(table, +C)"}
 
 
 def setup():
@@ -345,7 +382,7 @@ def strip(ax, P, organ, pops, rng=np.random.default_rng(0)):
         ax.plot([i - 0.32, i + 0.32], [q[1]] * 2, color="k", lw=1.2)
         ax.plot([i, i], [q[0], q[2]], color="k", lw=0.8)
         ax.text(i, ax.get_ylim()[0] if False else np.nan, "")
-    ax.set_xticks(range(len(pops))); ax.set_xticklabels([SHORT[p] for p in pops], fontsize=6.5)
+    ax.set_xticks(range(len(pops))); ax.set_xticklabels([SHORT[p].replace("\n", " ") for p in pops], fontsize=6, rotation=35, ha="right")
 
 
 def figures(P, PT, M1, gap, img, kp, infl, mv, pos, clean, tcl, tcg, inp, fig, TH):
@@ -354,8 +391,9 @@ def figures(P, PT, M1, gap, img, kp, infl, mv, pos, clean, tcl, tcg, inp, fig, T
     chest = ["TC-chest truth 64 keV", "TC-chest recon", "CT-RATE non-contrast, soft kernel", "Merlin non-contrast"]
     abd = ["TC-abdomen(+C) truth 64 keV", "TC-abdomen(+C) recon", "Merlin venous"]
     panels = [("lungs", chest[:3]), ("aorta", chest), ("muscle", chest), ("fat", chest), ("vertebrae", chest),
-              ("liver", abd + ["Merlin non-contrast"]), ("spleen", abd), ("kidney", abd)]
-    f, axs = plt.subplots(2, 4, figsize=(11, 5.6))
+              ("liver", ["TC table, iodine removed", "Merlin non-contrast"] + abd), ("spleen", ["TC table, iodine removed", "Merlin non-contrast"] + abd),
+              ("kidney", ["TC table, iodine removed", "Merlin non-contrast"] + abd)]
+    f, axs = plt.subplots(2, 4, figsize=(11, 6.6))
     for ax, (o, pops) in zip(axs.ravel(), panels):
         strip(ax, P, o, pops)
         t = P[pops[0]][P[pops[0]].organ == o].mean3
@@ -449,8 +487,8 @@ def figures(P, PT, M1, gap, img, kp, infl, mv, pos, clean, tcl, tcg, inp, fig, T
         ax.scatter(i + np.random.default_rng(2).uniform(-0.25, 0.25, len(v)), v, s=4, color="#a63603" if phs == "nc" else "#fd8d3c", alpha=0.6, lw=0)
         if len(v):
             ax.plot([i - 0.3, i + 0.3], [np.median(v)] * 2, color="k")
-    lv = M1[(M1.name == "liver") & (M1.cohort == "LungLesions")].hu64
-    ax.axhspan(lv.min(), lv.max(), color="#9ecae1", alpha=0.5, lw=0); ax.text(-0.4, lv.max() + 3, "TrueCT liver truth\n(non-contrast, all 55)", fontsize=5.5)
+    lv = M1[(M1.name == "liver") & (M1.cohort == "LiverLesions")].hu64_no_iodine
+    ax.axhspan(lv.min(), lv.max(), color="#9ecae1", alpha=0.5, lw=0); ax.text(1.5, lv.max() + 3, "TrueCT liver truth, iodine removed (n=55)", fontsize=5.5)
     ax.set_xticks(range(4)); ax.set_xticklabels(["Merlin NC\nno steatosis", "Merlin NC\nsteatosis", "Merlin venous\nno steatosis", "Merlin venous\nsteatosis"], fontsize=5.5)
     ax.set_ylabel("liver mean HU")
     f.tight_layout(); f.savefig(Path(fig) / "hv_disease.png"); plt.close(f)
