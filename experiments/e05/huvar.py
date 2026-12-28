@@ -81,21 +81,43 @@ def lac_dir(cohort, sid):
     return TC / cohort / "material_lac" / sid
 
 
+ELEM = Path("/home/yb107/ctsynth_truect/data/element_mass_atten_xraylib.json")   # xraylib 4.3.0 CS_Total per element
+
+
+def iodine_fractions(cohort, sid):
+    """organ ID -> iodine mass fraction (column '53' of the subject's material xlsx; 0 if none)."""
+    import openpyxl
+    f = next((TC / cohort / "material_tables").glob(f"*_{sid}.xlsx"), None)
+    if f is None:
+        return {}
+    r = list(openpyxl.load_workbook(f, read_only=True).worksheets[0].iter_rows(values_only=True))
+    h = [str(x) for x in r[0]]
+    if "53" not in h:
+        return {}
+    i53, iid = h.index("53"), h.index("Organ ID")
+    return {int(x[iid]): float(x[i53] or 0) for x in r[1:] if x and x[iid] is not None}
+
+
 def materials(out):
     mw, rows_ = water_mu(), []
+    e = json.load(open(ELEM))
+    mu_i = float(np.interp(KEV, e["energies_keV"], e["elements"]["53"]))
     for cohort in SPLITS:
         ids, val = nontest(cohort)
         for sid in ids:
             d = lac_dir(cohort, sid)
             if not d.exists():
                 print("no LAC", cohort, sid); continue
+            wi = iodine_fractions(cohort, sid)
             for oid, (n, mc, rho, mu) in lac_rows(d).items():
+                w = wi.get(oid, 0.0)
                 rows_.append(dict(cohort=cohort, sid=sid, split="val" if sid in val else "train", organ_id=oid, name=n, mc=mc,
-                                  density=rho, mu64=mu, mu_rho64=mu / rho, hu64=1000 * (mu / mw - 1)))
+                                  density=rho, mu64=mu, mu_rho64=mu / rho, hu64=1000 * (mu / mw - 1), w_iodine=w,
+                                  hu64_no_iodine=1000 * ((mu - rho * w * mu_i) / mw - 1)))
     Path(out).mkdir(parents=True, exist_ok=True)
     with open(Path(out) / "materials.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows_[0])); w.writeheader(); w.writerows(rows_)
-    print("materials", len(rows_), "rows, water mu64", mw)
+    print("materials", len(rows_), "rows, water mu64", mw, "iodine mu/rho64", mu_i)
 
 
 # ---------------------------------------------------------------- shared statistics

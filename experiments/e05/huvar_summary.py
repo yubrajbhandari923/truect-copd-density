@@ -87,7 +87,7 @@ def build(inp):
     L = pd.read_csv(Path(inp) / "flat/long.csv", low_memory=False)
     L["case"] = L["case"].astype(str)
     clin = L[L.source.isin(["ctrate", "merlin"])]
-    key = clin[(clin.mask == "ts") & (clin.field == "hu")].pivot_table(index=["source", "case"], columns="organ", values="mean3", aggfunc="first")
+    key = clin[(clin["mask"] == "ts") & (clin.field == "hu")].pivot_table(index=["source", "case"], columns="organ", values="mean3", aggfunc="first")
     ph = pd.Series("indet", index=key.index)
     ct = key.index.get_level_values(0) == "ctrate"
     ph[ct] = phase_ctrate(key.loc[ct, "aorta"].values)
