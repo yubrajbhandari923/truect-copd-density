@@ -9,13 +9,13 @@
   480
  ],
  "patch": 128,
- "batch": 4,
+ "batch": 2,
  "iters": 75000,
  "warmup": 1000,
  "lr": 0.001,
  "wd": 0.0001,
  "w_cls": 1.0,
- "workers": 14,
+ "workers": 7,
  "log_every": 50,
  "ckpt_every": 500,
  "keep": [
@@ -26,5 +26,6 @@
   "copd": null,
   "lunglesions": null,
   "liverlesions": null
- }
+ },
+ "global_batch": 16
 }

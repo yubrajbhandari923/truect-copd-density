@@ -29,9 +29,40 @@ def split(cohort):
     return json.load(open(ROOT / f"configs/splits_{cohort}.json"))
 
 
-def subjects(cohort, part):
+def qc(cohort, sid):
+    """Registration QC from the alignment fit only (decided before any E11 model output; same criteria that excluded
+    pt93): target exists, flips equal the cohort's majority, slice scale within 5 % of the cohort median, alignment
+    r >= 0.93. Returns '' if OK, else the reason."""
+    m = target_dir(cohort, sid) / "meta.json"
+    if not m.exists():
+        return "no target (alignment/target build failed)"
+    m = json.load(open(m))
+    ref = _QC_REF.get(cohort) or _qc_ref(cohort)
+    if list(m["flips"]) != ref["flips"]:
+        return f"orientation flips {m['flips']} != cohort {ref['flips']}"
+    if abs(m["scale"][0] / ref["s_z"] - 1) > 0.05:
+        return f"slice scale {m['scale'][0]:.3f} vs cohort median {ref['s_z']:.3f}"
+    if m.get("alignment_r", 1) < 0.93:
+        return f"alignment r {m['alignment_r']:.3f} < 0.93"
+    return ""
+
+
+_QC_REF = {}
+
+
+def _qc_ref(cohort):
+    from collections import Counter
+    ms = [json.load(open(target_dir(cohort, s) / "meta.json")) for p in ("train", "val") for s in split(cohort)[p]
+          if (target_dir(cohort, s) / "meta.json").exists()]
+    _QC_REF[cohort] = dict(flips=list(Counter(tuple(m["flips"]) for m in ms).most_common(1)[0][0]),
+                           s_z=float(np.median([m["scale"][0] for m in ms])))
+    return _QC_REF[cohort]
+
+
+def subjects(cohort, part, use_qc=True):
     assert part in ("train", "val"), "E11 never touches test subjects"
-    return [s for s in split(cohort)[part] if s not in EXCLUDED.get(cohort, {})]
+    out = [s for s in split(cohort)[part] if s not in EXCLUDED.get(cohort, {})]
+    return [s for s in out if not qc(cohort, s)] if use_qc else out
 
 
 def target_dir(cohort, sid):
