@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-30">
+
+<title>Patient-specific physics of computational phantoms – TrueCT COPD — physical density recovery</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1915ff3c299d413c8312f6fe83d620d2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">TrueCT COPD — physical density recovery</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../chapters/phantoms.html" aria-current="page"> 
+<span class="menu-text">Phantom physics (Phase III)</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/supplement.html"> 
+<span class="menu-text">Supplement</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/findings.html"> 
+<span class="menu-text">Findings</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-registries" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Registries</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-registries">    
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_experiments.html">
+ <span class="dropdown-text">Experiments</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/registry_results.html">
+ <span class="dropdown-text">Results registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/gallery.html">
+ <span class="dropdown-text">Figure gallery</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/assets.html"> 
+<span class="menu-text">Presentation assets</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-archive" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Archive</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-archive">    
+        <li>
+    <a class="dropdown-item" href="../chapters/e00.html">
+ <span class="dropdown-text">Dataset and geometry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/literature.html">
+ <span class="dropdown-text">Literature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/results.html">
+ <span class="dropdown-text">Results (November)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/anatomy.html">
+ <span class="dropdown-text">Anatomy &amp; generalisation (E05)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/presentation.html">
+ <span class="dropdown-text">CVIT presentation page</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/limitations.html">
+ <span class="dropdown-text">Limitations (old)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-p3-summary" id="toc-sec-p3-summary" class="nav-link active" data-scroll-target="#sec-p3-summary"><span class="header-section-number">1</span> Summary</a></li>
+  <li><a href="#sec-p3-data" id="toc-sec-p3-data" class="nav-link" data-scroll-target="#sec-p3-data"><span class="header-section-number">2</span> Data and pipeline</a></li>
+  <li><a href="#sec-p3-ref" id="toc-sec-p3-ref" class="nav-link" data-scroll-target="#sec-p3-ref"><span class="header-section-number">3</span> Tissue reference properties</a></li>
+  <li><a href="#sec-p3-atten" id="toc-sec-p3-atten" class="nav-link" data-scroll-target="#sec-p3-atten"><span class="header-section-number">4</span> What sets the attenuation?</a></li>
+  <li><a href="#sec-p3-recon" id="toc-sec-p3-recon" class="nav-link" data-scroll-target="#sec-p3-recon"><span class="header-section-number">5</span> How the official reconstruction relates to the truth</a></li>
+  <li><a href="#sec-p3-clin" id="toc-sec-p3-clin" class="nav-link" data-scroll-target="#sec-p3-clin"><span class="header-section-number">6</span> Clinical variability: what is technical, what is physiological</a></li>
+  <li><a href="#sec-p3-cov" id="toc-sec-p3-cov" class="nav-link" data-scroll-target="#sec-p3-cov"><span class="header-section-number">7</span> Do organs vary together?</a></li>
+  <li><a href="#sec-p3-disease" id="toc-sec-p3-disease" class="nav-link" data-scroll-target="#sec-p3-disease"><span class="header-section-number">8</span> Disease modelling: emphysema</a></li>
+  <li><a href="#sec-p3-mc" id="toc-sec-p3-mc" class="nav-link" data-scroll-target="#sec-p3-mc"><span class="header-section-number">9</span> Multi-cohort learning</a></li>
+  <li><a href="#sec-p3-eb" id="toc-sec-p3-eb" class="nav-link" data-scroll-target="#sec-p3-eb"><span class="header-section-number">10</span> How much of a patient’s density can single-energy CT reveal?</a></li>
+  <li><a href="#sec-p3-pers" id="toc-sec-p3-pers" class="nav-link" data-scroll-target="#sec-p3-pers"><span class="header-section-number">11</span> Reference assignment vs learned personalisation</a></li>
+  <li><a href="#sec-p3-limits" id="toc-sec-p3-limits" class="nav-link" data-scroll-target="#sec-p3-limits"><span class="header-section-number">12</span> Limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Patient-specific physics of computational phantoms</h1>
+<p class="subtitle lead">Phase III: reference tissue properties, physiological and imaging variability, multi-cohort learning, disease modelling</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 30, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Read this first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>No held-out test result.</strong> E04 was not run. All phantom numbers use training or validation subjects only.</li>
+<li><strong>Clinical CT has no density truth.</strong> Clinical data test plausibility and associations, not accuracy.</li>
+<li><strong>Monoenergetic HU (phantom truth) and reconstructed HU (scanner images) are different quantities.</strong> They are shown side by side, never treated as the same.</li>
+<li><strong>This page is updated as experiments finish.</strong> Sections marked <em>running</em> have no result yet.</li>
+</ol>
+</div>
+</div>
+<p>Earlier results (the U-Net’s capabilities, HU variability of TrueCT vs clinical CT) are in the <a href="../chapters/report.html">main report</a>. Details for this page are in the <a href="../chapters/supplement.html#sec-s-p3">supplement</a>.</p>
+<section id="sec-p3-summary" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Summary</h1>
+<p><strong>Goal.</strong> Make computational phantoms physically realistic for imaging simulation: know when reference tissue properties are enough, what a single-energy CT can add per patient, and how phantom assumptions change imaging biomarkers.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer so far</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Are TrueCT soft tissues like reference tissue?</td>
+<td>Yes for muscle, blood, liver, spleen, kidney (densities inside the literature range). Fat is lighter than every reference (0.918 vs 0.93–0.97 g/cm³). “Cortical” bone labels are not cortical bone (1.17 vs 1.85–1.92 g/cm³)</td>
+<td><a href="#sec-p3-ref" class="quarto-xref">Section&nbsp;3</a></td>
+<td>Verified</td>
+</tr>
+<tr class="even">
+<td>What sets monoenergetic HU in soft tissue?</td>
+<td>Density. +1% density = +10.5 HU; swapping 1% of mass for lipid or protein at fixed density = less than 1 HU. Composition matters only through density, or through calcium and iodine</td>
+<td><a href="#sec-p3-atten" class="quarto-xref">Section&nbsp;4</a></td>
+<td>Verified (calculation)</td>
+</tr>
+<tr class="odd">
+<td>Is the official reconstruction a scaled copy of the truth?</td>
+<td>No.&nbsp;It behaves like a ~74 keV image with a −35 HU offset and 7% gain loss. The effective energy rises with body size (beam hardening); the offsets come from the projections, not the reconstruction step</td>
+<td><a href="#sec-p3-recon" class="quarto-xref">Section&nbsp;5</a></td>
+<td>Verified (90 phantoms)</td>
+</tr>
+<tr class="even">
+<td>How much clinical HU spread is explained by measured factors?</td>
+<td>Little for blood and organs (R² 0.15–0.24); muscle 0.59 (age); lungs 0.50 (lung volume); bone 0.33 (age)</td>
+<td><a href="#sec-p3-clin" class="quarto-xref">Section&nbsp;6</a></td>
+<td>Verified (n = 1,285)</td>
+</tr>
+<tr class="odd">
+<td>How sensitive are emphysema biomarkers to tissue assumptions?</td>
+<td>Very. Phantom emphysema is one density per phantom (SD 4 HU), just above −950 HU, so LAA−950 of the truth is 0% or ≈ extent depending on one number. Plausible property choices move LAA−950 by 4.6 pp and Perc15 by 121 HU on identical anatomy</td>
+<td><a href="#sec-p3-disease" class="quarto-xref">Section&nbsp;8</a></td>
+<td>Verified (56 phantoms)</td>
+</tr>
+<tr class="even">
+<td>Can single-energy CT reveal a patient’s tissue density?</td>
+<td>Only where differences are large: emphysema (gain 0.78) and fat (0.6–0.8); partly muscle (0.3). Not for blood, bone, liver, spleen or kidney: the recon’s per-scan error is 3–17× the true spread</td>
+<td><a href="#sec-p3-eb" class="quarto-xref">Section&nbsp;10</a></td>
+<td>Verified (TRAIN fit, VAL test)</td>
+</tr>
+<tr class="odd">
+<td>Do organs co-vary in patients?</td>
+<td>Yes: blood-rich organs move together in non-contrast CT (aorta–heart ρ 0.66, spleen–kidney 0.51). TrueCT truth has no such coupling; its reconstruction adds a false one (shared offsets)</td>
+<td><a href="#sec-p3-cov" class="quarto-xref">Section&nbsp;7</a></td>
+<td>Verified</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-p3-data" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Data and pipeline</h1>
+<div id="fig-p3-views" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e11/f02_matched_views.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Matched views on the 0.6 mm CT grid, one typical validation phantom per cohort (the one with the median u5a_wide error). Same slice in every column. Ideal HU is exact for single-material voxels. <a href="../figures/e11/f02_matched_views.png">PDF-quality PNG</a>
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Cohorts.</strong> COPD (46 train / 10 val / 11 test), LungLesions (45/10/11; 12403 has no material table and is excluded), LiverLesions (45/10/11). Test subjects were never opened.</li>
+<li><strong>Truth.</strong> Each phantom is a 0.25 mm label volume with a per-subject material table (elemental mass fractions and density per organ ID). Targets are exact box averages on the 0.6 mm CT grid.</li>
+<li><strong>Contrast.</strong> Only LiverLesions has iodine: liver, spleen, kidney, pancreas, aorta and lesions. The iodine mass fraction is the same in every phantom.</li>
+<li><strong>Recon.</strong> One official reconstruction per phantom (120 kVp, water beam-hardening correction, kernel unknown). LiverLesions recons cover a ~115 mm slab with ~1.2 mm slices.</li>
+</ul>
+</section>
+<section id="sec-p3-ref" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Tissue reference properties</h1>
+<p><strong>Question.</strong> How do TrueCT tissue properties compare with published tissue data, and what is known about real variability?</p>
+<p><strong>Method.</strong> A literature table with one row per tissue, source and variant. It gives density, elemental mass fractions and, where reported, measured spread, n and method. Values are copied only from sources that were read; secondary sources are marked as such. Evidence: <code>reports/e06/tissue_properties.csv</code> and its <code>README.md</code>.</p>
+<p><strong>Data.</strong> 127 rows, 22 tissues, 10 sources:</p>
+<ul>
+<li><strong>Sources:</strong> ICRU 44/46, ICRP 89/110, Woodard &amp; White 1986 (through <span class="citation" data-cites="schneider_2000">Schneider et al. (<a href="#ref-schneider_2000" role="doc-biblioref">2000</a>)</span>), Kanematsu 2016, and measured studies.</li>
+<li><strong>Status:</strong> 117 reference values, 5 derived, 4 measured, 1 imaging-derived.</li>
+</ul>
+<div id="fig-p3-tissue" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-tissue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e06/f03_tissue_properties.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-tissue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Literature vs TrueCT vs clinical CT. Left: mass density. Right: HU: 64 keV for the phantoms and for literature compositions; reconstructed HU for CT-RATE patients (not the same quantity). TrueCT bars are material-table entries, one per organ ID (unweighted). <a href="../figures/e06/f03_tissue_properties.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Results.</strong></p>
+<ul>
+<li><strong>Soft organs match reference values.</strong> Muscle 1.051, blood 1.061, liver 1.063, spleen 1.065 and kidney 1.056 g/cm³ (phantom medians) fall within or near the reference range, 1.04–1.07 g/cm³.</li>
+<li><strong>Fat is too light.</strong> Phantom adipose is 0.918 g/cm³ (P5–P95 0.907–0.934). Every reference value is higher (0.93–0.97), as is the only measured range (0.925–0.970, 6 cadavers). This fits phantom fat reading about 15 HU below clinical fat (<a href="../chapters/report.html#sec-huvar">main report</a>).</li>
+<li><strong>“Cortical” labels are not cortical bone.</strong> Phantom rib and spine cortex labels are 1.17 g/cm³ (0.95–1.39); cortical bone is 1.85–1.92. Trabecular labels (1.06 g/cm³) sit at the low end of spongiosa values (1.07–1.18; one measured value 1.08).</li>
+<li><strong>Skin composition differs.</strong> Phantom skin has reference density (1.09) but 64 keV HU of 35, against 63–73 for the reference compositions.</li>
+<li><strong>No measured between-person spread.</strong> None of the sources read reports an SD with n for any tissue. Reference tables give one “standard” value, sometimes three variants (Woodard &amp; White #1–#3). So “physiological variability” in the literature is mostly <em>variants</em>, not measured distributions. The best measured spreads are imaging-derived, e.g.&nbsp;liver fat by MRS (median 4.7%, n = 2,349).</li>
+</ul>
+<p><strong>Interpretation.</strong> At the reference level, TrueCT soft tissue is sound. The gaps are fat density, bone, skin and the absence of any defensible measured spread to sample from. “±15 HU” is a modelling choice, not a measured distribution.</p>
+</section>
+<section id="sec-p3-atten" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> What sets the attenuation?</h1>
+<p><strong>Question.</strong> For a tissue, which physical parameter changes its HU most: density or composition?</p>
+<p><strong>Method.</strong></p>
+<ul>
+<li><strong>Attenuation:</strong> <span class="math inline">\(\mu(E) = \rho \sum_j w_j (\mu/\rho)_j(E)\)</span>, with <span class="math inline">\(\mathrm{HU}_E = 1000\,(\mu/\mu_w - 1)\)</span>.</li>
+<li><strong>Elemental data:</strong> xraylib (13 elements). Water matches NIST XCOM at 40–100 keV within 0.5%.</li>
+<li><strong>Validation:</strong> for every TrueCT material row (10,192 rows, 166 phantoms, 8 energies), this reproduces the DukeSim attenuation tables to &lt; 0.005 HU. That holds after mass fractions are renormalised: some skin and lung tables sum to 0.96–0.99, and DukeSim evidently renormalises.</li>
+<li><strong>Sensitivity (not human ranges):</strong>
+<ul>
+<li><strong>A:</strong> density alone.</li>
+<li><strong>B:</strong> composition alone, at fixed density.</li>
+<li><strong>C:</strong> physically joint changes, mixing with additive volumes: lipid into liver or muscle, mineral into marrow, air into lung tissue, iodine into blood.</li>
+</ul></li>
+</ul>
+<p>Code: <code>experiments/e06/atten.py</code>, <code>sens.py</code>. Evidence: <code>reports/e06/sensitivity.json</code>.</p>
+<div id="fig-p3-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e06/f04_sensitivity_curves.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Joint changes: 64 keV and other energies. Lipid lowers liver HU mainly through density; mineral and iodine change HU strongly and depend on energy. <a href="../figures/e06/f04_sensitivity_curves.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Results at 64 keV.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Δ density (g/cm³)</th>
+<th>Δ HU</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+1% density, soft tissue (composition fixed)</td>
+<td>+0.011</td>
+<td>+10.5</td>
+</tr>
+<tr class="even">
+<td>1% of mass → lipid, density fixed</td>
+<td>0</td>
+<td>−0.4</td>
+</tr>
+<tr class="odd">
+<td>1% of mass → protein, density fixed</td>
+<td>0</td>
+<td>−0.6</td>
+</tr>
+<tr class="even">
+<td>1% of mass → hydroxyapatite, density fixed</td>
+<td>0</td>
+<td>+8.6</td>
+</tr>
+<tr class="odd">
+<td>Liver +10% lipid (volumes add)</td>
+<td>−0.017</td>
+<td>−21</td>
+</tr>
+<tr class="even">
+<td>Lung air fraction 0.85 → 0.90</td>
+<td>−0.052</td>
+<td>−52</td>
+</tr>
+<tr class="odd">
+<td>Marrow +5% mineral (volumes add)</td>
+<td>+0.041</td>
+<td>+91</td>
+</tr>
+<tr class="even">
+<td>Blood +1 mg/mL iodine</td>
+<td>0</td>
+<td>+31 (81 at 40 keV, 6.5 at 120 keV)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong></p>
+<ul>
+<li><strong>Soft tissue:</strong> HU is a density measurement. Water, lipid and protein differ in composition, but at equal density they attenuate almost alike. So a CT can only report their composition through the density change it causes. Steatosis is a clear example: about −2 HU per percent of lipid, almost all through density.</li>
+<li><strong>Bone and contrast:</strong> calcium and iodine break this rule. They add attenuation well beyond their mass, and the effect depends strongly on energy. One HU value cannot separate their density from their composition.</li>
+</ul>
+</section>
+<section id="sec-p3-recon" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> How the official reconstruction relates to the truth</h1>
+<p><strong>Question.</strong> Why does the TrueCT recon read soft tissue 31–35 HU and bone 142 HU below its own 64 keV truth (<a href="../chapters/report.html#sec-huvar">main report</a>)? Is it an energy effect, a calibration effect, or both?</p>
+<p><strong>Available stages.</strong> The data include the phantom (density and composition), the attenuation tables at 1–120 keV, the raw projections (water beam-hardening corrected, according to the documentation), and the official recon. No intermediate (noiseless) recon is supplied. The documentation calls the truth 70 keV; the paper says 64 keV.</p>
+<p><strong>Method (image-free).</strong> For every train/val phantom and class, take the mean recon HU of <em>pure</em> voxels, i.e.&nbsp;CT voxels fully inside one material. Compare it with the ideal HU of the same voxels at every energy from 20 to 150 keV. Then fit one model per phantom:</p>
+<p><span class="math display">\[\text{recon} = a + b\cdot \mathrm{HU}_E,\]</span></p>
+<p>choosing <em>E</em> by least squares. Only large uniform tissues are used: air, lung, fat, muscle, blood and trabecular bone, plus liver, spleen and kidney when present. Pure voxels of thin structures are still blurred by the recon, so they are left out. Code: <code>experiments/e08/calib.py</code>. Evidence: <code>reports/e08/recon_*.csv</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue (median over phantoms)</th>
+<th>64 keV truth</th>
+<th>Recon</th>
+<th>Recon − truth</th>
+<th>Energy that matches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Air (airways)</td>
+<td>−999</td>
+<td>−973</td>
+<td>+26</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Lung parenchyma</td>
+<td>−721</td>
+<td>−686</td>
+<td>+34</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>Fat</td>
+<td>−111</td>
+<td>−112</td>
+<td>0</td>
+<td>64 keV</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>+44</td>
+<td>+1</td>
+<td>−42</td>
+<td>none (too low at any energy)</td>
+</tr>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td>+59</td>
+<td>+3</td>
+<td>−52</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Trabecular bone (spine)</td>
+<td>+252</td>
+<td>+105</td>
+<td>−147</td>
+<td>83 keV</td>
+</tr>
+<tr class="odd">
+<td>Liver, iodinated</td>
+<td>+167</td>
+<td>+67</td>
+<td>−100</td>
+<td>103 keV</td>
+</tr>
+</tbody>
+</table>
+<p><em>COPD rows from 56 phantoms; the liver row from 21 LiverLesions phantoms.</em></p>
+<ul>
+<li><strong>No single energy explains the recon.</strong>
+<ul>
+<li>Fat matches 64 keV.</li>
+<li>Bone and iodine look like 75–100 keV.</li>
+<li>Muscle and blood read below their ideal value at every energy.</li>
+</ul></li>
+<li><strong>Energy plus offset and gain does:</strong> E = 74 keV (IQR 73–76), a = −35 HU (IQR −47 to −20), b = 0.93. Residual RMS is 14 HU across air to bone (median over phantoms). The best 64 keV line, with its own free offset and gain, leaves 44 HU.</li>
+<li><strong>The offset differs between phantoms</strong> (SD 17 HU in COPD and LungLesions, 26 HU in LiverLesions). This is the shared per-phantom shift that makes organ HU correlate <em>within</em> a recon although they are independent in the truth (<a href="#sec-p3-cov" class="quarto-xref">Section&nbsp;7</a>).</li>
+</ul>
+<p><strong>Isolating where the offsets arise.</strong></p>
+<ul>
+<li><strong>The reconstruction step is not the source.</strong> A LEAP helical FBP of the <em>official projections</em>, calibrated only on the challenge’s water-cylinder reference, reproduces the official recon within about 2 HU on two training phantoms: soft tissue −1.4 and +0.2 HU, lungs −2.1 and −1.7 HU (drishya project, E00; <code>reports/e08/drishya_e00_official_projection_fbp.json</code>). The offsets are already in the supplied projections.</li>
+<li><strong>Water is calibrated at about 70 keV.</strong> The recon’s water attenuation (0.1927 cm⁻¹) equals water’s at 70 keV. That matches the documentation’s “70 keV” truth, not the paper’s 64 keV.</li>
+<li><strong>Body size drives the per-phantom part.</strong> Across 46 COPD training phantoms (455–1100 cm² body cross-section), the fitted effective energy rises 1.25 keV per 100 cm² (Spearman 0.80, p &lt; 10⁻¹⁰). The offset falls 4 HU per 100 cm² (ρ −0.36). Evidence: <code>reports/e08/recon_vs_body_size.json</code>.</li>
+</ul>
+<p><strong>Interpretation.</strong></p>
+<ul>
+<li><strong>Mechanism:</strong> this is a polychromatic scan with a water-only beam-hardening correction, calibrated on a water cylinder:
+<ul>
+<li>Bone and iodine harden the beam more than water, so they appear at a higher effective energy.</li>
+<li>Larger bodies harden it more.</li>
+<li>Soft tissue in a patient-sized object does not read like water in the calibration cylinder.</li>
+</ul></li>
+<li><strong>Status of the evidence:</strong> the reconstruction step is excluded directly. The projection-physics account is the remaining explanation, supported by the size dependence, but not yet confirmed by simulation.</li>
+<li><strong>For learning:</strong> a model trained on these recons must undo an energy shift that depends on size and tissue. A per-patient offset comes on top. Neither is present in clinical scanners in the same form.</li>
+</ul>
+<p><em>Running:</em> simulating homogeneous inserts and the truth phantom with drishya v3 needs a GPU (E10.4).</p>
+</section>
+<section id="sec-p3-clin" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Clinical variability: what is technical, what is physiological</h1>
+<p><strong>Question.</strong> How much of the clinical spread in organ HU follows measured technical and patient factors?</p>
+<p><strong>Method.</strong></p>
+<ul>
+<li><strong>Population:</strong> CT-RATE non-contrast, one series per patient (n = 1,285).</li>
+<li><strong>Model:</strong> ordinary least squares of each organ’s patient-mean HU (3 mm inside the organ) on factor groups. Scanner model, kernel class, slice spacing, dose (log CTDIvol), body size (reconstruction diameter), age, sex, and lung volume for the lungs.</li>
+<li><strong>Shares:</strong> each group’s unique share is the drop in R² when it is removed. Intervals are a 95% bootstrap over patients.</li>
+<li><strong>Merlin:</strong> it has no acquisition metadata, so its model uses only contrast timing (aorta and portal-vein HU) and voxel size.</li>
+<li><strong>Code and evidence:</strong> <code>experiments/e08/clinvar.py</code>, <code>reports/e08/confounders.csv</code>.</li>
+</ul>
+<div id="fig-p3-conf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-conf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e08/f05b_confounders.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-conf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Unique variance share of each factor group (CT-RATE non-contrast). <a href="../figures/e08/f05b_confounders.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organ</th>
+<th>Raw SD (HU)</th>
+<th>Residual SD</th>
+<th>R² [95% CI]</th>
+<th>Main factor (unique R²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lungs</td>
+<td>93.7</td>
+<td>66.5</td>
+<td>0.50 [0.47, 0.54]</td>
+<td>lung volume 0.32</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>15.5</td>
+<td>9.9</td>
+<td>0.59 [0.55, 0.64]</td>
+<td>age 0.38</td>
+</tr>
+<tr class="odd">
+<td>Vertebrae</td>
+<td>60.1</td>
+<td>49.1</td>
+<td>0.33 [0.29, 0.39]</td>
+<td>age 0.23</td>
+</tr>
+<tr class="even">
+<td>Fat</td>
+<td>12.6</td>
+<td>11.2</td>
+<td>0.20 [0.17, 0.25]</td>
+<td>sex 0.09, scanner 0.06</td>
+</tr>
+<tr class="odd">
+<td>Liver</td>
+<td>10.4</td>
+<td>9.5</td>
+<td>0.16 [0.13, 0.20]</td>
+<td>dose 0.03</td>
+</tr>
+<tr class="even">
+<td>Aorta (blood)</td>
+<td>4.6</td>
+<td>4.2</td>
+<td>0.17 [0.14, 0.21]</td>
+<td>sex 0.07</td>
+</tr>
+<tr class="odd">
+<td>Spleen</td>
+<td>4.8</td>
+<td>4.2</td>
+<td>0.24 [0.20, 0.30]</td>
+<td>scanner 0.03</td>
+</tr>
+<tr class="even">
+<td>Kidney</td>
+<td>5.8</td>
+<td>5.3</td>
+<td>0.15 [0.12, 0.22]</td>
+<td>scanner 0.04</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Merlin venous:</strong>
+<ul>
+<li>Contrast timing explains 22% of liver, 25% of spleen and 50% of kidney variance.</li>
+<li>Aorta and bone variance is hardly explained (R² ≤ 0.04).</li>
+</ul></li>
+<li><strong>Interpretation:</strong>
+<ul>
+<li>Muscle and bone variability is largely physiological: age, i.e.&nbsp;fat infiltration and bone loss.</li>
+<li>Lung variability is largely inflation.</li>
+<li>Most organ variability is left unexplained by measured factors. The leftover is an <em>upper bound</em> on tissue variability, not a measure of it: kernel details, noise and unrecorded physiology all remain in it.</li>
+<li>Technical factors (scanner, kernel, dose) each explain less than 7%.</li>
+</ul></li>
+</ul>
+</section>
+<section id="sec-p3-cov" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Do organs vary together?</h1>
+<p><strong>Question.</strong> TrueCT samples each organ’s density independently. Do real patients’ organs vary together?</p>
+<p><strong>Method.</strong> Spearman correlation between patients’ organ means:</p>
+<ul>
+<li><strong>Clinical:</strong> raw, and adjusted by the <a href="#sec-p3-clin" class="quarto-xref">Section&nbsp;6</a> covariates (residuals).</li>
+<li><strong>Phantom truth:</strong> from the material tables (56 COPD, 55 LiverLesions, iodine removed).</li>
+<li><strong>Phantom recon:</strong> from the TrueCT reconstructions.</li>
+</ul>
+<p>Intervals are a 95% bootstrap. Evidence: <code>reports/e08/correlations.csv</code> and <code>correlation_diff.csv</code>.</p>
+<div id="fig-p3-cov" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-cov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e08/f06_correlations.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-cov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Between-patient Spearman correlations. Bold: the 95% CI excludes 0. <a href="../figures/e08/f06_correlations.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>TrueCT truth: no structure.</strong> Every pair has |ρ| ≤ 0.30 and almost all CIs include 0. This is independent sampling, as designed.</li>
+<li><strong>Non-contrast patients: blood-rich organs move together</strong> after adjustment. Aorta–heart ρ is 0.66, aorta–spleen 0.41, aorta–kidney 0.36 and spleen–kidney 0.51. One likely driver is hematocrit, which sets blood HU and so the HU of blood-rich organs. Other pairs are weak (|ρ| ≤ 0.22).</li>
+<li><strong>Contrast patients: strong coupling through enhancement.</strong> Spleen–aorta ρ is 0.79 and kidney–aorta 0.66. Fat correlates negatively with organ enhancement (kidney −0.48), consistent with dose spread over body size.</li>
+<li><strong>TrueCT recon: false coupling.</strong> Aorta, muscle and bone correlate strongly (0.64–0.78) and correlate negatively with lungs (−0.33 to −0.57). None of this is in the truth: it is the per-phantom calibration offset of <a href="#sec-p3-recon" class="quarto-xref">Section&nbsp;5</a>.</li>
+</ul>
+<p><strong>Implication for phantom generation.</strong> Sample organ properties jointly. Use a shared blood term (hematocrit) for blood-rich organs, and shared enhancement plus a body-size term for contrast studies. Independent ±15 HU draws cannot reproduce clinical joint distributions.</p>
+</section>
+<section id="sec-p3-disease" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Disease modelling: emphysema</h1>
+<p><strong>Question.</strong> With the same anatomy and the same emphysema extent, how much do the lung biomarkers change when only the assigned tissue properties change?</p>
+<p><strong>Method (E10.1–E10.3).</strong> 56 COPD phantoms (train and validation), ideal 64 keV HU on the 0.6 mm CT grid.</p>
+<ul>
+<li><strong>Material fractions per voxel:</strong> for every second slice, exact box averages of the 0.25 mm phantom give the fractions and densities of normal parenchyma and emphysema in each CT voxel.</li>
+<li><strong>Fixed parts:</strong> vessels, airways, fissures and chest wall keep their original attenuation.</li>
+<li><strong>Assigned properties:</strong>
+<ul>
+<li>mean parenchyma density, 0.10–0.35 g/cm³;</li>
+<li>emphysema density, 0.02–0.10 g/cm³;</li>
+<li>within-tissue heterogeneity, × 0, 0.5, 1 or 2 of the original.</li>
+<li>Each voxel keeps its relative deviation from its tissue mean.</li>
+</ul></li>
+<li><strong>Biomarkers:</strong> on the lung mask, LAA−950, Perc15 and mean HU.</li>
+<li><strong>Three definitions kept apart:</strong>
+<ul>
+<li><span class="math inline">\(D\)</span> = anatomical extent, the volume fraction labelled emphysema;</li>
+<li><span class="math inline">\(B_\text{ideal}\)</span> = the biomarker of the ideal map;</li>
+<li><span class="math inline">\(B_\text{recon}\)</span> = the biomarker of the official recon on the same voxels.</li>
+</ul></li>
+<li><strong>Scope:</strong> this is an isolated sensitivity analysis, not a physical inflation model.</li>
+</ul>
+<p>Code: <code>experiments/e10/lungfrac.py</code>, <code>lungsens.py</code>, <code>analyze.py</code>. Evidence: <code>reports/e10/</code> (jobs 215044, 215045).</p>
+<div id="fig-p3-lungsens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-lungsens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e10/f16_lung_sensitivity.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-lungsens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Lung biomarkers when only tissue properties change (median over 56 phantoms). Star and dotted lines: the phantoms’ own values. <a href="../figures/e10/f16_lung_sensitivity.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Results.</strong></p>
+<ul>
+<li><strong>Emphysema is one density per phantom.</strong> Inside emphysema (3 mm from its border) the density SD within a phantom is 0.004 g/cm³, about 4 HU; normal parenchyma’s is 0.056 g/cm³. Phantom emphysema has no texture.</li>
+<li><strong>So LAA−950 of the truth is a threshold test on one number:</strong>
+<ul>
+<li>At an emphysema density of 0.05 g/cm³ or lower, the median LAA−950 is 4.2–4.8%, and the subjects’ severity order matches the anatomical extent exactly (Spearman 1.00).</li>
+<li>At 0.06 g/cm³ or higher, LAA−950 is 0% and the order is lost (Spearman 0.49–0.63).</li>
+<li>The phantoms’ own emphysema (median 0.054 g/cm³, −946 HU) sits just above the threshold.</li>
+</ul></li>
+<li><strong>Parenchyma density moves Perc15, not LAA−950.</strong> Perc15 shifts about 8 HU per 0.01 g/cm³ (−919 HU at 0.10 g/cm³, −719 HU at 0.35). LAA−950 changes only 0.4 percentage points over the same range.</li>
+<li><strong>Heterogeneity changes nothing here:</strong> × 0 to × 2 gives the same LAA−950, because emphysema has no texture to scale.</li>
+<li><strong>Plausible assignments, same anatomy:</strong> parenchyma 0.15–0.30 and emphysema 0.03–0.08 g/cm³ move a subject’s LAA−950 by 4.6 percentage points and Perc15 by 121 HU (medians over subjects).</li>
+</ul>
+<div id="fig-p3-extent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-extent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e10/f17_extent_vs_biomarkers.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-extent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomposition of the reconstructed biomarker’s error; Perc15 against clinical CT. <a href="../figures/e10/f17_extent_vs_biomarkers.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Extent vs biomarker (E10.2).</strong> <span class="math inline">\(B_\text{recon} - D = (B_\text{recon} - B_\text{ideal}) + (B_\text{ideal} - D)\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Median over 56 phantoms [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anatomical extent <span class="math inline">\(D\)</span></td>
+<td>5.0% (IQR 2.5–15.8; max 76)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B_\text{ideal}\)</span> (LAA−950)</td>
+<td>0.0% (IQR 0.0–3.4)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(B_\text{recon}\)</span> (LAA−950)</td>
+<td>0.8% (IQR 0.2–3.2)</td>
+</tr>
+<tr class="even">
+<td>Imaging term <span class="math inline">\(B_\text{recon} - B_\text{ideal}\)</span></td>
+<td>+0.08 pp [0.00, 0.25]</td>
+</tr>
+<tr class="odd">
+<td>Definition + tissue term <span class="math inline">\(B_\text{ideal} - D\)</span></td>
+<td>−2.5 pp [−3.7, −1.5]</td>
+</tr>
+<tr class="even">
+<td>Spearman with <span class="math inline">\(D\)</span>: <span class="math inline">\(B_\text{ideal}\)</span> / <span class="math inline">\(B_\text{recon}\)</span></td>
+<td>0.35 / 0.90</td>
+</tr>
+<tr class="odd">
+<td>Spearman with <span class="math inline">\(D\)</span>: Perc15 ideal / recon</td>
+<td>−0.81 / −0.86</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The biggest gap between extent and LAA−950 comes from the tissue assumption, not from imaging.</strong> Wherever emphysema is assigned −946 HU, LAA−950 counts none of it.</li>
+<li><strong>The recon ranks severity better than its own truth.</strong> Noise and blur spread the single emphysema density across the threshold. Yet in severe cases the recon still finds far less than the anatomical extent.</li>
+<li><strong>LAA−950 must not be called “emphysema extent” for these phantoms.</strong> Perc15 tracks extent better in the ideal map (|ρ| 0.81 vs 0.35).</li>
+</ul>
+<p><strong>Clinically calibrated lungs (E10.3).</strong></p>
+<ul>
+<li><p><strong>Method:</strong> each phantom’s parenchyma density is set so that its ideal mean lung HU, plus the recon offset (+20 HU), equals the CT-RATE clean-control line at that phantom’s lung volume:</p>
+<p><span class="math display">\[\text{HU} = -688 - 26.8\,V\,[\text{L}].\]</span></p>
+<p>The line is fitted on 335 non-contrast patients without lung findings; residual SD 37 HU. Vessels, airways and emphysema are unchanged.</p></li>
+<li><p><strong>Result:</strong></p>
+<ul>
+<li>Parenchyma density falls from 0.285 to 0.122 g/cm³ (medians) and mean lung HU to −858.</li>
+<li>Perc15 overshoots: −921 HU, against a CT-RATE median of −878 (P10–P90 −917 to −804).</li>
+<li>In some phantoms with little emphysema, LAA−950 rises to 60–88%.</li>
+<li>Spearman of LAA−950 with <span class="math inline">\(D\)</span> is 0.47.</li>
+</ul></li>
+<li><p><strong>Interpretation:</strong> matching the clinical <em>mean</em> by a density change alone gives the wrong <em>distribution</em>. TrueCT lungs carry their density spread in the parenchyma texture, and a uniform scale-down pushes its low tail below −950. A realistic lung model needs three things:</p>
+<ul>
+<li>tissue loss and air volume that are mass-consistent;</li>
+<li>a texture spread fitted to clinical histograms (Perc15, the low tail), not only the mean;</li>
+<li>emphysema as a density distribution below −950 HU, not one value.</li>
+</ul>
+<p>The cited models <span class="citation" data-cites="abadi_2023_emphysema">(<a href="#ref-abadi_2023_emphysema" role="doc-biblioref">Abadi et al. 2023</a>)</span> and the Fleischner densitometry recommendations are the starting point; implementing them is future work.</p></li>
+</ul>
+</section>
+<section id="sec-p3-mc" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Multi-cohort learning</h1>
+<p><em>Running</em> (E11, job 215051). Training targets for the LungLesions and LiverLesions training subjects are being built. Models: M-LUNG, M-LIVER, M-CHEST, M-ALL, M-MIX46 (46 subjects from the three cohorts, a size control), M-ALL-long (225k updates). M-COPD is the existing u5a_wide.</p>
+<p><strong>Shared representation.</strong></p>
+<ul>
+<li><strong>Classes:</strong> 30 = the 19 COPD classes, then 11 cohort classes (lung lesion, liver, liver lesion, pancreas, stomach, spleen, gallbladder, kidney, small intestine, bronchial wall, cartilage). No class is merged with another because of similar density.</li>
+<li><strong>Contrast:</strong> iodine is a property of the material, not a class.</li>
+<li><strong>Unchanged from u5a_wide:</strong> architecture, CT normalisation, loss, patch size, 75k updates at global batch 16, learning-rate schedule, and the final-step checkpoint.</li>
+<li><strong>Sampling:</strong> a cohort uniformly, then a subject uniformly within it.</li>
+<li><strong>LiverLesions slices:</strong> resampled to 0.6 mm for training, as at evaluation.</li>
+</ul>
+</section>
+<section id="sec-p3-eb" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> How much of a patient’s density can single-energy CT reveal?</h1>
+<p><strong>Question (E09.1–E09.2).</strong> Before any network is involved: if we know the tissue and measure its mean HU in this patient’s scan, how well can we estimate this patient’s mean density?</p>
+<p><strong>Method.</strong> Per cohort and tissue, x = the subject’s mean smoothed HU in the tissue and y = its true mean density.</p>
+<ul>
+<li><strong>Region:</strong> the 3 mm interior is primary; whole-class means are also reported.</li>
+<li><strong>Fits:</strong> on training subjects only (44–46 per cohort).</li>
+<li><strong>Test:</strong> on validation subjects (9–10 per cohort).</li>
+<li><strong>Estimators:</strong>
+<ul>
+<li>REF: the training mean.</li>
+<li>OLS: linear regression of y on x.</li>
+<li>INV: classical calibration, HU = c + d·ρ, inverted; an unbiased measurement.</li>
+<li>EB: empirical Bayes, <span class="math inline">\(\hat\rho = \bar\rho + \lambda(\rho_\text{INV} - \bar\rho)\)</span> with <span class="math inline">\(\lambda = \tau^2/(\tau^2+\sigma^2)\)</span>, where <span class="math inline">\(\tau^2\)</span> is the true between-subject variance and <span class="math inline">\(\sigma^2\)</span> the leave-one-out error variance of INV.</li>
+</ul></li>
+<li><strong>Score:</strong> the gain <span class="math inline">\(G = 1 - \text{SSE}/\text{SSE}_\text{REF}\)</span>. G = 0 is no better than the training mean; G = 1 is perfect.</li>
+</ul>
+<p>Code: <code>experiments/e09/organ_cal.py</code>. Evidence: <code>reports/e09/</code>. Full table: <a href="../chapters/supplement.html#sec-s-p3">supplement</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue (COPD unless noted)</th>
+<th>True spread τ (g/cm³)</th>
+<th>Measurement error σ</th>
+<th>λ</th>
+<th>Gain, EB (val)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Emphysema (interior)</td>
+<td>0.017</td>
+<td>0.016</td>
+<td>0.55</td>
+<td>0.78</td>
+</tr>
+<tr class="even">
+<td>Fat</td>
+<td>0.008</td>
+<td>0.012</td>
+<td>0.34</td>
+<td>0.61</td>
+</tr>
+<tr class="odd">
+<td>Fat, LiverLesions</td>
+<td>0.009</td>
+<td>0.007</td>
+<td>0.63</td>
+<td>0.81</td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>0.008</td>
+<td>0.015</td>
+<td>0.23</td>
+<td>0.27</td>
+</tr>
+<tr class="odd">
+<td>Lung parenchyma</td>
+<td>0.005</td>
+<td>0.008</td>
+<td>0.34</td>
+<td>−0.04</td>
+</tr>
+<tr class="even">
+<td>Blood (aorta)</td>
+<td>0.007</td>
+<td>0.030</td>
+<td>0.05</td>
+<td>0.18</td>
+</tr>
+<tr class="odd">
+<td>Spine, trabecular</td>
+<td>0.006</td>
+<td>0.035</td>
+<td>0.03</td>
+<td>−0.09</td>
+</tr>
+<tr class="even">
+<td>Liver, LiverLesions</td>
+<td>0.009</td>
+<td>0.027</td>
+<td>0.09</td>
+<td>0.08</td>
+</tr>
+<tr class="odd">
+<td>Spleen / kidney, LiverLesions</td>
+<td>0.007 / 0.008</td>
+<td>0.044 / 0.042</td>
+<td>0.02 / 0.03</td>
+<td>0.04 / −0.05</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Most organs: the scan cannot tell patients apart.</strong> For blood, bone, liver, spleen and kidney, σ is 3–17 times τ. The per-phantom recon offset (SD about 17 HU ≈ 0.016 g/cm³, <a href="#sec-p3-recon" class="quarto-xref">Section&nbsp;5</a>) is larger than the ±15 HU spread the phantoms were built with. The best linear estimate stays close to the population mean (λ ≤ 0.1, gain ≈ 0).</li>
+<li><strong>Where differences are large, the scan works:</strong> emphysema (gain 0.78), fat (0.61–0.81), skin (0.2–0.7, whole class) and partly muscle (0.2–0.3).</li>
+<li><strong>An unbiased calibration (INV) is much worse than the population mean</strong> for every organ except fat and emphysema (gain −2 to −360). Unshrunk HU-based personalisation adds noise, not information.</li>
+<li><strong>EB ≈ OLS.</strong> Both shrink optimally. Normalising each scan by its own air and fat did not help (λ unchanged or lower), because fat density varies too and airway air is noisy.</li>
+</ul>
+<p><strong>Interpretation.</strong></p>
+<ul>
+<li><strong>Shrinkage is justified:</strong> the network’s strong pull toward the mean (slopes 0–0.3 in soft tissue, <a href="../chapters/report.html#sec-res-interpatient">main report</a>) is about what the measurement error justifies in TrueCT recons.</li>
+<li><strong>Emphysema is the exception:</strong> the CT is informative (λ 0.55) and the network’s slope (0.46) is close to that.</li>
+<li><strong>Limit of the data:</strong> to recover small per-patient differences, the scan’s own calibration error must be removed first, e.g.&nbsp;a per-patient offset and energy correction (<a href="#sec-p3-recon" class="quarto-xref">Section&nbsp;5</a>). A bigger network does not change this.</li>
+</ul>
+</section>
+<section id="sec-p3-pers" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Reference assignment vs learned personalisation</h1>
+<p><em>Running</em> (E07): the U-Net and every baseline, scored per subject on the validation phantoms. The baselines:</p>
+<ul>
+<li><strong>Reference assignment:</strong>
+<ul>
+<li>R0: true class, literature density.</li>
+<li>R1: true class, training-mean density.</li>
+<li>R2: predicted class, literature density.</li>
+<li>R3: predicted class, training-mean density.</li>
+</ul></li>
+<li><strong>HU-based calibration:</strong>
+<ul>
+<li>R4: the isotonic HU map.</li>
+<li>R5: a Schneider-style piecewise calibration.</li>
+<li>R6: per-tissue linear HU-to-density calibration.</li>
+</ul></li>
+<li><strong>U-Net:</strong> R7, the network’s direct output.</li>
+<li><strong>Reference-informed:</strong> R8, the EB organ calibration of <a href="#sec-p3-eb" class="quarto-xref">Section&nbsp;10</a> on the predicted segmentation, plus the within-organ HU residual.</li>
+</ul>
+</section>
+<section id="sec-p3-limits" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Limitations</h1>
+<ul>
+<li><strong>Literature:</strong> no measured between-person tissue spread with sample size was found in the sources read. Woodard &amp; White 1986 and ICRU 46 were read only through secondary sources.</li>
+<li><strong>Recon audit:</strong> it fits a model to observations. The causes, beam-hardening correction and calibration, are not yet isolated by simulation.</li>
+<li><strong>Clinical covariates:</strong> CT-RATE has no kVp field. Merlin has no acquisition or demographic metadata. Contrast phase is inferred from HU.</li>
+</ul>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abadi_2023_emphysema" class="csl-entry" role="listitem">
+Abadi, Ehsan, Giavanna Jadick, David A. Lynch, W. Paul Segars, and Ehsan Samei. 2023. <span>“Emphysema Quantifications with <span>CT</span> Scan: Assessing the Effects of Acquisition Protocols and Imaging Parameters Using Virtual Imaging Trials.”</span> <em>Chest</em> 163 (5): 1084–100. <a href="https://doi.org/10.1016/j.chest.2022.11.033">https://doi.org/10.1016/j.chest.2022.11.033</a>.
+</div>
+<div id="ref-schneider_2000" class="csl-entry" role="listitem">
+Schneider, Wilfried, Thomas Bortfeld, and Wolfgang Schlegel. 2000. <span>“Correlation Between <span>CT</span> Numbers and Tissue Parameters Needed for <span>Monte Carlo</span> Simulations of Clinical Dose Distributions.”</span> <em>Physics in Medicine and Biology</em> 45 (2): 459–78. <a href="https://doi.org/10.1088/0031-9155/45/2/314">https://doi.org/10.1088/0031-9155/45/2/314</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
