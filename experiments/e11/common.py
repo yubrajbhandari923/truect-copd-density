@@ -31,7 +31,7 @@ def split(cohort):
 
 def qc(cohort, sid):
     """Registration QC from the alignment fit only (decided before any E11 model output; same criteria that excluded
-    pt93): target exists, flips equal the cohort's majority, slice scale within 5 % of the cohort median, alignment
+    pt93): target exists, flips equal the cohort's majority, slice scale within 5 % of 1 or 2 (0.6 / 1.2 mm slices), alignment
     r >= 0.93. Returns '' if OK, else the reason."""
     m = target_dir(cohort, sid) / "meta.json"
     if not m.exists():
@@ -40,8 +40,11 @@ def qc(cohort, sid):
     ref = _QC_REF.get(cohort) or _qc_ref(cohort)
     if list(m["flips"]) != ref["flips"]:
         return f"orientation flips {m['flips']} != cohort {ref['flips']}"
-    if abs(m["scale"][0] / ref["s_z"] - 1) > 0.05:
-        return f"slice scale {m['scale'][0]:.3f} vs cohort median {ref['s_z']:.3f}"
+    # revised 2026-12-30 before any E11 model output: LiverLesions recons come with ~0.6 mm (s_z 1, 6 train subjects,
+    # r 0.987-0.996, full phantom length reconstructed) and ~1.2 mm slices (s_z 2); a cohort-median rule wrongly
+    # rejected the first group. Accept s_z within 5 % of 1 or 2.
+    if min(abs(m["scale"][0] - 1), abs(m["scale"][0] / 2 - 1)) > 0.05:
+        return f"slice scale {m['scale'][0]:.3f} (neither ~1 nor ~2)"
     if m.get("alignment_r", 1) < 0.93:
         return f"alignment r {m['alignment_r']:.3f} < 0.93"
     return ""
