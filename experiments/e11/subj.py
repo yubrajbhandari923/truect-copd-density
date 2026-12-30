@@ -31,7 +31,7 @@ AIR = 0
 EROS = (0.0, 3.0)
 NSAMP = 4000
 PRED = WORK / "results/e11/pred"
-METHODS = ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R6o", "R7"]
+METHODS = ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R6o", "R7", "R8c", "R8"]
 
 
 def spacing(meta):
@@ -119,13 +119,33 @@ def estimates(P, pd, pc, C, cohort):
     """Flat voxel estimates of every method (region order)."""
     tc, hus = P["tc"], P["hus"].astype(np.float64)
     cc = C["cohorts"][cohort]
-    icru, tmean = np.array(C["icru"], float), np.array(cc["train_mean"], float)
+    icru = np.array(C["icru"], float)
+    # fallbacks so that a few voxels of a class without parameters do not void a whole organ (documented in fit.py):
+    # train mean -> pooled train mean of all cohorts -> reference -> 1.0; R2 with no reference uses the train mean;
+    # R6 / R8 without a fit use the train mean (no HU dependence, no shrinkage term).
+    tmean = np.array(cc["train_mean"], float)
+    tmean = np.where(np.isfinite(tmean), tmean, np.array(C["pooled_mean"], float))
+    tmean = np.where(np.isfinite(tmean), tmean, np.where(np.isfinite(icru), icru, 1.0))
     a6, b6 = np.array(cc["r6_a"], float), np.array(cc["r6_b"], float)
+    ok6 = np.isfinite(a6) & np.isfinite(b6)
+    a6, b6 = np.where(ok6, a6, tmean), np.where(ok6, b6, 0.0)
+    icru_p = np.where(np.isfinite(icru), icru, tmean)
     lut = C["r4_lut"]
     r4 = np.interp(np.clip(hus, lut["lo"], lut["hi"]), lut["centers"], lut["density"])
     r5 = np.interp(hus, C["r5"]["hu"], C["r5"]["rho"])
-    return dict(R0=icru[tc], R1=tmean[tc], R2=icru[pc], R3=tmean[pc], R4=r4, R5=r5,
-                R6=a6[pc] + b6[pc] * hus, R6o=a6[tc] + b6[tc] * hus, R7=pd.astype(np.float64))
+    # E09 (experiments/e07/fit.py): organ mean HU on the predicted mask -> classical calibration (HU = c + d rho,
+    # inverted) -> empirical-Bayes shrinkage toward the TRAIN mean (lambda = tau2 / (tau2 + sigma2)); R8 adds the
+    # within-organ HU residual with the TRAIN within-subject slope bw.
+    nk = np.bincount(pc, minlength=K)
+    hm = np.bincount(pc, hus, minlength=K) / np.maximum(nk, 1)
+    c9, d9, lam, bw = (np.array(cc[k], float) for k in ("eb_c", "eb_d", "eb_lambda", "eb_bw"))
+    ok9 = np.isfinite(c9) & np.isfinite(d9) & np.isfinite(lam) & (np.abs(np.nan_to_num(d9)) > 0)
+    c9, d9, lam = np.where(ok9, c9, 0.0), np.where(ok9, d9, 1.0), np.where(ok9, lam, 0.0)
+    bw = np.where(np.isfinite(bw), bw, 0.0)
+    eb = tmean + lam * ((hm - c9) / d9 - tmean)
+    return dict(R0=icru[tc], R1=tmean[tc], R2=icru_p[pc], R3=tmean[pc], R4=r4, R5=r5,
+                R6=a6[pc] + b6[pc] * hus, R6o=a6[tc] + b6[tc] * hus, R7=pd.astype(np.float64),
+                R8c=eb[pc], R8=eb[pc] + bw[pc] * (hus - hm[pc]))
 
 
 def pred_one(args):
@@ -144,7 +164,9 @@ def pred_one(args):
                pc_s_pred=np.bincount(pc, est["R7"], minlength=K), pc_s_rho=np.bincount(pc, rho, minlength=K),
                pc_n_in=np.bincount(pc[P["inner"]], minlength=K).astype(float),
                pc_s_pred_in=np.bincount(pc[P["inner"]], est["R7"][P["inner"]], minlength=K),
-               pc_s_rho_in=np.bincount(pc[P["inner"]], rho[P["inner"]], minlength=K))
+               pc_s_rho_in=np.bincount(pc[P["inner"]], rho[P["inner"]], minlength=K),
+               pc_s_hus=np.bincount(pc, P["hus"].astype(np.float64), minlength=K),
+               pc_s_hus_in=np.bincount(pc[P["inner"]], P["hus"][P["inner"]].astype(np.float64), minlength=K))
     for meth in METHODS:
         res[f"ae_{meth}"] = np.full((K, len(EROS)), np.nan)
         res[f"s_{meth}"] = np.full((K, len(EROS)), np.nan)
@@ -171,7 +193,7 @@ def _test():
     inn = interior(cls, m, np.array([0.6, 0.6, 0.6]), 3.0)
     # 10-voxel cube (6 mm): only voxels whose EDT to the background is >= 5 voxels (3 mm) remain, i.e. the centre
     assert inn[10, 10, 10] and not inn[6, 10, 10] and inn[2, 2, 2]  # [2,2,2]: 5.2 voxels from the cube (class 0)
-    assert len(METHODS) == 9 and K == 30
+    assert len(METHODS) == 11 and K == 30
     print("subj test ok")
 
 
