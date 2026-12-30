@@ -1,0 +1,117 @@
+[
+ {
+  "group": "lungs",
+  "cohorts": [
+   "copd"
+  ],
+  "n": 56,
+  "materials": [
+   "lung",
+   "lung_parenchyma",
+   "emphysema",
+   "fissure",
+   "vessel"
+  ],
+  "mean_fraction": {
+   "lung": 0.001355239282078787,
+   "lung_parenchyma": 0.8250459515600367,
+   "emphysema": 0.1455571835292488,
+   "fissure": 0.0013849556499196207,
+   "vessel": 0.02665666997871571
+  },
+  "mean_density": {
+   "lung": 0.38769804735264285,
+   "lung_parenchyma": 0.29153099505475827,
+   "emphysema": 0.06135542433143805,
+   "fissure": 0.7877787708752761,
+   "vessel": 0.984255406692571
+  },
+  "var_share": {
+   "fractions": 0.9564284158316559,
+   "densities": 0.026526082937970676,
+   "interaction": 0.017045501230373815
+  },
+  "r2_counterfactual": {
+   "fractions only (f_i, rho_bar)": 0.9791666252694725,
+   "densities only (f_bar, rho_i)": 0.04352142551501448
+  },
+  "sd_rho": 0.048195267732297736
+ },
+ {
+  "group": "lungs",
+  "cohorts": [
+   "lunglesions"
+  ],
+  "n": 55,
+  "materials": [
+   "lung",
+   "lung_parenchyma",
+   "emphysema",
+   "fissure",
+   "vessel"
+  ],
+  "mean_fraction": {
+   "lung": 0.0013696578965744065,
+   "lung_parenchyma": 0.9710204773014606,
+   "emphysema": 0.0,
+   "fissure": 0.0013157445336787553,
+   "vessel": 0.0262941202682865
+  },
+  "mean_density": {
+   "lung": 0.3946171055099824,
+   "lung_parenchyma": 0.2913034243627767,
+   "emphysema": 0.0,
+   "fissure": 0.8124351896264146,
+   "vessel": 0.9779860532289806
+  },
+  "var_share": {
+   "fractions": 0.4131904964174764,
+   "densities": 0.5875491257531281,
+   "interaction": -0.0007396221706050236
+  },
+  "r2_counterfactual": {
+   "fractions only (f_i, rho_bar)": 0.5486976065857798,
+   "densities only (f_bar, rho_i)": 0.7239699797041403
+  },
+  "sd_rho": 0.007450512262667526
+ },
+ {
+  "group": "lungs",
+  "cohorts": [
+   "copd",
+   "lunglesions"
+  ],
+  "n": 111,
+  "materials": [
+   "lung",
+   "lung_parenchyma",
+   "emphysema",
+   "fissure",
+   "vessel"
+  ],
+  "mean_fraction": {
+   "lung": 0.001362383640612652,
+   "lung_parenchyma": 0.8973756715220028,
+   "emphysema": 0.07343425475349488,
+   "fissure": 0.0013506618535840563,
+   "vessel": 0.026477028230304837
+  },
+  "mean_density": {
+   "lung": 0.3911264095026759,
+   "lung_parenchyma": 0.29141823480197476,
+   "emphysema": 0.06135542433143805,
+   "fissure": 0.7999959153015163,
+   "vessel": 0.9811489702916929
+  },
+  "var_share": {
+   "fractions": 0.9514346574195324,
+   "densities": 0.022688046240232435,
+   "interaction": 0.025877296340235896
+  },
+  "r2_counterfactual": {
+   "fractions only (f_i, rho_bar)": 0.9753267682821898,
+   "densities only (f_bar, rho_i)": 0.03106415193986456
+  },
+  "sd_rho": 0.03840938988654804
+ }
+]

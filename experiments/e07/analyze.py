@@ -29,7 +29,7 @@ GROUPS = {"lungs": ["lung", "lung_parenchyma", "emphysema", "fissure", "vessel"]
 TISSUES = [c for c in CLASSES_EXT if c != "air"] + list(GROUPS)
 B = 1000
 RNG = np.random.default_rng(20261230)
-METHODS = ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R6o", "R7"]
+METHODS = ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R6o", "R7", "R8c", "R8"]
 
 
 def idx(t):
@@ -143,7 +143,9 @@ def decompose(subj, group="lungs", split_ok=("train", "val"), cohorts=("copd", "
         s = np.nan_to_num(z["s_rho"][[ci(m) for m in mats], 0])
         F.append(n / n.sum()); R.append(np.where(n > 0, s / np.maximum(n, 1), np.nan)); ids.append((coh, sid))
     F, R = np.array(F), np.array(R)
-    Rb = np.nanmean(R, 0)
+    with np.errstate(all="ignore"):
+        Rb = np.nanmean(R, 0)
+    Rb = np.where(np.isnan(Rb), 0.0, Rb)  # material absent in every subject (emphysema in LungLesions): f = 0
     R = np.where(np.isnan(R), Rb, R)  # material absent in a subject: f = 0, so its density does not matter
     fb = F.mean(0)
     rho = (F * R).sum(1)
