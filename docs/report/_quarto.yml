@@ -14,6 +14,10 @@ project:
     - figures/cvit/s6_gt_render/*
     - figures/phase2/*
     - figures/huvar/*
+    - figures/e06/*
+    - figures/e08/*
+    - figures/e10/*
+    - figures/e11/*
 website:
   title: 'TrueCT COPD — physical density recovery'
   navbar:
@@ -22,6 +26,8 @@ website:
         text: Overview
       - href: chapters/report.qmd
         text: Report
+      - href: chapters/phantoms.qmd
+        text: Phantom physics (Phase III)
       - href: chapters/supplement.qmd
         text: Supplement
       - href: chapters/findings.qmd

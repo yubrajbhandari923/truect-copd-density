@@ -49,6 +49,56 @@ All values are on the CT grid, median subject unless stated, in g/cm³. Methods:
 `reports/e05/phase2/` on branch `experiment/e05-anatomy`: `organ_subject.csv` (every subject × organ × erosion × method), `organ_patient.csv`, `organ_distribution.csv`, `spatial_bands.csv`, `spatial_acf.csv`, `lesions.csv`, `native_resampling.csv`, `joint_lungs.npz`, `external_measures.csv`, `phase2_derived.json`. Cluster jobs: 214975 (phantom analyses, node003), 214979–214985 (external inference), 214986 (measures and summary); code snapshot `p2-da7872b`.
 
 
+# Phase III: phantom physics (details) {#sec-s-p3}
+
+Main text: [Phantom physics](phantoms.qmd). Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`); code `experiments/e06`–`e11`; evidence `reports/e06`–`e11`; journal `state/experiments/p3.md`.
+
+## Data and exclusions
+
+| Cohort | Train | Val | Test (never opened) | Excluded (reason, decided from alignment fit only) |
+|---|---|---|---|---|
+| COPD | 46 | 10 | 11 | none (10313 development-exposed, in train) |
+| LungLesions | 45 | 10 | 11 | 12403 (no material table, LAC or pairing row) |
+| LiverLesions | 44 | 9 | 11 | pt182 train, pt93 val (wrong orientation flips, slice scale 0.77–0.78, r 0.91–0.96) |
+
+- **Registration QC rule:**
+  - the target exists;
+  - the flips equal the cohort majority;
+  - the slice scale is within 5% of 1 or 2;
+  - alignment r ≥ 0.93.
+- **Liver slice spacing:** LiverLesions recons have ~0.6 mm slices covering the whole phantom (6 training subjects) or ~1.2 mm slabs (the rest). A first version of the rule, "within 5% of the cohort median", wrongly rejected the first group. It was corrected before any model output.
+- **Liver alignments:** 9 training alignments failed at the default overlap threshold (0.6) and succeeded at 0.3, as pt543 and pt150 did earlier.
+
+## Run IDs
+
+| Step | Job | Snapshot |
+|---|---|---|
+| Cohort training targets | 215040, 215041, 215048 | `code/e05c-8945b7d` |
+| Material attenuation validation (E06.2) | 215042 | `code/e11-a4bfede` |
+| Subject statistics, truth (E07/E09) | 215043, 215052, 215055 | `code/e11-26c5cbf`, `e11-253f519`, `e11-9171865` |
+| Lung fractions, sensitivity (E10) | 215044, 215045 | `code/e11-fe284ca`, `e11-6c73d19` |
+| Matched views (F02) | 215047 | `code/e11-002af32` |
+| E11 training (pairs of 4 GPUs) | 215058 | `code/e11-9aad86b` |
+| M-COPD prediction statistics | 215060 | `code/e11-147d3db` |
+
+## E06 sources
+
+The literature table: `reports/e06/tissue_properties.csv`; sources and access notes in `reports/e06/README.md`; verified references in `reports/e06/refs_e06.bib`.
+
+- **Read in full:** ICRP 110 Tables B.1/B.2 and 4.1; ICRP 89; @schneider_2000 Tables 3–5 (which carry Woodard & White 1986); Kanematsu 2016; FitzGerald 2017; NIST SRD 126.
+- **Through secondary sources:** Woodard & White 1986 itself, and ICRU 46.
+- **Abstract only:** the measured studies (adipose, blood, bone).
+
+## E09 organ calibration, all tissues (3 mm interior, fit on train, gain on validation)
+
+{{< include _p3/e09_params.md >}}
+
+## E10 settings
+
+- **Grid:** parenchyma 0.10–0.35 g/cm³ (step 0.025); emphysema 0.02–0.10 (step 0.01); heterogeneity × 0, 0.5, 1, 2. That makes 396 settings × 56 phantoms, on every second CT slice.
+- **Lung mask:** box-majority lung group, i.e. lung, lung parenchyma, emphysema, vessel and fissure.
+- **Clinical line:** fitted on 335 CT-RATE non-contrast patients without any lung finding in the report labels (TotalSegmentator lungs, 3 mm interior).
+
 # HU variability: TrueCT against clinical CT (details) {#sec-s-huvar}
 
 Main text: [report](report.qmd#sec-huvar). Code: `experiments/e05/huvar.py` (measurement) and `huvar_summary.py` (statistics and figures), branch `experiment/e05-anatomy`. Evidence: `reports/e05/huvar/`.

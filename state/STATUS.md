@@ -1,8 +1,27 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-28.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-30.
 
-## Current phase
+## Current phase: Phase III — patient-specific physical modelling of phantoms (owner request 2026-12-30)
+
+Experiments E06–E11 (owner brief: E11 multi-cohort training, E06 tissue variability, E07 reference vs learned,
+E08 biological vs imaging variability, E09 reference-informed estimation, E10 disease modelling). E04 not authorised.
+Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`; code `experiments/e06..e11`), evidence `reports/e06..e11`.
+
+| Exp | State | Jobs / evidence |
+|---|---|---|
+| E11.0 data audit | Done: targets for all cohort TRAIN subjects; QC rule (revised before model output); final 46/10, 45/10, 44/9 | 215040/41/48; `reports/e11`, journal p3.md |
+| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL, M-LUNG, M-MIX46; B: M-CHEST, M-LIVER, M-ALL-long), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
+| E06 | Done: literature table, attenuation engine (exact vs DukeSim), sensitivity, F03/F04 | `reports/e06` |
+| E08 | Done: recon = 74 keV + offset −35 HU + gain 0.93; offsets in projections, E_eff rises with body size; clinical confounders; covariance | `reports/e08` |
+| E09 organ level | Done: CT reveals per-patient density only for emphysema (gain 0.78), fat, partly muscle; σ ≫ τ elsewhere | `reports/e09` |
+| E10.1–.3 | Done: emphysema one density per phantom; LAA−950 of truth is a threshold test; clinical-calibrated lungs overshoot tail | `reports/e10` |
+| E07 | M-COPD stats done (215060); analysis running; new models after training | `reports/e07` |
+| E10.4 / E08.1 sim | Pending GPU (drishya v3 + LEAP) | — |
+
+Report page `docs/report/chapters/phantoms.qmd` (published incrementally).
+
+## Previous phase (2026-12-28)
 
 **HU variability, TrueCT vs clinical CT (owner request 2026-12-28): done.** Report `report.qmd#sec-huvar`, details
 `supplement.qmd#sec-s-huvar`, evidence `reports/e05/huvar/` (branch `experiment/e05-anatomy`, `huvar.py`, `huvar_summary.py`).
