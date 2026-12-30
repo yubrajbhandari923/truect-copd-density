@@ -81,10 +81,12 @@ def main(csv, rep, fd, flat=None):
                       extent=[H.columns.min(), H.columns.max(), H.index.min(), H.index.max()])
     ax[2].plot(po, eo, "c*", ms=10); ax[2].set_xlabel("parenchyma density"); ax[2].set_ylabel("emphysema density")
     fig.colorbar(im, ax=ax[2], label="median LAA−950 (%)")
-    for a_, c in zip(sorted(ga.alpha.unique()), plt.get_cmap("plasma")(np.linspace(0, .8, 4))):
-        m = ga[(ga.alpha == a_) & np.isclose(ga.rho_emp, 0.06)]
-        ax[3].plot(m.rho_par, 100 * m.laa950, color=c, label=f"heterogeneity ×{a_:g}")
-    ax[3].set_xlabel("parenchyma density (ρ emph 0.06)"); ax[3].set_ylabel("median LAA−950 (%)"); ax[3].legend(fontsize=6, frameon=False)
+    rp_near = ga.rho_par.unique()[np.argmin(np.abs(ga.rho_par.unique() - po))]
+    for re, c in zip([0.04, 0.05, 0.06], plt.get_cmap("viridis")([0.1, 0.5, 0.85])):
+        m = ga[np.isclose(ga.rho_par, rp_near) & np.isclose(ga.rho_emp, re)].sort_values("alpha")
+        ax[3].plot(m.alpha, 100 * m.laa950, "o-", color=c, label=f"ρ emph {re:.2f}")
+    ax[3].set_xlabel(f"within-tissue heterogeneity (×original; ρ par {rp_near:.3f})"); ax[3].set_ylabel("median LAA−950 (%)")
+    ax[3].legend(fontsize=6, frameon=False)
     fig.suptitle(f"F16 · Same anatomy, different tissue properties: ideal 64 keV lung biomarkers (COPD phantoms, n={out['n']}; ★/dotted = original)", fontsize=9)
     fig.tight_layout(); fig.savefig(fd / "f16_lung_sensitivity.png", dpi=200); fig.savefig(fd / "f16_lung_sensitivity.pdf"); plt.close(fig)
     # F17
