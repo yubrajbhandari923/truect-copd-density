@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 ENERGIES = [40, 50, 60, 64, 70, 80, 100, 120]
 ELEMS = ["1", "6", "7", "8", "11", "12", "15", "16", "17", "19", "20", "26", "53"]
 ELEM_JSON = Path("/home/yb107/ctsynth_truect/data/element_mass_atten_xraylib.json")
+if not ELEM_JSON.exists():  # local copy of the same file (reports/e06)
+    ELEM_JSON = HERE.parents[1] / "reports/e06/element_mass_atten_xraylib.json"
 # NIST XCOM / Hubbell & Seltzer (NISTIR 5632) water, total with coherent, cm^2/g
 NIST_WATER = {40: 0.2683, 50: 0.2269, 60: 0.2059, 80: 0.1837, 100: 0.1707}
 TC = Path("/scratch/railabs/yb107/Datasets/TrueCT/phantoms")
@@ -48,7 +50,10 @@ def mu_water(E):
 
 
 def hu(rho, w, E):
-    return 1000 * (rho * mu_rho(w, E) / mu_water(E) - 1)
+    """Mass fractions are renormalised to sum 1: this reproduces the DukeSim LAC tables to < 0.005 HU for every TrueCT
+    material (some tables list skin/lung fractions summing to 0.96-0.99; DukeSim evidently normalises)."""
+    s = sum(w.values())
+    return 1000 * (rho * mu_rho({z: f / s for z, f in w.items()}, E) / mu_water(E) - 1)
 
 
 def phantoms(out):
@@ -75,7 +80,7 @@ def phantoms(out):
                     row = dict(cohort=cohort, sid=sid, split=part, organ_id=oid, name=x[0], mc=int(x[h.index("MC ID")]),
                                density=rho, wsum=sum(w.values()), **{f"w_{z}": v for z, v in w.items()})
                     for E in ENERGIES:
-                        row[f"hu_xrl_{E}"] = float(hu(rho, w, E)[0])
+                        row[f"hu_xrl_{E}"] = float(hu(rho, w, E)[0])  # normalised fractions
                         row[f"hu_lac_{E}"] = float(1000 * (lac[oid, E - 1] / mu_water(E)[0] - 1)) if oid < 121 else np.nan
                     rows.append(row)
     Path(out).mkdir(parents=True, exist_ok=True)

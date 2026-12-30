@@ -4,7 +4,7 @@ Region: truect.data.eval_mask minus the body-surface shell (class 'air' whose or
 phase 2. Classes: common.CLASSES_EXT (30). Erosion: per class, Euclidean distance to the class boundary >= 3 mm
 (physical spacing; liver cohort slices 0.6*s_z mm) -> 'interior'. HUs = CT smoothed with a 3D Gaussian, sigma 1 voxel.
 
-  python subj.py truth <out> <workers>
+  python subj.py truth <out> <workers> [cohort,cohort]
       every TRAIN and VAL subject of the three cohorts -> <out>/truth/<cohort>__<sid>.npz:
       per class x erosion (0, 3 mm): n, s_rho, ss_rho, s_hu, ss_hu, s_hus, med_hu, med_hus; and up to 4000 random
       voxels per class (interior and whole) of (hus, rho) for HU->density fits (used from TRAIN only).
@@ -181,7 +181,8 @@ if __name__ == "__main__":
         _test(); sys.exit()
     out = Path(sys.argv[2])
     if cmd == "truth":
-        run(truth_one, [(out, c, s) for c in COHORTS for p in ("train", "val") for s in subjects(c, p)], int(sys.argv[3]))
+        cs = sys.argv[4].split(",") if len(sys.argv) > 4 else COHORTS
+        run(truth_one, [(out, c, s) for c in cs for p in ("train", "val") for s in subjects(c, p)], int(sys.argv[3]))
     elif cmd == "pred":
         model, C = sys.argv[3], json.load(open(sys.argv[5]))
         jobs = [(out, model, c, s, C) for c in COHORTS for s in subjects(c, "val")
