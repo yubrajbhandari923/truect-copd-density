@@ -27,7 +27,7 @@ K = len(CLASSES_EXT)
 ci = CLASSES_EXT.index
 GROUPS = {"lungs": ["lung", "lung_parenchyma", "emphysema", "fissure", "vessel"]}
 TISSUES = [c for c in CLASSES_EXT if c != "air"] + list(GROUPS)
-B = 2000
+B = 1000
 RNG = np.random.default_rng(20261230)
 METHODS = ["R0", "R1", "R2", "R3", "R4", "R5", "R6", "R6o", "R7"]
 
@@ -86,12 +86,12 @@ def ccc(x, y):
     return 2 * np.mean((x - mx) * (y - my)) / (x.var() + y.var() + (mx - my) ** 2)
 
 
-def metrics(t, p, ref_train, ref_lit):
+def metrics(t, p, ref_train, ref_lit, light=False):
     t, p = np.asarray(t, float), np.asarray(p, float)
     e = p - t
     sse = (e ** 2).sum()
     out = dict(mae=np.abs(e).mean(), bias=e.mean(), r=np.corrcoef(t, p)[0, 1] if p.std() > 0 and t.std() > 0 else np.nan,
-               rho=pd.Series(t).corr(pd.Series(p), method="spearman") if p.std() > 0 and t.std() > 0 else np.nan,
+               rho=np.nan if light else (pd.Series(t).corr(pd.Series(p), method="spearman") if p.std() > 0 and t.std() > 0 else np.nan),
                ccc=ccc(t, p), slope=np.polyfit(t, p, 1)[0] if t.std() > 0 else np.nan,
                var_ratio=p.var(ddof=1) / t.var(ddof=1) if t.var() > 0 else np.nan,
                r2_oos=1 - sse / ((t - ref_train) ** 2).sum() if ((t - ref_train) ** 2).sum() > 1e-12 * len(t) else np.nan)
@@ -119,9 +119,9 @@ def summarise(P, C, T):
             r = dict(model=model, cohort=coh, region=reg, tissue=tis, method=m, n=len(g), truth_sd=t.std(ddof=1),
                      truth_mean=t.mean(), ref_train=ref_train, ref_lit=ref_lit, **metrics(t, p, ref_train, ref_lit))
             bs = []
-            for _ in range(B):
+            for _ in range(B):  # light metrics only (no rank correlations) inside the bootstrap
                 j = RNG.integers(0, len(t), len(t))
-                bs.append(metrics(t[j], p[j], ref_train, ref_lit))
+                bs.append(metrics(t[j], p[j], ref_train, ref_lit, light=True))
             for k in ("mae", "G_train", "G_ref", "slope", "var_ratio", "ccc", "r2_oos"):
                 v = np.array([b[k] for b in bs], float)
                 v = v[np.isfinite(v)]
