@@ -60,7 +60,7 @@ def fig(npz, fd):
     fd = Path(fd); fd.mkdir(parents=True, exist_ok=True)
     names = dict(copd="COPD", lunglesions="LungLesions", liverlesions="LiverLesions (+iodine)")
     cols = ["Official recon (HU)", "Ideal 64 keV (HU)", "Mass density (g/cm³)", "Material class", "Iodine mass fraction"]
-    fig, ax = plt.subplots(3, 5, figsize=(13, 8.2))
+    fig, ax = plt.subplots(3, 5, figsize=(13, 6.6))
     cmap = ListedColormap(np.vstack([[[0, 0, 0, 1]], plt.get_cmap("tab20")(range(20)), plt.get_cmap("tab20b")(range(9))]))  # 30 classes, air black
     for i, c in enumerate(names):
         m = json.loads(str(z[f"{c}_meta"]))

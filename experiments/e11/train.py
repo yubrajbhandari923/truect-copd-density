@@ -106,6 +106,9 @@ def main():
         with open(out_dir / "attempts.jsonl", "a") as f:
             f.write(json.dumps(attempt) + "\n")
     B, G = cfg["batch"], world
+    # matched optimiser budget: the global batch (and so the sample sequence per update) is fixed at 16, whether 4 GPUs x 4
+    # or 8 GPUs x 2 (sample i depends only on (seed, i); instance norm is per sample, so the update is the same)
+    assert B * G == cfg.get("global_batch", 16), (B, G)
     idx = [st * B * G + rank * B + j for st in range(step, cfg["iters"]) for j in range(B)]
     dl = DataLoader(Patches(items, cfg, norm), batch_size=B, sampler=idx, num_workers=cfg["workers"],
                     pin_memory=True, prefetch_factor=4, persistent_workers=True)
