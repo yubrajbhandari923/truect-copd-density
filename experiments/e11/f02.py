@@ -25,9 +25,9 @@ def pick(c):
 
 
 def extract(out):
-    import pandas as pd
+    import csv
     from common import CLASSES_EXT, load
-    M = pd.read_csv(ROOT / "reports/e06/phantom_materials.csv", dtype={"sid": str})
+    M = list(csv.DictReader(open(ROOT / "reports/e06/phantom_materials.csv")))
     res = {}
     for c in ("copd", "lunglesions", "liverlesions"):
         sid, mae = pick(c)
@@ -38,13 +38,13 @@ def extract(out):
         zz = np.flatnonzero(np.array(cnt) > 0)
         z = a + int(zz[len(zz) // 2])
         cls = np.asarray(t["cls"][z]); rho = np.asarray(t["density"][z], np.float32)
-        g = M[(M.cohort == c) & (M.sid == sid)]
+        g = [r for r in M if r["cohort"] == c and r["sid"] == sid]
         mur = np.full(256, np.nan); wi = np.zeros(256)
         for k, n in enumerate(CLASSES_EXT):
-            r = g[g.name == n]
-            if len(r):
-                mur[k] = np.median(r.hu_xrl_64.add(1000).div(1000).mul(MUW64).div(r.density))
-                wi[k] = np.median(r.w_53)
+            r = [x for x in g if x["name"] == n]
+            if r:
+                mur[k] = np.median([(float(x["hu_xrl_64"]) + 1000) / 1000 * MUW64 / float(x["density"]) for x in r])
+                wi[k] = np.median([float(x["w_53"]) for x in r])
         hu = np.where(cls < 255, 1000 * (rho * mur[np.minimum(cls, 255)] / MUW64 - 1), np.nan)
         res.update({f"{c}_ct": np.asarray(t["ct"][z]), f"{c}_rho": rho, f"{c}_cls": cls, f"{c}_hu": hu.astype(np.float32),
                     f"{c}_iod": wi[cls].astype(np.float32), f"{c}_meta": json.dumps(dict(sid=sid, z=int(z), mae=mae[sid]))})
