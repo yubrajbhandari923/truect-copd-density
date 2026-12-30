@@ -9,7 +9,7 @@ targets, read from targets/<sid>/meta.json): per CT voxel
                  fissure; as E05 huvar PH_GROUPS), 0 elsewhere (stored only inside the lung bounding box)
 Parenchyma/emphysema attenuation per unit density (mu/rho at 64 keV) is constant per subject (one lung composition).
 Native (0.25 mm) statistics: emphysema volume fraction of the lungs (D_anatomy), parenchyma/emphysema density
-distributions (organ-ID level). Output <out>/<sid>.npz. Usage: python lungfrac.py <out> <workers>
+distributions (organ-ID level). Output <out>/<sid>.npz. Usage: python lungfrac.py <out> <workers> [val_full]
 """
 import json, os, sys
 from multiprocessing import Pool
@@ -23,6 +23,7 @@ from truect.data import WORK, split  # noqa: E402
 
 SRC = Path("/scratch/railabs/yb107/Datasets/TrueCT/phantoms/COPD")
 VR, VP, KEV = 0.6, 0.25, 64
+STEP = 2  # every 2nd slice for the sensitivity study; 1 for E10.4 (full volumes, VAL only)
 PAR, EMP = ("lung_parenchyma", "lung"), ("emphysema",)
 LUNGS = ("lung", "lung_parenchyma", "emphysema", "vessel", "fissure")
 
@@ -71,7 +72,7 @@ def one(args):
     Wz, Wy, Wx = Wm[inv[0]], Wm[inv[1]], Wm[inv[2]]
     to_recon = (lambda a: a) if inv[1] == 1 else (lambda a: a.T)
     a, b = meta["valid_slices"]
-    zs = list(range(a, b + 1, 2))
+    zs = list(range(a, b + 1, STEP))
     # lung bounding box in recon rows/cols from the CT-grid class targets
     cls = np.load(WORK / "results/e00/targets" / sid / "cls.npy", mmap_mode="r")
     lung_idx = [i for i, n in enumerate(meta["classes"]) if n in LUNGS]
@@ -106,6 +107,8 @@ def one(args):
 if __name__ == "__main__":
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     sids = sorted(split()["train"] + split()["val"])
+    if len(sys.argv) > 3 and sys.argv[3] == "val_full":
+        STEP, sids = 1, sorted(split()["val"])
     with Pool(int(sys.argv[2])) as p:
         for r in p.imap_unordered(one, [(out, s) for s in sids]):
             print(*r, flush=True)
