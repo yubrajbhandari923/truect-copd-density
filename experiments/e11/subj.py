@@ -167,6 +167,7 @@ def pred_one(args):
                pc_s_rho_in=np.bincount(pc[P["inner"]], rho[P["inner"]], minlength=K),
                pc_s_hus=np.bincount(pc, P["hus"].astype(np.float64), minlength=K),
                pc_s_hus_in=np.bincount(pc[P["inner"]], P["hus"][P["inner"]].astype(np.float64), minlength=K))
+    res["se_R7"], res["n"] = np.full((K, len(EROS)), np.nan), np.zeros((K, len(EROS)))
     for meth in METHODS:
         res[f"ae_{meth}"] = np.full((K, len(EROS)), np.nan)
         res[f"s_{meth}"] = np.full((K, len(EROS)), np.nan)
@@ -175,6 +176,8 @@ def pred_one(args):
             for meth, v in est.items():
                 res[f"ae_{meth}"][k, e] = np.abs(v[mk] - rho[mk]).sum()  # nan if the method has no value for k
                 res[f"s_{meth}"][k, e] = v[mk].sum()
+            res["se_R7"][k, e] = ((est["R7"][mk] - rho[mk]) ** 2).sum()
+            res["n"][k, e] = mk.sum()
     f.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(str(f)[:-4] + ".tmp.npz", **res)
     Path(str(f)[:-4] + ".tmp.npz").rename(f)
