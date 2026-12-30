@@ -352,6 +352,12 @@ window.Quarto = {
 <td>Verified (TRAIN fit, VAL test)</td>
 </tr>
 <tr class="odd">
+<td>Does the U-Net recover individual tissue density?</td>
+<td>Only for emphysema (gain 0.66) and partly fat (0.45). Whole-lung recovery (0.97) is anatomy: training-mean densities on the predicted classes reach 0.96. Reference-informed estimation beats the network for fat, muscle and parenchyma</td>
+<td><a href="#sec-p3-pers" class="quarto-xref">Section&nbsp;11</a></td>
+<td>Verified (COPD validation, n = 10)</td>
+</tr>
+<tr class="even">
 <td>Do organs co-vary in patients?</td>
 <td>Yes: blood-rich organs move together in non-contrast CT (aorta–heart ρ 0.66, spleen–kidney 0.51). TrueCT truth has no such coupling; its reconstruction adds a false one (shared offsets)</td>
 <td><a href="#sec-p3-cov" class="quarto-xref">Section&nbsp;7</a></td>
@@ -992,24 +998,131 @@ Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomp
 </section>
 <section id="sec-p3-pers" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Reference assignment vs learned personalisation</h1>
-<p><em>Running</em> (E07): the U-Net and every baseline, scored per subject on the validation phantoms. The baselines:</p>
+<p><strong>Question (E07).</strong> Does the U-Net recover <em>this patient’s</em> tissue density, or does it recognise the tissue and assign its usual density? How much of the apparent recovery is anatomy?</p>
+<p><strong>Method.</strong> Per validation subject and tissue, compare the mean density in the 3 mm interior of the true mask with each estimate.</p>
 <ul>
-<li><strong>Reference assignment:</strong>
+<li><strong>Constants:</strong> every constant is fitted on training subjects only.</li>
+<li><strong>Estimators:</strong>
 <ul>
-<li>R0: true class, literature density.</li>
-<li>R1: true class, training-mean density.</li>
-<li>R2: predicted class, literature density.</li>
-<li>R3: predicted class, training-mean density.</li>
+<li>R0/R2: literature density (<a href="#sec-p3-ref" class="quarto-xref">Section&nbsp;3</a>) on the true or predicted class.</li>
+<li>R1/R3: training-mean density on the true or predicted class.</li>
+<li>R4: the isotonic HU map of E01.</li>
+<li>R5: Schneider-style piecewise calibration. Its anchors are the recon HU of phantom air, lung, fat, muscle and cortical bone, paired with reference densities. This is an adaptation, not the original stoichiometric method.</li>
+<li>R6: per-class linear HU-to-density map, on the predicted class (R6) or the true class (R6o, oracle).</li>
+<li>R7: the U-Net (u5a_wide = M-COPD).</li>
+<li>R8: reference-informed, i.e.&nbsp;the <a href="#sec-p3-eb" class="quarto-xref">Section&nbsp;10</a> organ estimate on the predicted mask plus the within-organ HU residual.</li>
 </ul></li>
-<li><strong>HU-based calibration:</strong>
-<ul>
-<li>R4: the isotonic HU map.</li>
-<li>R5: a Schneider-style piecewise calibration.</li>
-<li>R6: per-tissue linear HU-to-density calibration.</li>
-</ul></li>
-<li><strong>U-Net:</strong> R7, the network’s direct output.</li>
-<li><strong>Reference-informed:</strong> R8, the EB organ calibration of <a href="#sec-p3-eb" class="quarto-xref">Section&nbsp;10</a> on the predicted segmentation, plus the within-organ HU residual.</li>
+<li><strong>Score:</strong> gain <span class="math inline">\(G = 1 - \text{SSE}/\text{SSE}_\text{train mean}\)</span> over subjects. The intervals and the other metrics (slope, variance ratio, CCC, out-of-sample R²) are in <code>reports/e07/personalization.csv</code>.</li>
+<li><strong>Caveat on fairness:</strong> R1, R3, R6 and R8 use the evaluated cohort’s own training statistics. On LungLesions and LiverLesions they are therefore <em>target-supervised</em>, while the U-Net is zero-shot. Only COPD is a like-for-like comparison. The models trained on all cohorts (<a href="#sec-p3-mc" class="quarto-xref">Section&nbsp;9</a>) remove this asymmetry.</li>
 </ul>
+<div id="fig-p3-gain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e07/f09_gain_m_copd.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Personalisation gain per tissue and estimator (u5a_wide; validation subjects). <a href="../figures/e07/f09_gain_m_copd.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<div id="fig-p3-scatter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e07/f10_scatter_m_copd_copd.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Subject-level true vs estimated mean density, COPD validation (n = 10; 9 with emphysema). Titles give the U-Net’s slope and variance ratio. <a href="../figures/e07/f10_scatter_m_copd_copd.png">PNG</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Results (COPD, in-distribution).</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tissue</th>
+<th>Between-subject SD of truth (val, g/cm³)</th>
+<th>U-Net gain</th>
+<th>U-Net slope / var. ratio</th>
+<th>Best other estimator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Whole lungs</td>
+<td>0.067</td>
+<td>0.97</td>
+<td>0.88 / 0.77</td>
+<td>predicted class + training mean 0.96; reference-informed 0.99</td>
+</tr>
+<tr class="even">
+<td>Emphysema</td>
+<td>0.023</td>
+<td><strong>0.66</strong></td>
+<td>0.48 / 0.26</td>
+<td>linear HU (oracle) 0.48; reference-informed 0.47</td>
+</tr>
+<tr class="odd">
+<td>Fat</td>
+<td>0.010</td>
+<td>0.45</td>
+<td>0.27 / 0.13</td>
+<td><strong>reference-informed 0.71</strong></td>
+</tr>
+<tr class="even">
+<td>Muscle</td>
+<td>0.007</td>
+<td>−0.06</td>
+<td>0.19 / 0.45</td>
+<td><strong>reference-informed 0.32</strong></td>
+</tr>
+<tr class="odd">
+<td>Blood (aorta)</td>
+<td>0.008</td>
+<td>0.08</td>
+<td>0.05 / 0.03</td>
+<td>linear HU 0.17</td>
+</tr>
+<tr class="even">
+<td>Lung parenchyma</td>
+<td>0.004</td>
+<td>−4.6</td>
+<td>0.19 / 0.10</td>
+<td><strong>reference-informed 0.36</strong></td>
+</tr>
+<tr class="odd">
+<td>Spine, trabecular</td>
+<td>0.009</td>
+<td><strong>0.13</strong></td>
+<td>0.27 / 0.14</td>
+<td>none positive</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Whole-lung recovery is almost all anatomy.</strong>
+<ul>
+<li>Assigning the training-mean density to the <em>predicted</em> classes already gives a gain of 0.96, against 0.97 for the U-Net.</li>
+<li>In the truth, 96% of the between-subject variance of whole-lung density comes from tissue fractions (how much is emphysema). Only 3% comes from material densities (<a href="../figures/e07/f12_decomposition.png">F12</a>; <code>reports/e07/decomposition_truth.json</code>).</li>
+<li>Without emphysema (LungLesions), lung density varies 6× less, and material density then carries 59% of the variance.</li>
+</ul></li>
+<li><strong>Genuine physical personalisation by the network appears for emphysema (gain 0.66) and partly for fat (0.45).</strong> These are the two tissues where the scan is informative (<a href="#sec-p3-eb" class="quarto-xref">Section&nbsp;10</a>).</li>
+<li><strong>Reference-informed estimation beats the network in uniform tissue:</strong> fat 0.71 vs 0.45, muscle 0.32 vs −0.06, parenchyma 0.36 vs −4.6. It loses for emphysema (0.47 vs 0.66) and bone (−0.28 vs 0.13).</li>
+<li><strong>The U-Net’s parenchyma error is a bias, not noise.</strong> Its interior parenchyma reads 0.011 g/cm³ (about 11 HU) low, which is 3× the true between-subject SD.</li>
+<li><strong>Literature densities (R0/R2) and the Schneider-style calibration (R5) are far worse than the training mean</strong> wherever phantom tissue differs from reference tissue: fat, lung, all bone. Literature values only work for muscle and blood, where phantom and references agree.</li>
+</ul>
+<p><strong>Zero-shot cohorts.</strong></p>
+<ul>
+<li><strong>LiverLesions:</strong> the U-Net’s aorta and kidney gains are about −7. It reads iodine as extra mass density. M-LIVER and M-ALL test whether training with contrast fixes this (H5).</li>
+<li><strong>LungLesions:</strong> whole-lung gain &lt; −1 for the U-Net, but 0.00 for the reference-informed estimate. With no emphysema, the remaining spread is too small for the U-Net’s bias.</li>
+</ul>
+<p><strong>Interpretation.</strong> For phantom generation, “personalised” lung density is mostly correct segmentation of emphysema. Personal <em>material</em> properties are recoverable only for emphysema density and fat. Elsewhere, assigning the training (population) mean is as good as the network, or better. Where the network is beaten, a simple per-organ calibration with optimal shrinkage, applied on the network’s own segmentation, does better.</p>
 </section>
 <section id="sec-p3-limits" class="level1" data-number="12">
 <h1 data-number="12"><span class="header-section-number">12</span> Limitations</h1>
