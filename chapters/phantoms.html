@@ -240,7 +240,10 @@ window.Quarto = {
   <li><a href="#sec-p3-recon" id="toc-sec-p3-recon" class="nav-link" data-scroll-target="#sec-p3-recon"><span class="header-section-number">5</span> How the official reconstruction relates to the truth</a></li>
   <li><a href="#sec-p3-clin" id="toc-sec-p3-clin" class="nav-link" data-scroll-target="#sec-p3-clin"><span class="header-section-number">6</span> Clinical variability: what is technical, what is physiological</a></li>
   <li><a href="#sec-p3-cov" id="toc-sec-p3-cov" class="nav-link" data-scroll-target="#sec-p3-cov"><span class="header-section-number">7</span> Do organs vary together?</a></li>
-  <li><a href="#sec-p3-disease" id="toc-sec-p3-disease" class="nav-link" data-scroll-target="#sec-p3-disease"><span class="header-section-number">8</span> Disease modelling: emphysema</a></li>
+  <li><a href="#sec-p3-disease" id="toc-sec-p3-disease" class="nav-link" data-scroll-target="#sec-p3-disease"><span class="header-section-number">8</span> Disease modelling: emphysema</a>
+  <ul class="collapse">
+  <li><a href="#sec-p3-lesions" id="toc-sec-p3-lesions" class="nav-link" data-scroll-target="#sec-p3-lesions"><span class="header-section-number">8.1</span> Lesions and liver (E10.5)</a></li>
+  </ul></li>
   <li><a href="#sec-p3-mc" id="toc-sec-p3-mc" class="nav-link" data-scroll-target="#sec-p3-mc"><span class="header-section-number">9</span> Multi-cohort learning</a></li>
   <li><a href="#sec-p3-eb" id="toc-sec-p3-eb" class="nav-link" data-scroll-target="#sec-p3-eb"><span class="header-section-number">10</span> How much of a patient’s density can single-energy CT reveal?</a></li>
   <li><a href="#sec-p3-pers" id="toc-sec-p3-pers" class="nav-link" data-scroll-target="#sec-p3-pers"><span class="header-section-number">11</span> Reference assignment vs learned personalisation</a></li>
@@ -869,6 +872,26 @@ Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomp
 </ul>
 <p>The cited models <span class="citation" data-cites="abadi_2023_emphysema">(<a href="#ref-abadi_2023_emphysema" role="doc-biblioref">Abadi et al. 2023</a>)</span> and the Fleischner densitometry recommendations are the starting point; implementing them is future work.</p></li>
 </ul>
+<section id="sec-p3-lesions" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-p3-lesions"><span class="header-section-number">8.1</span> Lesions and liver (E10.5)</h2>
+<p><strong>Method.</strong> Every connected ground-truth lesion in the validation phantoms. For each lesion: true and predicted mean density in the lesion and in a host ring 1.2–3.6 mm outside it; contrast recovery (predicted ÷ true contrast); and the fraction called a lesion class. Code: <code>experiments/e10/lesions.py</code>. Evidence: <code>reports/e10/lesions_&lt;model&gt;.csv</code>.</p>
+<p><strong>u5a_wide (zero-shot on both lesion cohorts, 415 lesions).</strong></p>
+<ul>
+<li><strong>Lung lesions:</strong>
+<ul>
+<li>Lesions over 5 mm keep their density contrast (recovery 0.95–0.97; 30 lesions).</li>
+<li>Components under 3 mm (355 of 385) keep only 15%.</li>
+<li>None is called a lesion class: the model has no such class.</li>
+</ul></li>
+<li><strong>Liver lesions differ from liver by iodine, not by mass.</strong>
+<ul>
+<li>True density contrast with the host liver is about +0.001 g/cm³, but the lesions hold less iodine (mass fraction 0.001 vs 0.0034). So they are 30–45 HU darker in the recon.</li>
+<li>The model turns this iodine contrast into a <em>density</em> contrast of −0.010 g/cm³, ten times the true one and of the wrong sign.</li>
+<li>This is the same error as in iodinated organs (<a href="#sec-p3-pers" class="quarto-xref">Section&nbsp;11</a>): attenuation from iodine is read as mass.</li>
+</ul></li>
+</ul>
+<p><em>Running:</em> the same analysis for the multi-cohort models, to test H4 (does lesion exposure preserve lesions?) and H5 (does contrast exposure stop iodine being read as density?).</p>
+</section>
 </section>
 <section id="sec-p3-mc" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Multi-cohort learning</h1>
