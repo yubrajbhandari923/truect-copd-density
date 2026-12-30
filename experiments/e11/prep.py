@@ -6,7 +6,7 @@ LiverLesions recons have ~1.2 mm slices (fitted s_z ~2); models train at ~0.6 mm
 0.6 mm exactly as at evaluation (cohort_eval.predict_resampled): CT and density linear, lab nearest.
 shortcut: density at the new mid-slices is interpolated from 1.2 mm box averages, not re-averaged from the phantom;
 upgrade by building 0.6 mm-slab targets in build_targets.py if liver-cohort density error turns out to be z-limited.
-Usage: python prep.py <n_procs>. Idempotent.
+Usage: python prep.py <n_procs> [cohort,cohort]. Idempotent.
 """
 import json, os, shutil, sys
 from multiprocessing import Pool
@@ -77,7 +77,8 @@ def prep(item):
 
 
 if __name__ == "__main__":
-    items = [(c, s) for c in COHORTS for s in subjects(c, "train")]
+    cs = sys.argv[2].split(",") if len(sys.argv) > 2 else COHORTS
+    items = [(c, s) for c in cs for s in subjects(c, "train")]
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 8) as p:
         for r in p.imap_unordered(prep, items):
             print(*r, flush=True)
