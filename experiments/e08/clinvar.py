@@ -192,7 +192,7 @@ def figs(cor, res, fd):
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8})
     keys = ["CT-RATE NC adjusted", "TrueCT COPD truth (tables)", "TrueCT COPD recon", "Merlin venous adj. (voxel)", "TrueCT Liver truth, iodine-free (tables)"]
-    fig, ax = plt.subplots(1, len(keys), figsize=(15, 3.4))
+    fig, ax = plt.subplots(1, len(keys), figsize=(18, 4.2), gridspec_kw=dict(wspace=0.45))
     for a, k in zip(ax, keys):
         C, lo, hi, n, _ = cor[k]
         org = CR_ORG if k.startswith("CT-RATE") else ME_ORG if (k.startswith("Merlin") or "Liver" in k) else ["lungs", "aorta", "muscle", "fat", "vertebrae"]
@@ -201,11 +201,12 @@ def figs(cor, res, fd):
         for i in range(len(org)):
             for j in range(len(org)):
                 if i != j:
-                    a.text(j, i, f"{C[i, j]:.2f}" + ("" if sig[i, j] else "\n(ns)"), ha="center", va="center", fontsize=5.5)
+                    a.text(j, i, f"{C[i, j]:.2f}".replace("0.", ".").replace("-.", "−."), ha="center", va="center",
+                           fontsize=6, color="black" if sig[i, j] else "#999999", fontweight="bold" if sig[i, j] else "normal")
         a.set_xticks(range(len(org)), org, rotation=60, ha="right"); a.set_yticks(range(len(org)), org)
         a.set_title(f"{k}\n(n={n})", fontsize=7.5)
     fig.colorbar(im, ax=ax, shrink=0.7, label="Spearman ρ")
-    fig.suptitle("F06 · Between-patient correlation of organ mean HU: clinical (covariate-adjusted) vs TrueCT", fontsize=9)
+    fig.suptitle("F06 · Between-patient Spearman correlation of organ mean HU (bold: 95% bootstrap CI excludes 0; grey: not)", fontsize=9)
     fig.savefig(fd / "f06_correlations.png", dpi=200, bbox_inches="tight"); fig.savefig(fd / "f06_correlations.pdf", bbox_inches="tight")
     plt.close(fig)
     # confounder shares
