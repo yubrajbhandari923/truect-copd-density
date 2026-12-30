@@ -276,6 +276,23 @@ Code: `experiments/e10/lungfrac.py`, `lungsens.py`, `analyze.py`. Evidence: `rep
 
   The cited models [@abadi_2023_emphysema] and the Fleischner densitometry recommendations are the starting point; implementing them is future work.
 
+## Lesions and liver (E10.5) {#sec-p3-lesions}
+
+**Method.** Every connected ground-truth lesion in the validation phantoms. For each lesion: true and predicted mean density in the lesion and in a host ring 1.2–3.6 mm outside it; contrast recovery (predicted ÷ true contrast); and the fraction called a lesion class. Code: `experiments/e10/lesions.py`. Evidence: `reports/e10/lesions_<model>.csv`.
+
+**u5a_wide (zero-shot on both lesion cohorts, 415 lesions).**
+
+- **Lung lesions:**
+  - Lesions over 5 mm keep their density contrast (recovery 0.95–0.97; 30 lesions).
+  - Components under 3 mm (355 of 385) keep only 15%.
+  - None is called a lesion class: the model has no such class.
+- **Liver lesions differ from liver by iodine, not by mass.**
+  - True density contrast with the host liver is about +0.001 g/cm³, but the lesions hold less iodine (mass fraction 0.001 vs 0.0034). So they are 30–45 HU darker in the recon.
+  - The model turns this iodine contrast into a *density* contrast of −0.010 g/cm³, ten times the true one and of the wrong sign.
+  - This is the same error as in iodinated organs (@sec-p3-pers): attenuation from iodine is read as mass.
+
+*Running:* the same analysis for the multi-cohort models, to test H4 (does lesion exposure preserve lesions?) and H5 (does contrast exposure stop iodine being read as density?).
+
 # Multi-cohort learning {#sec-p3-mc}
 
 *Running* (E11, job 215051). Training targets for the LungLesions and LiverLesions training subjects are being built. Models: M-LUNG, M-LIVER, M-CHEST, M-ALL, M-MIX46 (46 subjects from the three cohorts, a size control), M-ALL-long (225k updates). M-COPD is the existing u5a_wide.
