@@ -24,4 +24,10 @@ for cfg in "$@"; do
   echo "start $cfg $(date)"
   torchrun --standalone --nproc_per_node=$NG train_mc.py "$cfg" > "$W/logs/e11seq-$SLURM_JOB_ID-$(basename "$cfg" .json).log" 2>&1
   echo "end $cfg exit $? $(date)"
+  name=$(basename "$cfg" .json)
+  for r in $(seq 0 $((NG - 1))); do  # VAL inference of every cohort, one process per GPU
+    CUDA_VISIBLE_DEVICES=$r python predict.py m_copd,$name $r $NG > "$W/logs/e11seq-$SLURM_JOB_ID-$name-pred$r.log" 2>&1 &
+  done
+  wait
+  echo "predicted $name $(date)"
 done
