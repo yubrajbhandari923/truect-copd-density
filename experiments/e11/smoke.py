@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import train as T  # noqa: E402
+import train_mc as T  # noqa: E402
 
 cfg = json.load(open(Path(__file__).parent / "configs" / sys.argv[1]))
 items = {c: v for c, v in T.train_items(cfg).items() if all((T.CACHE / c / s / "meta.json").exists() for s in v)}

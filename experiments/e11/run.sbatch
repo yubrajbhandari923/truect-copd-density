@@ -20,7 +20,7 @@ IFS=, read -ra GPUS <<< "$CUDA_VISIBLE_DEVICES"
 n=$#; k=$(( ${#GPUS[@]} / n )); pids=(); i=0
 for cfg in "$@"; do
   devs=$(IFS=,; echo "${GPUS[*]:$((i*k)):$k}")
-  CUDA_VISIBLE_DEVICES=$devs torchrun --standalone --nproc_per_node=$k --master_port=$((29500+i)) train.py "$cfg" \
+  CUDA_VISIBLE_DEVICES=$devs torchrun --standalone --nproc_per_node=$k train_mc.py "$cfg" \
     > "$W/logs/e11train-$SLURM_JOB_ID-$(basename "$cfg" .json).log" 2>&1 &
   pids+=($!); i=$((i+1))
 done

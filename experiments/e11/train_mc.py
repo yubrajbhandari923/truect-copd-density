@@ -1,6 +1,6 @@
 """E11 multi-cohort training of the E02 u5a_wide 3D U-Net (MONAI DynUNet, filters x1.5).
 
-Launch: torchrun --standalone --nproc_per_node=<gpus> train.py configs/<run>.json
+Launch: torchrun --standalone --nproc_per_node=<gpus> train_mc.py configs/<run>.json
 Unchanged from E02 U5 (experiments/e02/train3d.py, imported): architecture, CT normalisation (COPD-train affine,
 fixed), loss (masked L1 + CE), patch 128^3, batch 4/GPU x 4 GPUs, AdamW lr 1e-3 cosine, warmup 1000, 75k updates,
 in-body patch centres, final-step checkpoint. Changed: class head has 30 outputs (common.CLASSES_EXT), training subjects
