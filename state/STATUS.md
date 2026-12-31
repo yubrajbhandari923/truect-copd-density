@@ -11,7 +11,8 @@ Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`; code `experiment
 | Exp | State | Jobs / evidence |
 |---|---|---|
 | E11.0 data audit | Done: targets for all cohort TRAIN subjects; QC rule (revised before model output); final 46/10, 45/10, 44/9 | 215040/41/48; `reports/e11`, journal p3.md |
-| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL, M-LUNG, M-MIX46; B: M-CHEST, M-LIVER, M-ALL-long), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
+| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL done, M-LUNG, M-MIX46; B: M-CHEST done, M-LIVER, M-ALL-long), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
+| E11.3/E07/E10.5 for M-CHEST, M-ALL | Done 2026-12-31: M-CHEST ≈ M-COPD on COPD, learns lesion class; M-ALL fixes LiverLesions (MAE −35%, organ iodine) but +11% MAE on COPD (exposure confound; M-ALL-long/M-MIX46 pending). Report §Multi-cohort | 215078–215081; `reports/e11`, `reports/e07`, `reports/e10/lesions_*` |
 | E06 | Done: literature table, attenuation engine (exact vs DukeSim), sensitivity, F03/F04 | `reports/e06` |
 | E08 | Done: recon = 74 keV + offset −35 HU + gain 0.93; offsets in projections, E_eff rises with body size; clinical confounders; covariance | `reports/e08` |
 | E09 organ level | Done: CT reveals per-patient density only for emphysema (gain 0.78), fat, partly muscle; σ ≫ τ elsewhere | `reports/e09` |

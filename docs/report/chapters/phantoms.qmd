@@ -31,6 +31,7 @@ Earlier results (the U-Net's capabilities, HU variability of TrueCT vs clinical 
 | How sensitive are emphysema biomarkers to tissue assumptions? | Very. Phantom emphysema is one density per phantom (SD 4 HU), just above −950 HU, so LAA−950 of the truth is 0% or ≈ extent depending on one number. Plausible property choices move LAA−950 by 4.6 pp and Perc15 by 121 HU on identical anatomy | @sec-p3-disease | Verified (56 phantoms) |
 | Can single-energy CT reveal a patient's tissue density? | Only where differences are large: emphysema (gain 0.78) and fat (0.6–0.8); partly muscle (0.3). Not for blood, bone, liver, spleen or kidney: the recon's per-scan error is 3–17× the true spread | @sec-p3-eb | Verified (TRAIN fit, VAL test) |
 | Does the U-Net recover individual tissue density? | Only for emphysema (gain 0.66) and partly fat (0.45). Whole-lung recovery (0.97) is anatomy: training-mean densities on the predicted classes reach 0.96. Reference-informed estimation beats the network for fat, muscle and parenchyma | @sec-p3-pers | Verified (COPD validation, n = 10) |
+| Does training on more cohorts help? | M-CHEST (+ lung lesions) matches u5a_wide on COPD and learns the lesion class. M-ALL (+ contrast abdomen) fixes the liver cohort (MAE −35%) but is 11% worse on COPD; exposure control pending. Emphysema personalisation unchanged | @sec-p3-mc | Partly (3 of 7 models) |
 | Do organs co-vary in patients? | Yes: blood-rich organs move together in non-contrast CT (aorta–heart ρ 0.66, spleen–kidney 0.51). TrueCT truth has no such coupling; its reconstruction adds a false one (shared offsets) | @sec-p3-cov | Verified |
 
 # Data and pipeline {#sec-p3-data}
@@ -291,11 +292,21 @@ Code: `experiments/e10/lungfrac.py`, `lungsens.py`, `analyze.py`. Evidence: `rep
   - The model turns this iodine contrast into a *density* contrast of −0.010 g/cm³, ten times the true one and of the wrong sign.
   - This is the same error as in iodinated organs (@sec-p3-pers): attenuation from iodine is read as mass.
 
-*Running:* the same analysis for the multi-cohort models, to test H4 (does lesion exposure preserve lesions?) and H5 (does contrast exposure stop iodine being read as density?).
+**Multi-cohort models** (H4, H5; same lesions):
+
+| | M-COPD | M-CHEST | M-ALL |
+|---|---|---|---|
+| Lung, > 10 mm: contrast recovery / lesion-class recall | 0.95 / 0 | 0.95 / 0.77 | 0.89 / 0.68 |
+| Lung, 5–10 mm | 0.97 / 0 | 0.96 / 0.58 | 0.96 / 0.40 |
+| Lung, < 3 mm (355 components) | 0.15 / 0 | 0.15 / 0.01 | **0.03** / 0.01 |
+| Liver: predicted contrast (true +0.001 g/cm³) / recall | −0.010 / 0 | −0.003 / 0 | −0.009 / 0.55 |
+
+- Training on lesions teaches the lesion *class* but not better lesion *density*. M-ALL smooths tiny lung components more.
+- **M-ALL, trained on the liver cohort, still reads lesion iodine as density** (−0.009 g/cm³), although it fixed whole-organ iodine. A lesion differs from liver by 0.0024 in iodine mass fraction only; a local HU drop with nothing else to tell it apart is hard to attribute.
 
 # Multi-cohort learning {#sec-p3-mc}
 
-*Running* (E11, job 215051). Training targets for the LungLesions and LiverLesions training subjects are being built. Models: M-LUNG, M-LIVER, M-CHEST, M-ALL, M-MIX46 (46 subjects from the three cohorts, a size control), M-ALL-long (225k updates). M-COPD is the existing u5a_wide.
+**Question (E11).** Does training on more kinds of anatomy (lung lesions, contrast-enhanced abdomen) make the model generalise better, or does it cost the COPD task?
 
 **Shared representation.**
 
@@ -304,6 +315,40 @@ Code: `experiments/e10/lungfrac.py`, `lungsens.py`, `analyze.py`. Evidence: `rep
 - **Unchanged from u5a_wide:** architecture, CT normalisation, loss, patch size, 75k updates at global batch 16, learning-rate schedule, and the final-step checkpoint.
 - **Sampling:** a cohort uniformly, then a subject uniformly within it.
 - **LiverLesions slices:** resampled to 0.6 mm for training, as at evaluation.
+- **Subjects (train/val):** COPD 46/10, LungLesions 45/10, LiverLesions 44/9 (2 liver phantoms excluded at QC).
+
+**Status.** Done: M-COPD (u5a_wide), M-CHEST (COPD + LungLesions), M-ALL (all three). Training (job 215058): M-LUNG, M-LIVER, then M-MIX46 (46 subjects across cohorts; size control for H7) and M-ALL-long (225k updates; exposure control).
+
+![Cross-cohort matrix: median over validation subjects. ID = trained on the cohort; ZS = zero-shot. [PNG](../figures/e11/f07_generalisation.png) · [PDF](../figures/e11/f07_generalisation.pdf)](../figures/e11/f07_generalisation.png){#fig-p3-f07}
+
+**Paired difference in density MAE vs M-COPD** (g/cm³; mean over validation subjects, 95% subject bootstrap CI; negative = better; `reports/e11/paired_vs_ref.csv`):
+
+| Model | COPD | LungLesions | LiverLesions |
+|---|---|---|---|
+| M-CHEST | −0.0002 [−0.0007, 0.0004] | −0.0004 [−0.0014, 0.0006] | −0.0007 [−0.0013, −0.0001] |
+| M-ALL | **+0.0023 [0.0016, 0.0030]** (0/10 better) | +0.0018 [0.0010, 0.0025] (2/10) | **−0.0059 [−0.0073, −0.0045]** (9/9) |
+
+**Findings.**
+
+- **Adding lung lesions (M-CHEST) is free.** COPD and LungLesions error are unchanged, and the model learns the lesion class (lesion Dice 0.75; mean class Dice on LungLesions 0.79 → 0.83).
+- **Adding the contrast-enhanced abdomen (M-ALL) helps the liver cohort a lot and costs the chest cohorts.**
+  - LiverLesions: MAE 0.017 → 0.012 g/cm³; Dice 0.28 → 0.84 (the abdominal classes now exist).
+  - The iodine failure of u5a_wide is fixed for whole organs: personalisation gain (interior, vs training mean) for aorta −7.8 → 0.02 and kidney −6.6 → 0.02.
+  - COPD: MAE +11% (0.020 → 0.023), class Dice −0.03, all 10 subjects worse. LungLesions similar.
+  - **Confound:** M-ALL spends a third of its updates on COPD, M-CHEST half, M-COPD all. M-CHEST shows that halving exposure alone costs nothing; whether a third is too little, or abdominal data interferes, is what M-ALL-long and M-MIX46 test.
+- **Emphysema personalisation survives** (H3): gain 0.66 (M-COPD), 0.68 (M-CHEST), 0.60 (M-ALL); slope 0.45–0.48 in all. More diverse data does not reduce regression to the mean.
+- **Lung parenchyma stays worse than the training mean in every model** (gain −4.6 to −7.2): a small bias against a tiny true spread (@sec-p3-pers).
+- **Lesions (H4, H5):** see @sec-p3-lesions.
+
+| H | Claim | Evidence so far |
+|---|---|---|
+| H1 | Diversity improves generalisation | Yes for the new cohort's own classes (LiverLesions); no gain on the chest cohorts |
+| H2 | More data recovers more individual density | No: emphysema and fat slopes unchanged; liver slope 0.20 → 0.21 |
+| H3 | Diversity reduces regression to the mean | No (emphysema variance ratio 0.26 → 0.27) |
+| H4 | Lesion exposure preserves lesions | Partly: lesion class learned (recall 0.6–0.8 over 5 mm); density contrast not better (@sec-p3-lesions) |
+| H5 | Contrast exposure stops iodine → density | For organs yes; for liver lesions only partly |
+| H6 | Joint training can harm specialised tasks | Yes for M-ALL on COPD (+11% MAE), pending the exposure control |
+| H7 | Gains are size, not diversity | Pending M-MIX46 |
 
 # How much of a patient's density can single-energy CT reveal? {#sec-p3-eb}
 
