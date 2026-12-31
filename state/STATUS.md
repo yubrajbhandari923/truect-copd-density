@@ -11,8 +11,12 @@ Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`; code `experiment
 | Exp | State | Jobs / evidence |
 |---|---|---|
 | E11.0 data audit | Done: targets for all cohort TRAIN subjects; QC rule (revised before model output); final 46/10, 45/10, 44/9 | 215040/41/48; `reports/e11`, journal p3.md |
-| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL done, M-LUNG, M-MIX46; B: M-CHEST done, M-LIVER, M-ALL-long), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
+| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL, M-LUNG done; M-MIX46 running; B: M-CHEST, M-LIVER done; M-ALL-long running), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
 | E11.3/E07/E10.5 for M-CHEST, M-ALL | Done 2026-12-31: M-CHEST ≈ M-COPD on COPD, learns lesion class; M-ALL fixes LiverLesions (MAE −35%, organ iodine) but +11% MAE on COPD (exposure confound; M-ALL-long/M-MIX46 pending). Report §Multi-cohort | 215078–215081; `reports/e11`, `reports/e07`, `reports/e10/lesions_*` |
+| E11 M-LUNG, M-LIVER eval | Done 2026-12-31: specialists win on own cohort; M-ALL = M-LIVER on liver; liver specialist fixes lesion iodine, M-ALL does not | 215130/31, 215136/37 |
+| E10.4 paired virtual imaging | Done: 10 COPD val, 3 arms × 7 acquisitions; LAA−950 depends on tissue model × dose × kernel | srun overlap in 215058; `reports/e10/vit_*` |
+| F15 clinical transfer | Running: 4 e11 models on 60 Phase II external cases (`experiments/e11/clin.py`, snapshot e11-<clin commit>, steps in 215058 with --overlap) | 215058 steps |
+| Plan change (owner OK 2026-12-31) | Evaluate M-ALL-long at ≈115k updates (COPD exposure > M-CHEST) instead of waiting for 225k | — |
 | E06 | Done: literature table, attenuation engine (exact vs DukeSim), sensitivity, F03/F04 | `reports/e06` |
 | E08 | Done: recon = 74 keV + offset −35 HU + gain 0.93; offsets in projections, E_eff rises with body size; clinical confounders; covariance | `reports/e08` |
 | E09 organ level | Done: CT reveals per-patient density only for emphysema (gain 0.78), fat, partly muscle; σ ≫ τ elsewhere | `reports/e09` |
