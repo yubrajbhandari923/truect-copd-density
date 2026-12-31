@@ -361,6 +361,12 @@ window.Quarto = {
 <td>Verified (COPD validation, n = 10)</td>
 </tr>
 <tr class="even">
+<td>Does training on more cohorts help?</td>
+<td>M-CHEST (+ lung lesions) matches u5a_wide on COPD and learns the lesion class. M-ALL (+ contrast abdomen) fixes the liver cohort (MAE −35%) but is 11% worse on COPD; exposure control pending. Emphysema personalisation unchanged</td>
+<td><a href="#sec-p3-mc" class="quarto-xref">Section&nbsp;9</a></td>
+<td>Partly (3 of 7 models)</td>
+</tr>
+<tr class="odd">
 <td>Do organs co-vary in patients?</td>
 <td>Yes: blood-rich organs move together in non-contrast CT (aorta–heart ρ 0.66, spleen–kidney 0.51). TrueCT truth has no such coupling; its reconstruction adds a false one (shared offsets)</td>
 <td><a href="#sec-p3-cov" class="quarto-xref">Section&nbsp;7</a></td>
@@ -890,12 +896,58 @@ Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomp
 <li>This is the same error as in iodinated organs (<a href="#sec-p3-pers" class="quarto-xref">Section&nbsp;11</a>): attenuation from iodine is read as mass.</li>
 </ul></li>
 </ul>
-<p><em>Running:</em> the same analysis for the multi-cohort models, to test H4 (does lesion exposure preserve lesions?) and H5 (does contrast exposure stop iodine being read as density?).</p>
+<p><strong>Multi-cohort models</strong> (H4, H5; same lesions):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>M-COPD</th>
+<th>M-CHEST</th>
+<th>M-ALL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lung, &gt; 10 mm: contrast recovery / lesion-class recall</td>
+<td>0.95 / 0</td>
+<td>0.95 / 0.77</td>
+<td>0.89 / 0.68</td>
+</tr>
+<tr class="even">
+<td>Lung, 5–10 mm</td>
+<td>0.97 / 0</td>
+<td>0.96 / 0.58</td>
+<td>0.96 / 0.40</td>
+</tr>
+<tr class="odd">
+<td>Lung, &lt; 3 mm (355 components)</td>
+<td>0.15 / 0</td>
+<td>0.15 / 0.01</td>
+<td><strong>0.03</strong> / 0.01</td>
+</tr>
+<tr class="even">
+<td>Liver: predicted contrast (true +0.001 g/cm³) / recall</td>
+<td>−0.010 / 0</td>
+<td>−0.003 / 0</td>
+<td>−0.009 / 0.55</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Training on lesions teaches the lesion <em>class</em> but not better lesion <em>density</em>. M-ALL smooths tiny lung components more.</li>
+<li><strong>M-ALL, trained on the liver cohort, still reads lesion iodine as density</strong> (−0.009 g/cm³), although it fixed whole-organ iodine. A lesion differs from liver by 0.0024 in iodine mass fraction only; a local HU drop with nothing else to tell it apart is hard to attribute.</li>
+</ul>
 </section>
 </section>
 <section id="sec-p3-mc" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Multi-cohort learning</h1>
-<p><em>Running</em> (E11, job 215051). Training targets for the LungLesions and LiverLesions training subjects are being built. Models: M-LUNG, M-LIVER, M-CHEST, M-ALL, M-MIX46 (46 subjects from the three cohorts, a size control), M-ALL-long (225k updates). M-COPD is the existing u5a_wide.</p>
+<p><strong>Question (E11).</strong> Does training on more kinds of anatomy (lung lesions, contrast-enhanced abdomen) make the model generalise better, or does it cost the COPD task?</p>
 <p><strong>Shared representation.</strong></p>
 <ul>
 <li><strong>Classes:</strong> 30 = the 19 COPD classes, then 11 cohort classes (lung lesion, liver, liver lesion, pancreas, stomach, spleen, gallbladder, kidney, small intestine, bronchial wall, cartilage). No class is merged with another because of similar density.</li>
@@ -903,7 +955,115 @@ Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomp
 <li><strong>Unchanged from u5a_wide:</strong> architecture, CT normalisation, loss, patch size, 75k updates at global batch 16, learning-rate schedule, and the final-step checkpoint.</li>
 <li><strong>Sampling:</strong> a cohort uniformly, then a subject uniformly within it.</li>
 <li><strong>LiverLesions slices:</strong> resampled to 0.6 mm for training, as at evaluation.</li>
+<li><strong>Subjects (train/val):</strong> COPD 46/10, LungLesions 45/10, LiverLesions 44/9 (2 liver phantoms excluded at QC).</li>
 </ul>
+<p><strong>Status.</strong> Done: M-COPD (u5a_wide), M-CHEST (COPD + LungLesions), M-ALL (all three). Training (job 215058): M-LUNG, M-LIVER, then M-MIX46 (46 subjects across cohorts; size control for H7) and M-ALL-long (225k updates; exposure control).</p>
+<div id="fig-p3-f07" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p3-f07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/e11/f07_generalisation.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-f07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Cross-cohort matrix: median over validation subjects. ID = trained on the cohort; ZS = zero-shot. <a href="../figures/e11/f07_generalisation.png">PNG</a> · <a href="../figures/e11/f07_generalisation.pdf">PDF</a>
+</figcaption>
+</figure>
+</div>
+<p><strong>Paired difference in density MAE vs M-COPD</strong> (g/cm³; mean over validation subjects, 95% subject bootstrap CI; negative = better; <code>reports/e11/paired_vs_ref.csv</code>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>COPD</th>
+<th>LungLesions</th>
+<th>LiverLesions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M-CHEST</td>
+<td>−0.0002 [−0.0007, 0.0004]</td>
+<td>−0.0004 [−0.0014, 0.0006]</td>
+<td>−0.0007 [−0.0013, −0.0001]</td>
+</tr>
+<tr class="even">
+<td>M-ALL</td>
+<td><strong>+0.0023 [0.0016, 0.0030]</strong> (0/10 better)</td>
+<td>+0.0018 [0.0010, 0.0025] (2/10)</td>
+<td><strong>−0.0059 [−0.0073, −0.0045]</strong> (9/9)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings.</strong></p>
+<ul>
+<li><strong>Adding lung lesions (M-CHEST) is free.</strong> COPD and LungLesions error are unchanged, and the model learns the lesion class (lesion Dice 0.75; mean class Dice on LungLesions 0.79 → 0.83).</li>
+<li><strong>Adding the contrast-enhanced abdomen (M-ALL) helps the liver cohort a lot and costs the chest cohorts.</strong>
+<ul>
+<li>LiverLesions: MAE 0.017 → 0.012 g/cm³; Dice 0.28 → 0.84 (the abdominal classes now exist).</li>
+<li>The iodine failure of u5a_wide is fixed for whole organs: personalisation gain (interior, vs training mean) for aorta −7.8 → 0.02 and kidney −6.6 → 0.02.</li>
+<li>COPD: MAE +11% (0.020 → 0.023), class Dice −0.03, all 10 subjects worse. LungLesions similar.</li>
+<li><strong>Confound:</strong> M-ALL spends a third of its updates on COPD, M-CHEST half, M-COPD all. M-CHEST shows that halving exposure alone costs nothing; whether a third is too little, or abdominal data interferes, is what M-ALL-long and M-MIX46 test.</li>
+</ul></li>
+<li><strong>Emphysema personalisation survives</strong> (H3): gain 0.66 (M-COPD), 0.68 (M-CHEST), 0.60 (M-ALL); slope 0.45–0.48 in all. More diverse data does not reduce regression to the mean.</li>
+<li><strong>Lung parenchyma stays worse than the training mean in every model</strong> (gain −4.6 to −7.2): a small bias against a tiny true spread (<a href="#sec-p3-pers" class="quarto-xref">Section&nbsp;11</a>).</li>
+<li><strong>Lesions (H4, H5):</strong> see <a href="#sec-p3-lesions" class="quarto-xref">Section&nbsp;8.1</a>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>H</th>
+<th>Claim</th>
+<th>Evidence so far</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1</td>
+<td>Diversity improves generalisation</td>
+<td>Yes for the new cohort’s own classes (LiverLesions); no gain on the chest cohorts</td>
+</tr>
+<tr class="even">
+<td>H2</td>
+<td>More data recovers more individual density</td>
+<td>No: emphysema and fat slopes unchanged; liver slope 0.20 → 0.21</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td>Diversity reduces regression to the mean</td>
+<td>No (emphysema variance ratio 0.26 → 0.27)</td>
+</tr>
+<tr class="even">
+<td>H4</td>
+<td>Lesion exposure preserves lesions</td>
+<td>Partly: lesion class learned (recall 0.6–0.8 over 5 mm); density contrast not better (<a href="#sec-p3-lesions" class="quarto-xref">Section&nbsp;8.1</a>)</td>
+</tr>
+<tr class="odd">
+<td>H5</td>
+<td>Contrast exposure stops iodine → density</td>
+<td>For organs yes; for liver lesions only partly</td>
+</tr>
+<tr class="even">
+<td>H6</td>
+<td>Joint training can harm specialised tasks</td>
+<td>Yes for M-ALL on COPD (+11% MAE), pending the exposure control</td>
+</tr>
+<tr class="odd">
+<td>H7</td>
+<td>Gains are size, not diversity</td>
+<td>Pending M-MIX46</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="sec-p3-eb" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> How much of a patient’s density can single-energy CT reveal?</h1>
@@ -1044,7 +1204,7 @@ Figure&nbsp;7: Anatomical extent D vs ideal and reconstructed biomarkers; decomp
 <img src="../figures/e07/f09_gain_m_copd.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Personalisation gain per tissue and estimator (u5a_wide; validation subjects). <a href="../figures/e07/f09_gain_m_copd.png">PNG</a>
+Figure&nbsp;9: Personalisation gain per tissue and estimator (u5a_wide; validation subjects). <a href="../figures/e07/f09_gain_m_copd.png">PNG</a>
 </figcaption>
 </figure>
 </div>
@@ -1054,7 +1214,7 @@ Figure&nbsp;8: Personalisation gain per tissue and estimator (u5a_wide; validati
 <img src="../figures/e07/f10_scatter_m_copd_copd.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p3-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Subject-level true vs estimated mean density, COPD validation (n = 10; 9 with emphysema). Titles give the U-Net’s slope and variance ratio. <a href="../figures/e07/f10_scatter_m_copd_copd.png">PNG</a>
+Figure&nbsp;10: Subject-level true vs estimated mean density, COPD validation (n = 10; 9 with emphysema). Titles give the U-Net’s slope and variance ratio. <a href="../figures/e07/f10_scatter_m_copd_copd.png">PNG</a>
 </figcaption>
 </figure>
 </div>
