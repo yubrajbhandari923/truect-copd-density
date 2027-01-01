@@ -14,7 +14,7 @@ journal `state/experiments/p3.md`; report `docs/report/chapters/phantoms.qmd` (+
 | E11.3 matrix, H1–H7 | Done; design table says what each comparison isolates (one seed) | `reports/e11/paired_vs_ref.csv`, report §sec-p3-size |
 | E07/E09 personalisation + ρ = ρ_ref + Δρ + ε decomposition, LOO calibration, E09.3 local heterogeneity | Done, 7 models, same 29 VAL phantoms | `reports/e11/pers_summary.csv`, `calibration_loo.csv`, `reports/e07/personalization.csv` |
 | E10.5 lesions | Done, 7 models | `reports/e10/lesion_size_summary.csv` |
-| F15 clinical | Done for M-COPD, M-CHEST, M-ALL (60 cases); M-MIX46 + M-ALL-long running (215291 → measures 215292/3, `results/e11/clinx`) | `reports/e11/clin_*.csv` |
+| F15 clinical | Done for all 5 applicable models on the same 60 cases (M-MIX46, M-ALL-long@125k: jobs 215291–215293, `results/e11/clinx`) | `reports/e11/clin_*.csv` |
 | Figures | F01–F20 (F19 = matched model views; 3D renders from Phase II) | `docs/report/figures/e06..e11` |
 | Final assessment, costs, E04 protocol | Written (report §sec-p3-final) | — |
 

@@ -16,7 +16,7 @@ date: 2027-01-01
 | Diversity teaches added anatomy, not transfer | Specialists = multi-cohort on own cohort; longer training removes most of the chest cost | Partly isolated (one seed) |
 | Offset-only calibration de-shrinks safely | Emphysema slope 0.48 → 0.86; parenchyma bias removed; voxel RMSE lower | Leave-one-out, VAL |
 | Tissue assumptions move biomarkers | LAA−950 ±4.6 pp on identical anatomy; +5.6–9.4 pp after noise | Verified (simulation) |
-| Clinical transfer is kernel-driven | Multi-cohort models track lung HU with smooth kernels, not sharp ones; steatosis signal kept at ~20% | Plausibility only |
+| Clinical transfer is kernel-driven | Multi-cohort models track lung HU with smooth kernels, not sharp ones; emphysema over-called (M-CHEST, M-ALL) or barely called (M-MIX46, M-ALL-long); steatosis signal kept at 20–30% (5 models, 60 cases) | Plausibility only |
 
 ## Phase I–II (2026-12-28)
 
