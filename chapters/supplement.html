@@ -4587,11 +4587,13 @@ window.Quarto = {
 <p>Evidence: <code>reports/e11/clin_effects.csv</code>, <code>clin_case.csv</code> (public case IDs), <code>clin_kernel.csv</code>. HU-implied density effect uses 0.00105 g/cm³ per HU (E06). “Outside phantom range” compares the organ mean with the TRAIN phantom min–max.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4600,6 +4602,8 @@ window.Quarto = {
 <th>M-COPD</th>
 <th>M-CHEST</th>
 <th>M-ALL</th>
+<th>M-MIX46</th>
+<th>M-ALL-long</th>
 </tr>
 </thead>
 <tbody>
@@ -4609,6 +4613,8 @@ window.Quarto = {
 <td>0.002 [-0.009, 0.015]</td>
 <td>0.001 [-0.013, 0.016]</td>
 <td>0.002 [-0.012, 0.015]</td>
+<td>0.002 [-0.004, 0.008]</td>
+<td>0.000 [-0.009, 0.011]</td>
 </tr>
 <tr class="even">
 <td>CT-RATE</td>
@@ -4616,6 +4622,8 @@ window.Quarto = {
 <td>-7.2 [-35.1, 23.4]</td>
 <td>-7.2 [-34.5, 24.0]</td>
 <td>-7.2 [-34.8, 23.2]</td>
+<td>-7.2 [-34.2, 24.5]</td>
+<td>-7.2 [-35.2, 23.0]</td>
 </tr>
 <tr class="odd">
 <td>CT-RATE</td>
@@ -4623,6 +4631,8 @@ window.Quarto = {
 <td>0.801 [0.631, 0.907]</td>
 <td>0.375 [0.071, 0.626]</td>
 <td>0.453 [0.137, 0.715]</td>
+<td>0.578 [0.342, 0.756]</td>
+<td>0.738 [0.550, 0.849]</td>
 </tr>
 <tr class="even">
 <td>CT-RATE</td>
@@ -4630,6 +4640,8 @@ window.Quarto = {
 <td>0.430 [0.337, 0.527]</td>
 <td>0.366 [0.080, 0.687]</td>
 <td>0.291 [0.099, 0.500]</td>
+<td>0.148 [0.081, 0.219]</td>
+<td>0.309 [0.217, 0.405]</td>
 </tr>
 <tr class="odd">
 <td>CT-RATE</td>
@@ -4637,6 +4649,8 @@ window.Quarto = {
 <td>1.7 [-2.2, 5.2]</td>
 <td>1.7 [-2.1, 5.2]</td>
 <td>1.7 [-2.1, 5.2]</td>
+<td>1.7 [-2.2, 5.3]</td>
+<td>1.7 [-2.2, 5.1]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4644,6 +4658,8 @@ window.Quarto = {
 <td>0.084 [0.051, 0.124]</td>
 <td>0.407 [0.352, 0.465]</td>
 <td>0.328 [0.269, 0.391]</td>
+<td>0.031 [0.016, 0.050]</td>
+<td>0.058 [0.029, 0.096]</td>
 </tr>
 <tr class="odd">
 <td>CT-RATE</td>
@@ -4651,6 +4667,8 @@ window.Quarto = {
 <td>0.156 [0.117, 0.197]</td>
 <td>0.221 [0.128, 0.324]</td>
 <td>0.229 [0.148, 0.316]</td>
+<td>0.026 [0.019, 0.035]</td>
+<td>0.062 [0.037, 0.091]</td>
 </tr>
 <tr class="even">
 <td>CT-RATE</td>
@@ -4658,6 +4676,8 @@ window.Quarto = {
 <td>0.169 [0.101, 0.234]</td>
 <td>0.227 [0.119, 0.349]</td>
 <td>0.239 [0.131, 0.361]</td>
+<td>0.034 [0.019, 0.053]</td>
+<td>0.088 [0.046, 0.137]</td>
 </tr>
 <tr class="odd">
 <td>CT-RATE</td>
@@ -4665,6 +4685,8 @@ window.Quarto = {
 <td>0.306 [-0.113, 0.598]</td>
 <td>-0.277 [-0.513, 0.001]</td>
 <td>-0.252 [-0.481, 0.066]</td>
+<td>0.016 [-0.337, 0.298]</td>
+<td>-0.089 [-0.376, 0.185]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4672,6 +4694,8 @@ window.Quarto = {
 <td>0.223 [0.053, 0.514]</td>
 <td>0.190 [0.007, 0.476]</td>
 <td>0.224 [0.061, 0.509]</td>
+<td>0.186 [-0.090, 0.526]</td>
+<td>0.320 [0.105, 0.715]</td>
 </tr>
 <tr class="odd">
 <td>Merlin</td>
@@ -4679,6 +4703,8 @@ window.Quarto = {
 <td>-0.005 [-0.010, -0.001]</td>
 <td>-0.005 [-0.009, -0.000]</td>
 <td>-0.005 [-0.009, -0.001]</td>
+<td>-0.004 [-0.011, 0.002]</td>
+<td>-0.008 [-0.013, -0.002]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4686,6 +4712,8 @@ window.Quarto = {
 <td>-0.007 [-0.013, -0.000]</td>
 <td>-0.007 [-0.013, -0.002]</td>
 <td>-0.009 [-0.014, -0.004]</td>
+<td>-0.008 [-0.014, -0.002]</td>
+<td>-0.009 [-0.016, -0.003]</td>
 </tr>
 <tr class="odd">
 <td>Merlin</td>
@@ -4693,6 +4721,8 @@ window.Quarto = {
 <td>-0.005 [-0.010, -0.001]</td>
 <td>-0.005 [-0.009, -0.000]</td>
 <td>-0.005 [-0.009, -0.001]</td>
+<td>-0.005 [-0.011, 0.001]</td>
+<td>-0.008 [-0.014, -0.002]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4700,6 +4730,8 @@ window.Quarto = {
 <td>-22.7 [-36.2, -10.0]</td>
 <td>-22.7 [-36.5, -9.4]</td>
 <td>-22.7 [-35.7, -9.7]</td>
+<td>-22.7 [-35.9, -9.2]</td>
+<td>-22.7 [-36.0, -9.8]</td>
 </tr>
 <tr class="odd">
 <td>Merlin</td>
@@ -4707,6 +4739,8 @@ window.Quarto = {
 <td>-27.2 [-37.0, -17.5]</td>
 <td>-27.2 [-36.9, -17.6]</td>
 <td>-27.2 [-37.2, -17.9]</td>
+<td>-27.2 [-37.1, -17.8]</td>
+<td>-27.2 [-36.6, -17.9]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4714,6 +4748,8 @@ window.Quarto = {
 <td>-23.0 [-35.2, -11.3]</td>
 <td>-23.0 [-35.0, -11.4]</td>
 <td>-23.0 [-35.0, -10.7]</td>
+<td>-23.0 [-34.7, -11.5]</td>
+<td>-23.0 [-34.9, -11.7]</td>
 </tr>
 <tr class="odd">
 <td>both</td>
@@ -4721,6 +4757,8 @@ window.Quarto = {
 <td>0.083</td>
 <td>0.100</td>
 <td>0.050</td>
+<td>0.083</td>
+<td>0.083</td>
 </tr>
 <tr class="even">
 <td>both</td>
@@ -4728,6 +4766,8 @@ window.Quarto = {
 <td>0.867</td>
 <td>0.900</td>
 <td>0.933</td>
+<td>0.983</td>
+<td>0.967</td>
 </tr>
 <tr class="odd">
 <td>Merlin</td>
@@ -4735,6 +4775,8 @@ window.Quarto = {
 <td>—</td>
 <td>0.000 [0.000, 0.000]</td>
 <td>0.012 [0.005, 0.022]</td>
+<td>0.182 [0.132, 0.229]</td>
+<td>0.228 [0.168, 0.292]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
@@ -4742,20 +4784,26 @@ window.Quarto = {
 <td>—</td>
 <td>0.000 [0.000, 0.000]</td>
 <td>0.027 [0.012, 0.042]</td>
+<td>0.236 [0.181, 0.292]</td>
+<td>0.294 [0.222, 0.357]</td>
 </tr>
 <tr class="odd">
 <td>CT-RATE</td>
 <td>emphysema-class fraction minus u5a_wide, CT-RATE controls</td>
 <td>—</td>
-<td>0.065 [-0.030, 0.164]</td>
-<td>0.072 [-0.015, 0.160]</td>
+<td>0.065 [-0.026, 0.162]</td>
+<td>0.072 [-0.013, 0.157]</td>
+<td>-0.130 [-0.168, -0.094]</td>
+<td>-0.095 [-0.125, -0.067]</td>
 </tr>
 <tr class="even">
 <td>Merlin</td>
 <td>emphysema-class fraction minus u5a_wide, Merlin lung bases</td>
 <td>—</td>
 <td>0.323 [0.281, 0.365]</td>
-<td>0.244 [0.203, 0.288]</td>
+<td>0.244 [0.203, 0.286]</td>
+<td>-0.053 [-0.077, -0.031]</td>
+<td>-0.026 [-0.037, -0.016]</td>
 </tr>
 </tbody>
 </table>
@@ -4797,6 +4845,30 @@ window.Quarto = {
 <td>0.049</td>
 </tr>
 <tr class="even">
+<td>M-ALL-long</td>
+<td>Bl56f</td>
+<td>4</td>
+<td>+0.123 ± 0.021</td>
+<td>0.04</td>
+<td>0.161</td>
+</tr>
+<tr class="odd">
+<td>M-ALL-long</td>
+<td>Br40f</td>
+<td>10</td>
+<td>+0.070 ± 0.015</td>
+<td>0.15</td>
+<td>0.015</td>
+</tr>
+<tr class="even">
+<td>M-ALL-long</td>
+<td>YA</td>
+<td>16</td>
+<td>+0.069 ± 0.037</td>
+<td>0.04</td>
+<td>0.049</td>
+</tr>
+<tr class="odd">
 <td>M-CHEST</td>
 <td>Bl56f</td>
 <td>4</td>
@@ -4804,7 +4876,7 @@ window.Quarto = {
 <td>0.07</td>
 <td>0.161</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>M-CHEST</td>
 <td>Br40f</td>
 <td>10</td>
@@ -4812,7 +4884,7 @@ window.Quarto = {
 <td>0.46</td>
 <td>0.015</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>M-CHEST</td>
 <td>YA</td>
 <td>16</td>
@@ -4820,7 +4892,7 @@ window.Quarto = {
 <td>0.11</td>
 <td>0.049</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>M-COPD</td>
 <td>Bl56f</td>
 <td>4</td>
@@ -4828,7 +4900,7 @@ window.Quarto = {
 <td>0.27</td>
 <td>0.161</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>M-COPD</td>
 <td>Br40f</td>
 <td>10</td>
@@ -4836,12 +4908,36 @@ window.Quarto = {
 <td>0.23</td>
 <td>0.015</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>M-COPD</td>
 <td>YA</td>
 <td>16</td>
 <td>+0.056 ± 0.037</td>
 <td>0.09</td>
+<td>0.049</td>
+</tr>
+<tr class="odd">
+<td>M-MIX46</td>
+<td>Bl56f</td>
+<td>4</td>
+<td>+0.150 ± 0.024</td>
+<td>0.03</td>
+<td>0.161</td>
+</tr>
+<tr class="even">
+<td>M-MIX46</td>
+<td>Br40f</td>
+<td>10</td>
+<td>+0.102 ± 0.020</td>
+<td>0.06</td>
+<td>0.015</td>
+</tr>
+<tr class="odd">
+<td>M-MIX46</td>
+<td>YA</td>
+<td>16</td>
+<td>+0.089 ± 0.044</td>
+<td>0.01</td>
 <td>0.049</td>
 </tr>
 </tbody>

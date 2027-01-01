@@ -383,7 +383,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>Do the models transfer to clinical CT?</td>
-<td>Partly. All models see ~20% of the steatosis signal. The multi-cohort models are <em>more</em> sensitive to the reconstruction kernel than u5a_wide and read clinical liver as muscle</td>
+<td>Partly. All five models see 20–30% of the steatosis signal. Multi-cohort models are <em>more</em> kernel-sensitive than u5a_wide and mostly read clinical liver as muscle; M-CHEST/M-ALL over-call emphysema, M-MIX46/M-ALL-long under-call it</td>
 <td><a href="#sec-p3-clin-transfer" class="quarto-xref">Section&nbsp;10</a></td>
 <td>Plausibility only</td>
 </tr>
@@ -1158,10 +1158,12 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1169,6 +1171,8 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 <th>M-COPD (u5a_wide)</th>
 <th>M-CHEST</th>
 <th>M-ALL</th>
+<th>M-MIX46</th>
+<th>M-ALL-long (125k)</th>
 </tr>
 </thead>
 <tbody>
@@ -1177,61 +1181,95 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 <td>−0.005 [−0.010, −0.001]</td>
 <td>−0.005 [−0.009, −0.000]</td>
 <td>−0.005 [−0.009, −0.001]</td>
+<td>−0.004 [−0.011, 0.002]</td>
+<td>−0.008 [−0.013, −0.002]</td>
 </tr>
 <tr class="even">
 <td>… as a fraction of the HU-implied effect (−23 HU)</td>
 <td>0.22 [0.05, 0.51]</td>
 <td>0.19 [0.01, 0.48]</td>
 <td>0.22 [0.06, 0.51]</td>
+<td>0.19 [−0.09, 0.53]</td>
+<td>0.32 [0.11, 0.72]</td>
 </tr>
 <tr class="odd">
 <td>Steatosis − control, liver − spleen (g/cm³)</td>
 <td>−0.007</td>
 <td>−0.007</td>
 <td>−0.009 [−0.014, −0.004]</td>
+<td>−0.008</td>
+<td>−0.009 [−0.016, −0.003]</td>
 </tr>
 <tr class="even">
 <td>TotalSeg liver voxels called liver</td>
 <td>(no class)</td>
 <td>0%</td>
 <td>1–3% (rest: muscle)</td>
+<td>18–24%</td>
+<td>23–29%</td>
 </tr>
 <tr class="odd">
 <td>r(predicted lung density, 1 + HU/1000), CT-RATE</td>
 <td><strong>0.80</strong> [0.63, 0.91]</td>
 <td>0.38 [0.07, 0.63]</td>
 <td>0.45 [0.14, 0.72]</td>
+<td>0.58 [0.34, 0.76]</td>
+<td>0.74 [0.55, 0.85]</td>
 </tr>
 <tr class="even">
+<td>Slope on 1 + HU/1000</td>
+<td>0.43</td>
+<td>0.37</td>
+<td>0.29</td>
+<td><strong>0.15</strong></td>
+<td>0.31</td>
+</tr>
+<tr class="odd">
 <td>Emphysema class in CT-RATE controls</td>
 <td>0.16</td>
 <td>0.22</td>
 <td>0.23</td>
+<td>0.03</td>
+<td>0.06</td>
+</tr>
+<tr class="even">
+<td>Emphysema class in CT-RATE emphysema</td>
+<td>0.17</td>
+<td>0.23</td>
+<td>0.24</td>
+<td>0.03</td>
+<td>0.09</td>
 </tr>
 <tr class="odd">
 <td>Emphysema class in Merlin lung bases</td>
 <td>0.08</td>
 <td><strong>0.41</strong></td>
 <td><strong>0.33</strong></td>
+<td>0.03</td>
+<td>0.06</td>
 </tr>
 </tbody>
 </table>
-<p><strong>By reconstruction kernel</strong> (CT-RATE lungs; residual = predicted − HU-implied density):</p>
+<p><strong>By reconstruction kernel</strong> (CT-RATE lungs; residual = predicted − HU-implied density / emphysema-class fraction):</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Kernel (n)</th>
 <th>raw LAA−950</th>
-<th>M-COPD residual / emph. class</th>
+<th>M-COPD</th>
 <th>M-CHEST</th>
 <th>M-ALL</th>
+<th>M-MIX46</th>
+<th>M-ALL-long</th>
 </tr>
 </thead>
 <tbody>
@@ -1241,6 +1279,8 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 <td>+0.054 / 0.23</td>
 <td><strong>+0.007</strong> / 0.46</td>
 <td>+0.031 / 0.44</td>
+<td>+0.102 / 0.06</td>
+<td>+0.070 / 0.15</td>
 </tr>
 <tr class="even">
 <td>Philips YA (16)</td>
@@ -1248,6 +1288,8 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 <td>+0.056 / 0.09</td>
 <td>+0.042 / 0.11</td>
 <td>+0.034 / 0.14</td>
+<td>+0.089 / 0.01</td>
+<td>+0.069 / 0.04</td>
 </tr>
 <tr class="odd">
 <td>Siemens Bl56f, sharp lung (4)</td>
@@ -1255,18 +1297,20 @@ Figure&nbsp;15: F15. Clinical CT, no density truth. Top: predicted lung density 
 <td>+0.077 / 0.27</td>
 <td><strong>+0.118</strong> / 0.07</td>
 <td>+0.118 / 0.07</td>
+<td>+0.150 / 0.03</td>
+<td>+0.123 / 0.04</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>The steatosis signal survives, shrunk.</strong> All three models put steatotic livers 0.005 g/cm³ lower, about a fifth of what HU implies. This holds after adjusting for aorta HU (contrast timing). Multi-cohort training did not change it.</li>
+<li><strong>The steatosis signal survives, shrunk.</strong> All five models put steatotic livers 0.004–0.008 g/cm³ lower, a fifth to a third of what HU implies. This holds after adjusting for aorta HU (contrast timing). M-ALL-long is largest (0.32) and M-MIX46’s CI crosses zero; the CIs overlap, so training did not clearly change it.</li>
 <li><strong>Liver–spleen difference is kept</strong>, slightly larger in M-ALL.</li>
-<li><strong>M-ALL does not recognise clinical liver</strong> (97% called muscle, even with contrast). TrueCT liver appearance (iodinated, one recon protocol) does not transfer.</li>
+<li><strong>M-ALL does not recognise clinical liver</strong> (97% called muscle, even with contrast). M-MIX46 and M-ALL-long do better (18–29% liver) but still mostly call it muscle. TrueCT liver appearance (iodinated, one recon protocol) does not transfer.</li>
 <li><strong>Lungs depend on the kernel more than on the disease.</strong> With a smooth kernel, M-CHEST’s lung density matches the HU-implied value almost exactly, yet it calls 46% of the lung “emphysema”. With the sharp lung kernel, where emphysema really is (LAA 16%), the multi-cohort models overestimate density by 0.12 g/cm³ and call almost none. u5a_wide is less kernel-dependent.</li>
-<li><strong>False emphysema rises in non-chest scans</strong> (Merlin lung bases 33–41% vs 8% for u5a_wide).</li>
-<li><strong>Staying in the phantom range is not plausibility.</strong> Predicted liver density sits just <em>below</em> the narrow phantom range (1.050–1.076 g/cm³) in 87–93% of cases, because liver is read as muscle.</li>
+<li><strong>False emphysema rises in non-chest scans</strong> for M-CHEST and M-ALL (Merlin lung bases 33–41% vs 8% for u5a_wide). M-MIX46 and M-ALL-long avoid this (3–6%), but they also barely call emphysema in emphysema patients (3–9%), and their emphysema fraction does not track raw LAA−950 (r ≈ 0). They are biased high (+0.07 to +0.15 g/cm³) with flat slopes: M-MIX46 (0.15) compresses lung density towards the phantom mean. Less false emphysema here means less emphysema overall, not better discrimination.</li>
+<li><strong>Staying in the phantom range is not plausibility.</strong> Predicted liver density sits just <em>below</em> the narrow phantom range (1.050–1.076 g/cm³) in 87–98% of cases, because liver is read as muscle.</li>
 <li><strong>Interpretation:</strong> the multi-cohort models fit the TrueCT recon protocol more tightly. Their clinical behaviour is driven by kernel and protocol, not by patient physiology. Clinical transfer needs kernel and protocol variation in training, not more phantom anatomy.</li>
-<li>M-MIX46 and M-ALL-long clinical runs: <em>running</em> (job 215291).</li>
+<li>No model separates the CT-RATE emphysema and control groups in predicted lung density (paired difference ≈ 0 for all five). Raw HU does not separate them either (−7 HU [−35, 23]); these are plausibility checks, not accuracy.</li>
 </ul>
 <p>All effects with CIs: <a href="../chapters/supplement.html#sec-s-p3-clin">supplement</a>.</p>
 </section>
@@ -1326,7 +1370,7 @@ Figure&nbsp;18: F20. Per tissue: true spread between and within phantoms; gain o
 <li><strong>Which are adequately represented by reference assignment?</strong> Blood, spleen, kidney, muscle, trabecular bone and lung parenchyma. No estimator beats the training mean reliably there (gains ≤ 0.3, CIs spanning 0).</li>
 <li><strong>Anatomy vs physics?</strong> Whole-lung “personalisation” is almost entirely anatomy (0.96 of 0.97 gain from labels + training means). Physical recovery is real for emphysema (gain 0.6–0.7, slope ≈ 0.45) and fat (0.45–0.55). Elsewhere it is small or absent.</li>
 <li><strong>Does multi-cohort training improve personalisation?</strong> Not in itself. More cohorts add anatomy; more patients <em>with the disease</em> add disease personalisation (45 vs 15 COPD phantoms: emphysema gain 0.60 vs −0.01); no form of mixing reduced shrinkage.</li>
-<li><strong>Does it improve clinical generalisation?</strong> No.&nbsp;The steatosis response is unchanged; lung behaviour becomes <em>more</em> kernel-dependent, false emphysema rises in non-chest scans, and clinical liver is not recognised.</li>
+<li><strong>Does it improve clinical generalisation?</strong> No.&nbsp;The steatosis response is not clearly changed; lung behaviour becomes <em>more</em> kernel-dependent and less correlated with HU than u5a_wide. M-CHEST/M-ALL over-call emphysema in non-chest scans; M-MIX46/M-ALL-long avoid that only by calling almost no emphysema anywhere. Clinical liver is mostly read as muscle.</li>
 <li><strong>Which phantom assumptions limit recovery?</strong> Soft tissue varying only by a ±1.5% uniform jitter (below the recon’s per-scan offset); one density per emphysema region with no texture; independent organ sampling; iodine fixed per cohort; fat, bone and parenchyma densities unlike the documented references; one recon protocol (kernel) for all phantoms.</li>
 <li><strong>Does reference-informed estimation beat direct prediction?</strong> For fat, muscle and parenchyma, yes (R8 0.69 / 0.32 / 0.36 vs network 0.45–0.55 / ≤ 0.14 / &lt; 0). For emphysema, no (0.49 vs 0.60–0.68). Best of both: the network’s labels and offsets plus an offset-only calibration (<a href="#sec-p3-cal" class="quarto-xref">Section&nbsp;8</a>).</li>
 <li><strong>How sensitive are disease biomarkers to tissue modelling?</strong> Highly. On identical anatomy, LAA−950 moves 4.6 pp and Perc15 121 HU across plausible assignments; after simulated noise, clinically calibrated lungs add 5.6–9.4 pp of LAA−950. Extent and LAA−950 differ mainly because of the assumed emphysema density.</li>
@@ -1337,7 +1381,7 @@ Figure&nbsp;18: F20. Per tissue: true spread between and within phantoms; gain o
 <section id="what-the-evidence-says-about-the-next-step" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="what-the-evidence-says-about-the-next-step"><span class="header-section-number">13.2</span> What the evidence says about the next step</h2>
 <ol type="1">
-<li><strong>Recoverable from these CTs:</strong> tissue identity; emphysema extent and density; fat density; local texture in lung and bone (better than raw HU); liver steatosis direction in clinical CT.</li>
+<li><strong>Recoverable from these CTs:</strong> tissue identity; emphysema extent and density; fat density; local texture in lung and bone (better than raw HU); liver steatosis direction in clinical CT (all five models).</li>
 <li><strong>Present but discarded by the models:</strong> half of every patient offset (shrinkage, slope ≈ 0.45); half of local texture amplitude; emphysema density signal when too few diseased patients are seen; ~80% of the clinical steatosis HU signal.</li>
 <li><strong>Missing from the TrueCT population:</strong> realistic between-patient soft-tissue variation (±1.5% jitter, no measured distribution); joint organ variation; emphysema texture; kernel and protocol variation; per-patient iodine.</li>
 <li><strong>Improved with more data and diversity:</strong> liver and contrast-organ accuracy (needs liver data); lesion class recognition; emphysema personalisation with more COPD patients; most of the apparent chest cost with more steps.</li>
