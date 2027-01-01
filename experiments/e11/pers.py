@@ -33,7 +33,7 @@ from style import COLOR, LABEL, PRED_DIR  # noqa: E402
 
 CLASSES_EXT = None  # filled in main (imports truect only when run on real data)
 GROUPS = {"lungs": ["lung", "lung_parenchyma", "emphysema", "fissure", "vessel"]}
-B = 2000
+B = 1000
 RNG = np.random.default_rng(20270101)
 MIN_N = 5
 HU_EST = ("R4", "R6o")
@@ -102,27 +102,29 @@ def derived(S):
 
 
 def group_metrics(g, ref_doc, ref_train):
-    t, p = g.truth.values, g.pred.values
+    """g: DataFrame or dict of numpy arrays (one entry per subject)."""
+    v = lambda k: np.asarray(g[k], float)
+    t, p, n = v("truth"), v("pred"), v("n")
     e = p - t
-    out = dict(n_subj=len(g), truth_mean=t.mean(), pred_mean=p.mean(), ref_doc=ref_doc, ref_train=ref_train,
+    out = dict(n_subj=len(t), truth_mean=t.mean(), pred_mean=p.mean(), ref_doc=ref_doc, ref_train=ref_train,
                pop_bias=p.mean() - t.mean(), doc_minus_truth=ref_doc - t.mean() if np.isfinite(ref_doc) else np.nan,
                mae_subj=np.abs(e).mean(), sd_between_truth=t.std(ddof=1), sd_between_pred=p.std(ddof=1),
-               sd_within_truth=np.sqrt(g.vw_r.mean()), sd_within_pred=np.sqrt(g.vw_p.mean()),
-               vox_mae=(g.ae.sum() / g.n.sum()), vox_rmse=np.sqrt(g.se.sum() / g.n.sum()), dice=g.dice.mean())
+               sd_within_truth=np.sqrt(v("vw_r").mean()), sd_within_pred=np.sqrt(v("vw_p").mean()),
+               vox_mae=v("ae").sum() / n.sum(), vox_rmse=np.sqrt(v("se").sum() / n.sum()), dice=np.nanmean(v("dice")))
     for h in HU_EST:
-        out[f"vox_mae_{h}"] = g[f"ae_{h}"].sum() / g.n.sum()
+        out[f"vox_mae_{h}"] = v(f"ae_{h}").sum() / n.sum()
     tc, pc = t - t.mean(), p - p.mean()
-    out["slope"] = (tc * pc).sum() / (tc ** 2).sum() if (tc ** 2).sum() > 0 else np.nan
+    stt = (tc ** 2).sum()
+    out["slope"] = (tc * pc).sum() / stt if stt > 0 else np.nan
     out["r"] = np.corrcoef(t, p)[0, 1] if t.std() > 0 and p.std() > 0 else np.nan
-    out["r2_offset"] = 1 - ((pc - tc) ** 2).sum() / (tc ** 2).sum() if (tc ** 2).sum() > 0 else np.nan  # offsets only
+    out["r2_offset"] = 1 - ((pc - tc) ** 2).sum() / stt if stt > 0 else np.nan  # offsets only
     out["sd_ratio"] = out["sd_between_pred"] / out["sd_between_truth"] if out["sd_between_truth"] > 0 else np.nan
     sse = (e ** 2).sum()
     out["G_train"] = 1 - sse / ((t - ref_train) ** 2).sum()
     out["G_doc"] = 1 - sse / ((t - ref_doc) ** 2).sum() if np.isfinite(ref_doc) else np.nan
     # local heterogeneity, pooled within-subject moments
-    w = g.n.values
-    vr, vp, vh = (np.average(g[c].values, weights=w) for c in ("vw_r", "vw_p", "vw_h"))
-    cpr, chr_ = np.average(g.cw_pr.values, weights=w), np.average(g.cw_hr.values, weights=w)
+    vr, vp, vh = (np.average(v(c), weights=n) for c in ("vw_r", "vw_p", "vw_h"))
+    cpr, chr_ = np.average(v("cw_pr"), weights=n), np.average(v("cw_hr"), weights=n)
     out["within_sd_ratio"] = np.sqrt(vp / vr) if vr > 0 else np.nan
     out["within_r"] = cpr / np.sqrt(vp * vr) if vp > 0 and vr > 0 else np.nan
     out["within_slope"] = cpr / vr if vr > 0 else np.nan
@@ -145,7 +147,9 @@ def summarise(S, T, icru):
         if not np.isfinite(ref_train):
             continue
         r = dict(model=m, cohort=coh, tissue=t, region=reg, **group_metrics(g, ref_doc, ref_train))
-        bs = [group_metrics(g.iloc[RNG.integers(0, len(g), len(g))], ref_doc, ref_train) for _ in range(B)]
+        A = {k: g[k].to_numpy(float) for k in ("truth", "pred", "n", "vw_r", "vw_p", "vw_h", "cw_pr", "cw_hr", "ae", "se", "dice", *[f"ae_{h}" for h in HU_EST])}
+        with np.errstate(all="ignore"):
+            bs = [group_metrics({k: x[j] for k, x in A.items()}, ref_doc, ref_train) for j in (RNG.integers(0, len(g), len(g)) for _ in range(B))]
         for k in BOOT_KEYS:
             v = np.array([b[k] for b in bs], float); v = v[np.isfinite(v)]
             r[f"{k}_lo"], r[f"{k}_hi"] = (np.percentile(v, 2.5), np.percentile(v, 97.5)) if len(v) > B / 2 else (np.nan, np.nan)

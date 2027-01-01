@@ -59,11 +59,13 @@ def main(rep, fd):
     fig, ax = plt.subplots(1, 3, figsize=(15, 6.5), gridspec_kw=dict(wspace=0.55))
     for a, reg in zip(ax, ("interior", "boundary", "whole")):
         M = mat(P, rows, models, "vox_mae", reg) * 1000
-        im = heat(a, M, rows if reg == "interior" else rows, models, lambda v: f"{v:.0f}", "magma_r", 0, np.nanpercentile(M, 95), f"Voxel MAE, {reg} (mg/cm³)")
+        H = mat(P, rows, ["m_copd"], "vox_mae_R6o", reg) * 1000  # model-independent: linear HU fit on the true class
+        M = np.c_[H, M]
+        im = heat(a, M, rows, ["hu"] + models, lambda v: f"{v:.0f}", "magma_r", 0, np.nanpercentile(M, 95), f"Voxel MAE, {reg} (mg/cm³)")
         if reg != "interior":
             a.set_yticklabels([])
         fig.colorbar(im, ax=a, fraction=0.04)
-    fig.suptitle("F08 · Organ × model density error on the same VAL phantoms (interior = ≥3 mm from the class boundary)", fontsize=10)
+    fig.suptitle("F08 · Organ × model density error on the same VAL phantoms (interior = ≥3 mm from the class boundary; raw HU = per-class linear HU→density fit on TRAIN, applied on the true mask)", fontsize=10)
     save(fig, fd, "f08_organ_model_mae")
 
     # F11: personalisation slope and between-subject SD ratio
@@ -90,28 +92,32 @@ def main(rep, fd):
             if h.empty:
                 continue
             x, y = (h.truth - h.truth.mean()) * 1000, (h.pred - h.pred.mean()) * 1000
-            a.scatter(x, y, s=16, color=COLOR[m], alpha=0.85, label=LABEL[m], edgecolor="none")
-            lim = max(lim, np.abs(x).max(), np.abs(y).max())
+            lim = max(lim, 1.6 * np.abs(x).max())
+            a.scatter(x, np.clip(y, -lim, lim), s=16, color=COLOR[m], alpha=0.85, label=LABEL[m], edgecolor="none")
         a.plot([-lim, lim], [-lim, lim], color="#777", lw=0.8, ls="--")
         a.set(xlim=(-lim * 1.05, lim * 1.05), ylim=(-lim * 1.05, lim * 1.05), title=f"{COH[c]} · {t} (n={g.sid.nunique()})",
               xlabel="true offset (mg/cm³)", ylabel="predicted offset (mg/cm³)")
         a.axhline(0, color="#ddd", lw=0.5, zorder=0); a.axvline(0, color="#ddd", lw=0.5, zorder=0)
     ax.flat[0].legend(fontsize=6.5, frameon=False)
-    fig.suptitle("F10 · Patient-specific offsets (subject mean − cohort mean), interior; dashed = identity (perfect personalisation), flat = shrinkage to the mean", fontsize=9.5)
+    fig.suptitle("F10 · Patient-specific offsets (subject mean − cohort mean), interior; dashed = identity (perfect personalisation), flat = shrinkage to the mean; points beyond the axis are clipped to its edge", fontsize=9.5)
     fig.tight_layout(); save(fig, fd, "f10_offsets")
 
-    # F13: local heterogeneity (within-subject correlation with truth, model vs raw HU) and within SD ratio
-    rows13 = [r for r in rows if r[1] not in ("lungs",)]
-    fig, ax = plt.subplots(1, 2, figsize=(12, 6.5), gridspec_kw=dict(wspace=0.5))
-    W = mat(P, rows13, models, "within_r")
+    # F13: local heterogeneity. Textured tissues (true within-subject SD > 2 mg/cm3): correlation and amplitude.
+    # Uniform tissues (truth is one value per subject): the spurious texture the model adds (its within-subject SD).
+    I = P[P.region == "interior"].groupby(["cohort", "tissue"]).sd_within_truth.first()
+    tex = [r for r in rows if r[1] != "lungs" and I.get(r, 0) > 0.002]
+    uni = [r for r in rows if I.get(r, 1) < 0.001]
+    fig, ax = plt.subplots(1, 3, figsize=(16, 5.2), gridspec_kw=dict(wspace=0.55, width_ratios=[1.15, 1, 1]))
+    W = mat(P, tex, models, "within_r")
     hu = P[P.region == "interior"].groupby(["cohort", "tissue"]).within_r_hu.first()
-    W = np.c_[np.array([hu.get(r, np.nan) for r in rows13]), W]
-    im = heat(ax[0], W, rows13, ["hu"] + models, lambda v: f"{v:.2f}", "viridis", 0, 1, "Within-subject r with true local density")
+    W = np.c_[np.array([hu.get(r, np.nan) for r in tex]), W]
+    im = heat(ax[0], W, tex, ["hu"] + models, lambda v: f"{v:.2f}", "viridis", 0, 1, "Textured tissue: within-subject r\nwith true local density (col. 1 = raw HU)")
     fig.colorbar(im, ax=ax[0], fraction=0.04)
-    R = mat(P, rows13, models, "within_sd_ratio")
-    im = heat(ax[1], R, rows13, models, lambda v: f"{v:.2f}", "viridis", 0, 1.5, "Within-subject SD ratio pred / truth")
+    im = heat(ax[1], mat(P, tex, models, "within_sd_ratio"), tex, models, lambda v: f"{v:.2f}", "viridis", 0, 1.5, "Textured tissue: within-subject\nSD ratio pred / truth")
     ax[1].set_yticklabels([]); fig.colorbar(im, ax=ax[1], fraction=0.04)
-    fig.suptitle("F13 · Local heterogeneity ε(x), interior: raw HU (first column) vs models", fontsize=10)
+    im = heat(ax[2], mat(P, uni, models, "sd_within_pred") * 1000, uni, models, lambda v: f"{v:.1f}", "magma_r", 0, 15, "Uniform tissue (true within SD < 1 mg/cm³):\nspurious model texture, SD (mg/cm³)")
+    fig.colorbar(im, ax=ax[2], fraction=0.04)
+    fig.suptitle("F13 · Local heterogeneity ε(x), 3 mm interior", fontsize=10)
     save(fig, fd, "f13_local_heterogeneity")
 
 

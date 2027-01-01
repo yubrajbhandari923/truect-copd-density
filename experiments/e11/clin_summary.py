@@ -4,7 +4,7 @@ sensitivity and plausibility checks, always shown next to the raw HU measurement
 
 Inputs: reports/e05/phase2/external_measures.csv (u5a_wide, Phase II) and <clin>/<cohort>/measure_<model>/*.json
 (clin.py measure; same masks, same erosion). Phantom range: reports/e07/truth_subject.csv (TRAIN subjects, whole mask).
-  python clin_summary.py <clin_dir> <out_dir> <fig_dir>
+  python clin_summary.py <clin_dir[,clin_dir...]> <out_dir> <fig_dir>
 Outputs: clin_case.csv (per case x model), clin_effects.csv (effects with 95% bootstrap CI), f15_clinical.{png,pdf}.
 """
 import json, sys
@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 RNG = np.random.default_rng(20270101)
 B = 4000
 LIVER, SPLEEN = 20, 24  # CLASSES_EXT indices
-MODELS = ["m_copd", "m_chest", "m_all"]
+MODELS = ["m_copd", "m_chest", "m_all", "m_mix46", "m_all_long"]
 
 
 def load(clin):
@@ -34,7 +34,7 @@ def load(clin):
         rows.append(dict(model="m_copd", cohort=r.cohort, case=r.case, organ=r.organ, hu=r.hu_mean, rho=r.rho_mean,
                          laa950=r.laa950, pred_emph=r.pred_emph_class, pred_low=r.pred_low))
     for m in MODELS[1:]:
-        for f in sorted(Path(clin).glob(f"*/measure_{m}/*.json")):
+        for f in sorted(f for c in str(clin).split(",") for f in Path(c).glob(f"*/measure_{m}/*.json")):
             j = json.load(open(f))
             for org in ("lungs", "liver", "spleen", "aorta", "muscle", "vertebrae"):
                 if org not in j:
@@ -66,6 +66,7 @@ def hedges(a, b):
 
 
 def effects(D, T):
+    MODELS = [m for m in globals()["MODELS"] if (D.model == m).any()]
     E = []
     add = lambda **k: E.append(k)
     for m in MODELS:
@@ -134,9 +135,10 @@ def effects(D, T):
 
 
 def figure(D, E, fd):
-    fig, ax = plt.subplots(2, 3, figsize=(12, 7.2))
+    models = [m for m in MODELS if (D.model == m).any()]
+    fig, ax = plt.subplots(2, len(models), figsize=(4 * len(models), 7.2), squeeze=False)
     # row 1: CT-RATE lung mean pred density vs HU-implied density 1 + HU/1000, per model
-    for j, m in enumerate(MODELS):
+    for j, m in enumerate(models):
         a = ax[0, j]
         L = D[(D.model == m) & (D.cohort == "ctrate") & (D.organ == "lungs")]
         for g, mk in (("control", "o"), ("emphysema", "^")):
@@ -147,7 +149,7 @@ def figure(D, E, fd):
         a.set(xlim=lim, ylim=lim, xlabel="1 + HU/1000 (lungs, raw CT)", ylabel="predicted density (g/cm$^3$)" if j == 0 else "", title=f"CT-RATE lungs: {LABEL[m]}")
         a.legend(fontsize=7, frameon=False, loc="upper left")
     # row 2: Merlin liver - spleen, pred vs HU, per model
-    for j, m in enumerate(MODELS):
+    for j, m in enumerate(models):
         a = ax[1, j]
         M = D[(D.model == m) & (D.cohort == "merlin")].pivot_table(index=["case", "group"], columns="organ", values=["rho", "hu"]).reset_index()
         for g, mk in (("control", "o"), ("steatosis", "^")):
@@ -168,10 +170,20 @@ def main(clin, out, fd):
     out, fd = Path(out), Path(fd)
     out.mkdir(parents=True, exist_ok=True); fd.mkdir(parents=True, exist_ok=True)
     D = load(clin)
+    D = D[D.model.isin([m for m in MODELS if (D.model == m).any()])]
     n = D.groupby("model").case.nunique()
     assert (n == 60).all(), n  # same 60 cases for every model
     T = pd.read_csv(REPO / "reports/e07/truth_subject.csv")
     E = effects(D, T)
+    # CT-RATE lungs by reconstruction kernel: residual of predicted density vs the HU-implied density 1 + HU/1000
+    cs = pd.read_csv(REPO / "reports/e05/phase2/external_ctrate_cases.csv").set_index("case")
+    L = D[(D.cohort == "ctrate") & (D.organ == "lungs")].copy()
+    L["kernel_id"] = [cs.kernel[c].split("'")[1] if "'" in cs.kernel[c] else cs.kernel[c] for c in L.case]
+    L["resid"] = L.rho - (1 + L.hu / 1000)
+    K = L.groupby(["model", "kernel_id"]).agg(n=("case", "size"), resid_mean=("resid", "mean"), resid_sd=("resid", "std"),
+                                               pred_emph=("pred_emph", "mean"), laa950=("laa950", "mean")).reset_index()
+    K.to_csv(out / "clin_kernel.csv", index=False)
+    print(K.round(3).to_string())
     D.to_csv(out / "clin_case.csv", index=False)
     E.to_csv(out / "clin_effects.csv", index=False)
     figure(D, E, fd)
