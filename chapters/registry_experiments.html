@@ -195,6 +195,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#held-out-evaluation-e04" id="toc-held-out-evaluation-e04" class="nav-link" data-scroll-target="#held-out-evaluation-e04">7. Held-out evaluation (E04)</a></li>
   <li><a href="#archive-2d-and-2.5d-u-nets-e02" id="toc-archive-2d-and-2.5d-u-nets-e02" class="nav-link" data-scroll-target="#archive-2d-and-2.5d-u-nets-e02">8. Archive: 2D and 2.5D U-Nets (E02)</a></li>
   <li><a href="#plan-ablations-final-disposition" id="toc-plan-ablations-final-disposition" class="nav-link" data-scroll-target="#plan-ablations-final-disposition">9. Plan ablations: final disposition</a></li>
+  <li><a href="#phase-iii-phantom-physics-e06-e11" id="toc-phase-iii-phantom-physics-e06-e11" class="nav-link" data-scroll-target="#phase-iii-phantom-physics-e06-e11">10. Phase III: phantom physics (E06-E11)</a></li>
   </ul>
 </nav>
     </div>
@@ -1044,6 +1045,96 @@ ul.task-list li input[type="checkbox"] {
 <td>Seeds</td>
 <td>PARTIAL</td>
 <td>Three seeds for 2D fov models only; waived for 3D by the owner</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-iii-phantom-physics-e06-e11" class="level2">
+<h2 class="anchored" data-anchor-id="phase-iii-phantom-physics-e06-e11">10. Phase III: phantom physics (E06-E11)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>What was tried</th>
+<th>Status</th>
+<th>Outcome</th>
+<th>Jobs</th>
+<th>Code</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E06</strong></td>
+<td>Literature tissue table; attenuation engine; sensitivity</td>
+<td>DONE</td>
+<td>127 rows; DukeSim tables reproduced &lt; 0.005 HU; soft-tissue HU = density</td>
+<td>215042</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e06/</code></td>
+</tr>
+<tr class="even">
+<td><strong>E07</strong></td>
+<td>Reference vs learned personalisation, R0-R8, 7 models</td>
+<td>DONE</td>
+<td>Whole-lung recovery is anatomy; real personalisation for emphysema and fat only</td>
+<td>215043, 215052, 215055, 215060, 215274, 215277</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e07/personalization.csv</code></td>
+</tr>
+<tr class="odd">
+<td><strong>E08</strong></td>
+<td>Recon audit, clinical confounders, organ covariance</td>
+<td>PARTIAL</td>
+<td>Recon ~74 keV + per-phantom offset; homogeneous-insert simulations (E08.1) not run</td>
+<td>-</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e08/</code></td>
+</tr>
+<tr class="even">
+<td><strong>E09</strong></td>
+<td>Organ calibration, empirical Bayes, local heterogeneity, LOO calibration</td>
+<td>DONE</td>
+<td>Offset-only calibration safe; soft tissue not recoverable (recon error &gt; true spread)</td>
+<td>215276</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e09/</code>, <code>reports/e11/calibration_loo.csv</code></td>
+</tr>
+<tr class="odd">
+<td><strong>E10</strong></td>
+<td>Emphysema sensitivity, paired virtual imaging, lesions</td>
+<td>DONE</td>
+<td>LAA-950 moves 4.6 pp on identical anatomy; +5.6-9.4 pp after noise; iodine read as mass</td>
+<td>215044, 215045, 215275, 215278</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e10/</code></td>
+</tr>
+<tr class="even">
+<td><strong>E11</strong></td>
+<td>Multi-cohort training: 6 new models (M-LUNG..M-ALL-long@125k), matrix, clinical transfer</td>
+<td>DONE</td>
+<td>Diversity teaches added anatomy only; disease personalisation needs diseased patients; multi-cohort models more kernel-dependent clinically</td>
+<td>215058, 215271-215293</td>
+<td><code>experiment/e11-multicohort</code></td>
+<td><code>reports/e11/</code></td>
+</tr>
+<tr class="odd">
+<td><strong>E04</strong></td>
+<td>Locked held-out evaluation</td>
+<td>NOT RUN</td>
+<td>Protocol recommended on the Phase III page; awaiting authorisation</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>

@@ -197,6 +197,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#clinical-ct-aggregate-plots-only" id="toc-clinical-ct-aggregate-plots-only" class="nav-link" data-scroll-target="#clinical-ct-aggregate-plots-only">Clinical CT: aggregate plots only</a></li>
   <li><a href="#archive-figures-that-include-2d-models" id="toc-archive-figures-that-include-2d-models" class="nav-link" data-scroll-target="#archive-figures-that-include-2d-models">Archive: figures that include 2D models</a></li>
   <li><a href="#not-on-this-website" id="toc-not-on-this-website" class="nav-link" data-scroll-target="#not-on-this-website">Not on this website</a></li>
+  <li><a href="#phase-iii-phantom-physics" id="toc-phase-iii-phantom-physics" class="nav-link" data-scroll-target="#phase-iii-phantom-physics">Phase III: phantom physics</a></li>
   </ul>
 </nav>
     </div>
@@ -598,6 +599,147 @@ ul.task-list li input[type="checkbox"] {
 <li><p><code>$W/private/cvit_pres/</code>: Clinical slices and renders for talks. <em>RealCT-P26-s04, RealCT-P51-s04.</em> <strong>Caution:</strong> Patient-derived: never commit or upload.</p></li>
 <li><p><code>$W/private/e05_failure3d/</code>: Clinical failure volumes and renders. <em>RealCT-P26-s04, P34-s06, P51-s04.</em> <strong>Caution:</strong> Patient-derived: never commit or upload.</p></li>
 </ul>
+</section>
+<section id="phase-iii-phantom-physics" class="level2">
+<h2 class="anchored" data-anchor-id="phase-iii-phantom-physics">Phase III: phantom physics</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f01_inventory.png" class="lightbox" data-gallery="Phase II" title="F01 cohorts and physical-property coverage: subject means vs reference; within vs between SD. TrueCT TRAIN+VAL truth."><img src="../figures/e11/f01_inventory.png" class="img-fluid figure-img" loading="lazy" alt="F01 cohorts and physical-property coverage: subject means vs reference; within vs between SD. TrueCT TRAIN+VAL truth."></a></p>
+<figcaption>F01 cohorts and physical-property coverage: subject means vs reference; within vs between SD. <em>TrueCT TRAIN+VAL truth.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f02_matched_views.png" class="lightbox" data-gallery="Phase II" title="F02 matched recon, ideal HU, density, class and iodine views. one VAL phantom per cohort."><img src="../figures/e11/f02_matched_views.png" class="img-fluid figure-img" loading="lazy" alt="F02 matched recon, ideal HU, density, class and iodine views. one VAL phantom per cohort."></a></p>
+<figcaption>F02 matched recon, ideal HU, density, class and iodine views. <em>one VAL phantom per cohort.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e06/f03_tissue_properties.png" class="lightbox" data-gallery="Phase II" title="F03 tissue density and HU: literature vs TrueCT vs clinical. literature, TrueCT, CT-RATE. Caution: Clinical HU is reconstructed HU; phantom HU is 64 keV."><img src="../figures/e06/f03_tissue_properties.png" class="img-fluid figure-img" loading="lazy" alt="F03 tissue density and HU: literature vs TrueCT vs clinical. literature, TrueCT, CT-RATE. Caution: Clinical HU is reconstructed HU; phantom HU is 64 keV."></a></p>
+<figcaption>F03 tissue density and HU: literature vs TrueCT vs clinical. <em>literature, TrueCT, CT-RATE.</em> <strong>Caution:</strong> Clinical HU is reconstructed HU; phantom HU is 64 keV.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e06/f04_sensitivity_curves.png" class="lightbox" data-gallery="Phase II" title="F04 HU change for joint composition changes at several energies. calculation."><img src="../figures/e06/f04_sensitivity_curves.png" class="img-fluid figure-img" loading="lazy" alt="F04 HU change for joint composition changes at several energies. calculation."></a></p>
+<figcaption>F04 HU change for joint composition changes at several energies. <em>calculation.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e08/f05b_confounders.png" class="lightbox" data-gallery="Phase II" title="F05b unique variance share of technical and patient factors in organ HU. CT-RATE n = 1,285."><img src="../figures/e08/f05b_confounders.png" class="img-fluid figure-img" loading="lazy" alt="F05b unique variance share of technical and patient factors in organ HU. CT-RATE n = 1,285."></a></p>
+<figcaption>F05b unique variance share of technical and patient factors in organ HU. <em>CT-RATE n = 1,285.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e08/f06_correlations.png" class="lightbox" data-gallery="Phase II" title="F06 between-patient organ correlations: clinical vs phantom truth vs phantom recon. CT-RATE, Merlin, TrueCT."><img src="../figures/e08/f06_correlations.png" class="img-fluid figure-img" loading="lazy" alt="F06 between-patient organ correlations: clinical vs phantom truth vs phantom recon. CT-RATE, Merlin, TrueCT."></a></p>
+<figcaption>F06 between-patient organ correlations: clinical vs phantom truth vs phantom recon. <em>CT-RATE, Merlin, TrueCT.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f07_generalisation.png" class="lightbox" data-gallery="Phase II" title="F07 model x cohort density MAE and Dice. VAL, 3 cohorts, 7 models."><img src="../figures/e11/f07_generalisation.png" class="img-fluid figure-img" loading="lazy" alt="F07 model x cohort density MAE and Dice. VAL, 3 cohorts, 7 models."></a></p>
+<figcaption>F07 model x cohort density MAE and Dice. <em>VAL, 3 cohorts, 7 models.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f08_organ_model_mae.png" class="lightbox" data-gallery="Phase II" title="F08 organ x model voxel MAE: interior, boundary, whole, raw-HU column. VAL, 7 models."><img src="../figures/e11/f08_organ_model_mae.png" class="img-fluid figure-img" loading="lazy" alt="F08 organ x model voxel MAE: interior, boundary, whole, raw-HU column. VAL, 7 models."></a></p>
+<figcaption>F08 organ x model voxel MAE: interior, boundary, whole, raw-HU column. <em>VAL, 7 models.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f09_reference_vs_learned.png" class="lightbox" data-gallery="Phase II" title="F09 gain over the training mean: references, HU estimators, reference-informed, 5 models. VAL, interior. Caution: n = 9-10 per cohort."><img src="../figures/e11/f09_reference_vs_learned.png" class="img-fluid figure-img" loading="lazy" alt="F09 gain over the training mean: references, HU estimators, reference-informed, 5 models. VAL, interior. Caution: n = 9-10 per cohort."></a></p>
+<figcaption>F09 gain over the training mean: references, HU estimators, reference-informed, 5 models. <em>VAL, interior.</em> <strong>Caution:</strong> n = 9-10 per cohort.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f10_offsets.png" class="lightbox" data-gallery="Phase II" title="F10 true vs predicted patient offsets, 7 models. VAL, interior."><img src="../figures/e11/f10_offsets.png" class="img-fluid figure-img" loading="lazy" alt="F10 true vs predicted patient offsets, 7 models. VAL, interior."></a></p>
+<figcaption>F10 true vs predicted patient offsets, 7 models. <em>VAL, interior.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f11_slope_heatmap.png" class="lightbox" data-gallery="Phase II" title="F11 organ x model slope, SD ratio and gain. VAL, interior."><img src="../figures/e11/f11_slope_heatmap.png" class="img-fluid figure-img" loading="lazy" alt="F11 organ x model slope, SD ratio and gain. VAL, interior."></a></p>
+<figcaption>F11 organ x model slope, SD ratio and gain. <em>VAL, interior.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e07/f12_decomposition.png" class="lightbox" data-gallery="Phase II" title="F12 anatomical (fractions) vs physical (densities) sources of whole-lung variance. COPD, LungLesions truth."><img src="../figures/e07/f12_decomposition.png" class="img-fluid figure-img" loading="lazy" alt="F12 anatomical (fractions) vs physical (densities) sources of whole-lung variance. COPD, LungLesions truth."></a></p>
+<figcaption>F12 anatomical (fractions) vs physical (densities) sources of whole-lung variance. <em>COPD, LungLesions truth.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f13_local_heterogeneity.png" class="lightbox" data-gallery="Phase II" title="F13 local heterogeneity: within-subject r and amplitude vs raw HU; spurious texture. VAL, interior."><img src="../figures/e11/f13_local_heterogeneity.png" class="img-fluid figure-img" loading="lazy" alt="F13 local heterogeneity: within-subject r and amplitude vs raw HU; spurious texture. VAL, interior."></a></p>
+<figcaption>F13 local heterogeneity: within-subject r and amplitude vs raw HU; spurious texture. <em>VAL, interior.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e10/f14_lesions.png" class="lightbox" data-gallery="Phase II" title="F14 lesion contrast recovery and class recall vs size. VAL lesions, 7 models."><img src="../figures/e10/f14_lesions.png" class="img-fluid figure-img" loading="lazy" alt="F14 lesion contrast recovery and class recall vs size. VAL lesions, 7 models."></a></p>
+<figcaption>F14 lesion contrast recovery and class recall vs size. <em>VAL lesions, 7 models.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f15_clinical.png" class="lightbox" data-gallery="Phase II" title="F15 clinical model output vs raw HU, 3 models. CT-RATE 30, Merlin 30. Caution: No density truth: plausibility only."><img src="../figures/e11/f15_clinical.png" class="img-fluid figure-img" loading="lazy" alt="F15 clinical model output vs raw HU, 3 models. CT-RATE 30, Merlin 30. Caution: No density truth: plausibility only."></a></p>
+<figcaption>F15 clinical model output vs raw HU, 3 models. <em>CT-RATE 30, Merlin 30.</em> <strong>Caution:</strong> No density truth: plausibility only.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e10/f16_lung_sensitivity.png" class="lightbox" data-gallery="Phase II" title="F16 lung biomarkers when only tissue properties change. 56 COPD phantoms."><img src="../figures/e10/f16_lung_sensitivity.png" class="img-fluid figure-img" loading="lazy" alt="F16 lung biomarkers when only tissue properties change. 56 COPD phantoms."></a></p>
+<figcaption>F16 lung biomarkers when only tissue properties change. <em>56 COPD phantoms.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e10/f17_extent_vs_biomarkers.png" class="lightbox" data-gallery="Phase II" title="F17 emphysema extent vs ideal and reconstructed biomarkers. 56 COPD phantoms."><img src="../figures/e10/f17_extent_vs_biomarkers.png" class="img-fluid figure-img" loading="lazy" alt="F17 emphysema extent vs ideal and reconstructed biomarkers. 56 COPD phantoms."></a></p>
+<figcaption>F17 emphysema extent vs ideal and reconstructed biomarkers. <em>56 COPD phantoms.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e10/f18_vit.png" class="lightbox" data-gallery="Phase II" title="F18 paired virtual imaging: biomarkers by tissue model and acquisition. 10 COPD VAL, simulation."><img src="../figures/e10/f18_vit.png" class="img-fluid figure-img" loading="lazy" alt="F18 paired virtual imaging: biomarkers by tissue model and acquisition. 10 COPD VAL, simulation."></a></p>
+<figcaption>F18 paired virtual imaging: biomarkers by tissue model and acquisition. <em>10 COPD VAL, simulation.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f19_models_median.png" class="lightbox" data-gallery="Phase II" title="F19a every model on the same slice, prediction and error. VAL median-error cases."><img src="../figures/e11/f19_models_median.png" class="img-fluid figure-img" loading="lazy" alt="F19a every model on the same slice, prediction and error. VAL median-error cases."></a></p>
+<figcaption>F19a every model on the same slice, prediction and error. <em>VAL median-error cases.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f19_models_worst.png" class="lightbox" data-gallery="Phase II" title="F19b every model on the same slice, prediction and error. VAL largest-error cases."><img src="../figures/e11/f19_models_worst.png" class="img-fluid figure-img" loading="lazy" alt="F19b every model on the same slice, prediction and error. VAL largest-error cases."></a></p>
+<figcaption>F19b every model on the same slice, prediction and error. <em>VAL largest-error cases.</em></figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e11/f20_summary.png" class="lightbox" data-gallery="Phase II" title="F20 which tissues benefit from personalisation. VAL, interior. Caution: Best learned = max over models (optimistic)."><img src="../figures/e11/f20_summary.png" class="img-fluid figure-img" loading="lazy" alt="F20 which tissues benefit from personalisation. VAL, interior. Caution: Best learned = max over models (optimistic)."></a></p>
+<figcaption>F20 which tissues benefit from personalisation. <em>VAL, interior.</em> <strong>Caution:</strong> Best learned = max over models (optimistic).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e07/f09_gain_m_copd.png" class="lightbox" data-gallery="Phase II" title="Earlier personalisation gain figure (u5a_wide only). VAL, u5a_wide. Caution: Superseded by F09."><img src="../figures/e07/f09_gain_m_copd.png" class="img-fluid figure-img" loading="lazy" alt="Earlier personalisation gain figure (u5a_wide only). VAL, u5a_wide. Caution: Superseded by F09."></a></p>
+<figcaption>Earlier personalisation gain figure (u5a_wide only). <em>VAL, u5a_wide.</em> <strong>Caution:</strong> Superseded by F09.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/e07/f10_scatter_m_copd_copd.png" class="lightbox" data-gallery="Phase II" title="Earlier subject-level scatter (u5a_wide only). COPD VAL, u5a_wide. Caution: Superseded by F10."><img src="../figures/e07/f10_scatter_m_copd_copd.png" class="img-fluid figure-img" loading="lazy" alt="Earlier subject-level scatter (u5a_wide only). COPD VAL, u5a_wide. Caution: Superseded by F10."></a></p>
+<figcaption>Earlier subject-level scatter (u5a_wide only). <em>COPD VAL, u5a_wide.</em> <strong>Caution:</strong> Superseded by F10.</figcaption>
+</figure>
+</div>
 
 
 </section>

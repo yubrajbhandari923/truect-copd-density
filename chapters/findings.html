@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-28">
+<meta name="dcterms.date" content="2027-01-01">
 
 <title>Findings summary – TrueCT COPD — physical density recovery</title>
 <style>
@@ -180,8 +180,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#phase-iii-2027-01-01" id="toc-phase-iii-2027-01-01" class="nav-link active" data-scroll-target="#phase-iii-2027-01-01">Phase III (2027-01-01)</a></li>
+  <li><a href="#phase-iii-2026-12-28" id="toc-phase-iii-2026-12-28" class="nav-link" data-scroll-target="#phase-iii-2026-12-28">Phase I–II (2026-12-28)</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -199,7 +206,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 28, 2026</p>
+      <p class="date">January 1, 2027</p>
     </div>
   </div>
   
@@ -211,6 +218,68 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="phase-iii-2027-01-01" class="level2">
+<h2 class="anchored" data-anchor-id="phase-iii-2027-01-01">Phase III (2027-01-01)</h2>
+<p><strong>Question.</strong> Which tissues need patient-specific physical properties, and can a CT-trained network recover them? Full page: <a href="../chapters/phantoms.html">Phantom physics</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>Key evidence</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Better average error ≠ better personalisation</td>
+<td>M-MIX46 ≈ M-ALL in MAE; emphysema gain −0.01 vs 0.60</td>
+<td>Verified, VAL n = 10</td>
+</tr>
+<tr class="even">
+<td>Whole-lung “personalisation” is anatomy</td>
+<td>Training means on predicted labels: gain 0.96 vs network 0.97</td>
+<td>Verified</td>
+</tr>
+<tr class="odd">
+<td>Real physical personalisation: emphysema, fat only</td>
+<td>Gain 0.45–0.68, slopes ≈ 0.45 (shrunk by half)</td>
+<td>Verified</td>
+</tr>
+<tr class="even">
+<td>Uniform soft tissue: reference is enough</td>
+<td>True spread ±1.5% &lt; recon per-scan offset; no estimator beats the mean</td>
+<td>Verified</td>
+</tr>
+<tr class="odd">
+<td>Diversity teaches added anatomy, not transfer</td>
+<td>Specialists = multi-cohort on own cohort; longer training removes most of the chest cost</td>
+<td>Partly isolated (one seed)</td>
+</tr>
+<tr class="even">
+<td>Offset-only calibration de-shrinks safely</td>
+<td>Emphysema slope 0.48 → 0.86; parenchyma bias removed; voxel RMSE lower</td>
+<td>Leave-one-out, VAL</td>
+</tr>
+<tr class="odd">
+<td>Tissue assumptions move biomarkers</td>
+<td>LAA−950 ±4.6 pp on identical anatomy; +5.6–9.4 pp after noise</td>
+<td>Verified (simulation)</td>
+</tr>
+<tr class="even">
+<td>Clinical transfer is kernel-driven</td>
+<td>Multi-cohort models track lung HU with smooth kernels, not sharp ones; steatosis signal kept at ~20%</td>
+<td>Plausibility only</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-iii-2026-12-28" class="level2">
+<h2 class="anchored" data-anchor-id="phase-iii-2026-12-28">Phase I–II (2026-12-28)</h2>
 <p><strong>Question.</strong> Can a network turn a reconstructed CT back into the patient’s own density and material phantom, or does it return population-average tissue values?</p>
 <p><strong>Answer so far.</strong> On simulated chest CT, the wide 3D U-Net gets materials and large patient differences right. It pulls small differences and unusual tissue toward the mean, even though the CT holds them. These are validation numbers; <strong>the blinded test has not been run.</strong></p>
 <table class="caption-top table">
@@ -284,6 +353,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Model.</strong> <code>u5a_wide</code>: 3D U-Net, 70.2M parameters, 75,000 steps. Checkpoint <code>$W/checkpoints/e02/u5a_wide/last.pt</code>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
