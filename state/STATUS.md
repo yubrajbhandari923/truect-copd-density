@@ -1,30 +1,31 @@
 # TrueCT COPD density research — current status
 
-**Plan:** `plans/plan-001.yaml`. **Updated:** 2026-12-30.
+**Plan:** `plans/plan-001.yaml`. **Updated:** 2027-01-01.
 
-## Current phase: Phase III — patient-specific physical modelling of phantoms (owner request 2026-12-30)
+## Current phase: Phase III — patient-specific physical modelling of phantoms (owner briefs 2026-12-30, 2027-01-01)
 
-Experiments E06–E11 (owner brief: E11 multi-cohort training, E06 tissue variability, E07 reference vs learned,
-E08 biological vs imaging variability, E09 reference-informed estimation, E10 disease modelling). E04 not authorised.
-Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`; code `experiments/e06..e11`), evidence `reports/e06..e11`.
+**State: analysis complete, report published; E04 not authorised (blinded, unrun). No training running.**
+Branch `experiment/e11-multicohort` (worktree `.worktrees/e11`; code `experiments/e06..e11`), evidence `reports/e06..e11`;
+journal `state/experiments/p3.md`; report `docs/report/chapters/phantoms.qmd` (+ supplement §sec-s-p3, findings).
 
-| Exp | State | Jobs / evidence |
+| Item | State | Evidence |
 |---|---|---|
-| E11.0 data audit | Done: targets for all cohort TRAIN subjects; QC rule (revised before model output); final 46/10, 45/10, 44/9 | 215040/41/48; `reports/e11`, journal p3.md |
-| E11.2 training | Running: two 4-GPU queues on node003 (A: M-ALL, M-LUNG done; M-MIX46 running; B: M-CHEST, M-LIVER done; M-ALL-long running), 0.70 s/it, ~14.6 h per model; VAL inference after each | 215058 |
-| E11.3/E07/E10.5 for M-CHEST, M-ALL | Done 2026-12-31: M-CHEST ≈ M-COPD on COPD, learns lesion class; M-ALL fixes LiverLesions (MAE −35%, organ iodine) but +11% MAE on COPD (exposure confound; M-ALL-long/M-MIX46 pending). Report §Multi-cohort | 215078–215081; `reports/e11`, `reports/e07`, `reports/e10/lesions_*` |
-| E11 M-LUNG, M-LIVER eval | Done 2026-12-31: specialists win on own cohort; M-ALL = M-LIVER on liver; liver specialist fixes lesion iodine, M-ALL does not | 215130/31, 215136/37 |
-| E10.4 paired virtual imaging | Done: 10 COPD val, 3 arms × 7 acquisitions; LAA−950 depends on tissue model × dose × kernel | srun overlap in 215058; `reports/e10/vit_*` |
-| F15 clinical transfer | Running: 4 e11 models on 60 Phase II external cases (`experiments/e11/clin.py`, snapshot e11-45c92e1, steps in 215058 with --overlap) | 215058 steps |
-| Plan change (owner OK 2026-12-31) | Evaluate M-ALL-long at ≈115k updates (COPD exposure > M-CHEST) instead of waiting for 225k | — |
-| E06 | Done: literature table, attenuation engine (exact vs DukeSim), sensitivity, F03/F04 | `reports/e06` |
-| E08 | Done: recon = 74 keV + offset −35 HU + gain 0.93; offsets in projections, E_eff rises with body size; clinical confounders; covariance | `reports/e08` |
-| E09 organ level | Done: CT reveals per-patient density only for emphysema (gain 0.78), fat, partly muscle; σ ≫ τ elsewhere | `reports/e09` |
-| E10.1–.3 | Done: emphysema one density per phantom; LAA−950 of truth is a threshold test; clinical-calibrated lungs overshoot tail | `reports/e10` |
-| E07 | M-COPD stats done (215060); analysis running; new models after training | `reports/e07` |
-| E10.4 / E08.1 sim | Pending GPU (drishya v3 + LEAP) | — |
+| E11 models | 7 done: M-COPD (u5a_wide), M-LUNG, M-LIVER, M-CHEST, M-ALL, M-MIX46, M-ALL-long stopped at 125k (`step_125000.pt`, sha256 in journal; LR not annealed) | `checkpoints/e11/`, 215058 |
+| E11.3 matrix, H1–H7 | Done; design table says what each comparison isolates (one seed) | `reports/e11/paired_vs_ref.csv`, report §sec-p3-size |
+| E07/E09 personalisation + ρ = ρ_ref + Δρ + ε decomposition, LOO calibration, E09.3 local heterogeneity | Done, 7 models, same 29 VAL phantoms | `reports/e11/pers_summary.csv`, `calibration_loo.csv`, `reports/e07/personalization.csv` |
+| E10.5 lesions | Done, 7 models | `reports/e10/lesion_size_summary.csv` |
+| F15 clinical | Done for M-COPD, M-CHEST, M-ALL (60 cases); M-MIX46 + M-ALL-long running (215291 → measures 215292/3, `results/e11/clinx`) | `reports/e11/clin_*.csv` |
+| Figures | F01–F20 (F19 = matched model views; 3D renders from Phase II) | `docs/report/figures/e06..e11` |
+| Final assessment, costs, E04 protocol | Written (report §sec-p3-final) | — |
 
-Report page `docs/report/chapters/phantoms.qmd` (published incrementally).
+**Key results:** better MAE ≠ better personalisation (M-MIX46 ≈ M-ALL MAE; emphysema gain −0.01 vs 0.60); whole-lung
+recovery is anatomy; real personalisation only for emphysema/fat (slope ≈ 0.45); uniform soft tissue: reference enough
+(true spread ±1.5% < recon per-scan offset); M-ALL-long closes 65% of M-ALL's chest gap; offset-only calibration
+de-shrinks safely; clinical behaviour of multi-cohort models is kernel-driven.
+
+**Next (owner decision):** authorise E04 with the recommended protocol, or run the ranked next experiments
+(1 residual learning around references + offset calibration; 2 phantom variability; 3 seeds/annealing).
+Open cleanup: registry builder (`scripts/build_registry.py`) fails on 126 unregistered slide/CVIT figures; Phase III rows added by hand.
 
 ## Previous phase (2026-12-28)
 
@@ -90,7 +91,7 @@ before consolidation.
 | E01 calibration | Done (validation) | [e01](experiments/e01.md) |
 | E02 U-Net | Done (validation); best u5a_wide; not frozen | [e02](experiments/e02.md) |
 | E03 conditional diffusion | D1b done: DDIM100 4-sample mean MAE 0.0258 vs U5 0.0232 (U5 better 9/10); metrics complete; not compute-matched, not frozen | [e03](experiments/e03.md) |
-| E04 held-out evaluation | Not started | [e04](experiments/e04.md) |
+| E04 held-out evaluation | Not started; protocol recommended (phantoms.qmd §sec-p3-final) | [e04](experiments/e04.md) |
 | E05 anatomy/generalisation (exploratory) | Done (exploratory; CVIT presentation page 2026-12-11; patient-specific physics 2026-12-17: emphysema density ranked r 0.98 on interior voxels but shrunk, slope 0.44; ~1% soft-tissue differences not recovered; texture placed correctly, amplitude ~0.5; CVIT assets + ICRU 46 comparison 2026-12-17: phantom soft tissue within 1% of ICRU 46, phantom bone labels are NOT ICRU bone (rib cortex 0.96 vs 1.92, trabecular 0.97 vs spongiosa 1.18); clinical transfer analysis 2026-12-18: lungs transfer, spine/ribs/trachea definition-limited, sternum/esophagus/scapula/aorta fail; drivers contrast, missing anatomy classes, dense lungs, bone HU shift, lung prior regression): organ-wise VAL, real-CT organ distributions, LungLesions/LiverLesions zero-shot, calibration stress, 3D failure renders + airway-metric correction; challenge-participant recons dropped (owner) | [e05](experiments/e05.md) |
 
 ## Open owner questions

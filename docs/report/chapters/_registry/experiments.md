@@ -106,3 +106,15 @@
 | **A17** | Noise and blur augmentation | NOT RUN | No model used any augmentation | - | - | - |
 | **A18** | Metadata conditioning | NOT RUN | Recons carry no metadata | - | - | - |
 | **A19** | Seeds | PARTIAL | Three seeds for 2D fov models only; waived for 3D by the owner | - | - | - |
+
+## 10. Phase III: phantom physics (E06-E11)
+
+| ID | What was tried | Status | Outcome | Jobs | Code | Evidence |
+|---|---|---|---|---|---|---|
+| **E06** | Literature tissue table; attenuation engine; sensitivity | DONE | 127 rows; DukeSim tables reproduced < 0.005 HU; soft-tissue HU = density | 215042 | `experiment/e11-multicohort` | `reports/e06/` |
+| **E07** | Reference vs learned personalisation, R0-R8, 7 models | DONE | Whole-lung recovery is anatomy; real personalisation for emphysema and fat only | 215043, 215052, 215055, 215060, 215274, 215277 | `experiment/e11-multicohort` | `reports/e07/personalization.csv` |
+| **E08** | Recon audit, clinical confounders, organ covariance | PARTIAL | Recon ~74 keV + per-phantom offset; homogeneous-insert simulations (E08.1) not run | - | `experiment/e11-multicohort` | `reports/e08/` |
+| **E09** | Organ calibration, empirical Bayes, local heterogeneity, LOO calibration | DONE | Offset-only calibration safe; soft tissue not recoverable (recon error > true spread) | 215276 | `experiment/e11-multicohort` | `reports/e09/`, `reports/e11/calibration_loo.csv` |
+| **E10** | Emphysema sensitivity, paired virtual imaging, lesions | DONE | LAA-950 moves 4.6 pp on identical anatomy; +5.6-9.4 pp after noise; iodine read as mass | 215044, 215045, 215275, 215278 | `experiment/e11-multicohort` | `reports/e10/` |
+| **E11** | Multi-cohort training: 6 new models (M-LUNG..M-ALL-long@125k), matrix, clinical transfer | DONE | Diversity teaches added anatomy only; disease personalisation needs diseased patients; multi-cohort models more kernel-dependent clinically | 215058, 215271-215293 | `experiment/e11-multicohort` | `reports/e11/` |
+| **E04** | Locked held-out evaluation | NOT RUN | Protocol recommended on the Phase III page; awaiting authorisation | - | - | - |

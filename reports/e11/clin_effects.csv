@@ -1,0 +1,63 @@
+model,cohort,quantity,est,lo,hi,n,g
+m_copd,ctrate,"paired emph-control: lung density, pred (g/cm3)",0.002360000000000001,-0.009422346666666664,0.015109408333333333,15,
+m_copd,ctrate,paired emph-control: lung HU,-7.171466666666659,-35.119808333333324,23.39896500000001,15,
+m_copd,ctrate,"lungs, 30 cases: r(pred density, 1+HU/1000)",0.8007161533495152,0.6308738794855454,0.9070633266751984,30,
+m_copd,ctrate,"lungs, 30 cases: slope(pred density on 1+HU/1000)",0.4302370783526202,0.33668604628673954,0.5267436296291368,30,
+m_copd,ctrate,paired emph-control: LAA-950 of raw CT (pp),1.7187578666666663,-2.1798036550000006,5.207737576666666,15,
+m_copd,merlin,"emphysema-class fraction of lung bases, all 30",0.08351100566666667,0.051434123641666676,0.12391321585833333,30,
+m_copd,ctrate,"emphysema-class fraction of lung, control",0.15641868666666667,0.11681248550000001,0.19702337683333335,15,
+m_copd,ctrate,"emphysema-class fraction of lung, emphysema",0.16886521999999998,0.10125208466666664,0.23434411000000002,15,
+m_copd,ctrate,"r(pred emphysema fraction, LAA-950), all 30",0.30619324028952766,-0.11266241349327256,0.5976490064646042,30,
+m_copd,merlin,steatosis: pred liver effect / HU-implied effect (0.00105 g/cm3 per HU),0.222937275786598,0.053381529625431745,0.5136521045555809,30,
+m_copd,merlin,steatosis-control: liver pred,-0.005324666666666644,-0.009772100000000112,-0.001021016666666429,30,-0.832547916025107
+m_copd,merlin,steatosis-control: liver - spleen pred,-0.0066306666666666285,-0.012681166666666606,-0.0002899166666666135,30,-0.7376982455371855
+m_copd,merlin,"steatosis effect on liver pred, adjusted for aorta HU",-0.0053545600943524976,-0.009825802140354405,-0.001149110546751279,30,
+m_copd,merlin,steatosis-control: liver HU,-22.746806666666657,-36.185790666666655,-10.005709500000002,30,-1.1453881753577706
+m_copd,merlin,steatosis-control: liver - spleen HU,-27.17749333333333,-37.03753733333333,-17.527105333333328,30,-1.9137421277680993
+m_copd,merlin,"steatosis effect on liver HU, adjusted for aorta HU",-23.049988771383195,-35.183430409905405,-11.288757703516133,30,
+m_copd,both,"lungs: cases outside phantom TRAIN range [0.142, 0.328]",0.08333333333333333,,,60,
+m_copd,both,"liver: cases outside phantom TRAIN range [1.050, 1.076]",0.8666666666666667,,,60,
+m_chest,ctrate,"paired emph-control: lung density, pred (g/cm3)",0.0008706112702687581,-0.013472611630956333,0.016156644945343336,15,
+m_chest,ctrate,paired emph-control: lung HU,-7.171370442708334,-34.458933410644526,24.001497599283855,15,
+m_chest,ctrate,"lungs, 30 cases: r(pred density, 1+HU/1000)",0.375491159694314,0.07083242164481243,0.6260857407042905,30,
+m_chest,ctrate,"lungs, 30 cases: slope(pred density on 1+HU/1000)",0.366207323415606,0.07998647524750081,0.6872755280091325,30,
+m_chest,ctrate,paired emph-control: LAA-950 of raw CT (pp),1.7187497808743808,-2.1465367509106392,5.2256570152368305,15,
+m_chest,merlin,"emphysema-class fraction of lung bases, all 30",0.4066750889228646,0.3517977498360692,0.46481745934083624,30,
+m_chest,ctrate,"emphysema-class fraction of lung, control",0.2213189351168618,0.12762646730751911,0.3244593551713991,15,
+m_chest,ctrate,"emphysema-class fraction of lung, emphysema",0.22662604308418263,0.11924742787470274,0.3485686048911189,15,
+m_chest,ctrate,"r(pred emphysema fraction, LAA-950), all 30",-0.2771541811000667,-0.5132625777808386,0.0013357835466766533,30,
+m_chest,merlin,steatosis: pred liver effect / HU-implied effect (0.00105 g/cm3 per HU),0.1898619862933685,0.006580845318195065,0.4762895814673105,30,
+m_chest,merlin,steatosis-control: liver pred,-0.0045346816380820165,-0.009236111442248007,-0.00019673645496356802,30,-0.6688978617773195
+m_chest,merlin,steatosis-control: liver - spleen pred,-0.007468644777933756,-0.013122430046399436,-0.0019583509365717557,30,-0.8971435432863124
+m_chest,merlin,"steatosis effect on liver pred, adjusted for aorta HU",-0.004585120237703254,-0.009319875411852202,-0.0001239407041958513,30,
+m_chest,merlin,steatosis-control: liver HU,-22.74675674438477,-36.49744529724121,-9.404524256388354,30,-1.1453853441441868
+m_chest,merlin,steatosis-control: liver - spleen HU,-27.177361806233723,-36.9004314994812,-17.617596855163576,30,-1.9137286139447995
+m_chest,merlin,"steatosis effect on liver HU, adjusted for aorta HU",-23.049916891495,-35.0344093944356,-11.436538104278728,30,
+m_chest,merlin,"TotalSeg liver voxels classed as liver, steatosis",0.0,0.0,0.0,15,
+m_chest,merlin,"TotalSeg liver voxels classed as liver, control",0.0,0.0,0.0,15,
+m_chest,both,"lungs: cases outside phantom TRAIN range [0.142, 0.328]",0.1,,,60,
+m_chest,both,"liver: cases outside phantom TRAIN range [1.050, 1.076]",0.9,,,60,
+m_all,ctrate,"paired emph-control: lung density, pred (g/cm3)",0.0016435335079828899,-0.011867261379957198,0.015230098565419516,15,
+m_all,ctrate,paired emph-control: lung HU,-7.171370442708334,-34.768959045410156,23.165526021321615,15,
+m_all,ctrate,"lungs, 30 cases: r(pred density, 1+HU/1000)",0.45277337732070744,0.1366686976489242,0.7152199695828583,30,
+m_all,ctrate,"lungs, 30 cases: slope(pred density on 1+HU/1000)",0.29125723650726576,0.098759636175158,0.5000125919129564,30,
+m_all,ctrate,paired emph-control: LAA-950 of raw CT (pp),1.7187497808743808,-2.149558160821053,5.172797608719412,15,
+m_all,merlin,"emphysema-class fraction of lung bases, all 30",0.32797337102372137,0.2692919321655642,0.39078734575681096,30,
+m_all,ctrate,"emphysema-class fraction of lung, control",0.22875468396690193,0.1479822024032728,0.315599806759453,15,
+m_all,ctrate,"emphysema-class fraction of lung, emphysema",0.23853376778279528,0.13084129105682232,0.36060607426629626,15,
+m_all,ctrate,"r(pred emphysema fraction, LAA-950), all 30",-0.2522220281962245,-0.4813124667567675,0.06630028736326862,30,
+m_all,merlin,steatosis: pred liver effect / HU-implied effect (0.00105 g/cm3 per HU),0.22435155350527566,0.06138593706894598,0.5086776227595207,30,
+m_all,merlin,steatosis-control: liver pred,-0.005358433723449796,-0.009486050208409601,-0.0014269804954529504,30,-0.8721953319065942
+m_all,merlin,steatosis-control: liver - spleen pred,-0.008856105804443359,-0.013606564203898112,-0.004432146747907002,30,-1.3166576537282058
+m_all,merlin,"steatosis effect on liver pred, adjusted for aorta HU",-0.0054081159967640045,-0.009398708189503176,-0.0012239626934553026,30,
+m_all,merlin,steatosis-control: liver HU,-22.74675674438477,-35.73766274134317,-9.68709335962931,30,-1.1453853441441868
+m_all,merlin,steatosis-control: liver - spleen HU,-27.177361806233723,-37.17836722056071,-17.87734327952067,30,-1.9137286139447995
+m_all,merlin,"steatosis effect on liver HU, adjusted for aorta HU",-23.049916891495,-35.01626880970894,-10.72219253160787,30,
+m_all,merlin,"TotalSeg liver voxels classed as liver, steatosis",0.012317355916702485,0.005095405017624239,0.021657367047754852,15,
+m_all,merlin,"TotalSeg liver voxels classed as liver, control",0.026842432363321244,0.012306206834092752,0.042456485736277784,15,
+m_all,both,"lungs: cases outside phantom TRAIN range [0.142, 0.328]",0.05,,,60,
+m_all,both,"liver: cases outside phantom TRAIN range [1.050, 1.076]",0.9333333333333333,,,60,
+m_chest,ctrate,"emphysema-class fraction minus u5a_wide, CT-RATE controls",0.06490024845019507,-0.03024006789367718,0.1639414727680512,15,
+m_chest,merlin,"emphysema-class fraction minus u5a_wide, Merlin lung bases",0.3231640832561979,0.28143503274421905,0.36465441715051033,30,
+m_all,ctrate,"emphysema-class fraction minus u5a_wide, CT-RATE controls",0.07233599730023527,-0.014559799280938729,0.1596105853042037,15,
+m_all,merlin,"emphysema-class fraction minus u5a_wide, Merlin lung bases",0.24446236535705468,0.20287096808880542,0.2880470017282258,30,

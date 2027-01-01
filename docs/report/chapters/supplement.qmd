@@ -99,6 +99,80 @@ The literature table: `reports/e06/tissue_properties.csv`; sources and access no
 - **Lung mask:** box-majority lung group, i.e. lung, lung parenchyma, emphysema, vessel and fissure.
 - **Clinical line:** fitted on 335 CT-RATE non-contrast patients without any lung finding in the report labels (TotalSegmentator lungs, 3 mm interior).
 
+## Phase III final stage: run IDs (2027-01-01)
+
+| Step | Job | Snapshot |
+|---|---|---|
+| M-ALL-long stopped at step 125,000 (checkpoint copied, sha256 `f2ff12d8d48ccafa7123d312a0ad32546481725ea2ba93d9414bf5e6ae1aeaaa`) | 215058 (cancelled) | `code/e11-9aad86b` |
+| VAL prediction, M-ALL-long@125k (4 GPUs) | 215271 | `code/e11-7d06d91` |
+| Subject statistics M-MIX46 / M-ALL-long | 215274 / 215277 | `code/e11-7d06d91`, `e11-9384c3c` |
+| Within-subject statistics, 7 models (E09.3) | 215276 | `code/e11-9384c3c` |
+| Lesions M-MIX46 / M-ALL-long | 215275 / 215278 | `code/e11-7d06d91`, `e11-9384c3c` |
+| Clinical inference M-CHEST, M-ALL (slab 48) | 215058 steps | `code/e11-7d06d91` |
+| Clinical measures M-CHEST, M-ALL | 215272, 215273 | `code/e11-7d06d91` |
+| Clinical inference + measures M-MIX46, M-ALL-long | 215291–215293 | `code/e11-c613aab` |
+| F19 extraction | 215279 | `code/e11-9637acd` |
+| Local synthesis (pers.py, matrix.py, analyze.py, clin_summary.py, lesion_summary.py, figures) | — | branch `experiment/e11-multicohort` |
+
+Checks: every model evaluated on the same 29 VAL phantoms (asserted in `pers.py`) and the same 415 lesions and 60 clinical cases (asserted). Clinical slab 48 vs slab 96 gave identical lung outputs to 4 decimals on 4 cases.
+
+## Personalisation, all tissues and models {#sec-s-p3-pers}
+
+Each cell: recovery slope / gain vs training mean / between-subject SD ratio / voxel MAE interior (boundary), mg/cm³. Evidence with 95% CIs for every metric: `reports/e11/pers_summary.csv`; per subject: `pers_subject.csv.gz`.
+
+{{< include _p3/p3_pers_tables.md >}}
+
+## Post-hoc calibration, all rows {#sec-s-p3-cal}
+
+Leave-one-subject-out within cohort × tissue (3 mm interior). Change CI from a subject bootstrap. Evidence: `reports/e11/calibration_loo.csv`.
+
+{{< include _p3/p3_calibration.md >}}
+
+## Cross-cohort paired differences {#sec-s-p3-matrix}
+
+Per VAL phantom; mean difference [95% CI] (phantoms better / n). Evidence: `reports/e11/paired_vs_ref.csv`, `matrix_subject.csv`.
+
+{{< include _p3/p3_matrix.md >}}
+
+## Lesions by size {#sec-s-p3-lesions}
+
+Lung: contrast recovery; liver: predicted density contrast (g/cm³). CI by bootstrap over subjects. Evidence: `reports/e10/lesion_size_summary.csv`.
+
+{{< include _p3/p3_lesions.md >}}
+
+## Clinical transfer, all effects {#sec-s-p3-clin}
+
+Evidence: `reports/e11/clin_effects.csv`, `clin_case.csv` (public case IDs), `clin_kernel.csv`. HU-implied density effect uses 0.00105 g/cm³ per HU (E06). "Outside phantom range" compares the organ mean with the TRAIN phantom min–max.
+
+{{< include _p3/p3_clinical.md >}}
+
+## Earlier Phase III figures (u5a_wide only, superseded by F09–F11)
+
+![Personalisation gain per tissue and estimator, u5a_wide (December). [PNG](../figures/e07/f09_gain_m_copd.png)](../figures/e07/f09_gain_m_copd.png)
+
+![Subject-level true vs estimated mean density, COPD validation, u5a_wide. [PNG](../figures/e07/f10_scatter_m_copd_copd.png)](../figures/e07/f10_scatter_m_copd_copd.png)
+
+## Clinical variability and organ covariance (E08 details)
+
+![Unique variance share of each factor group (CT-RATE non-contrast). [PNG](../figures/e08/f05b_confounders.png)](../figures/e08/f05b_confounders.png)
+
+| Organ | Raw SD (HU) | Residual SD | R² [95% CI] | Main factor (unique R²) |
+|---|---|---|---|---|
+| Lungs | 93.7 | 66.5 | 0.50 [0.47, 0.54] | lung volume 0.32 |
+| Muscle | 15.5 | 9.9 | 0.59 [0.55, 0.64] | age 0.38 |
+| Vertebrae | 60.1 | 49.1 | 0.33 [0.29, 0.39] | age 0.23 |
+| Fat | 12.6 | 11.2 | 0.20 [0.17, 0.25] | sex 0.09, scanner 0.06 |
+| Liver | 10.4 | 9.5 | 0.16 [0.13, 0.20] | dose 0.03 |
+| Aorta (blood) | 4.6 | 4.2 | 0.17 [0.14, 0.21] | sex 0.07 |
+| Spleen | 4.8 | 4.2 | 0.24 [0.20, 0.30] | scanner 0.03 |
+| Kidney | 5.8 | 5.3 | 0.15 [0.12, 0.22] | scanner 0.04 |
+
+![Between-patient Spearman correlations: clinical (raw and adjusted), phantom truth, phantom recon. [PNG](../figures/e08/f06_correlations.png)](../figures/e08/f06_correlations.png)
+
+- Merlin venous: contrast timing explains 22% of liver, 25% of spleen and 50% of kidney variance.
+- TrueCT truth: every organ pair |ρ| ≤ 0.30 (independent sampling). Patients: aorta–heart 0.66, spleen–kidney 0.51 (non-contrast); spleen–aorta 0.79 (contrast). TrueCT recon: false coupling of aorta, muscle and bone (0.64–0.78) from the shared per-phantom offset.
+- Evidence: `reports/e08/confounders.csv`, `correlations.csv`.
+
 # HU variability: TrueCT against clinical CT (details) {#sec-s-huvar}
 
 Main text: [report](report.qmd#sec-huvar). Code: `experiments/e05/huvar.py` (measurement) and `huvar_summary.py` (statistics and figures), branch `experiment/e05-anatomy`. Evidence: `reports/e05/huvar/`.

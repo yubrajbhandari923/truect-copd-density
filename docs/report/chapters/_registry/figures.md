@@ -145,3 +145,51 @@
 - `$W/private/cvit_pres/`: Clinical slices and renders for talks. *RealCT-P26-s04, RealCT-P51-s04.* **Caution:** Patient-derived: never commit or upload.
 
 - `$W/private/e05_failure3d/`: Clinical failure volumes and renders. *RealCT-P26-s04, P34-s06, P51-s04.* **Caution:** Patient-derived: never commit or upload.
+
+## Phase III: phantom physics
+
+![F01 cohorts and physical-property coverage: subject means vs reference; within vs between SD. *TrueCT TRAIN+VAL truth.*](../figures/e11/f01_inventory.png){loading="lazy" group="Phase II"}
+
+![F02 matched recon, ideal HU, density, class and iodine views. *one VAL phantom per cohort.*](../figures/e11/f02_matched_views.png){loading="lazy" group="Phase II"}
+
+![F03 tissue density and HU: literature vs TrueCT vs clinical. *literature, TrueCT, CT-RATE.* **Caution:** Clinical HU is reconstructed HU; phantom HU is 64 keV.](../figures/e06/f03_tissue_properties.png){loading="lazy" group="Phase II"}
+
+![F04 HU change for joint composition changes at several energies. *calculation.*](../figures/e06/f04_sensitivity_curves.png){loading="lazy" group="Phase II"}
+
+![F05b unique variance share of technical and patient factors in organ HU. *CT-RATE n = 1,285.*](../figures/e08/f05b_confounders.png){loading="lazy" group="Phase II"}
+
+![F06 between-patient organ correlations: clinical vs phantom truth vs phantom recon. *CT-RATE, Merlin, TrueCT.*](../figures/e08/f06_correlations.png){loading="lazy" group="Phase II"}
+
+![F07 model x cohort density MAE and Dice. *VAL, 3 cohorts, 7 models.*](../figures/e11/f07_generalisation.png){loading="lazy" group="Phase II"}
+
+![F08 organ x model voxel MAE: interior, boundary, whole, raw-HU column. *VAL, 7 models.*](../figures/e11/f08_organ_model_mae.png){loading="lazy" group="Phase II"}
+
+![F09 gain over the training mean: references, HU estimators, reference-informed, 5 models. *VAL, interior.* **Caution:** n = 9-10 per cohort.](../figures/e11/f09_reference_vs_learned.png){loading="lazy" group="Phase II"}
+
+![F10 true vs predicted patient offsets, 7 models. *VAL, interior.*](../figures/e11/f10_offsets.png){loading="lazy" group="Phase II"}
+
+![F11 organ x model slope, SD ratio and gain. *VAL, interior.*](../figures/e11/f11_slope_heatmap.png){loading="lazy" group="Phase II"}
+
+![F12 anatomical (fractions) vs physical (densities) sources of whole-lung variance. *COPD, LungLesions truth.*](../figures/e07/f12_decomposition.png){loading="lazy" group="Phase II"}
+
+![F13 local heterogeneity: within-subject r and amplitude vs raw HU; spurious texture. *VAL, interior.*](../figures/e11/f13_local_heterogeneity.png){loading="lazy" group="Phase II"}
+
+![F14 lesion contrast recovery and class recall vs size. *VAL lesions, 7 models.*](../figures/e10/f14_lesions.png){loading="lazy" group="Phase II"}
+
+![F15 clinical model output vs raw HU, 3 models. *CT-RATE 30, Merlin 30.* **Caution:** No density truth: plausibility only.](../figures/e11/f15_clinical.png){loading="lazy" group="Phase II"}
+
+![F16 lung biomarkers when only tissue properties change. *56 COPD phantoms.*](../figures/e10/f16_lung_sensitivity.png){loading="lazy" group="Phase II"}
+
+![F17 emphysema extent vs ideal and reconstructed biomarkers. *56 COPD phantoms.*](../figures/e10/f17_extent_vs_biomarkers.png){loading="lazy" group="Phase II"}
+
+![F18 paired virtual imaging: biomarkers by tissue model and acquisition. *10 COPD VAL, simulation.*](../figures/e10/f18_vit.png){loading="lazy" group="Phase II"}
+
+![F19a every model on the same slice, prediction and error. *VAL median-error cases.*](../figures/e11/f19_models_median.png){loading="lazy" group="Phase II"}
+
+![F19b every model on the same slice, prediction and error. *VAL largest-error cases.*](../figures/e11/f19_models_worst.png){loading="lazy" group="Phase II"}
+
+![F20 which tissues benefit from personalisation. *VAL, interior.* **Caution:** Best learned = max over models (optimistic).](../figures/e11/f20_summary.png){loading="lazy" group="Phase II"}
+
+![Earlier personalisation gain figure (u5a_wide only). *VAL, u5a_wide.* **Caution:** Superseded by F09.](../figures/e07/f09_gain_m_copd.png){loading="lazy" group="Phase II"}
+
+![Earlier subject-level scatter (u5a_wide only). *COPD VAL, u5a_wide.* **Caution:** Superseded by F10.](../figures/e07/f10_scatter_m_copd_copd.png){loading="lazy" group="Phase II"}

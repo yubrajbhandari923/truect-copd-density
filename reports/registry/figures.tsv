@@ -64,3 +64,26 @@ Not on this website	$W/results/e02/<run>/overlay_<step>_10379.png	COPD VAL, subj
 Not on this website	$W/results/realct/showcase/renders/	3 TrueCT VAL and 3 clinical cases	Composed showcase figures and panels.	Contains clinical cases: do not publish.
 Not on this website	$W/private/cvit_pres/	RealCT-P26-s04, RealCT-P51-s04	Clinical slices and renders for talks.	Patient-derived: never commit or upload.
 Not on this website	$W/private/e05_failure3d/	RealCT-P26-s04, P34-s06, P51-s04	Clinical failure volumes and renders.	Patient-derived: never commit or upload.
+Phase III: phantom physics	docs/report/figures/e11/f01_inventory.png	TrueCT TRAIN+VAL truth	F01 cohorts and physical-property coverage: subject means vs reference; within vs between SD.	
+Phase III: phantom physics	docs/report/figures/e11/f02_matched_views.png	one VAL phantom per cohort	F02 matched recon, ideal HU, density, class and iodine views.	
+Phase III: phantom physics	docs/report/figures/e06/f03_tissue_properties.png	literature, TrueCT, CT-RATE	F03 tissue density and HU: literature vs TrueCT vs clinical.	Clinical HU is reconstructed HU; phantom HU is 64 keV.
+Phase III: phantom physics	docs/report/figures/e06/f04_sensitivity_curves.png	calculation	F04 HU change for joint composition changes at several energies.	
+Phase III: phantom physics	docs/report/figures/e08/f05b_confounders.png	CT-RATE n = 1,285	F05b unique variance share of technical and patient factors in organ HU.	
+Phase III: phantom physics	docs/report/figures/e08/f06_correlations.png	CT-RATE, Merlin, TrueCT	F06 between-patient organ correlations: clinical vs phantom truth vs phantom recon.	
+Phase III: phantom physics	docs/report/figures/e11/f07_generalisation.png	VAL, 3 cohorts, 7 models	F07 model x cohort density MAE and Dice.	
+Phase III: phantom physics	docs/report/figures/e11/f08_organ_model_mae.png	VAL, 7 models	F08 organ x model voxel MAE: interior, boundary, whole, raw-HU column.	
+Phase III: phantom physics	docs/report/figures/e11/f09_reference_vs_learned.png	VAL, interior	F09 gain over the training mean: references, HU estimators, reference-informed, 5 models.	n = 9-10 per cohort.
+Phase III: phantom physics	docs/report/figures/e11/f10_offsets.png	VAL, interior	F10 true vs predicted patient offsets, 7 models.	
+Phase III: phantom physics	docs/report/figures/e11/f11_slope_heatmap.png	VAL, interior	F11 organ x model slope, SD ratio and gain.	
+Phase III: phantom physics	docs/report/figures/e07/f12_decomposition.png	COPD, LungLesions truth	F12 anatomical (fractions) vs physical (densities) sources of whole-lung variance.	
+Phase III: phantom physics	docs/report/figures/e11/f13_local_heterogeneity.png	VAL, interior	F13 local heterogeneity: within-subject r and amplitude vs raw HU; spurious texture.	
+Phase III: phantom physics	docs/report/figures/e10/f14_lesions.png	VAL lesions, 7 models	F14 lesion contrast recovery and class recall vs size.	
+Phase III: phantom physics	docs/report/figures/e11/f15_clinical.png	CT-RATE 30, Merlin 30	F15 clinical model output vs raw HU, 3 models.	No density truth: plausibility only.
+Phase III: phantom physics	docs/report/figures/e10/f16_lung_sensitivity.png	56 COPD phantoms	F16 lung biomarkers when only tissue properties change.	
+Phase III: phantom physics	docs/report/figures/e10/f17_extent_vs_biomarkers.png	56 COPD phantoms	F17 emphysema extent vs ideal and reconstructed biomarkers.	
+Phase III: phantom physics	docs/report/figures/e10/f18_vit.png	10 COPD VAL, simulation	F18 paired virtual imaging: biomarkers by tissue model and acquisition.	
+Phase III: phantom physics	docs/report/figures/e11/f19_models_median.png	VAL median-error cases	F19a every model on the same slice, prediction and error.	
+Phase III: phantom physics	docs/report/figures/e11/f19_models_worst.png	VAL largest-error cases	F19b every model on the same slice, prediction and error.	
+Phase III: phantom physics	docs/report/figures/e11/f20_summary.png	VAL, interior	F20 which tissues benefit from personalisation.	Best learned = max over models (optimistic).
+Phase III: phantom physics	docs/report/figures/e07/f09_gain_m_copd.png	VAL, u5a_wide	Earlier personalisation gain figure (u5a_wide only).	Superseded by F09.
+Phase III: phantom physics	docs/report/figures/e07/f10_scatter_m_copd_copd.png	COPD VAL, u5a_wide	Earlier subject-level scatter (u5a_wide only).	Superseded by F10.

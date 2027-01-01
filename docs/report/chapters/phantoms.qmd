@@ -1,7 +1,7 @@
 ---
 title: "Patient-specific physics of computational phantoms"
-subtitle: "Phase III: reference tissue properties, physiological and imaging variability, multi-cohort learning, disease modelling"
-date: 2026-12-30
+subtitle: "Phase III: what a CT can tell us about a patient's own tissue, and what the phantoms and models do with it"
+date: 2027-01-01
 number-sections: true
 toc-depth: 2
 bibliography: ../references.bib
@@ -10,476 +10,408 @@ bibliography: ../references.bib
 ::: {.callout-important}
 ## Read this first
 
-1. **No held-out test result.** E04 was not run. All phantom numbers use training or validation subjects only.
-2. **Clinical CT has no density truth.** Clinical data test plausibility and associations, not accuracy.
-3. **Monoenergetic HU (phantom truth) and reconstructed HU (scanner images) are different quantities.** They are shown side by side, never treated as the same.
-4. **This page is updated as experiments finish.** Sections marked *running* have no result yet.
+1. **No held-out test result.** E04 was not run; the test phantoms were never opened. All phantom numbers use training or validation (VAL) phantoms. VAL has only 9–10 phantoms per cohort, so intervals are wide.
+2. **Clinical CT has no density truth.** Clinical results show sensitivity and plausibility, not accuracy.
+3. **Two kinds of reference are kept apart.** *Documented* = the TrueCT/ICRU material value. *Training mean* = the average of the training phantoms. Which one you compare against can flip a conclusion (@sec-p3-pers).
+4. **Monoenergetic HU (phantom truth) and reconstructed HU (scanner images) are different quantities.**
 :::
 
-Earlier results (the U-Net's capabilities, HU variability of TrueCT vs clinical CT) are in the [main report](report.qmd). Details for this page are in the [supplement](supplement.qmd#sec-s-p3).
+Detailed tables: [supplement](supplement.qmd#sec-s-p3). Earlier results: [main report](report.qmd).
 
 # Summary {#sec-p3-summary}
 
-**Goal.** Make computational phantoms physically realistic for imaging simulation: know when reference tissue properties are enough, what a single-energy CT can add per patient, and how phantom assumptions change imaging biomarkers.
+**Goal.** Make computational phantoms physically realistic for imaging simulation: know when reference tissue values are enough, what a single-energy CT can add for one patient, and how phantom assumptions change imaging biomarkers.
 
-| Question | Answer so far | Evidence | Status |
+**Central finding.** A model can be better on average and still worse for the individual. Aggregate density error (MAE) mostly reflects anatomy, i.e. whether each voxel gets the right tissue. Recovering *this* patient's tissue density is a separate ability. It appears only where patients really differ and the CT can see the difference: emphysema, fat, and liver in the contrast cohort.
+
+| Question | Answer | Evidence | Status |
 |---|---|---|---|
-| Are TrueCT soft tissues like reference tissue? | Yes for muscle, blood, liver, spleen, kidney (densities inside the literature range). Fat is lighter than every reference (0.918 vs 0.93–0.97 g/cm³). "Cortical" bone labels are not cortical bone (1.17 vs 1.85–1.92 g/cm³) | @sec-p3-ref | Verified |
-| What sets monoenergetic HU in soft tissue? | Density. +1% density = +10.5 HU; swapping 1% of mass for lipid or protein at fixed density = less than 1 HU. Composition matters only through density, or through calcium and iodine | @sec-p3-atten | Verified (calculation) |
-| Is the official reconstruction a scaled copy of the truth? | No. It behaves like a ~74 keV image with a −35 HU offset and 7% gain loss. The effective energy rises with body size (beam hardening); the offsets come from the projections, not the reconstruction step | @sec-p3-recon | Verified (90 phantoms) |
-| How much clinical HU spread is explained by measured factors? | Little for blood and organs (R² 0.15–0.24); muscle 0.59 (age); lungs 0.50 (lung volume); bone 0.33 (age) | @sec-p3-clin | Verified (n = 1,285) |
-| How sensitive are emphysema biomarkers to tissue assumptions? | Very. Phantom emphysema is one density per phantom (SD 4 HU), just above −950 HU, so LAA−950 of the truth is 0% or ≈ extent depending on one number. Plausible property choices move LAA−950 by 4.6 pp and Perc15 by 121 HU on identical anatomy | @sec-p3-disease | Verified (56 phantoms) |
-| Does the tissue model change simulated biomarkers? | Mean lung HU: only through density. LAA−950: through tissue model × dose × kernel. Clinically calibrated lungs add 5.6 pp at full dose and 9.4 pp at half dose with a sharp kernel, under 1 pp when smoothed | @sec-p3-vit | Verified (10 phantoms, simulation) |
-| Can single-energy CT reveal a patient's tissue density? | Only where differences are large: emphysema (gain 0.78) and fat (0.6–0.8); partly muscle (0.3). Not for blood, bone, liver, spleen or kidney: the recon's per-scan error is 3–17× the true spread | @sec-p3-eb | Verified (TRAIN fit, VAL test) |
-| Does the U-Net recover individual tissue density? | Only for emphysema (gain 0.66) and partly fat (0.45). Whole-lung recovery (0.97) is anatomy: training-mean densities on the predicted classes reach 0.96. Reference-informed estimation beats the network for fat, muscle and parenchyma | @sec-p3-pers | Verified (COPD validation, n = 10) |
-| Does training on more cohorts help? | Only for the anatomy added. Specialists win on their own cohort; COPD needs emphysema in training. COPD + lung lesions is free; adding the contrast abdomen matches the liver specialist but costs 11% on COPD and brings back the lesion-iodine error; exposure control pending | @sec-p3-mc | Partly (5 of 7 models) |
-| Do organs co-vary in patients? | Yes: blood-rich organs move together in non-contrast CT (aorta–heart ρ 0.66, spleen–kidney 0.51). TrueCT truth has no such coupling; its reconstruction adds a false one (shared offsets) | @sec-p3-cov | Verified |
+| Which tissues need individual values? | Emphysema (and so whole-lung density), fat, liver with contrast. Partly muscle | @sec-p3-pers | Verified (VAL, n = 9–10) |
+| Which are fine with a reference value? | Blood, spleen, kidney, muscle, trabecular bone, lung parenchyma: the training mean is as good as any estimate | @sec-p3-pers | Verified |
+| How much "personalisation" is anatomy? | Almost all of whole-lung recovery (gain 0.96 from correct tissue labels alone vs 0.97 for the network) | @sec-p3-pers | Verified |
+| Does better MAE mean better personalisation? | No. M-MIX46 ≈ M-ALL in MAE, but emphysema gain −0.01 vs 0.60 | @sec-p3-size | Verified |
+| What does more training data do? | More *cohorts*: learns the added anatomy, no transfer beyond it. More *patients with the disease*: better disease personalisation. More *steps*: fixes most of the apparent negative transfer | @sec-p3-size | Partly isolated (one seed) |
+| Is local texture recovered? | Placed better than raw HU (r 0.43–0.56 vs 0.19–0.33) but at half the amplitude. Uniform tissues get 5–30 mg/cm³ of fake texture | @sec-p3-local | Verified |
+| Does a post-hoc correction help? | Shifting the subject mean (not rescaling voxels) removes the parenchyma bias and de-shrinks emphysema without adding noise | @sec-p3-cal | Verified (leave-one-out) |
+| Do the models transfer to clinical CT? | Partly. All models see ~20% of the steatosis signal. The multi-cohort models are *more* sensitive to the reconstruction kernel than u5a_wide and read clinical liver as muscle | @sec-p3-clin-transfer | Plausibility only |
+| How much do tissue assumptions move biomarkers? | A lot: LAA−950 by 4.6 pp and Perc15 by 121 HU on identical anatomy; +5.6 to +9.4 pp after noise | @sec-p3-disease | Verified (simulation) |
+| What is missing from the phantoms? | Realistic between-patient variation (soft tissue is a ±1.5% uniform jitter), emphysema texture, joint organ variation, correct fat and bone densities | @sec-p3-pop, @sec-p3-ref | Verified |
 
-# Data and pipeline {#sec-p3-data}
+Final assessment, costs and the recommended E04 protocol: @sec-p3-final.
 
-![Matched views on the 0.6 mm CT grid, one typical validation phantom per cohort (the one with the median u5a_wide error). Same slice in every column. Ideal HU is exact for single-material voxels. [PDF-quality PNG](../figures/e11/f02_matched_views.png)](../figures/e11/f02_matched_views.png){#fig-p3-views}
+# Physical foundations {#sec-p3-physics}
 
-- **Cohorts.** COPD (46 train / 10 val / 11 test), LungLesions (45/10/11; 12403 has no material table and is excluded), LiverLesions (45/10/11). Test subjects were never opened.
-- **Truth.** Each phantom is a 0.25 mm label volume with a per-subject material table (elemental mass fractions and density per organ ID). Targets are exact box averages on the 0.6 mm CT grid.
-- **Contrast.** Only LiverLesions has iodine: liver, spleen, kidney, pancreas, aorta and lesions. The iodine mass fraction is the same in every phantom.
-- **Recon.** One official reconstruction per phantom (120 kVp, water beam-hardening correction, kernel unknown). LiverLesions recons cover a ~115 mm slab with ~1.2 mm slices.
+## Tissue reference properties {#sec-p3-ref}
 
-# Tissue reference properties {#sec-p3-ref}
+**Question.** How do TrueCT tissue properties compare with published tissue data?
 
-**Question.** How do TrueCT tissue properties compare with published tissue data, and what is known about real variability?
+**Method.** A literature table: one row per tissue, source and variant (127 rows, 22 tissues, 10 sources: ICRU 44/46, ICRP 89/110, Woodard & White 1986 via @schneider_2000, Kanematsu 2016, measured studies). Evidence: `reports/e06/tissue_properties.csv`.
 
-**Method.** A literature table with one row per tissue, source and variant. It gives density, elemental mass fractions and, where reported, measured spread, n and method. Values are copied only from sources that were read; secondary sources are marked as such. Evidence: `reports/e06/tissue_properties.csv` and its `README.md`.
+![Literature vs TrueCT vs clinical CT. Left: mass density. Right: 64 keV HU for phantoms and literature compositions; reconstructed HU for CT-RATE (not the same quantity). [PNG](../figures/e06/f03_tissue_properties.png)](../figures/e06/f03_tissue_properties.png){#fig-p3-tissue}
 
-**Data.** 127 rows, 22 tissues, 10 sources:
+- **Soft organs match.** Muscle 1.051, blood 1.061, liver 1.063, spleen 1.065, kidney 1.056 g/cm³, all within the reference range 1.04–1.07.
+- **Fat is too light** (0.918 vs 0.93–0.97 g/cm³ in every reference).
+- **"Cortical" bone labels are not cortical bone** (1.17 vs 1.85–1.92 g/cm³).
+- **No measured between-person spread** with a sample size exists in the sources read. Reference tables give one value or a few variants.
 
-- **Sources:** ICRU 44/46, ICRP 89/110, Woodard & White 1986 (through @schneider_2000), Kanematsu 2016, and measured studies.
-- **Status:** 117 reference values, 5 derived, 4 measured, 1 imaging-derived.
+## What sets the attenuation? {#sec-p3-atten}
 
-![Literature vs TrueCT vs clinical CT. Left: mass density. Right: HU: 64 keV for the phantoms and for literature compositions; reconstructed HU for CT-RATE patients (not the same quantity). TrueCT bars are material-table entries, one per organ ID (unweighted). [PNG](../figures/e06/f03_tissue_properties.png)](../figures/e06/f03_tissue_properties.png){#fig-p3-tissue}
+$\mu(E) = \rho \sum_j w_j (\mu/\rho)_j(E)$, $\mathrm{HU}_E = 1000(\mu/\mu_w - 1)$; validated against DukeSim tables to < 0.005 HU (`experiments/e06/`).
 
-**Results.**
-
-- **Soft organs match reference values.** Muscle 1.051, blood 1.061, liver 1.063, spleen 1.065 and kidney 1.056 g/cm³ (phantom medians) fall within or near the reference range, 1.04–1.07 g/cm³.
-- **Fat is too light.** Phantom adipose is 0.918 g/cm³ (P5–P95 0.907–0.934). Every reference value is higher (0.93–0.97), as is the only measured range (0.925–0.970, 6 cadavers). This fits phantom fat reading about 15 HU below clinical fat ([main report](report.qmd#sec-huvar)).
-- **"Cortical" labels are not cortical bone.** Phantom rib and spine cortex labels are 1.17 g/cm³ (0.95–1.39); cortical bone is 1.85–1.92. Trabecular labels (1.06 g/cm³) sit at the low end of spongiosa values (1.07–1.18; one measured value 1.08).
-- **Skin composition differs.** Phantom skin has reference density (1.09) but 64 keV HU of 35, against 63–73 for the reference compositions.
-- **No measured between-person spread.** None of the sources read reports an SD with n for any tissue. Reference tables give one "standard" value, sometimes three variants (Woodard & White #1–#3). So "physiological variability" in the literature is mostly *variants*, not measured distributions. The best measured spreads are imaging-derived, e.g. liver fat by MRS (median 4.7%, n = 2,349).
-
-**Interpretation.** At the reference level, TrueCT soft tissue is sound. The gaps are fat density, bone, skin and the absence of any defensible measured spread to sample from. "±15 HU" is a modelling choice, not a measured distribution.
-
-# What sets the attenuation? {#sec-p3-atten}
-
-**Question.** For a tissue, which physical parameter changes its HU most: density or composition?
-
-**Method.**
-
-- **Attenuation:** $\mu(E) = \rho \sum_j w_j (\mu/\rho)_j(E)$, with $\mathrm{HU}_E = 1000\,(\mu/\mu_w - 1)$.
-- **Elemental data:** xraylib (13 elements). Water matches NIST XCOM at 40–100 keV within 0.5%.
-- **Validation:** for every TrueCT material row (10,192 rows, 166 phantoms, 8 energies), this reproduces the DukeSim attenuation tables to < 0.005 HU. That holds after mass fractions are renormalised: some skin and lung tables sum to 0.96–0.99, and DukeSim evidently renormalises.
-- **Sensitivity (not human ranges):**
-  - **A:** density alone.
-  - **B:** composition alone, at fixed density.
-  - **C:** physically joint changes, mixing with additive volumes: lipid into liver or muscle, mineral into marrow, air into lung tissue, iodine into blood.
-
-Code: `experiments/e06/atten.py`, `sens.py`. Evidence: `reports/e06/sensitivity.json`.
-
-![Joint changes: 64 keV and other energies. Lipid lowers liver HU mainly through density; mineral and iodine change HU strongly and depend on energy. [PNG](../figures/e06/f04_sensitivity_curves.png)](../figures/e06/f04_sensitivity_curves.png){#fig-p3-sens}
-
-**Results at 64 keV.**
-
-| Change | Δ density (g/cm³) | Δ HU |
+| Change at 64 keV | Δ density (g/cm³) | Δ HU |
 |---|---|---|
-| +1% density, soft tissue (composition fixed) | +0.011 | +10.5 |
-| 1% of mass → lipid, density fixed | 0 | −0.4 |
-| 1% of mass → protein, density fixed | 0 | −0.6 |
-| 1% of mass → hydroxyapatite, density fixed | 0 | +8.6 |
+| +1% density, soft tissue | +0.011 | +10.5 |
+| 1% of mass → lipid or protein, density fixed | 0 | −0.4 / −0.6 |
 | Liver +10% lipid (volumes add) | −0.017 | −21 |
 | Lung air fraction 0.85 → 0.90 | −0.052 | −52 |
-| Marrow +5% mineral (volumes add) | +0.041 | +91 |
-| Blood +1 mg/mL iodine | 0 | +31 (81 at 40 keV, 6.5 at 120 keV) |
+| Blood +1 mg/mL iodine | 0 | +31 |
 
-**Interpretation.**
+![Joint composition changes at several energies. [PNG](../figures/e06/f04_sensitivity_curves.png)](../figures/e06/f04_sensitivity_curves.png){#fig-p3-sens}
 
-- **Soft tissue:** HU is a density measurement. Water, lipid and protein differ in composition, but at equal density they attenuate almost alike. So a CT can only report their composition through the density change it causes. Steatosis is a clear example: about −2 HU per percent of lipid, almost all through density.
-- **Bone and contrast:** calcium and iodine break this rule. They add attenuation well beyond their mass, and the effect depends strongly on energy. One HU value cannot separate their density from their composition.
+**Meaning.** In soft tissue, HU measures density; composition matters only through density. Calcium and iodine break this rule: they add attenuation far beyond their mass. So a model that sees iodine can mistake it for mass (@sec-p3-lesions).
 
-# How the official reconstruction relates to the truth {#sec-p3-recon}
+## How the official reconstruction relates to the truth {#sec-p3-recon}
 
-**Question.** Why does the TrueCT recon read soft tissue 31–35 HU and bone 142 HU below its own 64 keV truth ([main report](report.qmd#sec-huvar))? Is it an energy effect, a calibration effect, or both?
+- **Model:** recon = a + b·HU~E~ fitted per phantom on pure voxels of large tissues. Best fit E = 74 keV (IQR 73–76), a = −35 HU, b = 0.93; residual 14 HU. No single energy fits alone (fat matches 64 keV, bone 83, iodinated liver 103).
+- **The offset varies between phantoms** (SD 17–26 HU ≈ 0.016–0.025 g/cm³). That is *larger* than the true between-phantom spread of soft tissue (≈ 0.008 g/cm³, @sec-p3-pop). This one fact limits soft-tissue personalisation from these recons.
+- **Cause:** already in the projections (a LEAP FBP of the official projections reproduces the recon within 2 HU). Effective energy rises with body size (Spearman 0.80): beam hardening with a water-only correction.
+- Evidence: `reports/e08/recon_*.csv`, `recon_vs_body_size.json`. *Not run:* homogeneous-insert simulations (E08.1).
 
-**Available stages.** The data include the phantom (density and composition), the attenuation tables at 1–120 keV, the raw projections (water beam-hardening corrected, according to the documentation), and the official recon. No intermediate (noiseless) recon is supplied. The documentation calls the truth 70 keV; the paper says 64 keV.
+# Phantom and patient populations {#sec-p3-pop}
 
-**Method (image-free).** For every train/val phantom and class, take the mean recon HU of *pure* voxels, i.e. CT voxels fully inside one material. Compare it with the ideal HU of the same voxels at every energy from 20 to 150 keV. Then fit one model per phantom:
+**Question.** What varies between TrueCT phantoms, and how does that compare with patients?
 
-$$\text{recon} = a + b\cdot \mathrm{HU}_E,$$
+![F01. Cohorts, and how much each tissue's subject mean varies (middle) and varies within a subject vs between subjects (right). Phantom truth only. [PNG](../figures/e11/f01_inventory.png) · [PDF](../figures/e11/f01_inventory.pdf)](../figures/e11/f01_inventory.png){#fig-p3-f01}
 
-choosing *E* by least squares. Only large uniform tissues are used: air, lung, fat, muscle, blood and trabecular bone, plus liver, spleen and kidney when present. Pure voxels of thin structures are still blurred by the recon, so they are left out. Code: `experiments/e08/calib.py`. Evidence: `reports/e08/recon_*.csv`.
+![F02. Matched views, one typical validation phantom per cohort. [PNG](../figures/e11/f02_matched_views.png)](../figures/e11/f02_matched_views.png){#fig-p3-views}
 
-| Tissue (median over phantoms) | 64 keV truth | Recon | Recon − truth | Energy that matches |
+- **Cohorts:** COPD 46 train / 10 VAL / 11 test; LungLesions 45/10/11; LiverLesions 44/9/11 after QC (details in the supplement). Only LiverLesions has iodine.
+- **Soft tissue is one number per phantom, jittered ±1.5%.** Muscle, blood, liver, spleen, kidney: subject means span 2.3–3.1% of the mean, uniformly (SD ≈ 8 mg/cm³). Within a phantom the SD is below 1 mg/cm³: no texture at all.
+- **Lung parenchyma is the opposite:** within-phantom SD 56 mg/cm³, between-phantom SD 4–5 mg/cm³.
+- **Emphysema:** one density per phantom (within SD 5 mg/cm³), between-phantom SD 23 mg/cm³. Whole-lung density differs mainly through *how much* emphysema a phantom has (96% of its variance, F12).
+- **Documented values are not the phantom values** for fat/'body' (phantom 28–33 mg/cm³ lower), trabecular bone (72 lower) and lung parenchyma (23 higher).
+
+**Patients differ in other ways** (E08, CT-RATE n = 1,285 non-contrast): measured factors explain 50% of lung HU variance (mainly lung volume), 59% of muscle (age), and only 15–24% of blood and organ HU. Blood-rich organs vary *together* in patients (aorta–heart ρ 0.66, spleen–kidney 0.51); TrueCT organs are sampled independently, and its recon adds a false coupling through the shared offset. Details: [F05b](../figures/e08/f05b_confounders.png), [F06](../figures/e08/f06_correlations.png) and the supplement.
+
+**Implication.** What a model can "personalise" in these phantoms is bounded by what varies. For soft tissue, the true signal (±1.5%) is smaller than the recon's own per-scan offset.
+
+# Methods: models and evaluation {#sec-p3-methods}
+
+## Seven models, one architecture {#sec-p3-models}
+
+All are the u5a_wide 3D U-Net (DynUNet, 70M parameters, 30 output classes + density), global batch 16, 128³ patches, same loss and schedule. Sampling: a cohort uniformly, then a subject uniformly. No new architecture and no new training in this final stage.
+
+| Model | Training phantoms (COPD / LungL / LiverL) | Steps | Patches per cohort | What it tests |
 |---|---|---|---|---|
-| Air (airways) | −999 | −973 | +26 | none |
-| Lung parenchyma | −721 | −686 | +34 | none |
-| Fat | −111 | −112 | 0 | 64 keV |
-| Muscle | +44 | +1 | −42 | none (too low at any energy) |
-| Blood (aorta) | +59 | +3 | −52 | none |
-| Trabecular bone (spine) | +252 | +105 | −147 | 83 keV |
-| Liver, iodinated | +167 | +67 | −100 | 103 keV |
+| M-COPD (= u5a_wide) | 46 / – / – | 75k | 1.2M | baseline |
+| M-LUNG | – / 45 / – | 75k | 1.2M | specialist |
+| M-LIVER | – / – / 44 | 75k | 1.2M | specialist (contrast) |
+| M-CHEST | 46 / 45 / – | 75k | 0.6M | two chest cohorts |
+| M-ALL | 46 / 45 / 44 | 75k | 0.4M | all cohorts |
+| M-MIX46 | 15 / 15 / 16 | 75k | 0.4M | M-ALL with a third of the phantoms |
+| M-ALL-long | 46 / 45 / 44 | 125k of a planned 225k | 0.67M | M-ALL with more steps |
 
-*COPD rows from 56 phantoms; the liver row from 21 LiverLesions phantoms.*
+- **M-ALL-long** was stopped at step 125,000 and evaluated from `checkpoints/e11/m_all_long/step_125000.pt` (sha256 `f2ff12d8…aaaa`). No 115k checkpoint exists (the last checkpoint is overwritten every 500 steps). Its learning rate at 125k was still 4.2×10⁻⁴ (cosine schedule over 225k), while the 75k models ended annealed. This works *against* M-ALL-long.
+- **Cost:** 59–71 GPU-hours (A6000) per 75k-step model, 102 for M-ALL-long; 411 GPU-hours for the six E11 models.
 
-- **No single energy explains the recon.**
-  - Fat matches 64 keV.
-  - Bone and iodine look like 75–100 keV.
-  - Muscle and blood read below their ideal value at every energy.
-- **Energy plus offset and gain does:** E = 74 keV (IQR 73–76), a = −35 HU (IQR −47 to −20), b = 0.93. Residual RMS is 14 HU across air to bone (median over phantoms). The best 64 keV line, with its own free offset and gain, leaves 44 HU.
-- **The offset differs between phantoms** (SD 17 HU in COPD and LungLesions, 26 HU in LiverLesions). This is the shared per-phantom shift that makes organ HU correlate *within* a recon although they are independent in the truth (@sec-p3-cov).
+## What each comparison isolates {#sec-p3-design}
 
-**Isolating where the offsets arise.**
-
-- **The reconstruction step is not the source.** A LEAP helical FBP of the *official projections*, calibrated only on the challenge's water-cylinder reference, reproduces the official recon within about 2 HU on two training phantoms: soft tissue −1.4 and +0.2 HU, lungs −2.1 and −1.7 HU (drishya project, E00; `reports/e08/drishya_e00_official_projection_fbp.json`). The offsets are already in the supplied projections.
-- **Water is calibrated at about 70 keV.** The recon's water attenuation (0.1927 cm⁻¹) equals water's at 70 keV. That matches the documentation's "70 keV" truth, not the paper's 64 keV.
-- **Body size drives the per-phantom part.** Across 46 COPD training phantoms (455–1100 cm² body cross-section), the fitted effective energy rises 1.25 keV per 100 cm² (Spearman 0.80, p < 10⁻¹⁰). The offset falls 4 HU per 100 cm² (ρ −0.36). Evidence: `reports/e08/recon_vs_body_size.json`.
-
-**Interpretation.**
-
-- **Mechanism:** this is a polychromatic scan with a water-only beam-hardening correction, calibrated on a water cylinder:
-  - Bone and iodine harden the beam more than water, so they appear at a higher effective energy.
-  - Larger bodies harden it more.
-  - Soft tissue in a patient-sized object does not read like water in the calibration cylinder.
-- **Status of the evidence:** the reconstruction step is excluded directly. The projection-physics account is the remaining explanation, supported by the size dependence, but not yet confirmed by simulation.
-- **For learning:** a model trained on these recons must undo an energy shift that depends on size and tissue. A per-patient offset comes on top. Neither is present in clinical scanners in the same form.
-
-*Not run:* homogeneous-insert simulations (E08.1). Simulations of whole phantoms are in @sec-p3-vit.
-
-# Clinical variability: what is technical, what is physiological {#sec-p3-clin}
-
-**Question.** How much of the clinical spread in organ HU follows measured technical and patient factors?
-
-**Method.**
-
-- **Population:** CT-RATE non-contrast, one series per patient (n = 1,285).
-- **Model:** ordinary least squares of each organ's patient-mean HU (3 mm inside the organ) on factor groups. Scanner model, kernel class, slice spacing, dose (log CTDIvol), body size (reconstruction diameter), age, sex, and lung volume for the lungs.
-- **Shares:** each group's unique share is the drop in R² when it is removed. Intervals are a 95% bootstrap over patients.
-- **Merlin:** it has no acquisition metadata, so its model uses only contrast timing (aorta and portal-vein HU) and voxel size.
-- **Code and evidence:** `experiments/e08/clinvar.py`, `reports/e08/confounders.csv`.
-
-![Unique variance share of each factor group (CT-RATE non-contrast). [PNG](../figures/e08/f05b_confounders.png)](../figures/e08/f05b_confounders.png){#fig-p3-conf}
-
-| Organ | Raw SD (HU) | Residual SD | R² [95% CI] | Main factor (unique R²) |
+| Comparison | Held fixed | Changes | Isolates | Remaining confounders |
 |---|---|---|---|---|
-| Lungs | 93.7 | 66.5 | 0.50 [0.47, 0.54] | lung volume 0.32 |
-| Muscle | 15.5 | 9.9 | 0.59 [0.55, 0.64] | age 0.38 |
-| Vertebrae | 60.1 | 49.1 | 0.33 [0.29, 0.39] | age 0.23 |
-| Fat | 12.6 | 11.2 | 0.20 [0.17, 0.25] | sex 0.09, scanner 0.06 |
-| Liver | 10.4 | 9.5 | 0.16 [0.13, 0.20] | dose 0.03 |
-| Aorta (blood) | 4.6 | 4.2 | 0.17 [0.14, 0.21] | sex 0.07 |
-| Spleen | 4.8 | 4.2 | 0.24 [0.20, 0.30] | scanner 0.03 |
-| Kidney | 5.8 | 5.3 | 0.15 [0.12, 0.22] | scanner 0.04 |
+| M-ALL vs M-MIX46 | cohorts, steps, patches per cohort | phantoms per cohort (45 → 15) | **data size** | which 15 phantoms (one fixed draw) |
+| M-CHEST vs M-COPD / M-LUNG | steps | adds a cohort; halves exposure per cohort | diversity, chest only | exposure |
+| M-ALL vs M-CHEST (chest cohorts) | phantoms of the chest cohorts | adds the liver cohort; exposure 0.6M → 0.4M | negative transfer + exposure | cannot separate these two |
+| M-ALL-long vs M-ALL | data, cohorts | +67% steps | **optimisation** | learning rate not annealed |
+| M-ALL-long vs M-CHEST (chest) | exposure roughly matched (0.67M vs 0.6M) | adds the liver cohort | **negative transfer** | LR not annealed; one seed |
+| M-MIX46 vs M-COPD on COPD | total phantoms (46) | 3 cohorts vs 1, COPD phantoms 15 vs 46 | nothing cleanly | diversity, COPD count and exposure all change |
 
-- **Merlin venous:**
-  - Contrast timing explains 22% of liver, 25% of spleen and 50% of kidney variance.
-  - Aorta and bone variance is hardly explained (R² ≤ 0.04).
-- **Interpretation:**
-  - Muscle and bone variability is largely physiological: age, i.e. fat infiltration and bone loss.
-  - Lung variability is largely inflation.
-  - Most organ variability is left unexplained by measured factors. The leftover is an *upper bound* on tissue variability, not a measure of it: kernel details, noise and unrecorded physiology all remain in it.
-  - Technical factors (scanner, kernel, dose) each explain less than 7%.
+All models use one seed. Differences smaller than seed-to-seed variation would look real; seed variation was not measured.
 
-# Do organs vary together? {#sec-p3-cov}
+## Metrics {#sec-p3-metrics}
 
-**Question.** TrueCT samples each organ's density independently. Do real patients' organs vary together?
+For VAL phantom *i* and tissue *t*, split the density as
 
-**Method.** Spearman correlation between patients' organ means:
+$$\rho_{i,t}(x)=\rho_t^{\mathrm{ref}}+\Delta\rho_{i,t}+\epsilon_{i,t}(x)$$
 
-- **Clinical:** raw, and adjusted by the @sec-p3-clin covariates (residuals).
-- **Phantom truth:** from the material tables (56 COPD, 55 LiverLesions, iodine removed).
-- **Phantom recon:** from the TrueCT reconstructions.
+- $\rho_t^{\mathrm{ref}}$, **reference**: documented value, or training mean (kept apart).
+- $\Delta\rho_{i,t}$, **patient offset**: subject mean minus reference. Scored by the recovery **slope** (predicted on true offset; 1 = perfect, 0 = no personalisation), **r**, between-subject **SD ratio** (predicted / true) and the **gain** $G = 1 - \mathrm{SSE}/\mathrm{SSE}_{\mathrm{ref}}$ (0 = as good as the reference, 1 = perfect).
+- $\epsilon_{i,t}(x)$, **local heterogeneity**: voxel minus subject mean. Scored by the within-subject correlation with the truth and the within-subject SD ratio, for the model and for smoothed raw HU.
+- **Regions:** interior (≥ 3 mm from the true class boundary; primary), boundary (the rest), whole.
+- **Baselines:** documented value; training mean; HU→density lookup (R4); per-class linear HU fit on the *true* mask (R6o, an oracle); reference-informed estimate (R8, E09).
+- **Statistics:** the same 29 VAL phantoms for every model (asserted); subject bootstrap (1,000–2,000 resamples, percentile 95% CI).
+- Code: `experiments/e11/subj.py` (statistics on the cluster), `pers.py`, `matrix.py`, `experiments/e07/analyze.py`. Evidence: `reports/e11/pers_summary.csv`, `reports/e07/personalization.csv`.
 
-Intervals are a 95% bootstrap. Evidence: `reports/e08/correlations.csv` and `correlation_diff.csv`.
+# How much does personalisation improve on reference assignment? {#sec-p3-pers}
 
-![Between-patient Spearman correlations. Bold: the 95% CI excludes 0. [PNG](../figures/e08/f06_correlations.png)](../figures/e08/f06_correlations.png){#fig-p3-cov}
+![F09. Gain over the training-mean reference per tissue: documented value, HU-based estimators, reference-informed estimate and five models (3 mm interior, VAL). [PNG](../figures/e11/f09_reference_vs_learned.png) · [PDF](../figures/e11/f09_reference_vs_learned.pdf)](../figures/e11/f09_reference_vs_learned.png){#fig-p3-f09}
 
-- **TrueCT truth: no structure.** Every pair has |ρ| ≤ 0.30 and almost all CIs include 0. This is independent sampling, as designed.
-- **Non-contrast patients: blood-rich organs move together** after adjustment. Aorta–heart ρ is 0.66, aorta–spleen 0.41, aorta–kidney 0.36 and spleen–kidney 0.51. One likely driver is hematocrit, which sets blood HU and so the HU of blood-rich organs. Other pairs are weak (|ρ| ≤ 0.22).
-- **Contrast patients: strong coupling through enhancement.** Spleen–aorta ρ is 0.79 and kidney–aorta 0.66. Fat correlates negatively with organ enhancement (kidney −0.48), consistent with dose spread over body size.
-- **TrueCT recon: false coupling.** Aorta, muscle and bone correlate strongly (0.64–0.78) and correlate negatively with lungs (−0.33 to −0.57). None of this is in the truth: it is the per-phantom calibration offset of @sec-p3-recon.
+![F10. True vs predicted patient offsets. On the dashed line = perfect personalisation; flat = every patient gets the mean. [PNG](../figures/e11/f10_offsets.png) · [PDF](../figures/e11/f10_offsets.pdf)](../figures/e11/f10_offsets.png){#fig-p3-f10}
 
-**Implication for phantom generation.** Sample organ properties jointly. Use a shared blood term (hematocrit) for blood-rich organs, and shared enhancement plus a body-size term for contrast studies. Independent ±15 HU draws cannot reproduce clinical joint distributions.
+![F11. Organ × model recovery slope, between-subject SD ratio and gain. [PNG](../figures/e11/f11_slope_heatmap.png) · [PDF](../figures/e11/f11_slope_heatmap.pdf)](../figures/e11/f11_slope_heatmap.png){#fig-p3-f11}
 
-# Disease modelling: emphysema {#sec-p3-disease}
+**COPD, in-distribution models** (interior; gain vs training mean; range over M-COPD, M-CHEST, M-ALL, M-ALL-long):
 
-**Question.** With the same anatomy and the same emphysema extent, how much do the lung biomarkers change when only the assigned tissue properties change?
-
-**Method (E10.1–E10.3).** 56 COPD phantoms (train and validation), ideal 64 keV HU on the 0.6 mm CT grid.
-
-- **Material fractions per voxel:** for every second slice, exact box averages of the 0.25 mm phantom give the fractions and densities of normal parenchyma and emphysema in each CT voxel.
-- **Fixed parts:** vessels, airways, fissures and chest wall keep their original attenuation.
-- **Assigned properties:**
-  - mean parenchyma density, 0.10–0.35 g/cm³;
-  - emphysema density, 0.02–0.10 g/cm³;
-  - within-tissue heterogeneity, × 0, 0.5, 1 or 2 of the original.
-  - Each voxel keeps its relative deviation from its tissue mean.
-- **Biomarkers:** on the lung mask, LAA−950, Perc15 and mean HU.
-- **Three definitions kept apart:**
-  - $D$ = anatomical extent, the volume fraction labelled emphysema;
-  - $B_\text{ideal}$ = the biomarker of the ideal map;
-  - $B_\text{recon}$ = the biomarker of the official recon on the same voxels.
-- **Scope:** this is an isolated sensitivity analysis, not a physical inflation model.
-
-Code: `experiments/e10/lungfrac.py`, `lungsens.py`, `analyze.py`. Evidence: `reports/e10/` (jobs 215044, 215045).
-
-![Lung biomarkers when only tissue properties change (median over 56 phantoms). Star and dotted lines: the phantoms' own values. [PNG](../figures/e10/f16_lung_sensitivity.png)](../figures/e10/f16_lung_sensitivity.png){#fig-p3-lungsens}
-
-**Results.**
-
-- **Emphysema is one density per phantom.** Inside emphysema (3 mm from its border) the density SD within a phantom is 0.004 g/cm³, about 4 HU; normal parenchyma's is 0.056 g/cm³. Phantom emphysema has no texture.
-- **So LAA−950 of the truth is a threshold test on one number:**
-  - At an emphysema density of 0.05 g/cm³ or lower, the median LAA−950 is 4.2–4.8%, and the subjects' severity order matches the anatomical extent exactly (Spearman 1.00).
-  - At 0.06 g/cm³ or higher, LAA−950 is 0% and the order is lost (Spearman 0.49–0.63).
-  - The phantoms' own emphysema (median 0.054 g/cm³, −946 HU) sits just above the threshold.
-- **Parenchyma density moves Perc15, not LAA−950.** Perc15 shifts about 8 HU per 0.01 g/cm³ (−919 HU at 0.10 g/cm³, −719 HU at 0.35). LAA−950 changes only 0.4 percentage points over the same range.
-- **Heterogeneity changes nothing here:** × 0 to × 2 gives the same LAA−950, because emphysema has no texture to scale.
-- **Plausible assignments, same anatomy:** parenchyma 0.15–0.30 and emphysema 0.03–0.08 g/cm³ move a subject's LAA−950 by 4.6 percentage points and Perc15 by 121 HU (medians over subjects).
-
-![Anatomical extent D vs ideal and reconstructed biomarkers; decomposition of the reconstructed biomarker's error; Perc15 against clinical CT. [PNG](../figures/e10/f17_extent_vs_biomarkers.png)](../figures/e10/f17_extent_vs_biomarkers.png){#fig-p3-extent}
-
-**Extent vs biomarker (E10.2).** $B_\text{recon} - D = (B_\text{recon} - B_\text{ideal}) + (B_\text{ideal} - D)$.
-
-| | Median over 56 phantoms [95% CI] |
-|---|---|
-| Anatomical extent $D$ | 5.0% (IQR 2.5–15.8; max 76) |
-| $B_\text{ideal}$ (LAA−950) | 0.0% (IQR 0.0–3.4) |
-| $B_\text{recon}$ (LAA−950) | 0.8% (IQR 0.2–3.2) |
-| Imaging term $B_\text{recon} - B_\text{ideal}$ | +0.08 pp [0.00, 0.25] |
-| Definition + tissue term $B_\text{ideal} - D$ | −2.5 pp [−3.7, −1.5] |
-| Spearman with $D$: $B_\text{ideal}$ / $B_\text{recon}$ | 0.35 / 0.90 |
-| Spearman with $D$: Perc15 ideal / recon | −0.81 / −0.86 |
-
-- **The biggest gap between extent and LAA−950 comes from the tissue assumption, not from imaging.** Wherever emphysema is assigned −946 HU, LAA−950 counts none of it.
-- **The recon ranks severity better than its own truth.** Noise and blur spread the single emphysema density across the threshold. Yet in severe cases the recon still finds far less than the anatomical extent.
-- **LAA−950 must not be called "emphysema extent" for these phantoms.** Perc15 tracks extent better in the ideal map (|ρ| 0.81 vs 0.35).
-
-**Clinically calibrated lungs (E10.3).**
-
-- **Method:** each phantom's parenchyma density is set so that its ideal mean lung HU, plus the recon offset (+20 HU), equals the CT-RATE clean-control line at that phantom's lung volume:
-
-  $$\text{HU} = -688 - 26.8\,V\,[\text{L}].$$
-
-  The line is fitted on 335 non-contrast patients without lung findings; residual SD 37 HU. Vessels, airways and emphysema are unchanged.
-- **Result:**
-  - Parenchyma density falls from 0.285 to 0.122 g/cm³ (medians) and mean lung HU to −858.
-  - Perc15 overshoots: −921 HU, against a CT-RATE median of −878 (P10–P90 −917 to −804).
-  - In some phantoms with little emphysema, LAA−950 rises to 60–88%.
-  - Spearman of LAA−950 with $D$ is 0.47.
-- **Interpretation:** matching the clinical *mean* by a density change alone gives the wrong *distribution*. TrueCT lungs carry their density spread in the parenchyma texture, and a uniform scale-down pushes its low tail below −950. A realistic lung model needs three things:
-  - tissue loss and air volume that are mass-consistent;
-  - a texture spread fitted to clinical histograms (Perc15, the low tail), not only the mean;
-  - emphysema as a density distribution below −950 HU, not one value.
-
-  The cited models [@abadi_2023_emphysema] and the Fleischner densitometry recommendations are the starting point; implementing them is future work.
-
-## Paired virtual imaging: does the tissue model change the measured biomarker? (E10.4) {#sec-p3-vit}
-
-**Method.** 10 COPD validation phantoms. The same anatomy and class map, three lung tissue models:
-
-- **original:** phantom truth density.
-- **reference:** every voxel set to its class's training-mean density (no texture).
-- **calibrated:** normal parenchyma lowered to match clinical CT (E10.3, factor k 0.28–0.69); emphysema, vessels and airways unchanged.
-
-Each was simulated with drishya v3 (120 kVp spectrum, beam-hardening correction, detector blur, Poisson noise) on the subject's own helical trajectory and mAs. Then: noiseless, noisy at 1× and 0.5× mAs; ramp FBP, and the same with a 1-voxel Gaussian smoother (a softer kernel). These are simulator settings, not vendor protocols. Biomarkers on the truth lung mask. Code: `experiments/e10/vit.py`, `vit_summary.py`; evidence `reports/e10/vit_subject.csv`, `vit_effects.csv`.
-
-![Biomarkers by acquisition for three tissue models on identical anatomy (thin lines: subjects; thick: mean). [PNG](../figures/e10/f18_vit.png) · [PDF](../figures/e10/f18_vit.pdf)](../figures/e10/f18_vit.png){#fig-p3-vit}
-
-**Difference from the original phantom** (mean over 10 subjects, 95% bootstrap CI):
-
-| Acquisition | reference: Perc15 (HU) | reference: LAA−950 (pp) | calibrated: mean (HU) | calibrated: LAA−950 (pp) |
-|---|---|---|---|---|
-| Ideal 70 keV image | +43 [28, 57] | −8.9 [−19.9, −1.6] | −133 | +0.2 [0.1, 0.4] |
-| Noiseless, ramp | +22 [14, 29] | −5.9 [−15.6, −0.5] | −128 | +0.7 [0.3, 1.1] |
-| Noisy 1×, ramp | +12 [5, 19] | −2.0 [−5.6, 0.4] | −128 | **+5.6 [2.8, 9.0]** |
-| Noisy 0.5×, ramp | +10 [4, 16] | −1.4 [−4.1, 0.3] | −127 | **+9.4 [5.5, 13.6]** |
-| Noisy 1×, smoothed | +15 [8, 21] | −4.6 [−12.7, −0.3] | −127 | +0.7 [0.3, 1.2] |
-
-- **Mean lung HU follows the density model and nothing else.** It is the same for original and reference (±3 HU), and 130 HU lower for calibrated lungs, at every dose and kernel.
-- **LAA−950 depends on tissue model × dose × kernel, not on tissue model alone.**
-  - Lowering normal-lung density barely moves LAA−950 in a noiseless or smoothed image (+0.2 to +0.7 pp).
-  - With ramp-filter noise it adds 5.6 pp at full dose and 9.4 pp at half dose. Lung near −880 HU sits within one noise SD (≈ 85 HU) of −950, so noise pushes it across.
-- **Reference (textureless) phantoms lose emphysema below −950.** In phantoms whose emphysema density is below the threshold, the class mean lifts it above (−9 pp in the ideal image). Noise partly hides the loss.
-- **Implication for virtual trials:** a phantom calibrated to clinical lung HU will show more "emphysema" at low dose with sharp kernels than the original phantom, even with identical anatomy. Dose and kernel studies must state the tissue model.
-
-## Lesions and liver (E10.5) {#sec-p3-lesions}
-
-**Method.** Every connected ground-truth lesion in the validation phantoms. For each lesion: true and predicted mean density in the lesion and in a host ring 1.2–3.6 mm outside it; contrast recovery (predicted ÷ true contrast); and the fraction called a lesion class. Code: `experiments/e10/lesions.py`. Evidence: `reports/e10/lesions_<model>.csv`.
-
-**u5a_wide (zero-shot on both lesion cohorts, 415 lesions).**
-
-- **Lung lesions:**
-  - Lesions over 5 mm keep their density contrast (recovery 0.95–0.97; 30 lesions).
-  - Components under 3 mm (355 of 385) keep only 15%.
-  - None is called a lesion class: the model has no such class.
-- **Liver lesions differ from liver by iodine, not by mass.**
-  - True density contrast with the host liver is about +0.001 g/cm³, but the lesions hold less iodine (mass fraction 0.001 vs 0.0034). So they are 30–45 HU darker in the recon.
-  - The model turns this iodine contrast into a *density* contrast of −0.010 g/cm³, ten times the true one and of the wrong sign.
-  - This is the same error as in iodinated organs (@sec-p3-pers): attenuation from iodine is read as mass.
-
-**Multi-cohort models** (H4, H5; same lesions; `reports/e10/lesions_<model>.csv`):
-
-| | M-COPD | M-LUNG | M-LIVER | M-CHEST | M-ALL |
+| Tissue | True SD between / within (mg/cm³) | Gain, models | Slope | Best non-network | Verdict |
 |---|---|---|---|---|---|
-| Lung, > 10 mm: contrast recovery / lesion-class recall | 0.95 / 0 | 0.94 / 0.76 | 0.82 / 0 | 0.95 / 0.77 | 0.89 / 0.68 |
-| Lung, 5–10 mm | 0.97 / 0 | 0.94 / 0.50 | 0.80 / 0 | 0.96 / 0.58 | 0.95 / 0.40 |
-| Lung, < 3 mm (355 components) | 0.15 / 0 | 0.14 / 0.02 | 0.01 / 0 | 0.15 / 0.01 | 0.03 / 0.01 |
-| Liver: predicted contrast (true +0.001 g/cm³) / recall | −0.010 / 0 | −0.004 / 0 | **−0.0005** / 0.60 | −0.003 / 0 | −0.009 / 0.55 |
+| Whole lungs | 67 / 84 | 0.96–0.97 | 0.86–0.90 | labels + training mean 0.96; R8 0.99 | anatomy, not physics |
+| Emphysema | 23 / 5 | 0.45–0.68 | 0.35–0.48 | R6o 0.48, R8 0.49 | **real personalisation** |
+| Fat ('body') | 10 / 0 | 0.45–0.55 | 0.27–0.40 | R8 0.69 | real, HU-based is better |
+| Muscle | 7 / 0 | −0.06 to 0.14 | 0.19–0.22 | R8 0.32 | weak |
+| Blood (aorta) | 8 / 0 | −0.39 to 0.08 | ≤ 0.13 | R6o 0.16 | reference is enough |
+| Trabecular bone | 9 / 46 | −0.72 to 0.13 | ≤ 0.27 | none > 0 | reference is enough |
+| Lung parenchyma | 4 / 56 | −7.2 to −4.6 | 0.13–0.19 | R8 0.36 | model is biased (−11 to −14 mg/cm³) |
 
-- **Lesion exposure teaches the lesion *class*, not better lesion *density*** (H4 partly). Contrast recovery is set by size, as in u5a_wide.
-- **The liver specialist learns that lesion iodine is not mass** (predicted contrast −0.0005 vs true +0.001 g/cm³; H5 holds). **M-ALL, trained on the same liver data plus the chest cohorts, does not** (−0.009). Chest CT has no contrast, so there "darker = lighter tissue" is right; the joint model keeps that rule for lesions while fixing whole organs. This is interference, or too little liver exposure (a third of M-ALL's updates); M-ALL-long separates the two.
-
-# Multi-cohort learning {#sec-p3-mc}
-
-**Question (E11).** Does training on more kinds of anatomy (lung lesions, contrast-enhanced abdomen) make the model generalise better, or does it cost the COPD task?
-
-**Shared representation.**
-
-- **Classes:** 30 = the 19 COPD classes, then 11 cohort classes (lung lesion, liver, liver lesion, pancreas, stomach, spleen, gallbladder, kidney, small intestine, bronchial wall, cartilage). No class is merged with another because of similar density.
-- **Contrast:** iodine is a property of the material, not a class.
-- **Unchanged from u5a_wide:** architecture, CT normalisation, loss, patch size, 75k updates at global batch 16, learning-rate schedule, and the final-step checkpoint.
-- **Sampling:** a cohort uniformly, then a subject uniformly within it.
-- **LiverLesions slices:** resampled to 0.6 mm for training, as at evaluation.
-- **Subjects (train/val):** COPD 46/10, LungLesions 45/10, LiverLesions 44/9 (2 liver phantoms excluded at QC).
-
-**Status.** Done: M-COPD (u5a_wide), M-LUNG, M-LIVER, M-CHEST (COPD + LungLesions), M-ALL (all three). Training (job 215058): M-MIX46 (46 subjects across cohorts; size control for H7) and M-ALL-long (225k updates; exposure control, evaluated at ≈115k, when its COPD exposure passes M-CHEST's).
-
-![Cross-cohort matrix: median over validation subjects. ID = trained on the cohort; ZS = zero-shot. [PNG](../figures/e11/f07_generalisation.png) · [PDF](../figures/e11/f07_generalisation.pdf)](../figures/e11/f07_generalisation.png){#fig-p3-f07}
-
-**Paired difference vs M-COPD** (mean over validation subjects, 95% subject bootstrap CI, subjects better; `reports/e11/paired_vs_ref.csv`). Density MAE in g/cm³, negative = better:
-
-| Model (training cohorts) | COPD | LungLesions | LiverLesions |
-|---|---|---|---|
-| M-LUNG (LungLesions) | +0.009 [0.002, 0.018] (0/10) | −0.000 [−0.002, 0.001] | +0.000 [−0.001, 0.001] |
-| M-LIVER (LiverLesions) | +0.048 [0.035, 0.064] (0/10) | +0.037 [0.031, 0.044] (0/10) | **−0.006 [−0.008, −0.004]** (9/9) |
-| M-CHEST (COPD + LungLesions) | −0.000 [−0.001, 0.000] | −0.000 [−0.001, 0.001] | −0.001 [−0.001, −0.000] |
-| M-ALL (all three) | **+0.002 [0.002, 0.003]** (0/10) | +0.002 [0.001, 0.003] (2/10) | **−0.006 [−0.007, −0.005]** (9/9) |
-
-Mean class Dice (median): COPD 0.85 / 0.79 / 0.27 / 0.85 / 0.82 and LiverLesions 0.28 / 0.28 / 0.85 / 0.29 / 0.84 (M-COPD / M-LUNG / M-LIVER / M-CHEST / M-ALL).
+**LiverLesions** (contrast; models trained on it): liver gain 0.19–0.62 (M-ALL-long best); spleen, kidney and aorta −0.10 to 0.28 (M-LIVER kidney −2.1). Models never trained with contrast have gains of −0.4 to −11 here: they read iodine as mass.
 
 **Findings.**
 
-- **Each cohort needs its own anatomy; COPD needs emphysema.**
-  - M-LUNG (no emphysema in training) is worse on COPD, and its emphysema density is useless (gain −77 vs +0.66).
-  - M-LIVER fails on chest CT (Dice 0.27).
-  - Zero-shot models do well only where anatomy is shared: M-COPD on LungLesions equals M-LUNG.
-- **Combining the two chest cohorts is free.** M-CHEST equals each specialist on its own cohort and learns the lesion class (Dice on LungLesions 0.79 → 0.83).
-- **Adding the contrast-enhanced abdomen helps the abdomen and costs the chest.**
-  - LiverLesions: M-ALL equals the liver specialist (MAE difference +0.0003, CI spans 0). It fixes the iodine error in whole organs: gain vs training mean for aorta −7.8 → 0.02, kidney −6.6 → 0.02 (M-LIVER: −0.08, −2.1).
-  - COPD: MAE +11%, class Dice −0.03, all 10 subjects worse. LungLesions similar.
-  - **Confound:** M-ALL spends a third of its updates on each cohort; M-CHEST half. M-CHEST shows half is enough. M-ALL-long (evaluated when its COPD exposure passes M-CHEST's) tells interference from under-training.
-- **Emphysema personalisation needs emphysema in training and survives mixing** (gain 0.66 / 0.68 / 0.60 for M-COPD / M-CHEST / M-ALL; slope 0.45–0.48). Mixing does not reduce regression to the mean.
-- **Lung parenchyma is worse than the training mean in every model** (gain −1.9 to −7.2): a small bias against a tiny true spread (@sec-p3-pers).
-- **Lesions (H4, H5):** @sec-p3-lesions.
+- **Most apparent personalisation is anatomy.** Whole-lung density is recovered (gain 0.97), but assigning the training mean to the *predicted* labels already gives 0.96. Between-patient lung density is 96% "how much emphysema" (F12).
+- **Genuine physical personalisation exists for emphysema and fat only**, the tissues where patients differ by more than the recon's own error. Even there, offsets are shrunk to about half (slope 0.35–0.48).
+- **Uniform soft tissue: the reference is as good as anything.** True spread ±8 mg/cm³; per-scan recon offset 16–25 mg/cm³. No estimator, learned or HU-based, reliably beats the training mean.
+- **The choice of reference flips conclusions.** For parenchyma, models beat the *documented* value (gain 0.65–0.76) but are far worse than the *training mean* (−4.6 to −7.2). For fat, G is 0.94 against the documented value and 0.45–0.55 against the training mean. The documented TrueCT values are not the values in these phantoms (@sec-p3-pop).
+- **Error concentrates at boundaries.** Boundary voxel MAE is 1.2–5× interior MAE (vessels 18 → 73 mg/cm³; lung lesions 13–31 → 93–125). See F08.
 
-| H | Claim | Evidence so far |
+![F08. Organ × model voxel error: interior, boundary, whole; first column = linear HU fit on the true mask. [PNG](../figures/e11/f08_organ_model_mae.png) · [PDF](../figures/e11/f08_organ_model_mae.pdf)](../figures/e11/f08_organ_model_mae.png){#fig-p3-f08}
+
+All values: [supplement](supplement.qmd#sec-s-p3-pers).
+
+# How do data size, diversity and training length affect recovery? {#sec-p3-size}
+
+![F07. Model × cohort: median density MAE (all classes; 19 shared classes) and mean class Dice. ID = trained on the cohort; ZS = zero-shot. [PNG](../figures/e11/f07_generalisation.png) · [PDF](../figures/e11/f07_generalisation.pdf)](../figures/e11/f07_generalisation.png){#fig-p3-f07}
+
+**Paired MAE difference vs M-COPD** (g/cm³, mean over VAL phantoms, 95% CI, phantoms better). Negative = better:
+
+| Model | COPD | LungLesions | LiverLesions |
+|---|---|---|---|
+| M-LUNG | +0.0088 [0.0023, 0.0181] (0/10) | −0.0001 [−0.0015, 0.0014] | +0.0001 |
+| M-LIVER | +0.048 (0/10) | +0.037 (0/10) | **−0.0056** [−0.0076, −0.0037] (9/9) |
+| M-CHEST | −0.0002 [−0.0007, 0.0004] | −0.0004 [−0.0013, 0.0006] | −0.0007 [−0.0013, −0.0001] |
+| M-ALL | +0.0023 [0.0016, 0.0031] (0/10) | +0.0018 [0.0010, 0.0026] | **−0.0059** (9/9) |
+| M-MIX46 | +0.0031 [0.0016, 0.0050] (0/10) | +0.0022 [0.0013, 0.0030] | **−0.0058** (9/9) |
+| M-ALL-long (125k) | +0.0008 [0.0002, 0.0014] (2/10) | +0.0006 [−0.0001, 0.0013] | **−0.0062** [−0.0075, −0.0052] (9/9) |
+
+**Does more anatomical diversity improve generalisation?** Only to the anatomy that is added. Each model does well on cohorts whose anatomy it saw, and no better elsewhere. M-LIVER fails on chest CT (Dice 0.27); M-LUNG, with no emphysema, is worse on COPD. Adding LungLesions to COPD (M-CHEST) costs nothing and teaches the lesion class.
+
+**Does more data (more patients) improve personalisation?** For disease, yes; for average error, barely. M-MIX46 sees a third of the phantoms at the same cohort mix and exposure as M-ALL:
+
+- MAE: nearly equal (COPD +0.0008 [−0.0002, 0.0022] vs M-ALL; LiverLesions +0.0001).
+- Emphysema: **gain −0.01 vs 0.60, slope 0.27 vs 0.48.** 15 COPD phantoms are not enough to learn how emphysema density varies; 45 are.
+- **So aggregate MAE hides the loss of individual recovery.** MAE is dominated by anatomy, which 15 phantoms already teach.
+
+**Does joint training cause negative transfer?** It looked so. On COPD, M-ALL is worse than M-COPD by 0.0023 and than M-CHEST by 0.0025 g/cm³ (10/10 phantoms); LungLesions is similar.
+
+**Does more optimisation resolve it?** Mostly. M-ALL-long at 125k, with chest exposure slightly above M-CHEST's:
+
+- COPD MAE +0.0008 vs M-COPD, down from +0.0023 for M-ALL: 65% of the gap closes; LungLesions gap no longer significant; LiverLesions best of all models; COPD Dice 0.84 (M-COPD 0.85).
+- Its learning rate was not annealed, which makes this conservative. The remaining +0.0008 may be interference or lack of annealing.
+- **But its emphysema personalisation fell** (gain 0.45, slope 0.35, vs 0.60 and 0.48 for M-ALL). Lower MAE with weaker disease personalisation: the same dissociation as above. An unannealed model may simply be noisier at the subject level; this is not resolved.
+
+**Material classification or physical density?** Mostly classification. Models trained on a cohort raise its Dice from 0.28 to 0.81–0.86 (liver cohort) and cut its MAE by 32–36%. Their patient-level density gains stay small (liver 0.19–0.62, other organs ≤ 0.28). Within chest, density error tracks class errors (F19).
+
+| Hypothesis | Verdict | Isolating comparison |
 |---|---|---|
-| H1 | Diversity improves generalisation | Only to the added anatomy. No transfer to other cohorts: M-ALL = M-LIVER on liver, worse than M-CHEST on chest |
-| H2 | More data recovers more individual density | No: emphysema and fat slopes unchanged |
-| H3 | Diversity reduces regression to the mean | No (emphysema variance ratio 0.26 → 0.27) |
-| H4 | Lesion exposure preserves lesions | Class yes (recall 0.4–0.8 over 5 mm); density contrast no |
-| H5 | Contrast exposure stops iodine → density | Yes in the specialist (organs and lesions); in M-ALL for organs only |
-| H6 | Joint training can harm specialised tasks | Yes for M-ALL (chest +11% MAE; liver-lesion iodine), pending the exposure control |
-| H7 | Gains are size, not diversity | Pending M-MIX46 |
+| H1 diversity improves generalisation | Only to the anatomy added | specialists vs M-CHEST / M-ALL |
+| H2 more data recovers more individual density | **Yes for disease** (emphysema), not for uniform tissue | M-ALL vs M-MIX46 (clean size test) |
+| H3 diversity reduces regression to the mean | No (emphysema SD ratio 0.51 / 0.47 / 0.52 for M-COPD / M-CHEST / M-ALL) | F11 |
+| H4 lesion exposure preserves lesions | Lesion *class* yes, lesion *density* no (size decides) | @sec-p3-lesions |
+| H5 contrast exposure stops iodine → density | Whole organs yes; lesions only in the liver specialist | @sec-p3-lesions |
+| H6 joint training harms specialised tasks | Mostly under-exposure; a small residual (+0.0008) remains | M-ALL-long vs M-CHEST |
+| H7 gains are size, not diversity | No: liver gains come from having liver data (M-MIX46 = M-ALL on liver). Size matters for disease personalisation | M-MIX46 vs M-ALL |
 
-# How much of a patient's density can single-energy CT reveal? {#sec-p3-eb}
+*Limits:* one seed per model; 9–10 VAL phantoms; M-ALL-long not annealed; one random draw of the M-MIX46 subset.
 
-**Question (E09.1–E09.2).** Before any network is involved: if we know the tissue and measure its mean HU in this patient's scan, how well can we estimate this patient's mean density?
+# Local heterogeneity {#sec-p3-local}
 
-**Method.** Per cohort and tissue, x = the subject's mean smoothed HU in the tissue and y = its true mean density.
+**Question (E09.3).** Inside one patient's tissue, do models put density variations in the right place, and at the right size?
 
-- **Region:** the 3 mm interior is primary; whole-class means are also reported.
-- **Fits:** on training subjects only (44–46 per cohort).
-- **Test:** on validation subjects (9–10 per cohort).
-- **Estimators:**
-  - REF: the training mean.
-  - OLS: linear regression of y on x.
-  - INV: classical calibration, HU = c + d·ρ, inverted; an unbiased measurement.
-  - EB: empirical Bayes, $\hat\rho = \bar\rho + \lambda(\rho_\text{INV} - \bar\rho)$ with $\lambda = \tau^2/(\tau^2+\sigma^2)$, where $\tau^2$ is the true between-subject variance and $\sigma^2$ the leave-one-out error variance of INV.
-- **Score:** the gain $G = 1 - \text{SSE}/\text{SSE}_\text{REF}$. G = 0 is no better than the training mean; G = 1 is perfect.
+![F13. Left: within-subject correlation with the true local density (first column: smoothed raw HU). Middle: amplitude. Right: texture models add to tissue that is uniform in the truth. [PNG](../figures/e11/f13_local_heterogeneity.png) · [PDF](../figures/e11/f13_local_heterogeneity.pdf)](../figures/e11/f13_local_heterogeneity.png){#fig-p3-f13}
 
-Code: `experiments/e09/organ_cal.py`. Evidence: `reports/e09/`. Full table: [supplement](supplement.qmd#sec-s-p3).
+- **Textured tissue: better than the raw CT, at half the amplitude.** Lung parenchyma r 0.43–0.56 (raw HU 0.30–0.33); trabecular bone 0.47–0.54 (raw HU 0.19). SD ratio ≈ 0.5: texture is placed, then shrunk.
+- **Uniform tissue: fake texture.** Where the truth is one value, models add 5–12 mg/cm³ (muscle, fat, liver) and up to 20–34 mg/cm³ (kidney, aorta in the contrast cohort for models without contrast training). This is noise from the recon passed through.
+- **Emphysema:** models add texture that the phantom does not have (SD ratio 1.5–4.8): emphysema in TrueCT has none to recover.
 
-| Tissue (COPD unless noted) | True spread τ (g/cm³) | Measurement error σ | λ | Gain, EB (val) |
+# Can reference-informed estimation or calibration improve individual recovery? {#sec-p3-cal}
+
+**E09 (before any network).** Per tissue: mean HU in the tissue → density by an inverted calibration, shrunk toward the training mean by $\lambda = \tau^2/(\tau^2+\sigma^2)$. Fitted on training phantoms. Where the CT is informative, it works: emphysema λ 0.55 (gain 0.78), fat λ 0.34–0.63 (gain 0.61–0.81). For blood, bone, liver, spleen and kidney, λ ≤ 0.1: the recon's error is 3–17× the true spread. Full table: supplement.
+
+**Post-hoc calibration of the networks (new).** Leave-one-subject-out within each cohort and tissue: fit truth = a + b·prediction on the other VAL phantoms' means, apply to the left-out one. Two ways to apply it:
+
+- **global:** every voxel p → a + b·p (also rescales local texture and noise);
+- **offset-only:** move the subject mean to a + b·p̄, keep the local pattern.
+
+| Tissue (COPD) | Subject MAE raw → calibrated (mg/cm³) | Slope raw → calibrated | Voxel RMSE raw / global / offset-only |
+|---|---|---|---|
+| Lung parenchyma, M-COPD | 11.1 → 3.2 | 0.19 → 0.28 | 49 / 57 / 48 |
+| Emphysema, M-COPD | 11.9 → 8.6 [CI of change −4.8, −1.8] | 0.48 → 0.86 | 22 / 23 / 18 |
+| Emphysema, M-CHEST | 11.6 → 8.5 | 0.45 → 0.93 | 19 / 22 / 14 |
+| Fat, M-COPD | 6.4 → 6.4 | 0.28 → 0.53 | 10 / 20 / 12 |
+| Blood (aorta), M-COPD | 6.0 → 7.7 (worse) | 0.05 → −0.17 | 9 / 12 / 10 |
+
+- **Offset-only correction is the safe form.** It removes the parenchyma bias in every model (MAE 11–14 → 3–5 mg/cm³; CIs exclude 0) and de-shrinks emphysema (slope → 0.86–0.93) while *lowering* voxel RMSE.
+- **Global rescaling amplifies noise** (fat voxel RMSE doubles) because it also scales the fake texture.
+- **Nothing to recover in uniform soft tissue:** calibration there makes things worse (blood, muscle, spleen, kidney).
+- Caveat: leave-one-out on 9–10 phantoms. A deployable version must be fitted on independent phantoms (e.g. training-set predictions).
+
+All rows: [supplement](supplement.qmd#sec-s-p3-cal).
+
+# Disease modelling {#sec-p3-disease}
+
+## Emphysema: tissue assumptions move the biomarker {#sec-p3-emph}
+
+E10.1–E10.3, 56 COPD phantoms, ideal 64 keV HU, only the assigned lung tissue properties changed (`experiments/e10/`).
+
+![F16. Lung biomarkers when only tissue properties change (median of 56 phantoms). [PNG](../figures/e10/f16_lung_sensitivity.png)](../figures/e10/f16_lung_sensitivity.png){#fig-p3-lungsens}
+
+- **Phantom emphysema is one density per phantom** (−946 HU median), just above the −950 HU threshold. LAA−950 of the truth is then 0% or ≈ the extent, depending on one number.
+- **Plausible assignments on identical anatomy** move LAA−950 by 4.6 pp and Perc15 by 121 HU.
+- **The gap between emphysema extent and LAA−950 comes from the tissue assumption** (−2.5 pp), not from imaging (+0.08 pp). Perc15 tracks extent better (|ρ| 0.81 vs 0.35).
+- **Matching the clinical mean by scaling density gives the wrong distribution** (Perc15 −921 vs clinical −878 HU).
+
+![F17. Extent vs ideal and reconstructed biomarkers. [PNG](../figures/e10/f17_extent_vs_biomarkers.png)](../figures/e10/f17_extent_vs_biomarkers.png){#fig-p3-extent}
+
+## Paired virtual imaging (E10.4) {#sec-p3-vit}
+
+10 COPD VAL phantoms, three lung tissue models (original; reference = class training mean, no texture; calibrated = parenchyma lowered to clinical lung HU), simulated with drishya v3 (120 kVp, beam hardening, blur, Poisson noise), own trajectory and mAs.
+
+![F18. Biomarkers by acquisition for three tissue models on identical anatomy. [PNG](../figures/e10/f18_vit.png) · [PDF](../figures/e10/f18_vit.pdf)](../figures/e10/f18_vit.png){#fig-p3-vit}
+
+| Acquisition | reference: Perc15 (HU) | reference: LAA−950 (pp) | calibrated: LAA−950 (pp) |
+|---|---|---|---|
+| Ideal 70 keV | +43 [28, 57] | −8.9 [−19.9, −1.6] | +0.2 |
+| Noisy 1×, ramp | +12 [5, 19] | −2.0 [−5.6, 0.4] | **+5.6 [2.8, 9.0]** |
+| Noisy 0.5×, ramp | +10 [4, 16] | −1.4 [−4.1, 0.3] | **+9.4 [5.5, 13.6]** |
+| Noisy 1×, smoothed | +15 [8, 21] | −4.6 [−12.7, −0.3] | +0.7 |
+
+- Mean lung HU follows density only. LAA−950 depends on tissue model × dose × kernel: lower-density lungs gain 5.6–9.4 pp of "emphysema" at low dose with a sharp kernel, under 1 pp when smoothed.
+- **Virtual dose or kernel studies must state the tissue model.**
+
+## Lesions and iodine (E10.5) {#sec-p3-lesions}
+
+Every connected VAL lesion; contrast = lesion minus a 1.2–3.6 mm host ring (`experiments/e10/lesions.py`, `lesion_summary.py`).
+
+![F14. Lesion contrast vs size, same lesions for every model. Left: lung lesion contrast recovery (raw HU reference: ΔHU/1000). Middle: lesion-class recall. Right: liver lesions, predicted density contrast (truth ≈ 0). [PNG](../figures/e10/f14_lesions.png) · [PDF](../figures/e10/f14_lesions.pdf)](../figures/e10/f14_lesions.png){#fig-p3-f14}
+
+- **Lung lesions > 5 mm keep 89–97% of their density contrast** in every chest-trained model, more than raw HU (69–70%, blurred). **Under 3 mm** (355 of 385 components) only 3–15% survives; the multi-cohort models keep least (M-ALL 3%, M-ALL-long 8%).
+- **Lesion exposure teaches the class** (recall 0.24–0.77 over 5 mm), not the density.
+- **Liver lesions differ from liver by iodine, not mass** (true density contrast ≈ +0.001 g/cm³, 30–45 HU darker). Only the liver specialist learns this (−0.0005 g/cm³). M-ALL (−0.011 at 5–10 mm) and M-ALL-long (−0.007) still turn missing iodine into missing mass. Longer training does not fix it.
+
+# Clinical transfer {#sec-p3-clin-transfer}
+
+**Question.** On real CT, do the multi-cohort models keep disease signals, avoid false disease, and stay physically plausible?
+
+**Data.** The same 60 public cases for every model: CT-RATE 15 emphysema / 15 control (matched pairs, non-contrast chest) and Merlin 15 steatosis / 15 control (abdominal, mostly venous contrast). TotalSegmentator masks eroded 2 voxels; raw HU measured on the same masks. Inference: `experiments/e11/clin.py` (same pipeline as Phase II; slab 48 and 96 give identical outputs, checked on 4 cases). Evidence: `reports/e11/clin_*.csv`.
+
+![F15. Clinical CT, no density truth. Top: predicted lung density vs the HU-implied value 1 + HU/1000. Bottom: liver − spleen, predicted vs raw HU. Filled = disease. [PNG](../figures/e11/f15_clinical.png) · [PDF](../figures/e11/f15_clinical.pdf)](../figures/e11/f15_clinical.png){#fig-p3-f15}
+
+| | M-COPD (u5a_wide) | M-CHEST | M-ALL |
+|---|---|---|---|
+| Steatosis − control, liver (g/cm³) | −0.005 [−0.010, −0.001] | −0.005 [−0.009, −0.000] | −0.005 [−0.009, −0.001] |
+| … as a fraction of the HU-implied effect (−23 HU) | 0.22 [0.05, 0.51] | 0.19 [0.01, 0.48] | 0.22 [0.06, 0.51] |
+| Steatosis − control, liver − spleen (g/cm³) | −0.007 | −0.007 | −0.009 [−0.014, −0.004] |
+| TotalSeg liver voxels called liver | (no class) | 0% | 1–3% (rest: muscle) |
+| r(predicted lung density, 1 + HU/1000), CT-RATE | **0.80** [0.63, 0.91] | 0.38 [0.07, 0.63] | 0.45 [0.14, 0.72] |
+| Emphysema class in CT-RATE controls | 0.16 | 0.22 | 0.23 |
+| Emphysema class in Merlin lung bases | 0.08 | **0.41** | **0.33** |
+
+**By reconstruction kernel** (CT-RATE lungs; residual = predicted − HU-implied density):
+
+| Kernel (n) | raw LAA−950 | M-COPD residual / emph. class | M-CHEST | M-ALL |
 |---|---|---|---|---|
-| Emphysema (interior) | 0.017 | 0.016 | 0.55 | 0.78 |
-| Fat | 0.008 | 0.012 | 0.34 | 0.61 |
-| Fat, LiverLesions | 0.009 | 0.007 | 0.63 | 0.81 |
-| Muscle | 0.008 | 0.015 | 0.23 | 0.27 |
-| Lung parenchyma | 0.005 | 0.008 | 0.34 | −0.04 |
-| Blood (aorta) | 0.007 | 0.030 | 0.05 | 0.18 |
-| Spine, trabecular | 0.006 | 0.035 | 0.03 | −0.09 |
-| Liver, LiverLesions | 0.009 | 0.027 | 0.09 | 0.08 |
-| Spleen / kidney, LiverLesions | 0.007 / 0.008 | 0.044 / 0.042 | 0.02 / 0.03 | 0.04 / −0.05 |
+| Siemens Br40f, smooth (10) | 1.5% | +0.054 / 0.23 | **+0.007** / 0.46 | +0.031 / 0.44 |
+| Philips YA (16) | 4.9% | +0.056 / 0.09 | +0.042 / 0.11 | +0.034 / 0.14 |
+| Siemens Bl56f, sharp lung (4) | 16% | +0.077 / 0.27 | **+0.118** / 0.07 | +0.118 / 0.07 |
 
-- **Most organs: the scan cannot tell patients apart.** For blood, bone, liver, spleen and kidney, σ is 3–17 times τ. The per-phantom recon offset (SD about 17 HU ≈ 0.016 g/cm³, @sec-p3-recon) is larger than the ±15 HU spread the phantoms were built with. The best linear estimate stays close to the population mean (λ ≤ 0.1, gain ≈ 0).
-- **Where differences are large, the scan works:** emphysema (gain 0.78), fat (0.61–0.81), skin (0.2–0.7, whole class) and partly muscle (0.2–0.3).
-- **An unbiased calibration (INV) is much worse than the population mean** for every organ except fat and emphysema (gain −2 to −360). Unshrunk HU-based personalisation adds noise, not information.
-- **EB ≈ OLS.** Both shrink optimally. Normalising each scan by its own air and fat did not help (λ unchanged or lower), because fat density varies too and airway air is noisy.
+- **The steatosis signal survives, shrunk.** All three models put steatotic livers 0.005 g/cm³ lower, about a fifth of what HU implies. This holds after adjusting for aorta HU (contrast timing). Multi-cohort training did not change it.
+- **Liver–spleen difference is kept**, slightly larger in M-ALL.
+- **M-ALL does not recognise clinical liver** (97% called muscle, even with contrast). TrueCT liver appearance (iodinated, one recon protocol) does not transfer.
+- **Lungs depend on the kernel more than on the disease.** With a smooth kernel, M-CHEST's lung density matches the HU-implied value almost exactly, yet it calls 46% of the lung "emphysema". With the sharp lung kernel, where emphysema really is (LAA 16%), the multi-cohort models overestimate density by 0.12 g/cm³ and call almost none. u5a_wide is less kernel-dependent.
+- **False emphysema rises in non-chest scans** (Merlin lung bases 33–41% vs 8% for u5a_wide).
+- **Staying in the phantom range is not plausibility.** Predicted liver density sits just *below* the narrow phantom range (1.050–1.076 g/cm³) in 87–93% of cases, because liver is read as muscle.
+- **Interpretation:** the multi-cohort models fit the TrueCT recon protocol more tightly. Their clinical behaviour is driven by kernel and protocol, not by patient physiology. Clinical transfer needs kernel and protocol variation in training, not more phantom anatomy.
+- M-MIX46 and M-ALL-long clinical runs: *running* (job 215291).
 
-**Interpretation.**
+All effects with CIs: [supplement](supplement.qmd#sec-s-p3-clin).
 
-- **Shrinkage is justified:** the network's strong pull toward the mean (slopes 0–0.3 in soft tissue, [main report](report.qmd#sec-res-interpatient)) is about what the measurement error justifies in TrueCT recons.
-- **Emphysema is the exception:** the CT is informative (λ 0.55) and the network's slope (0.46) is close to that.
-- **Limit of the data:** to recover small per-patient differences, the scan's own calibration error must be removed first, e.g. a per-patient offset and energy correction (@sec-p3-recon). A bigger network does not change this.
+# Qualitative examples {#sec-p3-qual}
 
-# Reference assignment vs learned personalisation {#sec-p3-pers}
+Cases chosen by rule: per cohort, the VAL phantom with the median and with the largest M-ALL whole-region MAE; middle slice of the lungs or liver.
 
-**Question (E07).** Does the U-Net recover *this patient's* tissue density, or does it recognise the tissue and assign its usual density? How much of the apparent recovery is anatomy?
+![F19a. Median-error cases; every model on the same slice; second row per case = prediction − truth (tissue only). [PNG](../figures/e11/f19_models_median.png) · [PDF](../figures/e11/f19_models_median.pdf)](../figures/e11/f19_models_median.png){#fig-p3-f19a}
 
-**Method.** Per validation subject and tissue, compare the mean density in the 3 mm interior of the true mask with each estimate.
+![F19b. Largest-error cases. [PNG](../figures/e11/f19_models_worst.png) · [PDF](../figures/e11/f19_models_worst.pdf)](../figures/e11/f19_models_worst.png){#fig-p3-f19b}
 
-- **Constants:** every constant is fitted on training subjects only.
-- **Estimators:**
-  - R0/R2: literature density (@sec-p3-ref) on the true or predicted class.
-  - R1/R3: training-mean density on the true or predicted class.
-  - R4: the isotonic HU map of E01.
-  - R5: Schneider-style piecewise calibration. Its anchors are the recon HU of phantom air, lung, fat, muscle and cortical bone, paired with reference densities. This is an adaptation, not the original stoichiometric method.
-  - R6: per-class linear HU-to-density map, on the predicted class (R6) or the true class (R6o, oracle).
-  - R7: the U-Net (u5a_wide = M-COPD).
-  - R8: reference-informed, i.e. the @sec-p3-eb organ estimate on the predicted mask plus the within-organ HU residual.
-- **Score:** gain $G = 1 - \text{SSE}/\text{SSE}_\text{train mean}$ over subjects. The intervals and the other metrics (slope, variance ratio, CCC, out-of-sample R²) are in `reports/e07/personalization.csv`.
-- **Caveat on fairness:** R1, R3, R6 and R8 use the evaluated cohort's own training statistics. On LungLesions and LiverLesions they are therefore *target-supervised*, while the U-Net is zero-shot. Only COPD is a like-for-like comparison. The models trained on all cohorts (@sec-p3-mc) remove this asymmetry.
+- **Improvements:** every chest-trained model recovers emphysema patches and the density step at lesions; liver-trained models remove the iodine-as-mass error in organs (uniform error maps in LiverLesions).
+- **Persistent failures:** error concentrates on vessel and airway walls and fissures in every model (partial volume); M-LUNG misses emphysema regions (dark red patches); M-LIVER fails on lungs entirely; small vessels are smoothed.
 
-![Personalisation gain per tissue and estimator (u5a_wide; validation subjects). [PNG](../figures/e07/f09_gain_m_copd.png)](../figures/e07/f09_gain_m_copd.png){#fig-p3-gain}
+3D renderings of phantoms and predictions (Phase II): [presentation assets](assets.qmd).
 
-![Subject-level true vs estimated mean density, COPD validation (n = 10; 9 with emphysema). Titles give the U-Net's slope and variance ratio. [PNG](../figures/e07/f10_scatter_m_copd_copd.png)](../figures/e07/f10_scatter_m_copd_copd.png){#fig-p3-scatter}
+# Which tissues benefit from personalisation? {#sec-p3-which}
 
-**Results (COPD, in-distribution).**
+![F20. Per tissue: true spread between and within phantoms; gain of the documented reference, of the reference-informed HU estimate and of the best in-distribution model. [PNG](../figures/e11/f20_summary.png) · [PDF](../figures/e11/f20_summary.pdf)](../figures/e11/f20_summary.png){#fig-p3-f20}
 
-| Tissue | Between-subject SD of truth (val, g/cm³) | U-Net gain | U-Net slope / var. ratio | Best other estimator |
+- **Benefit:** whole lungs (anatomy), emphysema, fat, liver with contrast training.
+- **Reference is enough:** blood, spleen, kidney, muscle, trabecular bone.
+- **Reference must be the right one:** documented values are badly off for fat, trabecular bone and parenchyma in these phantoms (gain < −7).
+
+# Final assessment {#sec-p3-final}
+
+## The ten questions
+
+1. **Which tissues require individualised properties?** Emphysema (density and, above all, extent), which makes whole-lung density individual; fat; liver when its density varies (steatosis). In TrueCT these are the only tissues whose between-patient spread exceeds the recon's per-scan error.
+2. **Which are adequately represented by reference assignment?** Blood, spleen, kidney, muscle, trabecular bone and lung parenchyma. No estimator beats the training mean reliably there (gains ≤ 0.3, CIs spanning 0).
+3. **Anatomy vs physics?** Whole-lung "personalisation" is almost entirely anatomy (0.96 of 0.97 gain from labels + training means). Physical recovery is real for emphysema (gain 0.6–0.7, slope ≈ 0.45) and fat (0.45–0.55). Elsewhere it is small or absent.
+4. **Does multi-cohort training improve personalisation?** Not in itself. More cohorts add anatomy; more patients *with the disease* add disease personalisation (45 vs 15 COPD phantoms: emphysema gain 0.60 vs −0.01); no form of mixing reduced shrinkage.
+5. **Does it improve clinical generalisation?** No. The steatosis response is unchanged; lung behaviour becomes *more* kernel-dependent, false emphysema rises in non-chest scans, and clinical liver is not recognised.
+6. **Which phantom assumptions limit recovery?** Soft tissue varying only by a ±1.5% uniform jitter (below the recon's per-scan offset); one density per emphysema region with no texture; independent organ sampling; iodine fixed per cohort; fat, bone and parenchyma densities unlike the documented references; one recon protocol (kernel) for all phantoms.
+7. **Does reference-informed estimation beat direct prediction?** For fat, muscle and parenchyma, yes (R8 0.69 / 0.32 / 0.36 vs network 0.45–0.55 / ≤ 0.14 / < 0). For emphysema, no (0.49 vs 0.60–0.68). Best of both: the network's labels and offsets plus an offset-only calibration (@sec-p3-cal).
+8. **How sensitive are disease biomarkers to tissue modelling?** Highly. On identical anatomy, LAA−950 moves 4.6 pp and Perc15 121 HU across plausible assignments; after simulated noise, clinically calibrated lungs add 5.6–9.4 pp of LAA−950. Extent and LAA−950 differ mainly because of the assumed emphysema density.
+9. **What should future XCAT/TrueCT generation include?** (a) Sample organ properties jointly, with a shared blood/hematocrit term and, for contrast, shared enhancement. (b) Give emphysema a density *distribution* below −950 HU with texture, and make lung density mass-consistent with inflation. (c) Use measured fat and bone densities. (d) Vary the reconstruction kernel and dose per phantom. (e) Document the reference values actually used. (f) Vary iodine uptake per phantom and lesion.
+10. **Strongest defensible contribution.** On paired phantoms with exact truth, a density network's accuracy splits into anatomy and physics, and the two behave differently. Aggregate error is driven by anatomy and barely depends on how many patients are seen. Patient-specific density is recoverable only where the true between-patient spread exceeds the scan's own calibration error (emphysema, fat), and then only at about half its size. Its recovery depends on the number of diseased training patients. A simple offset-only calibration can undo the shrinkage without adding noise. The phantoms themselves bound what any model can learn.
+
+## What the evidence says about the next step
+
+1. **Recoverable from these CTs:** tissue identity; emphysema extent and density; fat density; local texture in lung and bone (better than raw HU); liver steatosis direction in clinical CT.
+2. **Present but discarded by the models:** half of every patient offset (shrinkage, slope ≈ 0.45); half of local texture amplitude; emphysema density signal when too few diseased patients are seen; ~80% of the clinical steatosis HU signal.
+3. **Missing from the TrueCT population:** realistic between-patient soft-tissue variation (±1.5% jitter, no measured distribution); joint organ variation; emphysema texture; kernel and protocol variation; per-patient iodine.
+4. **Improved with more data and diversity:** liver and contrast-organ accuracy (needs liver data); lesion class recognition; emphysema personalisation with more COPD patients; most of the apparent chest cost with more steps.
+5. **Fundamentally unresolved:** soft-tissue personalisation (true signal below the recon's per-scan error); clinical accuracy (no truth); seed-to-seed variation; whether the residual M-ALL-long chest gap and its lower emphysema slope come from the unannealed schedule.
+6. **What to change next:**
+
+| Rank | Experiment | Expected value | Cost | Distinguishes |
 |---|---|---|---|---|
-| Whole lungs | 0.067 | 0.97 | 0.88 / 0.77 | predicted class + training mean 0.96; reference-informed 0.99 |
-| Emphysema | 0.023 | **0.66** | 0.48 / 0.26 | linear HU (oracle) 0.48; reference-informed 0.47 |
-| Fat | 0.010 | 0.45 | 0.27 / 0.13 | **reference-informed 0.71** |
-| Muscle | 0.007 | −0.06 | 0.19 / 0.45 | **reference-informed 0.32** |
-| Blood (aorta) | 0.008 | 0.08 | 0.05 / 0.03 | linear HU 0.17 |
-| Lung parenchyma | 0.004 | −4.6 | 0.19 / 0.10 | **reference-informed 0.36** |
-| Spine, trabecular | 0.009 | **0.13** | 0.27 / 0.14 | none positive |
+| 1 | **Residual learning around reference values** with offset-only calibration fitted on training predictions | High: targets the shrinkage directly; the post-hoc version already works | Low (reuses models; one training run for the residual head) | shrinkage from loss vs from missing information |
+| 2 | **Phantom variability**: phantoms with jointly sampled, wider organ densities, textured emphysema, several kernels | High: removes the ceiling in @sec-p3-pop | High (new simulations) | "cannot be recovered" vs "never shown" |
+| 3 | **Seeds and annealing**: 2 more seeds of M-CHEST / M-ALL; finish M-ALL-long to 225k | Medium: tells noise from effect for H6 and the emphysema slope | Medium (~60–100 GPU-h each) | negative transfer vs schedule vs seed |
+| 4 | **Loss change** (e.g. subject-mean or variance-matching term) | Medium: may reduce shrinkage, risks noise | Medium | loss-driven shrinkage |
+| 5 | Architecture change | Low: nothing here points to capacity | High | — |
 
-- **Whole-lung recovery is almost all anatomy.**
-  - Assigning the training-mean density to the *predicted* classes already gives a gain of 0.96, against 0.97 for the U-Net.
-  - In the truth, 96% of the between-subject variance of whole-lung density comes from tissue fractions (how much is emphysema). Only 3% comes from material densities ([F12](../figures/e07/f12_decomposition.png); `reports/e07/decomposition_truth.json`).
-  - Without emphysema (LungLesions), lung density varies 6× less, and material density then carries 59% of the variance.
-- **Genuine physical personalisation by the network appears for emphysema (gain 0.66) and partly for fat (0.45).** These are the two tissues where the scan is informative (@sec-p3-eb).
-- **Reference-informed estimation beats the network in uniform tissue:** fat 0.71 vs 0.45, muscle 0.32 vs −0.06, parenchyma 0.36 vs −4.6. It loses for emphysema (0.47 vs 0.66) and bone (−0.28 vs 0.13).
-- **The U-Net's parenchyma error is a bias, not noise.** Its interior parenchyma reads 0.011 g/cm³ (about 11 HU) low, which is 3× the true between-subject SD.
-- **Literature densities (R0/R2) and the Schneider-style calibration (R5) are far worse than the training mean** wherever phantom tissue differs from reference tissue: fat, lung, all bone. Literature values only work for muscle and blood, where phantom and references agree.
+## Computing cost
 
-**Zero-shot cohorts.**
+| Step | Resource | Cost |
+|---|---|---|
+| E11 training, 6 models | 4 × A6000 each | 411 GPU-h (59–71 per 75k-step model; 102 for M-ALL-long to 125k) |
+| M-COPD (u5a_wide), E02 | 4 × A6000 | ≈ 58 GPU-h (same schedule) |
+| VAL prediction | 1 A6000 | ~40 s per phantom per model |
+| Subject statistics (E07/E09/E11) | 8–16 CPU | ~20 min per model (29 phantoms); within-subject pass 23 min for all 7 |
+| Clinical inference | 1 A6000 | ~1–2.5 min per case per model |
+| E10.4 virtual imaging | 26 GB RAM | ~19 min per phantom |
 
-- **LiverLesions:** the U-Net's aorta and kidney gains are about −7. It reads iodine as extra mass density. M-LIVER and M-ALL test whether training with contrast fixes this (H5).
-- **LungLesions:** whole-lung gain < −1 for the U-Net, but 0.00 for the reference-informed estimate. With no emphysema, the remaining spread is too small for the U-Net's bias.
+## Recommended E04 protocol (not run)
 
-**Interpretation.** For phantom generation, "personalised" lung density is mostly correct segmentation of emphysema. Personal *material* properties are recoverable only for emphysema density and fat. Elsewhere, assigning the training (population) mean is as good as the network, or better. Where the network is beaten, a simple per-organ calibration with optimal shrinkage, applied on the network's own segmentation, does better.
+E04 is the plan's locked, one-time evaluation on the 11 COPD test phantoms (plan: `e04_locked_synthetic_evaluation`). Recommended, to be frozen in `reports/e04/locked_protocol.json` *before* any test file is opened:
 
-# Limitations {#sec-p3-limits}
+1. **Frozen comparators:** the plan's set (`u5a_wide` = M-COPD, `u5_s11`, diffusion D1b with the prespecified sampler, baselines B3/B4), plus, labelled as Phase III secondary models, M-CHEST (last.pt) and M-ALL-long (step 125,000). Record checkpoint SHA-256 for each.
+2. **Primary endpoints (COPD test, n = 11):** density MAE / RMSE / bias (whole and 3 mm interior), class Dice, airway definition as corrected; boundary vs interior reported separately.
+3. **Personalisation endpoints (secondary, pre-specified):** per tissue, gain vs the *training* mean and vs the *documented* value, slope, SD ratio, for emphysema, whole lungs, fat, muscle, blood, parenchyma; within-subject r for parenchyma and trabecular bone.
+4. **One pre-specified calibration:** offset-only, a + b·p̄ per tissue, fitted on VAL predictions and frozen. Reported next to the uncalibrated result, never instead of it.
+5. **Statistics:** paired subject bootstrap (2,000), 95% CI; no other tests; 10313 stays excluded from all evaluation; report the cut-off rim of 18762 separately.
+6. **Run once, report everything,** including results that contradict this page. LungLesions and LiverLesions test sets are optional secondary checks under the same rules.
 
-- **Literature:** no measured between-person tissue spread with sample size was found in the sources read. Woodard & White 1986 and ICRU 46 were read only through secondary sources.
-- **Recon audit:** it fits a model to observations. The causes, beam-hardening correction and calibration, are not yet isolated by simulation.
-- **Clinical covariates:** CT-RATE has no kVp field. Merlin has no acquisition or demographic metadata. Contrast phase is inferred from HU.
+## Limitations
+
+- VAL has 9–10 phantoms per cohort; subject-level intervals are wide and the "best model" per tissue is optimistic.
+- One seed per model; M-ALL-long unannealed; one random M-MIX46 subset.
+- Calibration was validated by leave-one-out on VAL, not on independent data.
+- Clinical data have no density truth, 30 cases per cohort, and unbalanced kernels (4 sharp-kernel cases).
+- Literature: no measured between-person tissue spread with sample size was found.
+- The recon audit fits a model; its projection-physics cause is not confirmed by simulation.

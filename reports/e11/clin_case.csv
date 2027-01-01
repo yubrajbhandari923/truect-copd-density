@@ -1,0 +1,1081 @@
+model,cohort,case,organ,hu,rho,laa950,pred_emph,pred_low,own_class,group,pair,kernel
+m_copd,ctrate,valid_117_a_1,lungs,-826.979,0.251552,0.0616061,0.0918765,0.149328,,emphysema,4.0,YA
+m_copd,ctrate,valid_117_a_1,liver,47.7257,1.04521,,,,,emphysema,4.0,YA
+m_copd,ctrate,valid_117_a_1,spleen,47.6753,1.04499,,,,,emphysema,4.0,YA
+m_copd,ctrate,valid_117_a_1,muscle,14.7946,1.00235,,,,,emphysema,4.0,YA
+m_copd,ctrate,valid_117_a_1,aorta,33.4195,1.04848,,,,,emphysema,4.0,YA
+m_copd,ctrate,valid_117_a_1,vertebrae,411.06,0.973356,,,,,emphysema,4.0,YA
+m_copd,ctrate,valid_1210_a_1,lungs,-874.579,0.229352,0.167696,0.154314,0.242567,,control,3.0,YA
+m_copd,ctrate,valid_1210_a_1,liver,54.3171,1.05145,,,,,control,3.0,YA
+m_copd,ctrate,valid_1210_a_1,spleen,49.3223,1.04311,,,,,control,3.0,YA
+m_copd,ctrate,valid_1210_a_1,muscle,41.0298,1.01922,,,,,control,3.0,YA
+m_copd,ctrate,valid_1210_a_1,aorta,44.281,1.05441,,,,,control,3.0,YA
+m_copd,ctrate,valid_1210_a_1,vertebrae,335.795,0.962458,,,,,control,3.0,YA
+m_copd,ctrate,valid_1224_a_1,lungs,-782.702,0.225515,0.00746606,0.247479,0.316438,,control,11.0,YA
+m_copd,ctrate,valid_1224_a_1,liver,66.9899,1.0424,,,,,control,11.0,YA
+m_copd,ctrate,valid_1224_a_1,spleen,50.9716,1.03291,,,,,control,11.0,YA
+m_copd,ctrate,valid_1224_a_1,muscle,49.63,1.01593,,,,,control,11.0,YA
+m_copd,ctrate,valid_1224_a_1,aorta,43.2547,1.05113,,,,,control,11.0,YA
+m_copd,ctrate,valid_1224_a_1,vertebrae,339.136,0.959653,,,,,control,11.0,YA
+m_copd,ctrate,valid_1246_a_1,lungs,-865.713,0.214187,0.147334,0.260803,0.36229,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1246_a_1,liver,61.3871,1.04965,,,,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1246_a_1,spleen,55.3299,1.04782,,,,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1246_a_1,muscle,32.4656,1.0125,,,,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1246_a_1,aorta,48.815,1.0413,,,,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1246_a_1,vertebrae,296.892,0.960932,,,,,control,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_1259_a_1,lungs,-833.683,0.22108,0.00175922,0.335601,0.38326,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_1259_a_1,liver,61.7954,1.04341,,,,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_1259_a_1,spleen,47.9321,1.03027,,,,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_1259_a_1,muscle,39.3449,1.01894,,,,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_1259_a_1,aorta,45.2546,1.05002,,,,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_1259_a_1,vertebrae,329.533,0.956892,,,,,emphysema,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_158_a_1,lungs,-720.6,0.28193,0.0135944,0.031819,0.0545741,,control,9.0,YA
+m_copd,ctrate,valid_158_a_1,liver,49.9625,1.04505,,,,,control,9.0,YA
+m_copd,ctrate,valid_158_a_1,spleen,49.5623,1.02473,,,,,control,9.0,YA
+m_copd,ctrate,valid_158_a_1,muscle,48.8135,1.0042,,,,,control,9.0,YA
+m_copd,ctrate,valid_158_a_1,aorta,46.4337,1.04818,,,,,control,9.0,YA
+m_copd,ctrate,valid_158_a_1,vertebrae,440.753,0.950958,,,,,control,9.0,YA
+m_copd,ctrate,valid_183_a_1,lungs,-767.166,0.27034,0.00689357,0.0376812,0.0655346,,emphysema,3.0,YA
+m_copd,ctrate,valid_183_a_1,liver,62.8279,1.04846,,,,,emphysema,3.0,YA
+m_copd,ctrate,valid_183_a_1,spleen,49.8326,1.04081,,,,,emphysema,3.0,YA
+m_copd,ctrate,valid_183_a_1,muscle,44.3467,1.02019,,,,,emphysema,3.0,YA
+m_copd,ctrate,valid_183_a_1,aorta,42.1915,1.05211,,,,,emphysema,3.0,YA
+m_copd,ctrate,valid_183_a_1,vertebrae,235.577,0.966654,,,,,emphysema,3.0,YA
+m_copd,ctrate,valid_198_a_1,lungs,-871.769,0.211745,0.191328,0.327099,0.405805,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_198_a_1,liver,53.5213,1.04868,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_198_a_1,spleen,54.2288,1.04655,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_198_a_1,muscle,50.265,0.9367,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_198_a_1,aorta,45.6669,1.0254,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_198_a_1,vertebrae,444.626,0.91915,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_259_a_1,lungs,-850.344,0.224167,0.068475,0.199718,0.285358,,control,13.0,YA
+m_copd,ctrate,valid_259_a_1,liver,64.869,1.04734,,,,,control,13.0,YA
+m_copd,ctrate,valid_259_a_1,spleen,52.7236,1.03805,,,,,control,13.0,YA
+m_copd,ctrate,valid_259_a_1,muscle,44.9328,1.01314,,,,,control,13.0,YA
+m_copd,ctrate,valid_259_a_1,aorta,40.5424,1.04817,,,,,control,13.0,YA
+m_copd,ctrate,valid_259_a_1,vertebrae,374.794,0.970787,,,,,control,13.0,YA
+m_copd,ctrate,valid_350_a_1,lungs,-859.438,0.207937,0.0986148,0.346287,0.442158,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_350_a_1,liver,54.0414,1.05239,,,,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_350_a_1,spleen,51.9897,1.04113,,,,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_350_a_1,muscle,16.2221,1.00619,,,,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_350_a_1,aorta,48.1382,1.0464,,,,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_350_a_1,vertebrae,341.476,0.946285,,,,,emphysema,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_355_a_1,lungs,-759.787,0.283253,0.0198633,0.0468092,0.0841559,,control,8.0,YA
+m_copd,ctrate,valid_355_a_1,liver,54.404,1.04326,,,,,control,8.0,YA
+m_copd,ctrate,valid_355_a_1,spleen,46.4612,1.02905,,,,,control,8.0,YA
+m_copd,ctrate,valid_355_a_1,muscle,17.9523,0.965177,,,,,control,8.0,YA
+m_copd,ctrate,valid_355_a_1,aorta,44.6798,1.04255,,,,,control,8.0,YA
+m_copd,ctrate,valid_355_a_1,vertebrae,323.005,0.969648,,,,,control,8.0,YA
+m_copd,ctrate,valid_368_a_1,lungs,-814.032,0.25505,0.0330251,0.0709425,0.125444,,control,4.0,YA
+m_copd,ctrate,valid_368_a_1,liver,39.1329,1.04636,,,,,control,4.0,YA
+m_copd,ctrate,valid_368_a_1,spleen,50.9089,1.04675,,,,,control,4.0,YA
+m_copd,ctrate,valid_368_a_1,muscle,37.5878,1.02533,,,,,control,4.0,YA
+m_copd,ctrate,valid_368_a_1,aorta,46.3303,1.05427,,,,,control,4.0,YA
+m_copd,ctrate,valid_368_a_1,vertebrae,268.584,0.970659,,,,,control,4.0,YA
+m_copd,ctrate,valid_485_a_1,lungs,-810.336,0.24154,0.00168351,0.151704,0.224774,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_485_a_1,liver,54.5193,1.04707,,,,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_485_a_1,spleen,55.0367,1.04499,,,,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_485_a_1,muscle,47.5523,1.02222,,,,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_485_a_1,aorta,49.6243,1.0525,,,,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_485_a_1,vertebrae,396.067,0.973157,,,,,control,6.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,lungs,-848.53,0.20965,0.0092513,0.335677,0.418396,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,liver,68.5435,1.04971,,,,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,spleen,51.9879,1.03939,,,,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,muscle,23.8326,1.01167,,,,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,aorta,44.0906,1.0488,,,,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_492_a_1,vertebrae,249.383,0.955554,,,,,emphysema,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,lungs,-821.247,0.238834,0.00550138,0.185623,0.23239,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,liver,47.2616,1.05129,,,,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,spleen,56.4132,1.0494,,,,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,muscle,50.0082,1.02318,,,,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,aorta,49.0195,1.05469,,,,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_517_a_1,vertebrae,278.313,0.965967,,,,,emphysema,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_581_a_1,lungs,-812.229,0.27102,0.0712232,0.0546546,0.0986779,,emphysema,5.0,YA
+m_copd,ctrate,valid_581_a_1,liver,49.3046,1.05027,,,,,emphysema,5.0,YA
+m_copd,ctrate,valid_581_a_1,spleen,46.2864,1.04453,,,,,emphysema,5.0,YA
+m_copd,ctrate,valid_581_a_1,muscle,-5.44417,1.0132,,,,,emphysema,5.0,YA
+m_copd,ctrate,valid_581_a_1,aorta,48.0296,1.0523,,,,,emphysema,5.0,YA
+m_copd,ctrate,valid_581_a_1,vertebrae,151.734,0.984948,,,,,emphysema,5.0,YA
+m_copd,ctrate,valid_585_a_1,lungs,-791.958,0.282122,0.0539595,0.0108149,0.0270764,,emphysema,12.0,YA
+m_copd,ctrate,valid_585_a_1,liver,60.8226,1.05182,,,,,emphysema,12.0,YA
+m_copd,ctrate,valid_585_a_1,spleen,46.2976,1.03915,,,,,emphysema,12.0,YA
+m_copd,ctrate,valid_585_a_1,muscle,42.498,1.02688,,,,,emphysema,12.0,YA
+m_copd,ctrate,valid_585_a_1,aorta,50.1007,1.05809,,,,,emphysema,12.0,YA
+m_copd,ctrate,valid_585_a_1,vertebrae,283.582,0.978405,,,,,emphysema,12.0,YA
+m_copd,ctrate,valid_5_a_1,lungs,-776.836,0.254366,0.00104643,0.0923133,0.137443,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_5_a_1,liver,25.669,1.0454,,,,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_5_a_1,spleen,52.2637,1.04308,,,,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_5_a_1,muscle,32.1261,1.00685,,,,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_5_a_1,aorta,42.8959,1.05526,,,,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_5_a_1,vertebrae,329.187,0.981373,,,,,control,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,lungs,-840.669,0.21927,0.0016965,0.242057,0.327727,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,liver,70.0221,1.04974,,,,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,spleen,53.0598,1.04719,,,,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,muscle,34.8164,1.02169,,,,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,aorta,46.2399,1.05079,,,,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_721_a_1,vertebrae,237.096,0.962271,,,,,control,7.0,"['Br40f', '3']"
+m_copd,ctrate,valid_731_a_1,lungs,-807.33,0.241629,0.0637152,0.164868,0.238707,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_731_a_1,liver,60.8979,1.04656,,,,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_731_a_1,spleen,54.5923,1.04078,,,,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_731_a_1,muscle,47.0999,0.999333,,,,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_731_a_1,aorta,46.9512,1.04796,,,,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_731_a_1,vertebrae,381.479,0.94424,,,,,control,0.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_74_a_1,lungs,-743.393,0.272635,0.00160747,0.0206669,0.0433921,,emphysema,13.0,YA
+m_copd,ctrate,valid_74_a_1,liver,68.4461,1.04318,,,,,emphysema,13.0,YA
+m_copd,ctrate,valid_74_a_1,spleen,50.0258,1.03705,,,,,emphysema,13.0,YA
+m_copd,ctrate,valid_74_a_1,muscle,47.3516,1.02036,,,,,emphysema,13.0,YA
+m_copd,ctrate,valid_74_a_1,aorta,43.989,1.04678,,,,,emphysema,13.0,YA
+m_copd,ctrate,valid_74_a_1,vertebrae,342.196,0.958175,,,,,emphysema,13.0,YA
+m_copd,ctrate,valid_761_a_1,lungs,-710.673,0.284616,0.00569399,0.0173872,0.0353518,,emphysema,9.0,YA
+m_copd,ctrate,valid_761_a_1,liver,65.0414,1.05058,,,,,emphysema,9.0,YA
+m_copd,ctrate,valid_761_a_1,spleen,56.5466,1.03666,,,,,emphysema,9.0,YA
+m_copd,ctrate,valid_761_a_1,muscle,48.5599,1.02171,,,,,emphysema,9.0,YA
+m_copd,ctrate,valid_761_a_1,aorta,50.3824,1.0518,,,,,emphysema,9.0,YA
+m_copd,ctrate,valid_761_a_1,vertebrae,262.691,0.968984,,,,,emphysema,9.0,YA
+m_copd,ctrate,valid_772_a_1,lungs,-762.791,0.269105,0.0093162,0.0631273,0.0964644,,control,5.0,YA
+m_copd,ctrate,valid_772_a_1,liver,61.9155,1.04747,,,,,control,5.0,YA
+m_copd,ctrate,valid_772_a_1,spleen,50.8377,1.03991,,,,,control,5.0,YA
+m_copd,ctrate,valid_772_a_1,muscle,33.146,0.984464,,,,,control,5.0,YA
+m_copd,ctrate,valid_772_a_1,aorta,47.6602,1.04429,,,,,control,5.0,YA
+m_copd,ctrate,valid_772_a_1,vertebrae,260.711,0.94904,,,,,control,5.0,YA
+m_copd,ctrate,valid_787_a_1,lungs,-844.336,0.228216,0.00880729,0.20566,0.267909,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_787_a_1,liver,57.632,1.03183,,,,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_787_a_1,spleen,52.886,1.03848,,,,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_787_a_1,muscle,21.5464,1.00811,,,,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_787_a_1,aorta,49.9583,1.05369,,,,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_787_a_1,vertebrae,205.249,0.97008,,,,,control,10.0,"['Br40f', '3']"
+m_copd,ctrate,valid_791_a_1,lungs,-861.693,0.24054,0.11717,0.138741,0.192918,,control,12.0,YA
+m_copd,ctrate,valid_791_a_1,liver,61.3729,1.05005,,,,,control,12.0,YA
+m_copd,ctrate,valid_791_a_1,spleen,50.1312,1.04515,,,,,control,12.0,YA
+m_copd,ctrate,valid_791_a_1,muscle,31.3697,1.01995,,,,,control,12.0,YA
+m_copd,ctrate,valid_791_a_1,aorta,48.6447,1.05687,,,,,control,12.0,YA
+m_copd,ctrate,valid_791_a_1,vertebrae,295.573,0.964491,,,,,control,12.0,YA
+m_copd,ctrate,valid_795_a_1,lungs,-879.88,0.217278,0.24349,0.315903,0.391793,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_795_a_1,liver,56.1848,1.04561,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_795_a_1,spleen,51.9097,1.03565,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_795_a_1,muscle,40.7256,1.01221,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_795_a_1,aorta,44.2573,1.03108,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_795_a_1,vertebrae,367.781,0.955834,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_copd,ctrate,valid_79_a_1,lungs,-855.091,0.252746,0.113564,0.059157,0.1118,,emphysema,8.0,YA
+m_copd,ctrate,valid_79_a_1,liver,46.6764,1.04935,,,,,emphysema,8.0,YA
+m_copd,ctrate,valid_79_a_1,spleen,44.1068,1.04233,,,,,emphysema,8.0,YA
+m_copd,ctrate,valid_79_a_1,muscle,21.2461,1.0188,,,,,emphysema,8.0,YA
+m_copd,ctrate,valid_79_a_1,aorta,58.9121,1.03894,,,,,emphysema,8.0,YA
+m_copd,ctrate,valid_79_a_1,vertebrae,292.309,0.969718,,,,,emphysema,8.0,YA
+m_copd,ctrate,valid_80_a_1,lungs,-841.187,0.23367,0.0336483,0.227862,0.265094,,emphysema,11.0,YA
+m_copd,ctrate,valid_80_a_1,liver,63.3099,1.01939,,,,,emphysema,11.0,YA
+m_copd,ctrate,valid_80_a_1,spleen,51.2829,1.02703,,,,,emphysema,11.0,YA
+m_copd,ctrate,valid_80_a_1,muscle,53.3969,1.00779,,,,,emphysema,11.0,YA
+m_copd,ctrate,valid_80_a_1,aorta,43.1272,1.05396,,,,,emphysema,11.0,YA
+m_copd,ctrate,valid_80_a_1,vertebrae,354.323,0.968717,,,,,emphysema,11.0,YA
+m_copd,ctrate,valid_92_a_1,lungs,-805.711,0.220092,0.00183046,0.275925,0.328455,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_92_a_1,liver,72.0523,1.04529,,,,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_92_a_1,spleen,56.7003,1.03969,,,,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_92_a_1,muscle,50.1388,0.988174,,,,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_92_a_1,aorta,51.1548,1.05226,,,,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_92_a_1,vertebrae,405.005,0.955377,,,,,control,1.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,lungs,-821.808,0.238387,0.0223923,0.166688,0.218455,,emphysema,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,liver,63.5409,1.0464,,,,,emphysema,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,spleen,52.1,1.042,,,,,emphysema,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,muscle,32.7431,1.0132,,,,,emphysema,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,aorta,46.1974,1.05618,,,,,emphysema,14.0,"['Br40f', '3']"
+m_copd,ctrate,valid_97_a_1,vertebrae,364.957,0.974105,,,,,emphysema,14.0,"['Br40f', '3']"
+m_copd,merlin,AC4213e77,lungs,-726.544,0.30602,0.000266651,0.024187,0.0340375,,steatosis,,
+m_copd,merlin,AC4213e77,liver,82.3446,1.04095,,,,,steatosis,,
+m_copd,merlin,AC4213e77,spleen,94.9725,1.04129,,,,,steatosis,,
+m_copd,merlin,AC4213e77,muscle,21.3874,0.93537,,,,,steatosis,,
+m_copd,merlin,AC4213e77,aorta,142.078,1.04741,,,,,steatosis,,
+m_copd,merlin,AC4213e77,vertebrae,238.75,0.946807,,,,,steatosis,,
+m_copd,merlin,AC42147d9,lungs,-745.309,0.261315,0.000316545,0.119838,0.157752,,control,,
+m_copd,merlin,AC42147d9,liver,110.956,1.04497,,,,,control,,
+m_copd,merlin,AC42147d9,spleen,119.279,1.04023,,,,,control,,
+m_copd,merlin,AC42147d9,muscle,57.7741,0.95953,,,,,control,,
+m_copd,merlin,AC42147d9,aorta,124.778,1.0424,,,,,control,,
+m_copd,merlin,AC42147d9,vertebrae,476.499,0.893911,,,,,control,,
+m_copd,merlin,AC4214f32,lungs,-809.479,0.255896,0.000824493,0.0768399,0.0914872,,control,,
+m_copd,merlin,AC4214f32,liver,125.755,1.04425,,,,,control,,
+m_copd,merlin,AC4214f32,spleen,119.994,1.03646,,,,,control,,
+m_copd,merlin,AC4214f32,muscle,59.9149,0.914523,,,,,control,,
+m_copd,merlin,AC4214f32,aorta,155.46,1.04632,,,,,control,,
+m_copd,merlin,AC4214f32,vertebrae,383.577,0.931271,,,,,control,,
+m_copd,merlin,AC4215596,lungs,-822.756,0.236427,0.0042832,0.136521,0.235324,,control,,
+m_copd,merlin,AC4215596,liver,136.54,1.04794,,,,,control,,
+m_copd,merlin,AC4215596,spleen,138.644,1.0576,,,,,control,,
+m_copd,merlin,AC4215596,muscle,28.4764,0.973466,,,,,control,,
+m_copd,merlin,AC4215596,aorta,199.167,1.04469,,,,,control,,
+m_copd,merlin,AC4215596,vertebrae,328.963,0.938662,,,,,control,,
+m_copd,merlin,AC42155fa,lungs,-867.616,0.185476,0.199239,0.472799,0.489969,,control,,
+m_copd,merlin,AC42155fa,liver,157.793,1.03751,,,,,control,,
+m_copd,merlin,AC42155fa,spleen,137.184,1.03865,,,,,control,,
+m_copd,merlin,AC42155fa,muscle,51.531,0.837105,,,,,control,,
+m_copd,merlin,AC42155fa,aorta,206.591,1.02676,,,,,control,,
+m_copd,merlin,AC42155fa,vertebrae,440.896,0.90515,,,,,control,,
+m_copd,merlin,AC4216312,lungs,-822.686,0.258507,0.00316696,0.0390978,0.0609253,,control,,
+m_copd,merlin,AC4216312,liver,103.759,1.0481,,,,,control,,
+m_copd,merlin,AC4216312,spleen,113.233,1.04301,,,,,control,,
+m_copd,merlin,AC4216312,muscle,54.7843,1.01001,,,,,control,,
+m_copd,merlin,AC4216312,aorta,131.02,1.00795,,,,,control,,
+m_copd,merlin,AC4216312,vertebrae,374.637,0.888394,,,,,control,,
+m_copd,merlin,AC4216434,lungs,-774.742,0.257215,0.000875861,0.119333,0.170001,,control,,
+m_copd,merlin,AC4216434,liver,114.756,1.04923,,,,,control,,
+m_copd,merlin,AC4216434,spleen,130.906,1.0572,,,,,control,,
+m_copd,merlin,AC4216434,muscle,47.8204,1.00455,,,,,control,,
+m_copd,merlin,AC4216434,aorta,158.64,1.04812,,,,,control,,
+m_copd,merlin,AC4216434,vertebrae,268.346,0.948184,,,,,control,,
+m_copd,merlin,AC421660e,lungs,-825.686,0.255749,0.00113982,0.049113,0.088849,,steatosis,,
+m_copd,merlin,AC421660e,liver,100.51,1.04218,,,,,steatosis,,
+m_copd,merlin,AC421660e,spleen,141.532,1.05079,,,,,steatosis,,
+m_copd,merlin,AC421660e,muscle,58.0109,0.9842,,,,,steatosis,,
+m_copd,merlin,AC421660e,aorta,166.089,1.04748,,,,,steatosis,,
+m_copd,merlin,AC421660e,vertebrae,245.331,0.935498,,,,,steatosis,,
+m_copd,merlin,AC42169d1,lungs,-750.261,0.272584,0.000168589,0.0398247,0.054728,,steatosis,,
+m_copd,merlin,AC42169d1,liver,106.529,1.03762,,,,,steatosis,,
+m_copd,merlin,AC42169d1,spleen,124.814,1.04093,,,,,steatosis,,
+m_copd,merlin,AC42169d1,muscle,63.7271,0.87329,,,,,steatosis,,
+m_copd,merlin,AC42169d1,aorta,165.845,1.04031,,,,,steatosis,,
+m_copd,merlin,AC42169d1,vertebrae,429.053,0.900215,,,,,steatosis,,
+m_copd,merlin,AC4216c8c,lungs,-805.477,0.240031,0.000309627,0.136448,0.213289,,steatosis,,
+m_copd,merlin,AC4216c8c,liver,128.429,1.04833,,,,,steatosis,,
+m_copd,merlin,AC4216c8c,spleen,132.622,1.04735,,,,,steatosis,,
+m_copd,merlin,AC4216c8c,muscle,46.8334,0.989695,,,,,steatosis,,
+m_copd,merlin,AC4216c8c,aorta,205.249,1.04181,,,,,steatosis,,
+m_copd,merlin,AC4216c8c,vertebrae,397.446,0.906857,,,,,steatosis,,
+m_copd,merlin,AC423bdfd,lungs,-780.879,0.262862,0.00443791,0.109924,0.150126,,steatosis,,
+m_copd,merlin,AC423bdfd,liver,80.1794,1.03762,,,,,steatosis,,
+m_copd,merlin,AC423bdfd,spleen,132.336,1.04839,,,,,steatosis,,
+m_copd,merlin,AC423bdfd,muscle,62.2261,0.993884,,,,,steatosis,,
+m_copd,merlin,AC423bdfd,aorta,150.381,1.04512,,,,,steatosis,,
+m_copd,merlin,AC423bdfd,vertebrae,335.221,0.950382,,,,,steatosis,,
+m_copd,merlin,AC423bef4,lungs,-714.781,0.297477,0.00274135,0.0225451,0.0305697,,control,,
+m_copd,merlin,AC423bef4,liver,110.7,1.03747,,,,,control,,
+m_copd,merlin,AC423bef4,spleen,118.484,1.02885,,,,,control,,
+m_copd,merlin,AC423bef4,muscle,58.0548,0.722033,,,,,control,,
+m_copd,merlin,AC423bef4,aorta,149.141,1.03471,,,,,control,,
+m_copd,merlin,AC423bef4,vertebrae,458.244,0.935265,,,,,control,,
+m_copd,merlin,AC423bf42,lungs,-688.24,0.299711,0.000367629,0.08172,0.119954,,steatosis,,
+m_copd,merlin,AC423bf42,liver,83.6613,1.02987,,,,,steatosis,,
+m_copd,merlin,AC423bf42,spleen,114.04,1.05318,,,,,steatosis,,
+m_copd,merlin,AC423bf42,muscle,40.6318,0.827207,,,,,steatosis,,
+m_copd,merlin,AC423bf42,aorta,176.725,1.04748,,,,,steatosis,,
+m_copd,merlin,AC423bf42,vertebrae,318.012,0.939378,,,,,steatosis,,
+m_copd,merlin,AC423c597,lungs,-794.875,0.269487,0.00112459,0.029223,0.0569445,,steatosis,,
+m_copd,merlin,AC423c597,liver,85.545,1.03835,,,,,steatosis,,
+m_copd,merlin,AC423c597,spleen,132.339,1.05422,,,,,steatosis,,
+m_copd,merlin,AC423c597,muscle,37.5737,1.00343,,,,,steatosis,,
+m_copd,merlin,AC423c597,aorta,166.476,1.03554,,,,,steatosis,,
+m_copd,merlin,AC423c597,vertebrae,360.146,0.839212,,,,,steatosis,,
+m_copd,merlin,AC423c691,lungs,-738.409,0.300881,0.000100896,0.00566035,0.0117287,,steatosis,,
+m_copd,merlin,AC423c691,liver,108.059,1.03844,,,,,steatosis,,
+m_copd,merlin,AC423c691,spleen,133.171,1.04855,,,,,steatosis,,
+m_copd,merlin,AC423c691,muscle,33.2893,0.950039,,,,,steatosis,,
+m_copd,merlin,AC423c691,aorta,196.529,1.0512,,,,,steatosis,,
+m_copd,merlin,AC423c691,vertebrae,315.026,0.963282,,,,,steatosis,,
+m_copd,merlin,AC423c77c,lungs,-709.224,0.299186,0.000355786,0.065339,0.0991095,,control,,
+m_copd,merlin,AC423c77c,liver,113.14,1.0392,,,,,control,,
+m_copd,merlin,AC423c77c,spleen,113.7,1.04566,,,,,control,,
+m_copd,merlin,AC423c77c,muscle,38.3104,1.00756,,,,,control,,
+m_copd,merlin,AC423c77c,aorta,138.175,1.03959,,,,,control,,
+m_copd,merlin,AC423c77c,vertebrae,271.109,0.936516,,,,,control,,
+m_copd,merlin,AC423cc38,lungs,-665.8,0.304974,0.00266344,0.0403933,0.0483773,,steatosis,,
+m_copd,merlin,AC423cc38,liver,44.9344,1.03502,,,,,steatosis,,
+m_copd,merlin,AC423cc38,spleen,106.297,1.03668,,,,,steatosis,,
+m_copd,merlin,AC423cc38,muscle,35.3601,0.901996,,,,,steatosis,,
+m_copd,merlin,AC423cc38,aorta,118.84,1.04604,,,,,steatosis,,
+m_copd,merlin,AC423cc38,vertebrae,363.892,0.965841,,,,,steatosis,,
+m_copd,merlin,AC423d4ae,lungs,-608.772,0.359424,4.81149e-06,0.00861527,0.00832327,,steatosis,,
+m_copd,merlin,AC423d4ae,liver,78.9905,1.02009,,,,,steatosis,,
+m_copd,merlin,AC423d4ae,spleen,98.3008,1.00513,,,,,steatosis,,
+m_copd,merlin,AC423d4ae,muscle,41.0314,0.921338,,,,,steatosis,,
+m_copd,merlin,AC423d4ae,aorta,130.061,1.03686,,,,,steatosis,,
+m_copd,merlin,AC423d4ae,vertebrae,446.919,0.969438,,,,,steatosis,,
+m_copd,merlin,AC423d99a,lungs,-779.145,0.263248,0.000613962,0.0735135,0.101436,,control,,
+m_copd,merlin,AC423d99a,liver,116.681,1.05223,,,,,control,,
+m_copd,merlin,AC423d99a,spleen,117.711,1.05625,,,,,control,,
+m_copd,merlin,AC423d99a,muscle,16.7429,0.971635,,,,,control,,
+m_copd,merlin,AC423d99a,aorta,197.916,0.971403,,,,,control,,
+m_copd,merlin,AC423d99a,vertebrae,415.919,0.78273,,,,,control,,
+m_copd,merlin,AC423e812,lungs,-769.664,0.2795,0.00122624,0.0229733,0.0482905,,steatosis,,
+m_copd,merlin,AC423e812,liver,110.951,1.049,,,,,steatosis,,
+m_copd,merlin,AC423e812,spleen,123.429,1.04899,,,,,steatosis,,
+m_copd,merlin,AC423e812,muscle,47.153,1.01169,,,,,steatosis,,
+m_copd,merlin,AC423e812,aorta,151.64,1.0558,,,,,steatosis,,
+m_copd,merlin,AC423e812,vertebrae,271.758,0.957608,,,,,steatosis,,
+m_copd,merlin,AC423eeeb,lungs,-497.903,0.360111,5.61063e-05,0.039112,0.0351036,,control,,
+m_copd,merlin,AC423eeeb,liver,114.504,1.04163,,,,,control,,
+m_copd,merlin,AC423eeeb,spleen,105.561,1.02632,,,,,control,,
+m_copd,merlin,AC423eeeb,muscle,28.2377,0.648195,,,,,control,,
+m_copd,merlin,AC423eeeb,aorta,235.032,0.96549,,,,,control,,
+m_copd,merlin,AC423eeeb,vertebrae,476.27,0.867129,,,,,control,,
+m_copd,merlin,AC4240e92,lungs,-559.128,0.395704,7.54149e-05,0.00689451,0.00899951,,control,,
+m_copd,merlin,AC4240e92,liver,86.4026,1.04827,,,,,control,,
+m_copd,merlin,AC4240e92,spleen,106.482,1.04089,,,,,control,,
+m_copd,merlin,AC4240e92,muscle,33.8457,1.00348,,,,,control,,
+m_copd,merlin,AC4240e92,aorta,141.081,1.03891,,,,,control,,
+m_copd,merlin,AC4240e92,vertebrae,229.004,0.955024,,,,,control,,
+m_copd,merlin,AC4241514,lungs,-738.345,0.277581,0.000805404,0.0357519,0.057335,,control,,
+m_copd,merlin,AC4241514,liver,120.691,1.03849,,,,,control,,
+m_copd,merlin,AC4241514,spleen,114.158,1.04391,,,,,control,,
+m_copd,merlin,AC4241514,muscle,58.1824,0.971774,,,,,control,,
+m_copd,merlin,AC4241514,aorta,147.646,1.04445,,,,,control,,
+m_copd,merlin,AC4241514,vertebrae,463.011,0.972283,,,,,control,,
+m_copd,merlin,AC4241c7f,lungs,-750.918,0.254651,7.27287e-05,0.115763,0.157913,,steatosis,,
+m_copd,merlin,AC4241c7f,liver,89.8709,1.04053,,,,,steatosis,,
+m_copd,merlin,AC4241c7f,spleen,120.953,1.04595,,,,,steatosis,,
+m_copd,merlin,AC4241c7f,muscle,63.3217,0.852903,,,,,steatosis,,
+m_copd,merlin,AC4241c7f,aorta,180.261,1.03702,,,,,steatosis,,
+m_copd,merlin,AC4241c7f,vertebrae,465.712,0.91301,,,,,steatosis,,
+m_copd,merlin,AC4241d52,lungs,-724.232,0.290118,0.00028183,0.0161843,0.0237626,,steatosis,,
+m_copd,merlin,AC4241d52,liver,110.523,1.04359,,,,,steatosis,,
+m_copd,merlin,AC4241d52,spleen,121.644,1.03581,,,,,steatosis,,
+m_copd,merlin,AC4241d52,muscle,37.8067,0.967515,,,,,steatosis,,
+m_copd,merlin,AC4241d52,aorta,138.218,1.05277,,,,,steatosis,,
+m_copd,merlin,AC4241d52,vertebrae,222.899,0.950776,,,,,steatosis,,
+m_copd,merlin,AC4241dac,lungs,-559.049,0.393253,0.000778069,0.0265351,0.0333169,,control,,
+m_copd,merlin,AC4241dac,liver,120.475,1.04141,,,,,control,,
+m_copd,merlin,AC4241dac,spleen,120.131,1.03544,,,,,control,,
+m_copd,merlin,AC4241dac,muscle,45.1087,0.996943,,,,,control,,
+m_copd,merlin,AC4241dac,aorta,151.584,1.03749,,,,,control,,
+m_copd,merlin,AC4241dac,vertebrae,287.801,0.948493,,,,,control,,
+m_copd,merlin,AC42423d7,lungs,-839.914,0.207987,0.0112159,0.370479,0.404786,,steatosis,,
+m_copd,merlin,AC42423d7,liver,79.7674,1.03388,,,,,steatosis,,
+m_copd,merlin,AC42423d7,spleen,105.106,1.0532,,,,,steatosis,,
+m_copd,merlin,AC42423d7,muscle,47.4254,0.880783,,,,,steatosis,,
+m_copd,merlin,AC42423d7,aorta,177.185,1.04988,,,,,steatosis,,
+m_copd,merlin,AC42423d7,vertebrae,347.375,0.946736,,,,,steatosis,,
+m_copd,merlin,AC424270f,lungs,-647.515,0.355566,0.000685405,0.00575714,0.0145468,,steatosis,,
+m_copd,merlin,AC424270f,liver,133.493,1.04704,,,,,steatosis,,
+m_copd,merlin,AC424270f,spleen,157.882,1.0506,,,,,steatosis,,
+m_copd,merlin,AC424270f,muscle,-0.0150571,0.96963,,,,,steatosis,,
+m_copd,merlin,AC424270f,aorta,175.568,1.04512,,,,,steatosis,,
+m_copd,merlin,AC424270f,vertebrae,275.658,0.90579,,,,,steatosis,,
+m_copd,merlin,AC4243ac4,lungs,-746.873,0.275246,0.000264866,0.017673,0.034768,,control,,
+m_copd,merlin,AC4243ac4,liver,121.455,1.04433,,,,,control,,
+m_copd,merlin,AC4243ac4,spleen,112.811,1.04035,,,,,control,,
+m_copd,merlin,AC4243ac4,muscle,45.433,0.943988,,,,,control,,
+m_copd,merlin,AC4243ac4,aorta,146.764,1.04703,,,,,control,,
+m_copd,merlin,AC4243ac4,vertebrae,298.318,0.947192,,,,,control,,
+m_copd,merlin,AC4244cac,lungs,-844.37,0.224644,0.00219392,0.197272,0.249984,,control,,
+m_copd,merlin,AC4244cac,liver,111.382,1.04735,,,,,control,,
+m_copd,merlin,AC4244cac,spleen,104.7,1.05065,,,,,control,,
+m_copd,merlin,AC4244cac,muscle,48.3803,0.943873,,,,,control,,
+m_copd,merlin,AC4244cac,aorta,145.652,1.04483,,,,,control,,
+m_copd,merlin,AC4244cac,vertebrae,456.695,0.917286,,,,,control,,
+m_chest,ctrate,valid_117_a_1,lungs,-826.9788818359375,0.22337672114372253,0.061606107698588736,0.16944453313823463,0.3216514166333431,,emphysema,4.0,YA
+m_chest,ctrate,valid_117_a_1,liver,47.72565841674805,1.0434510707855225,,,,0.0,emphysema,4.0,YA
+m_chest,ctrate,valid_117_a_1,spleen,47.67533874511719,1.0500662326812744,,,,0.0,emphysema,4.0,YA
+m_chest,ctrate,valid_117_a_1,aorta,33.4195442199707,1.048581838607788,,,,,emphysema,4.0,YA
+m_chest,ctrate,valid_117_a_1,muscle,14.79457950592041,1.004736065864563,,,,,emphysema,4.0,YA
+m_chest,ctrate,valid_117_a_1,vertebrae,411.06036376953125,0.9686466455459595,,,,,emphysema,4.0,YA
+m_chest,ctrate,valid_1210_a_1,lungs,-874.5790405273438,0.26054617762565613,0.16769627231755463,0.041764121864163,0.09684056516165225,,control,3.0,YA
+m_chest,ctrate,valid_1210_a_1,liver,54.317054748535156,1.0434678792953491,,,,0.0,control,3.0,YA
+m_chest,ctrate,valid_1210_a_1,spleen,49.32234573364258,1.0373107194900513,,,,0.0,control,3.0,YA
+m_chest,ctrate,valid_1210_a_1,aorta,44.281028747558594,1.0541146993637085,,,,,control,3.0,YA
+m_chest,ctrate,valid_1210_a_1,muscle,41.029788970947266,1.017159342765808,,,,,control,3.0,YA
+m_chest,ctrate,valid_1210_a_1,vertebrae,335.79473876953125,0.9560264348983765,,,,,control,3.0,YA
+m_chest,ctrate,valid_1224_a_1,lungs,-782.7024536132812,0.21981197595596313,0.007466060178161425,0.20546148976879156,0.36453942366187786,,control,11.0,YA
+m_chest,ctrate,valid_1224_a_1,liver,66.98987579345703,1.0377508401870728,,,,0.0,control,11.0,YA
+m_chest,ctrate,valid_1224_a_1,spleen,50.971649169921875,1.0253108739852905,,,,0.0,control,11.0,YA
+m_chest,ctrate,valid_1224_a_1,aorta,43.254676818847656,1.044140100479126,,,,,control,11.0,YA
+m_chest,ctrate,valid_1224_a_1,muscle,49.63002014160156,1.0004539489746094,,,,,control,11.0,YA
+m_chest,ctrate,valid_1224_a_1,vertebrae,339.1361083984375,0.934561550617218,,,,,control,11.0,YA
+m_chest,ctrate,valid_1246_a_1,lungs,-865.7134399414062,0.2604779303073883,0.14733389658841858,0.027294432013733,0.10397398141771275,,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1246_a_1,liver,61.38714599609375,1.0420293807983398,,,,0.0,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1246_a_1,spleen,55.32988357543945,1.0440815687179565,,,,0.0,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1246_a_1,aorta,48.815025329589844,1.0542795658111572,,,,,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1246_a_1,muscle,32.46561813354492,0.9948588609695435,,,,,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1246_a_1,vertebrae,296.8922424316406,0.9511957168579102,,,,,control,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_1259_a_1,lungs,-833.683349609375,0.16415968537330627,0.001759216193832951,0.6309206849769745,0.7289582288994843,,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_1259_a_1,liver,61.79536819458008,1.0462841987609863,,,,0.0,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_1259_a_1,spleen,47.932132720947266,1.041867971420288,,,,0.0,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_1259_a_1,aorta,45.25457763671875,1.0577740669250488,,,,,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_1259_a_1,muscle,39.34486389160156,1.0137362480163574,,,,,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_1259_a_1,vertebrae,329.5330810546875,0.9582982659339905,,,,,emphysema,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_158_a_1,lungs,-720.5999145507812,0.25734078884124756,0.013594356613968381,0.07124664798879328,0.18381909145487293,,control,9.0,YA
+m_chest,ctrate,valid_158_a_1,liver,49.96247482299805,1.0451350212097168,,,,0.0,control,9.0,YA
+m_chest,ctrate,valid_158_a_1,spleen,49.56234359741211,1.0421414375305176,,,,0.0,control,9.0,YA
+m_chest,ctrate,valid_158_a_1,aorta,46.43366622924805,1.0470470190048218,,,,,control,9.0,YA
+m_chest,ctrate,valid_158_a_1,muscle,48.81352615356445,1.0013536214828491,,,,,control,9.0,YA
+m_chest,ctrate,valid_158_a_1,vertebrae,440.7528076171875,0.9637109041213989,,,,,control,9.0,YA
+m_chest,ctrate,valid_183_a_1,lungs,-767.1659545898438,0.28415820002555847,0.006893566505996788,0.008778917331484186,0.03232723363317507,,emphysema,3.0,YA
+m_chest,ctrate,valid_183_a_1,liver,62.82793045043945,1.0411629676818848,,,,0.0,emphysema,3.0,YA
+m_chest,ctrate,valid_183_a_1,spleen,49.832603454589844,1.036054253578186,,,,0.0,emphysema,3.0,YA
+m_chest,ctrate,valid_183_a_1,aorta,42.191497802734375,1.051800012588501,,,,,emphysema,3.0,YA
+m_chest,ctrate,valid_183_a_1,muscle,44.3466796875,1.0152106285095215,,,,,emphysema,3.0,YA
+m_chest,ctrate,valid_183_a_1,vertebrae,235.5765380859375,0.9589325189590454,,,,,emphysema,3.0,YA
+m_chest,ctrate,valid_198_a_1,lungs,-871.7688598632812,0.2568751573562622,0.1913275484797185,0.08391306865395212,0.13939719492076436,,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_198_a_1,liver,53.521339416503906,1.0343204736709595,,,,0.0,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_198_a_1,spleen,54.22878646850586,1.0427008867263794,,,,0.0,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_198_a_1,aorta,45.666873931884766,1.0434683561325073,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_198_a_1,muscle,50.26502227783203,0.8122328519821167,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_198_a_1,vertebrae,444.6257629394531,0.9123522043228149,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_259_a_1,lungs,-850.3438110351562,0.21348018944263458,0.06847501289014796,0.21363078940573343,0.3597787057408708,,control,13.0,YA
+m_chest,ctrate,valid_259_a_1,liver,64.86904907226562,1.043041467666626,,,,0.0,control,13.0,YA
+m_chest,ctrate,valid_259_a_1,spleen,52.72359085083008,1.0413331985473633,,,,0.0,control,13.0,YA
+m_chest,ctrate,valid_259_a_1,aorta,40.54235076904297,1.0520274639129639,,,,,control,13.0,YA
+m_chest,ctrate,valid_259_a_1,muscle,44.93281555175781,1.0009602308273315,,,,,control,13.0,YA
+m_chest,ctrate,valid_259_a_1,vertebrae,374.794189453125,0.948647677898407,,,,,control,13.0,YA
+m_chest,ctrate,valid_350_a_1,lungs,-859.4375610351562,0.13317576050758362,0.09861478325413574,0.6314276714856902,0.7951120638786279,,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_350_a_1,liver,54.04142761230469,1.0492424964904785,,,,0.0,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_350_a_1,spleen,51.98971939086914,1.04215407371521,,,,0.0,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_350_a_1,aorta,48.13821792602539,1.0526986122131348,,,,,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_350_a_1,muscle,16.222095489501953,1.0015928745269775,,,,,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_350_a_1,vertebrae,341.4756774902344,0.926011860370636,,,,,emphysema,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_355_a_1,lungs,-759.7874145507812,0.24980045855045319,0.01986331196805996,0.09809995704454007,0.24368693090119312,,control,8.0,YA
+m_chest,ctrate,valid_355_a_1,liver,54.404029846191406,1.0420292615890503,,,,0.0,control,8.0,YA
+m_chest,ctrate,valid_355_a_1,spleen,46.46117401123047,1.0395170450210571,,,,0.0,control,8.0,YA
+m_chest,ctrate,valid_355_a_1,aorta,44.679847717285156,1.0412225723266602,,,,,control,8.0,YA
+m_chest,ctrate,valid_355_a_1,muscle,17.952287673950195,0.9997411966323853,,,,,control,8.0,YA
+m_chest,ctrate,valid_355_a_1,vertebrae,323.00518798828125,0.9593539237976074,,,,,control,8.0,YA
+m_chest,ctrate,valid_368_a_1,lungs,-814.03173828125,0.2706211805343628,0.03302506920202373,0.028459090496303015,0.07851759150336302,,control,4.0,YA
+m_chest,ctrate,valid_368_a_1,liver,39.132911682128906,1.040203332901001,,,,0.0,control,4.0,YA
+m_chest,ctrate,valid_368_a_1,spleen,50.90886306762695,1.0394628047943115,,,,0.0,control,4.0,YA
+m_chest,ctrate,valid_368_a_1,aorta,46.330284118652344,1.0541690587997437,,,,,control,4.0,YA
+m_chest,ctrate,valid_368_a_1,muscle,37.587825775146484,1.0196465253829956,,,,,control,4.0,YA
+m_chest,ctrate,valid_368_a_1,vertebrae,268.5835266113281,0.955767810344696,,,,,control,4.0,YA
+m_chest,ctrate,valid_485_a_1,lungs,-810.33642578125,0.18307286500930786,0.0016835078189595752,0.4347851561623927,0.6209257718409803,,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_485_a_1,liver,54.5192985534668,1.0481152534484863,,,,0.0,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_485_a_1,spleen,55.03668212890625,1.0407774448394775,,,,0.0,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_485_a_1,aorta,49.62425231933594,1.0539615154266357,,,,,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_485_a_1,muscle,47.55228042602539,1.0131853818893433,,,,,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_485_a_1,vertebrae,396.0674743652344,0.9596455693244934,,,,,control,6.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,lungs,-848.529541015625,0.14013642072677612,0.009251301563352594,0.6699640891338504,0.7898044819284548,,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,liver,68.54351043701172,1.0478357076644897,,,,0.0,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,spleen,51.98786163330078,1.0384389162063599,,,,0.0,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,aorta,44.0905876159668,1.0523600578308105,,,,,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,muscle,23.832639694213867,1.0097516775131226,,,,,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_492_a_1,vertebrae,249.38336181640625,0.9462348222732544,,,,,emphysema,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,lungs,-821.2472534179688,0.2624857723712921,0.005501376785272167,0.06256811988784153,0.10411703283784188,,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,liver,47.261592864990234,1.0448888540267944,,,,0.0,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,spleen,56.413246154785156,1.0452972650527954,,,,0.0,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,aorta,49.019500732421875,1.057049036026001,,,,,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,muscle,50.00823211669922,1.0196315050125122,,,,,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_517_a_1,vertebrae,278.3134460449219,0.9614729881286621,,,,,emphysema,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_581_a_1,lungs,-812.2288208007812,0.2282547503709793,0.07122319827355679,0.20092668893306495,0.3691950889451438,,emphysema,5.0,YA
+m_chest,ctrate,valid_581_a_1,liver,49.30459976196289,1.048511266708374,,,,0.0,emphysema,5.0,YA
+m_chest,ctrate,valid_581_a_1,spleen,46.28641891479492,1.046398401260376,,,,0.0,emphysema,5.0,YA
+m_chest,ctrate,valid_581_a_1,aorta,48.02955627441406,1.055685043334961,,,,,emphysema,5.0,YA
+m_chest,ctrate,valid_581_a_1,muscle,-5.4441704750061035,1.01760733127594,,,,,emphysema,5.0,YA
+m_chest,ctrate,valid_581_a_1,vertebrae,151.73428344726562,0.9694036841392517,,,,,emphysema,5.0,YA
+m_chest,ctrate,valid_585_a_1,lungs,-791.958251953125,0.2566298842430115,0.053959541493683795,0.04314246548517519,0.14775781561233475,,emphysema,12.0,YA
+m_chest,ctrate,valid_585_a_1,liver,60.822628021240234,1.0469337701797485,,,,0.0,emphysema,12.0,YA
+m_chest,ctrate,valid_585_a_1,spleen,46.297630310058594,1.0422399044036865,,,,0.0,emphysema,12.0,YA
+m_chest,ctrate,valid_585_a_1,aorta,50.10066604614258,1.0557386875152588,,,,,emphysema,12.0,YA
+m_chest,ctrate,valid_585_a_1,muscle,42.498008728027344,1.024247646331787,,,,,emphysema,12.0,YA
+m_chest,ctrate,valid_585_a_1,vertebrae,283.5823669433594,0.9679590463638306,,,,,emphysema,12.0,YA
+m_chest,ctrate,valid_5_a_1,lungs,-776.8355102539062,0.17822414636611938,0.0010464273811421367,0.47687904826766747,0.6382022431206619,,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_5_a_1,liver,25.669025421142578,1.0502394437789917,,,,0.0,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_5_a_1,spleen,52.2636604309082,1.0447112321853638,,,,0.0,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_5_a_1,aorta,42.89594268798828,1.058372974395752,,,,,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_5_a_1,muscle,32.12614440917969,1.0106711387634277,,,,,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_5_a_1,vertebrae,329.1866760253906,0.9662066698074341,,,,,control,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,lungs,-840.6689453125,0.15263698995113373,0.0016965010711196488,0.5643435343916918,0.7414187903012609,,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,liver,70.02214050292969,1.0499602556228638,,,,0.0,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,spleen,53.05977249145508,1.0478330850601196,,,,0.0,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,aorta,46.239891052246094,1.0571489334106445,,,,,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,muscle,34.81640625,1.0244499444961548,,,,,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_721_a_1,vertebrae,237.09617614746094,0.9562788009643555,,,,,control,7.0,"['Br40f', '3']"
+m_chest,ctrate,valid_731_a_1,lungs,-807.330078125,0.28095343708992004,0.06371519725963262,0.029759442647005623,0.07791216193066049,,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_731_a_1,liver,60.89794158935547,1.0345081090927124,,,,0.0,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_731_a_1,spleen,54.592262268066406,1.0414495468139648,,,,0.0,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_731_a_1,aorta,46.95124435424805,1.0532411336898804,,,,,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_731_a_1,muscle,47.099876403808594,0.9708181023597717,,,,,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_731_a_1,vertebrae,381.4788513183594,0.9381967782974243,,,,,control,0.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_74_a_1,lungs,-743.3927001953125,0.27154815196990967,0.0016074726903068817,0.01662020303368269,0.08065370391784811,,emphysema,13.0,YA
+m_chest,ctrate,valid_74_a_1,liver,68.44609832763672,1.0350834131240845,,,,0.0,emphysema,13.0,YA
+m_chest,ctrate,valid_74_a_1,spleen,50.02578353881836,1.0253345966339111,,,,0.0,emphysema,13.0,YA
+m_chest,ctrate,valid_74_a_1,aorta,43.98902130126953,1.0375550985336304,,,,,emphysema,13.0,YA
+m_chest,ctrate,valid_74_a_1,muscle,47.351627349853516,1.0054402351379395,,,,,emphysema,13.0,YA
+m_chest,ctrate,valid_74_a_1,vertebrae,342.1964111328125,0.9513026475906372,,,,,emphysema,13.0,YA
+m_chest,ctrate,valid_761_a_1,lungs,-710.6727905273438,0.27574729919433594,0.005693986637716727,0.034763766148324354,0.09410007148202151,,emphysema,9.0,YA
+m_chest,ctrate,valid_761_a_1,liver,65.0413589477539,1.048154592514038,,,,0.0,emphysema,9.0,YA
+m_chest,ctrate,valid_761_a_1,spleen,56.54661178588867,1.044687032699585,,,,0.0,emphysema,9.0,YA
+m_chest,ctrate,valid_761_a_1,aorta,50.3824348449707,1.0557454824447632,,,,,emphysema,9.0,YA
+m_chest,ctrate,valid_761_a_1,muscle,48.5599365234375,1.0143280029296875,,,,,emphysema,9.0,YA
+m_chest,ctrate,valid_761_a_1,vertebrae,262.69061279296875,0.9525219202041626,,,,,emphysema,9.0,YA
+m_chest,ctrate,valid_772_a_1,lungs,-762.7911376953125,0.23777596652507782,0.009316203512487771,0.14365932320305458,0.2814965368296135,,control,5.0,YA
+m_chest,ctrate,valid_772_a_1,liver,61.9155158996582,1.0427337884902954,,,,0.0,control,5.0,YA
+m_chest,ctrate,valid_772_a_1,spleen,50.837684631347656,1.04164719581604,,,,0.0,control,5.0,YA
+m_chest,ctrate,valid_772_a_1,aorta,47.66019821166992,1.0468333959579468,,,,,control,5.0,YA
+m_chest,ctrate,valid_772_a_1,muscle,33.14600372314453,1.0148323774337769,,,,,control,5.0,YA
+m_chest,ctrate,valid_772_a_1,vertebrae,260.71148681640625,0.9531074166297913,,,,,control,5.0,YA
+m_chest,ctrate,valid_787_a_1,lungs,-844.3355712890625,0.15298044681549072,0.008807288650729503,0.5950758609079781,0.7307013825436247,,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_787_a_1,liver,57.63203811645508,1.0321029424667358,,,,0.0,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_787_a_1,spleen,52.88597869873047,1.0301532745361328,,,,0.0,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_787_a_1,aorta,49.95827865600586,1.0610814094543457,,,,,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_787_a_1,muscle,21.546449661254883,1.0013560056686401,,,,,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_787_a_1,vertebrae,205.2490692138672,0.9690843224525452,,,,,control,10.0,"['Br40f', '3']"
+m_chest,ctrate,valid_791_a_1,lungs,-861.6926879882812,0.2045338749885559,0.1171698549727753,0.2209074659096231,0.4263586999231014,,control,12.0,YA
+m_chest,ctrate,valid_791_a_1,liver,61.37285614013672,1.0487934350967407,,,,0.0,control,12.0,YA
+m_chest,ctrate,valid_791_a_1,spleen,50.13124084472656,1.047556757926941,,,,0.0,control,12.0,YA
+m_chest,ctrate,valid_791_a_1,aorta,48.64470672607422,1.059582233428955,,,,,control,12.0,YA
+m_chest,ctrate,valid_791_a_1,muscle,31.36971664428711,1.0170739889144897,,,,,control,12.0,YA
+m_chest,ctrate,valid_791_a_1,vertebrae,295.57342529296875,0.9509416818618774,,,,,control,12.0,YA
+m_chest,ctrate,valid_795_a_1,lungs,-879.8798828125,0.2501182556152344,0.24348962496977783,0.11918862080957698,0.18139070001300298,,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_795_a_1,liver,56.18476486206055,1.0383836030960083,,,,0.0,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_795_a_1,spleen,51.90973663330078,1.0358394384384155,,,,0.0,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_795_a_1,aorta,44.257286071777344,1.036449909210205,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_795_a_1,muscle,40.72560501098633,0.9831435084342957,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_795_a_1,vertebrae,367.78125,0.9492498636245728,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_chest,ctrate,valid_79_a_1,lungs,-855.0909423828125,0.21492649614810944,0.11356351711170926,0.1461177023104423,0.35779853200601824,,emphysema,8.0,YA
+m_chest,ctrate,valid_79_a_1,liver,46.67642593383789,1.0479819774627686,,,,0.0,emphysema,8.0,YA
+m_chest,ctrate,valid_79_a_1,spleen,44.10679244995117,1.0470378398895264,,,,0.0,emphysema,8.0,YA
+m_chest,ctrate,valid_79_a_1,aorta,58.91210174560547,1.047049880027771,,,,,emphysema,8.0,YA
+m_chest,ctrate,valid_79_a_1,muscle,21.24607276916504,1.0141624212265015,,,,,emphysema,8.0,YA
+m_chest,ctrate,valid_79_a_1,vertebrae,292.3092041015625,0.952070415019989,,,,,emphysema,8.0,YA
+m_chest,ctrate,valid_80_a_1,lungs,-841.1868896484375,0.22621309757232666,0.03364829318414432,0.18140779579042174,0.28253553872450743,,emphysema,11.0,YA
+m_chest,ctrate,valid_80_a_1,liver,63.3099250793457,1.0186511278152466,,,,0.0,emphysema,11.0,YA
+m_chest,ctrate,valid_80_a_1,spleen,51.28287124633789,1.0211448669433594,,,,0.0,emphysema,11.0,YA
+m_chest,ctrate,valid_80_a_1,aorta,43.12723922729492,1.0516633987426758,,,,,emphysema,11.0,YA
+m_chest,ctrate,valid_80_a_1,muscle,53.39689254760742,0.9845106601715088,,,,,emphysema,11.0,YA
+m_chest,ctrate,valid_80_a_1,vertebrae,354.3226623535156,0.9558145403862,,,,,emphysema,11.0,YA
+m_chest,ctrate,valid_92_a_1,lungs,-805.7111206054688,0.24545224010944366,0.0018304569908016667,0.16841766668145544,0.2079342403476407,,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_92_a_1,liver,72.05227661132812,1.0390799045562744,,,,0.0,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_92_a_1,spleen,56.70030212402344,1.0336134433746338,,,,0.0,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_92_a_1,aorta,51.154788970947266,1.0557993650436401,,,,,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_92_a_1,muscle,50.138797760009766,0.8835011124610901,,,,,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_92_a_1,vertebrae,405.0050964355469,0.9349729418754578,,,,,control,1.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,lungs,-821.8081665039062,0.192962184548378,0.02239234970534697,0.40020631914402366,0.545325586895133,,emphysema,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,liver,63.540916442871094,1.0439311265945435,,,,0.0,emphysema,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,spleen,52.10000228881836,1.0384321212768555,,,,0.0,emphysema,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,aorta,46.197364807128906,1.0572824478149414,,,,,emphysema,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,muscle,32.74306106567383,1.0094245672225952,,,,,emphysema,14.0,"['Br40f', '3']"
+m_chest,ctrate,valid_97_a_1,vertebrae,364.9572448730469,0.9660735130310059,,,,,emphysema,14.0,"['Br40f', '3']"
+m_chest,merlin,AC4213e77,lungs,-726.5443115234375,0.2078564167022705,0.00026665112746068027,0.43971368052065124,0.5879589410799845,,steatosis,,
+m_chest,merlin,AC4213e77,liver,82.34455871582031,1.0474885702133179,,,,0.0,steatosis,,
+m_chest,merlin,AC4213e77,spleen,94.97246551513672,1.0522960424423218,,,,0.0,steatosis,,
+m_chest,merlin,AC4213e77,aorta,142.0775604248047,1.064243197441101,,,,,steatosis,,
+m_chest,merlin,AC4213e77,muscle,21.387388229370117,1.0153480768203735,,,,,steatosis,,
+m_chest,merlin,AC4213e77,vertebrae,238.7502899169922,0.977627158164978,,,,,steatosis,,
+m_chest,merlin,AC42147d9,lungs,-745.3086547851562,0.21828126907348633,0.0003165448833836277,0.28083528667761914,0.4538906493810018,,control,,
+m_chest,merlin,AC42147d9,liver,110.95575714111328,1.0423284769058228,,,,0.0,control,,
+m_chest,merlin,AC42147d9,spleen,119.27903747558594,1.0477262735366821,,,,0.0,control,,
+m_chest,merlin,AC42147d9,aorta,124.77784729003906,1.0525373220443726,,,,,control,,
+m_chest,merlin,AC42147d9,muscle,57.77412414550781,0.9870668649673462,,,,,control,,
+m_chest,merlin,AC42147d9,vertebrae,476.4992980957031,0.9574424028396606,,,,,control,,
+m_chest,merlin,AC4214f32,lungs,-809.4786987304688,0.16413752734661102,0.0008244928601430064,0.5865156345654677,0.6974182967644038,,control,,
+m_chest,merlin,AC4214f32,liver,125.75463104248047,1.0446306467056274,,,,0.0,control,,
+m_chest,merlin,AC4214f32,spleen,119.9940185546875,1.0388685464859009,,,,0.0,control,,
+m_chest,merlin,AC4214f32,aorta,155.4595489501953,1.0539886951446533,,,,,control,,
+m_chest,merlin,AC4214f32,muscle,59.91487503051758,0.9697287082672119,,,,,control,,
+m_chest,merlin,AC4214f32,vertebrae,383.5765075683594,0.9463459849357605,,,,,control,,
+m_chest,merlin,AC4215596,lungs,-822.7561645507812,0.1754334568977356,0.004283197020819041,0.4938583270829122,0.660449806581661,,control,,
+m_chest,merlin,AC4215596,liver,136.53965759277344,1.0507957935333252,,,,0.0,control,,
+m_chest,merlin,AC4215596,spleen,138.6438751220703,1.0607620477676392,,,,0.0,control,,
+m_chest,merlin,AC4215596,aorta,199.16700744628906,1.0637280941009521,,,,,control,,
+m_chest,merlin,AC4215596,muscle,28.476408004760742,0.9861193299293518,,,,,control,,
+m_chest,merlin,AC4215596,vertebrae,328.9631652832031,0.9597700238227844,,,,,control,,
+m_chest,merlin,AC42155fa,lungs,-867.6162109375,0.11781323701143265,0.19923926999875588,0.7034523951882439,0.7712066472679309,,control,,
+m_chest,merlin,AC42155fa,liver,157.7930145263672,1.0390493869781494,,,,0.0,control,,
+m_chest,merlin,AC42155fa,spleen,137.1839599609375,1.0406692028045654,,,,0.0,control,,
+m_chest,merlin,AC42155fa,aorta,206.59141540527344,1.0423080921173096,,,,,control,,
+m_chest,merlin,AC42155fa,muscle,51.530975341796875,0.8828482627868652,,,,,control,,
+m_chest,merlin,AC42155fa,vertebrae,440.89642333984375,0.9494805932044983,,,,,control,,
+m_chest,merlin,AC4216312,lungs,-822.6862182617188,0.16597715020179749,0.0031669618202947074,0.5012678608730365,0.6659004907957915,,control,,
+m_chest,merlin,AC4216312,liver,103.75916290283203,1.0464519262313843,,,,0.0,control,,
+m_chest,merlin,AC4216312,spleen,113.23309326171875,1.0555408000946045,,,,0.0,control,,
+m_chest,merlin,AC4216312,aorta,131.02029418945312,1.0258069038391113,,,,,control,,
+m_chest,merlin,AC4216312,muscle,54.78428268432617,1.0078470706939697,,,,,control,,
+m_chest,merlin,AC4216312,vertebrae,374.6370544433594,0.957811176776886,,,,,control,,
+m_chest,merlin,AC4216434,lungs,-774.7416381835938,0.17827902734279633,0.0008758612235226652,0.5388819961718064,0.6669330442409871,,control,,
+m_chest,merlin,AC4216434,liver,114.7557601928711,1.0493347644805908,,,,0.0,control,,
+m_chest,merlin,AC4216434,spleen,130.90631103515625,1.0660706758499146,,,,0.0,control,,
+m_chest,merlin,AC4216434,aorta,158.6399383544922,1.0642887353897095,,,,,control,,
+m_chest,merlin,AC4216434,muscle,47.8204231262207,1.0219742059707642,,,,,control,,
+m_chest,merlin,AC4216434,vertebrae,268.346435546875,0.9668785333633423,,,,,control,,
+m_chest,merlin,AC421660e,lungs,-825.6864624023438,0.16399353742599487,0.00113981744706775,0.5026261815780001,0.6875534139641537,,steatosis,,
+m_chest,merlin,AC421660e,liver,100.51018524169922,1.0448044538497925,,,,0.0,steatosis,,
+m_chest,merlin,AC421660e,spleen,141.5321502685547,1.0500755310058594,,,,0.0,steatosis,,
+m_chest,merlin,AC421660e,aorta,166.08883666992188,1.060073733329773,,,,,steatosis,,
+m_chest,merlin,AC421660e,muscle,58.01094055175781,1.0244605541229248,,,,,steatosis,,
+m_chest,merlin,AC421660e,vertebrae,245.3305206298828,0.9669240117073059,,,,,steatosis,,
+m_chest,merlin,AC42169d1,lungs,-750.260986328125,0.18570208549499512,0.00016858862669327652,0.44880428764929325,0.6159254646165098,,steatosis,,
+m_chest,merlin,AC42169d1,liver,106.52880096435547,1.0422736406326294,,,,0.0,steatosis,,
+m_chest,merlin,AC42169d1,spleen,124.81410217285156,1.055057168006897,,,,0.0,steatosis,,
+m_chest,merlin,AC42169d1,aorta,165.84466552734375,1.0573759078979492,,,,,steatosis,,
+m_chest,merlin,AC42169d1,muscle,63.727081298828125,0.9909045696258545,,,,,steatosis,,
+m_chest,merlin,AC42169d1,vertebrae,429.052734375,0.9524431824684143,,,,,steatosis,,
+m_chest,merlin,AC4216c8c,lungs,-805.4774169921875,0.16498436033725739,0.000309626771514865,0.5675905625307481,0.7130023821650454,,steatosis,,
+m_chest,merlin,AC4216c8c,liver,128.42897033691406,1.0490481853485107,,,,0.0,steatosis,,
+m_chest,merlin,AC4216c8c,spleen,132.621826171875,1.0562779903411865,,,,0.0,steatosis,,
+m_chest,merlin,AC4216c8c,aorta,205.24911499023438,1.055691123008728,,,,,steatosis,,
+m_chest,merlin,AC4216c8c,muscle,46.833431243896484,1.0047924518585205,,,,,steatosis,,
+m_chest,merlin,AC4216c8c,vertebrae,397.44561767578125,0.9386582374572754,,,,,steatosis,,
+m_chest,merlin,AC423bdfd,lungs,-780.8787841796875,0.17837737500667572,0.00443791401979817,0.5224552715707369,0.6522890825104531,,steatosis,,
+m_chest,merlin,AC423bdfd,liver,80.17938232421875,1.0408635139465332,,,,0.0,steatosis,,
+m_chest,merlin,AC423bdfd,spleen,132.3358612060547,1.0524357557296753,,,,0.0,steatosis,,
+m_chest,merlin,AC423bdfd,aorta,150.38052368164062,1.058455228805542,,,,,steatosis,,
+m_chest,merlin,AC423bdfd,muscle,62.22612380981445,1.0147632360458374,,,,,steatosis,,
+m_chest,merlin,AC423bdfd,vertebrae,335.2212219238281,0.9702954888343811,,,,,steatosis,,
+m_chest,merlin,AC423bef4,lungs,-714.781005859375,0.22061051428318024,0.002741350502432246,0.3240963787351607,0.4375904899907551,,control,,
+m_chest,merlin,AC423bef4,liver,110.70036315917969,1.0378203392028809,,,,0.0,control,,
+m_chest,merlin,AC423bef4,spleen,118.48431396484375,1.0153745412826538,,,,0.0,control,,
+m_chest,merlin,AC423bef4,aorta,149.14073181152344,1.0415104627609253,,,,,control,,
+m_chest,merlin,AC423bef4,muscle,58.0548095703125,0.9504328370094299,,,,,control,,
+m_chest,merlin,AC423bef4,vertebrae,458.2440490722656,0.9684748649597168,,,,,control,,
+m_chest,merlin,AC423bf42,lungs,-688.239501953125,0.22504542768001556,0.00036762928750766537,0.42211519414333254,0.535095268470084,,steatosis,,
+m_chest,merlin,AC423bf42,liver,83.66134643554688,1.0343868732452393,,,,0.0,steatosis,,
+m_chest,merlin,AC423bf42,spleen,114.03997039794922,1.0448957681655884,,,,0.0,steatosis,,
+m_chest,merlin,AC423bf42,aorta,176.72520446777344,1.0602717399597168,,,,,steatosis,,
+m_chest,merlin,AC423bf42,muscle,40.63181686401367,0.9914630651473999,,,,,steatosis,,
+m_chest,merlin,AC423bf42,vertebrae,318.0119934082031,0.966761589050293,,,,,steatosis,,
+m_chest,merlin,AC423c597,lungs,-794.8751831054688,0.18923504650592804,0.0011245924511520961,0.3911883039012989,0.5509826484826643,,steatosis,,
+m_chest,merlin,AC423c597,liver,85.5450439453125,1.0387862920761108,,,,0.0,steatosis,,
+m_chest,merlin,AC423c597,spleen,132.33926391601562,1.0567455291748047,,,,0.0,steatosis,,
+m_chest,merlin,AC423c597,aorta,166.47569274902344,1.0598496198654175,,,,,steatosis,,
+m_chest,merlin,AC423c597,muscle,37.57374954223633,1.0076904296875,,,,,steatosis,,
+m_chest,merlin,AC423c597,vertebrae,360.146240234375,0.9286937117576599,,,,,steatosis,,
+m_chest,merlin,AC423c691,lungs,-738.4093017578125,0.20291389524936676,0.0001008956501496999,0.392341188301203,0.5201468622056568,,steatosis,,
+m_chest,merlin,AC423c691,liver,108.05946350097656,1.0392975807189941,,,,0.0,steatosis,,
+m_chest,merlin,AC423c691,spleen,133.17100524902344,1.0527530908584595,,,,0.0,steatosis,,
+m_chest,merlin,AC423c691,aorta,196.5290985107422,1.0705173015594482,,,,,steatosis,,
+m_chest,merlin,AC423c691,muscle,33.289283752441406,1.0125114917755127,,,,,steatosis,,
+m_chest,merlin,AC423c691,vertebrae,315.02557373046875,0.9779030680656433,,,,,steatosis,,
+m_chest,merlin,AC423c77c,lungs,-709.2235107421875,0.21652713418006897,0.0003557858590616923,0.4271594421830269,0.5672425533346733,,control,,
+m_chest,merlin,AC423c77c,liver,113.14014434814453,1.046715497970581,,,,0.0,control,,
+m_chest,merlin,AC423c77c,spleen,113.70039367675781,1.0531898736953735,,,,0.0,control,,
+m_chest,merlin,AC423c77c,aorta,138.17453002929688,1.0487229824066162,,,,,control,,
+m_chest,merlin,AC423c77c,muscle,38.31037139892578,1.0074787139892578,,,,,control,,
+m_chest,merlin,AC423c77c,vertebrae,271.10906982421875,0.9659463167190552,,,,,control,,
+m_chest,merlin,AC423cc38,lungs,-665.8002319335938,0.2495674341917038,0.0026634419389060223,0.21379378698023158,0.31348905649968456,,steatosis,,
+m_chest,merlin,AC423cc38,liver,44.93441390991211,1.0384676456451416,,,,0.0,steatosis,,
+m_chest,merlin,AC423cc38,spleen,106.29685974121094,1.0473606586456299,,,,0.0,steatosis,,
+m_chest,merlin,AC423cc38,aorta,118.83971405029297,1.0604438781738281,,,,,steatosis,,
+m_chest,merlin,AC423cc38,muscle,35.360050201416016,1.011127233505249,,,,,steatosis,,
+m_chest,merlin,AC423cc38,vertebrae,363.89166259765625,0.9767952561378479,,,,,steatosis,,
+m_chest,merlin,AC423d4ae,lungs,-608.7716674804688,0.28584495186805725,4.811487426230125e-06,0.1795926775175732,0.31382986881178815,,steatosis,,
+m_chest,merlin,AC423d4ae,liver,78.99049377441406,1.0187870264053345,,,,0.0,steatosis,,
+m_chest,merlin,AC423d4ae,spleen,98.30078887939453,1.0215599536895752,,,,0.0,steatosis,,
+m_chest,merlin,AC423d4ae,aorta,130.0610809326172,1.0429582595825195,,,,,steatosis,,
+m_chest,merlin,AC423d4ae,muscle,41.031436920166016,0.9374447464942932,,,,,steatosis,,
+m_chest,merlin,AC423d4ae,vertebrae,446.9190673828125,0.967711329460144,,,,,steatosis,,
+m_chest,merlin,AC423d99a,lungs,-779.144775390625,0.15630511939525604,0.0006139621745325792,0.5695315536076687,0.6505030441728917,,control,,
+m_chest,merlin,AC423d99a,liver,116.68134307861328,1.0526225566864014,,,,0.0,control,,
+m_chest,merlin,AC423d99a,spleen,117.7109375,1.0480754375457764,,,,0.0,control,,
+m_chest,merlin,AC423d99a,aorta,197.91592407226562,1.012983798980713,,,,,control,,
+m_chest,merlin,AC423d99a,muscle,16.742919921875,0.9855004549026489,,,,,control,,
+m_chest,merlin,AC423d99a,vertebrae,415.9190673828125,0.8722853064537048,,,,,control,,
+m_chest,merlin,AC423e812,lungs,-769.6639404296875,0.2243417650461197,0.0012262375428180887,0.2480841919755464,0.39577877098488273,,steatosis,,
+m_chest,merlin,AC423e812,liver,110.95114135742188,1.0449154376983643,,,,0.0,steatosis,,
+m_chest,merlin,AC423e812,spleen,123.42915344238281,1.0569578409194946,,,,0.0,steatosis,,
+m_chest,merlin,AC423e812,aorta,151.64019775390625,1.0682551860809326,,,,,steatosis,,
+m_chest,merlin,AC423e812,muscle,47.152957916259766,1.020776629447937,,,,,steatosis,,
+m_chest,merlin,AC423e812,vertebrae,271.757568359375,0.967933714389801,,,,,steatosis,,
+m_chest,merlin,AC423eeeb,lungs,-497.9025573730469,0.298668771982193,5.6106330162489404e-05,0.25114653057612535,0.2612869514922003,,control,,
+m_chest,merlin,AC423eeeb,liver,114.50355529785156,1.0465795993804932,,,,0.0,control,,
+m_chest,merlin,AC423eeeb,spleen,105.56136322021484,1.0387160778045654,,,,0.0,control,,
+m_chest,merlin,AC423eeeb,aorta,235.03213500976562,1.019087791442871,,,,,control,,
+m_chest,merlin,AC423eeeb,muscle,28.23771858215332,0.914640486240387,,,,,control,,
+m_chest,merlin,AC423eeeb,vertebrae,476.2695617675781,0.9483318328857422,,,,,control,,
+m_chest,merlin,AC4240e92,lungs,-559.12841796875,0.3198423981666565,7.541488107602482e-05,0.2447828117578415,0.3015265559611494,,control,,
+m_chest,merlin,AC4240e92,liver,86.40260314941406,1.0529779195785522,,,,0.0,control,,
+m_chest,merlin,AC4240e92,spleen,106.4823226928711,1.054874062538147,,,,0.0,control,,
+m_chest,merlin,AC4240e92,aorta,141.0814208984375,1.0548635721206665,,,,,control,,
+m_chest,merlin,AC4240e92,muscle,33.845733642578125,1.016629695892334,,,,,control,,
+m_chest,merlin,AC4240e92,vertebrae,229.0040283203125,0.9739773869514465,,,,,control,,
+m_chest,merlin,AC4241514,lungs,-738.3453979492188,0.22129565477371216,0.0008054037855000725,0.23307660495768248,0.4180322941120517,,control,,
+m_chest,merlin,AC4241514,liver,120.69137573242188,1.038191556930542,,,,0.0,control,,
+m_chest,merlin,AC4241514,spleen,114.15766143798828,1.0443710088729858,,,,0.0,control,,
+m_chest,merlin,AC4241514,aorta,147.64639282226562,1.0504493713378906,,,,,control,,
+m_chest,merlin,AC4241514,muscle,58.18235778808594,1.0015811920166016,,,,,control,,
+m_chest,merlin,AC4241514,vertebrae,463.01141357421875,0.9605706930160522,,,,,control,,
+m_chest,merlin,AC4241c7f,lungs,-750.9183349609375,0.2205684930086136,7.272870667154749e-05,0.2422438833483627,0.37434246552919714,,steatosis,,
+m_chest,merlin,AC4241c7f,liver,89.87091827392578,1.0380663871765137,,,,0.0,steatosis,,
+m_chest,merlin,AC4241c7f,spleen,120.95294189453125,1.0360181331634521,,,,0.0,steatosis,,
+m_chest,merlin,AC4241c7f,aorta,180.26144409179688,1.0496522188186646,,,,,steatosis,,
+m_chest,merlin,AC4241c7f,muscle,63.321678161621094,0.9553694725036621,,,,,steatosis,,
+m_chest,merlin,AC4241c7f,vertebrae,465.7118225097656,0.9497541189193726,,,,,steatosis,,
+m_chest,merlin,AC4241d52,lungs,-724.2319946289062,0.23135747015476227,0.00028182976174595824,0.2704447548277242,0.36819685187655465,,steatosis,,
+m_chest,merlin,AC4241d52,liver,110.52291107177734,1.0402942895889282,,,,0.0,steatosis,,
+m_chest,merlin,AC4241d52,spleen,121.64408111572266,1.039070725440979,,,,0.0,steatosis,,
+m_chest,merlin,AC4241d52,aorta,138.2182159423828,1.0657010078430176,,,,,steatosis,,
+m_chest,merlin,AC4241d52,muscle,37.806697845458984,1.008257269859314,,,,,steatosis,,
+m_chest,merlin,AC4241d52,vertebrae,222.8985595703125,0.9609090685844421,,,,,steatosis,,
+m_chest,merlin,AC4241dac,lungs,-559.0491333007812,0.35131949186325073,0.0007780693024518231,0.13575608432099884,0.19111408667330138,,control,,
+m_chest,merlin,AC4241dac,liver,120.47492218017578,1.0403952598571777,,,,0.0,control,,
+m_chest,merlin,AC4241dac,spleen,120.13111877441406,1.0455785989761353,,,,0.0,control,,
+m_chest,merlin,AC4241dac,aorta,151.58395385742188,1.0561925172805786,,,,,control,,
+m_chest,merlin,AC4241dac,muscle,45.10865783691406,1.0220452547073364,,,,,control,,
+m_chest,merlin,AC4241dac,vertebrae,287.80145263671875,0.9602644443511963,,,,,control,,
+m_chest,merlin,AC42423d7,lungs,-839.9138793945312,0.1274663209915161,0.011215944787265588,0.7249954594790781,0.8039394857876845,,steatosis,,
+m_chest,merlin,AC42423d7,liver,79.76744079589844,1.0402281284332275,,,,0.0,steatosis,,
+m_chest,merlin,AC42423d7,spleen,105.10607147216797,1.060986042022705,,,,0.0,steatosis,,
+m_chest,merlin,AC42423d7,aorta,177.1846160888672,1.0679279565811157,,,,,steatosis,,
+m_chest,merlin,AC42423d7,muscle,47.4254150390625,1.0196571350097656,,,,,steatosis,,
+m_chest,merlin,AC42423d7,vertebrae,347.3746643066406,0.9698808193206787,,,,,steatosis,,
+m_chest,merlin,AC424270f,lungs,-647.5150756835938,0.27255961298942566,0.0006854048395503849,0.3395937125645506,0.4335573164353897,,steatosis,,
+m_chest,merlin,AC424270f,liver,133.4933319091797,1.0538421869277954,,,,0.0,steatosis,,
+m_chest,merlin,AC424270f,spleen,157.8817901611328,1.0578675270080566,,,,0.0,steatosis,,
+m_chest,merlin,AC424270f,aorta,175.5679168701172,1.0716391801834106,,,,,steatosis,,
+m_chest,merlin,AC424270f,muscle,-0.015057100914418697,0.9819616675376892,,,,,steatosis,,
+m_chest,merlin,AC424270f,vertebrae,275.6575927734375,0.9664415121078491,,,,,steatosis,,
+m_chest,merlin,AC4243ac4,lungs,-746.8734741210938,0.2047438770532608,0.0002648658813771664,0.31806722069041454,0.5011410043789898,,control,,
+m_chest,merlin,AC4243ac4,liver,121.45498657226562,1.0434664487838745,,,,0.0,control,,
+m_chest,merlin,AC4243ac4,spleen,112.81109619140625,1.037310242652893,,,,0.0,control,,
+m_chest,merlin,AC4243ac4,aorta,146.76405334472656,1.0566954612731934,,,,,control,,
+m_chest,merlin,AC4243ac4,muscle,45.4329833984375,1.009000301361084,,,,,control,,
+m_chest,merlin,AC4243ac4,vertebrae,298.3178405761719,0.9619229435920715,,,,,control,,
+m_chest,merlin,AC4244cac,lungs,-844.3699951171875,0.13826967775821686,0.0021939158392251324,0.6862414034096027,0.7816970859078036,,control,,
+m_chest,merlin,AC4244cac,liver,111.38247680664062,1.0482102632522583,,,,0.0,control,,
+m_chest,merlin,AC4244cac,spleen,104.69975280761719,1.0492209196090698,,,,0.0,control,,
+m_chest,merlin,AC4244cac,aorta,145.65155029296875,1.0681761503219604,,,,,control,,
+m_chest,merlin,AC4244cac,muscle,48.38029098510742,0.9726713299751282,,,,,control,,
+m_chest,merlin,AC4244cac,vertebrae,456.69549560546875,0.951776385307312,,,,,control,,
+m_all,ctrate,valid_117_a_1,lungs,-826.9788818359375,0.2225423902273178,0.061606107698588736,0.1863320611648964,0.2822899879639071,,emphysema,4.0,YA
+m_all,ctrate,valid_117_a_1,liver,47.72565841674805,1.043043851852417,,,,6.873818792662678e-05,emphysema,4.0,YA
+m_all,ctrate,valid_117_a_1,spleen,47.67533874511719,1.0450290441513062,,,,0.0,emphysema,4.0,YA
+m_all,ctrate,valid_117_a_1,aorta,33.4195442199707,1.0358641147613525,,,,,emphysema,4.0,YA
+m_all,ctrate,valid_117_a_1,muscle,14.79457950592041,0.9876474142074585,,,,,emphysema,4.0,YA
+m_all,ctrate,valid_117_a_1,vertebrae,411.06036376953125,0.9736118912696838,,,,,emphysema,4.0,YA
+m_all,ctrate,valid_1210_a_1,lungs,-874.5790405273438,0.22873316705226898,0.16769627231755463,0.08451114374000891,0.16212312300357243,,control,3.0,YA
+m_all,ctrate,valid_1210_a_1,liver,54.317054748535156,1.051245927810669,,,,0.014556269319871133,control,3.0,YA
+m_all,ctrate,valid_1210_a_1,spleen,49.32234573364258,1.0393695831298828,,,,0.0,control,3.0,YA
+m_all,ctrate,valid_1210_a_1,aorta,44.281028747558594,1.0394126176834106,,,,,control,3.0,YA
+m_all,ctrate,valid_1210_a_1,muscle,41.029788970947266,1.0153056383132935,,,,,control,3.0,YA
+m_all,ctrate,valid_1210_a_1,vertebrae,335.79473876953125,0.9660442471504211,,,,,control,3.0,YA
+m_all,ctrate,valid_1224_a_1,lungs,-782.7024536132812,0.22163166105747223,0.007466060178161425,0.21985997125280768,0.274715116905462,,control,11.0,YA
+m_all,ctrate,valid_1224_a_1,liver,66.98987579345703,1.0394794940948486,,,,0.0,control,11.0,YA
+m_all,ctrate,valid_1224_a_1,spleen,50.971649169921875,1.033851146697998,,,,0.0,control,11.0,YA
+m_all,ctrate,valid_1224_a_1,aorta,43.254676818847656,1.032651424407959,,,,,control,11.0,YA
+m_all,ctrate,valid_1224_a_1,muscle,49.63002014160156,0.9843525290489197,,,,,control,11.0,YA
+m_all,ctrate,valid_1224_a_1,vertebrae,339.1361083984375,0.9586181044578552,,,,,control,11.0,YA
+m_all,ctrate,valid_1246_a_1,lungs,-865.7134399414062,0.2519966661930084,0.14733389658841858,0.049888817731700646,0.06266734681805644,,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1246_a_1,liver,61.38714599609375,1.048404335975647,,,,2.658667874461501e-05,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1246_a_1,spleen,55.32988357543945,1.0459648370742798,,,,0.0,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1246_a_1,aorta,48.815025329589844,1.0309364795684814,,,,,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1246_a_1,muscle,32.46561813354492,0.9785338640213013,,,,,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1246_a_1,vertebrae,296.8922424316406,0.9647772908210754,,,,,control,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_1259_a_1,lungs,-833.683349609375,0.1845010221004486,0.001759216193832951,0.6578415901882705,0.6887113110357868,,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_1259_a_1,liver,61.79536819458008,1.046462893486023,,,,0.0010809115189395493,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_1259_a_1,spleen,47.932132720947266,1.046276569366455,,,,4.218270171767961e-05,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_1259_a_1,aorta,45.25457763671875,1.040548324584961,,,,,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_1259_a_1,muscle,39.34486389160156,0.9930722713470459,,,,,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_1259_a_1,vertebrae,329.5330810546875,0.9726582169532776,,,,,emphysema,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_158_a_1,lungs,-720.5999145507812,0.2549080550670624,0.013594356613968381,0.11564898939363619,0.1474055433259956,,control,9.0,YA
+m_all,ctrate,valid_158_a_1,liver,49.96247482299805,1.0433727502822876,,,,3.1487395280795143e-07,control,9.0,YA
+m_all,ctrate,valid_158_a_1,spleen,49.56234359741211,1.0268477201461792,,,,0.015919010384165277,control,9.0,YA
+m_all,ctrate,valid_158_a_1,aorta,46.43366622924805,1.034930944442749,,,,,control,9.0,YA
+m_all,ctrate,valid_158_a_1,muscle,48.81352615356445,0.9844738841056824,,,,,control,9.0,YA
+m_all,ctrate,valid_158_a_1,vertebrae,440.7528076171875,0.9722806811332703,,,,,control,9.0,YA
+m_all,ctrate,valid_183_a_1,lungs,-767.1659545898438,0.2757408022880554,0.006893566505996788,0.022087226637210366,0.012449556506476079,,emphysema,3.0,YA
+m_all,ctrate,valid_183_a_1,liver,62.82793045043945,1.04873526096344,,,,0.10644574383302034,emphysema,3.0,YA
+m_all,ctrate,valid_183_a_1,spleen,49.832603454589844,1.0383812189102173,,,,0.007900528169014084,emphysema,3.0,YA
+m_all,ctrate,valid_183_a_1,aorta,42.191497802734375,1.036014199256897,,,,,emphysema,3.0,YA
+m_all,ctrate,valid_183_a_1,muscle,44.3466796875,1.0087558031082153,,,,,emphysema,3.0,YA
+m_all,ctrate,valid_183_a_1,vertebrae,235.5765380859375,0.9654802680015564,,,,,emphysema,3.0,YA
+m_all,ctrate,valid_198_a_1,lungs,-871.7688598632812,0.2615011930465698,0.1913275484797185,0.0842638691512863,0.04503297221266057,,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_198_a_1,liver,53.521339416503906,1.0447101593017578,,,,0.033888331225599,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_198_a_1,spleen,54.22878646850586,1.0455294847488403,,,,0.0,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_198_a_1,aorta,45.666873931884766,1.0129462480545044,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_198_a_1,muscle,50.26502227783203,0.9040488004684448,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_198_a_1,vertebrae,444.6257629394531,0.9484093189239502,,,,,emphysema,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_259_a_1,lungs,-850.3438110351562,0.20788146555423737,0.06847501289014796,0.2729765530753078,0.36440806448368573,,control,13.0,YA
+m_all,ctrate,valid_259_a_1,liver,64.86904907226562,1.0442078113555908,,,,0.0,control,13.0,YA
+m_all,ctrate,valid_259_a_1,spleen,52.72359085083008,1.0441595315933228,,,,0.0003843607505024628,control,13.0,YA
+m_all,ctrate,valid_259_a_1,aorta,40.54235076904297,1.0278974771499634,,,,,control,13.0,YA
+m_all,ctrate,valid_259_a_1,muscle,44.93281555175781,0.9974151849746704,,,,,control,13.0,YA
+m_all,ctrate,valid_259_a_1,vertebrae,374.794189453125,0.9673395752906799,,,,,control,13.0,YA
+m_all,ctrate,valid_350_a_1,lungs,-859.4375610351562,0.17872683703899384,0.09861478325413574,0.6184486847584046,0.6451224801271359,,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_350_a_1,liver,54.04142761230469,1.0493226051330566,,,,0.036618505823732904,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_350_a_1,spleen,51.98971939086914,1.0500348806381226,,,,0.0012512676042702835,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_350_a_1,aorta,48.13821792602539,1.0385955572128296,,,,,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_350_a_1,muscle,16.222095489501953,0.9955884218215942,,,,,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_350_a_1,vertebrae,341.4756774902344,0.9602041840553284,,,,,emphysema,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_355_a_1,lungs,-759.7874145507812,0.24571426212787628,0.01986331196805996,0.154445668149762,0.2049524404782779,,control,8.0,YA
+m_all,ctrate,valid_355_a_1,liver,54.404029846191406,1.0426782369613647,,,,2.7872949762764842e-06,control,8.0,YA
+m_all,ctrate,valid_355_a_1,spleen,46.46117401123047,1.0337780714035034,,,,0.0,control,8.0,YA
+m_all,ctrate,valid_355_a_1,aorta,44.679847717285156,1.029104232788086,,,,,control,8.0,YA
+m_all,ctrate,valid_355_a_1,muscle,17.952287673950195,0.9732082486152649,,,,,control,8.0,YA
+m_all,ctrate,valid_355_a_1,vertebrae,323.00518798828125,0.9728593230247498,,,,,control,8.0,YA
+m_all,ctrate,valid_368_a_1,lungs,-814.03173828125,0.2554285228252411,0.03302506920202373,0.05360276024934033,0.05704505781643558,,control,4.0,YA
+m_all,ctrate,valid_368_a_1,liver,39.132911682128906,1.0439482927322388,,,,0.14317135041857887,control,4.0,YA
+m_all,ctrate,valid_368_a_1,spleen,50.90886306762695,1.0376826524734497,,,,3.9496833573702545e-05,control,4.0,YA
+m_all,ctrate,valid_368_a_1,aorta,46.330284118652344,1.0397206544876099,,,,,control,4.0,YA
+m_all,ctrate,valid_368_a_1,muscle,37.587825775146484,1.0112181901931763,,,,,control,4.0,YA
+m_all,ctrate,valid_368_a_1,vertebrae,268.5835266113281,0.9684014320373535,,,,,control,4.0,YA
+m_all,ctrate,valid_485_a_1,lungs,-810.33642578125,0.20550014078617096,0.0016835078189595752,0.435577779920846,0.4475793670373178,,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_485_a_1,liver,54.5192985534668,1.0435771942138672,,,,3.533992779704329e-05,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_485_a_1,spleen,55.03668212890625,1.0438834428787231,,,,0.0,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_485_a_1,aorta,49.62425231933594,1.0395997762680054,,,,,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_485_a_1,muscle,47.55228042602539,0.9939460158348083,,,,,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_485_a_1,vertebrae,396.0674743652344,0.9774131774902344,,,,,control,6.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,lungs,-848.529541015625,0.18531502783298492,0.009251301563352594,0.6491472134094081,0.6157377919498718,,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,liver,68.54351043701172,1.0469741821289062,,,,0.0013989793302133788,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,spleen,51.98786163330078,1.0451027154922485,,,,0.0012707811737113276,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,aorta,44.0905876159668,1.0346617698669434,,,,,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,muscle,23.832639694213867,0.991549551486969,,,,,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_492_a_1,vertebrae,249.38336181640625,0.9604409337043762,,,,,emphysema,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,lungs,-821.2472534179688,0.2506836950778961,0.005501376785272167,0.07714013941990468,0.07026908976907736,,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,liver,47.261592864990234,1.0478023290634155,,,,0.08665866891928664,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,spleen,56.413246154785156,1.0488646030426025,,,,0.005304749256625647,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,aorta,49.019500732421875,1.0430362224578857,,,,,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,muscle,50.00823211669922,1.0175367593765259,,,,,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_517_a_1,vertebrae,278.3134460449219,0.9766782522201538,,,,,emphysema,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_581_a_1,lungs,-812.2288208007812,0.2330065816640854,0.07122319827355679,0.16728968279761508,0.28604833085139914,,emphysema,5.0,YA
+m_all,ctrate,valid_581_a_1,liver,49.30459976196289,1.0497162342071533,,,,1.3312875880729945e-06,emphysema,5.0,YA
+m_all,ctrate,valid_581_a_1,spleen,46.28641891479492,1.0485644340515137,,,,0.0029433406916850625,emphysema,5.0,YA
+m_all,ctrate,valid_581_a_1,aorta,48.02955627441406,1.038614273071289,,,,,emphysema,5.0,YA
+m_all,ctrate,valid_581_a_1,muscle,-5.4441704750061035,0.9965410828590393,,,,,emphysema,5.0,YA
+m_all,ctrate,valid_581_a_1,vertebrae,151.73428344726562,0.9785804748535156,,,,,emphysema,5.0,YA
+m_all,ctrate,valid_585_a_1,lungs,-791.958251953125,0.24851660430431366,0.053959541493683795,0.04227200369678995,0.10920567853986969,,emphysema,12.0,YA
+m_all,ctrate,valid_585_a_1,liver,60.822628021240234,1.0496432781219482,,,,0.00015986209454345237,emphysema,12.0,YA
+m_all,ctrate,valid_585_a_1,spleen,46.297630310058594,1.0477739572525024,,,,0.0,emphysema,12.0,YA
+m_all,ctrate,valid_585_a_1,aorta,50.10066604614258,1.041909098625183,,,,,emphysema,12.0,YA
+m_all,ctrate,valid_585_a_1,muscle,42.498008728027344,1.0089104175567627,,,,,emphysema,12.0,YA
+m_all,ctrate,valid_585_a_1,vertebrae,283.5823669433594,0.9757722020149231,,,,,emphysema,12.0,YA
+m_all,ctrate,valid_5_a_1,lungs,-776.8355102539062,0.21037769317626953,0.0010464273811421367,0.35226724725043834,0.4537119444726203,,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_5_a_1,liver,25.669025421142578,1.0462499856948853,,,,6.712712142680935e-07,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_5_a_1,spleen,52.2636604309082,1.046433687210083,,,,9.269757061059176e-06,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_5_a_1,aorta,42.89594268798828,1.0406389236450195,,,,,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_5_a_1,muscle,32.12614440917969,0.9988201260566711,,,,,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_5_a_1,vertebrae,329.1866760253906,0.9812296628952026,,,,,control,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,lungs,-840.6689453125,0.18558253347873688,0.0016965010711196488,0.5475764746273933,0.5775068333875336,,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,liver,70.02214050292969,1.0487022399902344,,,,0.0026018346798985866,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,spleen,53.05977249145508,1.0534807443618774,,,,0.0013757401694855158,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,aorta,46.239891052246094,1.0404853820800781,,,,,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,muscle,34.81640625,1.0163081884384155,,,,,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_721_a_1,vertebrae,237.09617614746094,0.9748984575271606,,,,,control,7.0,"['Br40f', '3']"
+m_all,ctrate,valid_731_a_1,lungs,-807.330078125,0.2779720425605774,0.06371519725963262,0.023248323398876312,0.02327617343894783,,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_731_a_1,liver,60.89794158935547,1.0444480180740356,,,,1.8273976352757973e-05,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_731_a_1,spleen,54.592262268066406,1.0444225072860718,,,,0.0,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_731_a_1,aorta,46.95124435424805,1.029695987701416,,,,,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_731_a_1,muscle,47.099876403808594,0.9601953029632568,,,,,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_731_a_1,vertebrae,381.4788513183594,0.9577051997184753,,,,,control,0.0,"['Bl56f', '3']"
+m_all,ctrate,valid_74_a_1,lungs,-743.3927001953125,0.2589833736419678,0.0016074726903068817,0.03694482601966733,0.05771290249426261,,emphysema,13.0,YA
+m_all,ctrate,valid_74_a_1,liver,68.44609832763672,1.0391795635223389,,,,2.104989287709515e-06,emphysema,13.0,YA
+m_all,ctrate,valid_74_a_1,spleen,50.02578353881836,1.032252311706543,,,,0.0,emphysema,13.0,YA
+m_all,ctrate,valid_74_a_1,aorta,43.98902130126953,1.0323899984359741,,,,,emphysema,13.0,YA
+m_all,ctrate,valid_74_a_1,muscle,47.351627349853516,1.0027222633361816,,,,,emphysema,13.0,YA
+m_all,ctrate,valid_74_a_1,vertebrae,342.1964111328125,0.9654076099395752,,,,,emphysema,13.0,YA
+m_all,ctrate,valid_761_a_1,lungs,-710.6727905273438,0.2652415931224823,0.005693986637716727,0.03629411754858518,0.05641883442453625,,emphysema,9.0,YA
+m_all,ctrate,valid_761_a_1,liver,65.0413589477539,1.0505458116531372,,,,5.782642329259895e-06,emphysema,9.0,YA
+m_all,ctrate,valid_761_a_1,spleen,56.54661178588867,1.0502839088439941,,,,0.0007828412702408826,emphysema,9.0,YA
+m_all,ctrate,valid_761_a_1,aorta,50.3824348449707,1.0382741689682007,,,,,emphysema,9.0,YA
+m_all,ctrate,valid_761_a_1,muscle,48.5599365234375,1.0116102695465088,,,,,emphysema,9.0,YA
+m_all,ctrate,valid_761_a_1,vertebrae,262.69061279296875,0.9654545187950134,,,,,emphysema,9.0,YA
+m_all,ctrate,valid_772_a_1,lungs,-762.7911376953125,0.2381073534488678,0.009316203512487771,0.1743914539331282,0.2007415907982203,,control,5.0,YA
+m_all,ctrate,valid_772_a_1,liver,61.9155158996582,1.0470705032348633,,,,0.007837924198501078,control,5.0,YA
+m_all,ctrate,valid_772_a_1,spleen,50.837684631347656,1.048478126525879,,,,0.0,control,5.0,YA
+m_all,ctrate,valid_772_a_1,aorta,47.66019821166992,1.0330880880355835,,,,,control,5.0,YA
+m_all,ctrate,valid_772_a_1,muscle,33.14600372314453,0.9984264373779297,,,,,control,5.0,YA
+m_all,ctrate,valid_772_a_1,vertebrae,260.71148681640625,0.9632136225700378,,,,,control,5.0,YA
+m_all,ctrate,valid_787_a_1,lungs,-844.3355712890625,0.19079938530921936,0.008807288650729503,0.5570752808339274,0.5383718984545894,,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_787_a_1,liver,57.63203811645508,1.0311079025268555,,,,1.5616473297132035e-06,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_787_a_1,spleen,52.88597869873047,1.029466986656189,,,,0.0,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_787_a_1,aorta,49.95827865600586,1.0412120819091797,,,,,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_787_a_1,muscle,21.546449661254883,0.9774002432823181,,,,,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_787_a_1,vertebrae,205.2490692138672,0.9774479269981384,,,,,control,10.0,"['Br40f', '3']"
+m_all,ctrate,valid_791_a_1,lungs,-861.6926879882812,0.20121102035045624,0.1171698549727753,0.2609774011985673,0.46371963424438134,,control,12.0,YA
+m_all,ctrate,valid_791_a_1,liver,61.37285614013672,1.049452543258667,,,,4.7523535619301664e-05,control,12.0,YA
+m_all,ctrate,valid_791_a_1,spleen,50.13124084472656,1.0494322776794434,,,,0.0,control,12.0,YA
+m_all,ctrate,valid_791_a_1,aorta,48.64470672607422,1.0398974418640137,,,,,control,12.0,YA
+m_all,ctrate,valid_791_a_1,muscle,31.36971664428711,0.9985527992248535,,,,,control,12.0,YA
+m_all,ctrate,valid_791_a_1,vertebrae,295.57342529296875,0.9702311158180237,,,,,control,12.0,YA
+m_all,ctrate,valid_795_a_1,lungs,-879.8798828125,0.25401201844215393,0.24348962496977783,0.1366522273545616,0.09527823333100298,,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_795_a_1,liver,56.18476486206055,1.0463522672653198,,,,0.0028888722792141685,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_795_a_1,spleen,51.90973663330078,1.0391122102737427,,,,0.0,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_795_a_1,aorta,44.257286071777344,1.0133144855499268,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_795_a_1,muscle,40.72560501098633,0.9744700789451599,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_795_a_1,vertebrae,367.78125,0.9537183046340942,,,,,emphysema,2.0,"['Bl56f', '3']"
+m_all,ctrate,valid_79_a_1,lungs,-855.0909423828125,0.20328401029109955,0.11356351711170926,0.20218414261569903,0.42393778260102044,,emphysema,8.0,YA
+m_all,ctrate,valid_79_a_1,liver,46.67642593383789,1.0483685731887817,,,,7.127851653930062e-05,emphysema,8.0,YA
+m_all,ctrate,valid_79_a_1,spleen,44.10679244995117,1.0466920137405396,,,,0.0,emphysema,8.0,YA
+m_all,ctrate,valid_79_a_1,aorta,58.91210174560547,1.0302246809005737,,,,,emphysema,8.0,YA
+m_all,ctrate,valid_79_a_1,muscle,21.24607276916504,0.9982785582542419,,,,,emphysema,8.0,YA
+m_all,ctrate,valid_79_a_1,vertebrae,292.3092041015625,0.9693804979324341,,,,,emphysema,8.0,YA
+m_all,ctrate,valid_80_a_1,lungs,-841.1868896484375,0.21289095282554626,0.03364829318414432,0.28131496308988335,0.34235239713760074,,emphysema,11.0,YA
+m_all,ctrate,valid_80_a_1,liver,63.3099250793457,1.0226554870605469,,,,0.0,emphysema,11.0,YA
+m_all,ctrate,valid_80_a_1,spleen,51.28287124633789,1.02834153175354,,,,0.0,emphysema,11.0,YA
+m_all,ctrate,valid_80_a_1,aorta,43.12723922729492,1.0138766765594482,,,,,emphysema,11.0,YA
+m_all,ctrate,valid_80_a_1,muscle,53.39689254760742,0.9578850269317627,,,,,emphysema,11.0,YA
+m_all,ctrate,valid_80_a_1,vertebrae,354.3226623535156,0.9693275094032288,,,,,emphysema,11.0,YA
+m_all,ctrate,valid_92_a_1,lungs,-805.7111206054688,0.2441689819097519,0.0018304569908016667,0.1292723947477886,0.08628306221591484,,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_92_a_1,liver,72.05227661132812,1.0421171188354492,,,,0.036818355227918195,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_92_a_1,spleen,56.70030212402344,1.0334092378616333,,,,0.0,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_92_a_1,aorta,51.154788970947266,1.0429408550262451,,,,,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_92_a_1,muscle,50.138797760009766,0.9556902647018433,,,,,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_92_a_1,vertebrae,405.0050964355469,0.957975447177887,,,,,control,1.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,lungs,-821.8081665039062,0.20971985161304474,0.02239234970534697,0.3797937688897461,0.3995541889868954,,emphysema,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,liver,63.540916442871094,1.042536735534668,,,,1.6794980869364195e-05,emphysema,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,spleen,52.10000228881836,1.0390018224716187,,,,0.0,emphysema,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,aorta,46.197364807128906,1.0379009246826172,,,,,emphysema,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,muscle,32.74306106567383,0.9878904223442078,,,,,emphysema,14.0,"['Br40f', '3']"
+m_all,ctrate,valid_97_a_1,vertebrae,364.9572448730469,0.9766651391983032,,,,,emphysema,14.0,"['Br40f', '3']"
+m_all,merlin,AC4213e77,lungs,-726.5443115234375,0.26060619950294495,0.00026665112746068027,0.30555398264564454,0.24301760123940266,,steatosis,,
+m_all,merlin,AC4213e77,liver,82.34455871582031,1.0437994003295898,,,,0.009397314740790206,steatosis,,
+m_all,merlin,AC4213e77,spleen,94.97246551513672,1.0526974201202393,,,,0.011706572827133773,steatosis,,
+m_all,merlin,AC4213e77,aorta,142.0775604248047,1.0523496866226196,,,,,steatosis,,
+m_all,merlin,AC4213e77,muscle,21.387388229370117,1.0040985345840454,,,,,steatosis,,
+m_all,merlin,AC4213e77,vertebrae,238.7502899169922,0.9830894470214844,,,,,steatosis,,
+m_all,merlin,AC42147d9,lungs,-745.3086547851562,0.24852313101291656,0.0003165448833836277,0.2547619211284258,0.16144837328237455,,control,,
+m_all,merlin,AC42147d9,liver,110.95575714111328,1.043760895729065,,,,0.011067793574592987,control,,
+m_all,merlin,AC42147d9,spleen,119.27903747558594,1.0531880855560303,,,,0.00915635375248285,control,,
+m_all,merlin,AC42147d9,aorta,124.77784729003906,1.044029712677002,,,,,control,,
+m_all,merlin,AC42147d9,muscle,57.77412414550781,1.001397728919983,,,,,control,,
+m_all,merlin,AC42147d9,vertebrae,476.4992980957031,0.9743596911430359,,,,,control,,
+m_all,merlin,AC4214f32,lungs,-809.4786987304688,0.2006145566701889,0.0008244928601430064,0.5591167959123016,0.4962051599777291,,control,,
+m_all,merlin,AC4214f32,liver,125.75463104248047,1.0398107767105103,,,,0.0027733952039009917,control,,
+m_all,merlin,AC4214f32,spleen,119.9940185546875,1.0425182580947876,,,,0.0,control,,
+m_all,merlin,AC4214f32,aorta,155.4595489501953,1.0500539541244507,,,,,control,,
+m_all,merlin,AC4214f32,muscle,59.91487503051758,0.9952337741851807,,,,,control,,
+m_all,merlin,AC4214f32,vertebrae,383.5765075683594,0.9728672504425049,,,,,control,,
+m_all,merlin,AC4215596,lungs,-822.7561645507812,0.21455572545528412,0.004283197020819041,0.3886605523108867,0.3744503076560049,,control,,
+m_all,merlin,AC4215596,liver,136.53965759277344,1.0493332147598267,,,,0.07122878910442967,control,,
+m_all,merlin,AC4215596,spleen,138.6438751220703,1.0625076293945312,,,,0.026783407236687744,control,,
+m_all,merlin,AC4215596,aorta,199.16700744628906,1.0567623376846313,,,,,control,,
+m_all,merlin,AC4215596,muscle,28.476408004760742,0.9891539812088013,,,,,control,,
+m_all,merlin,AC4215596,vertebrae,328.9631652832031,0.9711198210716248,,,,,control,,
+m_all,merlin,AC42155fa,lungs,-867.6162109375,0.1783912479877472,0.19923926999875588,0.6808672418645495,0.59449394786016,,control,,
+m_all,merlin,AC42155fa,liver,157.7930145263672,1.0396156311035156,,,,0.011140888002451442,control,,
+m_all,merlin,AC42155fa,spleen,137.1839599609375,1.0496200323104858,,,,0.008810228545140486,control,,
+m_all,merlin,AC42155fa,aorta,206.59141540527344,1.0551127195358276,,,,,control,,
+m_all,merlin,AC42155fa,muscle,51.530975341796875,0.9605249762535095,,,,,control,,
+m_all,merlin,AC42155fa,vertebrae,440.89642333984375,0.9728015065193176,,,,,control,,
+m_all,merlin,AC4216312,lungs,-822.6862182617188,0.21059280633926392,0.0031669618202947074,0.4110104072058664,0.3573461558703042,,control,,
+m_all,merlin,AC4216312,liver,103.75916290283203,1.0456733703613281,,,,0.03439273234654784,control,,
+m_all,merlin,AC4216312,spleen,113.23309326171875,1.0524842739105225,,,,0.0,control,,
+m_all,merlin,AC4216312,aorta,131.02029418945312,1.0344898700714111,,,,,control,,
+m_all,merlin,AC4216312,muscle,54.78428268432617,1.0005544424057007,,,,,control,,
+m_all,merlin,AC4216312,vertebrae,374.6370544433594,0.9704242944717407,,,,,control,,
+m_all,merlin,AC4216434,lungs,-774.7416381835938,0.22031275928020477,0.0008758612235226652,0.4353140033041272,0.4172861374333856,,control,,
+m_all,merlin,AC4216434,liver,114.7557601928711,1.0480320453643799,,,,0.09736619414534659,control,,
+m_all,merlin,AC4216434,spleen,130.90631103515625,1.0640455484390259,,,,0.05813921381540453,control,,
+m_all,merlin,AC4216434,aorta,158.6399383544922,1.0558663606643677,,,,,control,,
+m_all,merlin,AC4216434,muscle,47.8204231262207,1.0187846422195435,,,,,control,,
+m_all,merlin,AC4216434,vertebrae,268.346435546875,0.9829584956169128,,,,,control,,
+m_all,merlin,AC421660e,lungs,-825.6864624023438,0.21323995292186737,0.00113981744706775,0.4065428780821924,0.3426443189590754,,steatosis,,
+m_all,merlin,AC421660e,liver,100.51018524169922,1.0404349565505981,,,,0.010017972943683293,steatosis,,
+m_all,merlin,AC421660e,spleen,141.5321502685547,1.0516228675842285,,,,0.010707994345368286,steatosis,,
+m_all,merlin,AC421660e,aorta,166.08883666992188,1.0556038618087769,,,,,steatosis,,
+m_all,merlin,AC421660e,muscle,58.01094055175781,1.0174018144607544,,,,,steatosis,,
+m_all,merlin,AC421660e,vertebrae,245.3305206298828,0.9833185076713562,,,,,steatosis,,
+m_all,merlin,AC42169d1,lungs,-750.260986328125,0.23273491859436035,0.00016858862669327652,0.3273971257460833,0.2607615602032801,,steatosis,,
+m_all,merlin,AC42169d1,liver,106.52880096435547,1.0369216203689575,,,,0.001827588166892521,steatosis,,
+m_all,merlin,AC42169d1,spleen,124.81410217285156,1.0564029216766357,,,,0.003166084372827468,steatosis,,
+m_all,merlin,AC42169d1,aorta,165.84466552734375,1.0516263246536255,,,,,steatosis,,
+m_all,merlin,AC42169d1,muscle,63.727081298828125,1.0094985961914062,,,,,steatosis,,
+m_all,merlin,AC42169d1,vertebrae,429.052734375,0.9724619388580322,,,,,steatosis,,
+m_all,merlin,AC4216c8c,lungs,-805.4774169921875,0.21320801973342896,0.000309626771514865,0.43891291963903023,0.38435883216022754,,steatosis,,
+m_all,merlin,AC4216c8c,liver,128.42897033691406,1.0480341911315918,,,,0.06242245678686213,steatosis,,
+m_all,merlin,AC4216c8c,spleen,132.621826171875,1.0577137470245361,,,,0.004237120446612546,steatosis,,
+m_all,merlin,AC4216c8c,aorta,205.24911499023438,1.0579783916473389,,,,,steatosis,,
+m_all,merlin,AC4216c8c,muscle,46.833431243896484,1.0027722120285034,,,,,steatosis,,
+m_all,merlin,AC4216c8c,vertebrae,397.44561767578125,0.9644405841827393,,,,,steatosis,,
+m_all,merlin,AC423bdfd,lungs,-780.8787841796875,0.22646993398666382,0.00443791401979817,0.4525320046360028,0.37889202572632696,,steatosis,,
+m_all,merlin,AC423bdfd,liver,80.17938232421875,1.0385346412658691,,,,0.0002023401195128778,steatosis,,
+m_all,merlin,AC423bdfd,spleen,132.3358612060547,1.055991291999817,,,,0.0886413094842114,steatosis,,
+m_all,merlin,AC423bdfd,aorta,150.38052368164062,1.052678108215332,,,,,steatosis,,
+m_all,merlin,AC423bdfd,muscle,62.22612380981445,1.0081733465194702,,,,,steatosis,,
+m_all,merlin,AC423bdfd,vertebrae,335.2212219238281,0.9796183705329895,,,,,steatosis,,
+m_all,merlin,AC423bef4,lungs,-714.781005859375,0.23703712224960327,0.002741350502432246,0.31143276078884524,0.30858227961775125,,control,,
+m_all,merlin,AC423bef4,liver,110.70036315917969,1.036672592163086,,,,4.134743859853684e-07,control,,
+m_all,merlin,AC423bef4,spleen,118.48431396484375,1.0274605751037598,,,,0.0009721673386744253,control,,
+m_all,merlin,AC423bef4,aorta,149.14073181152344,1.0460983514785767,,,,,control,,
+m_all,merlin,AC423bef4,muscle,58.0548095703125,0.9800642132759094,,,,,control,,
+m_all,merlin,AC423bef4,vertebrae,458.2440490722656,0.9765187501907349,,,,,control,,
+m_all,merlin,AC423bf42,lungs,-688.239501953125,0.2622762620449066,0.00036762928750766537,0.3995530869486508,0.30390525850866906,,steatosis,,
+m_all,merlin,AC423bf42,liver,83.66134643554688,1.0328295230865479,,,,1.1567231720725759e-05,steatosis,,
+m_all,merlin,AC423bf42,spleen,114.03997039794922,1.0561968088150024,,,,0.044974354843040895,steatosis,,
+m_all,merlin,AC423bf42,aorta,176.72520446777344,1.0539004802703857,,,,,steatosis,,
+m_all,merlin,AC423bf42,muscle,40.63181686401367,0.989961564540863,,,,,steatosis,,
+m_all,merlin,AC423bf42,vertebrae,318.0119934082031,0.9798763394355774,,,,,steatosis,,
+m_all,merlin,AC423c597,lungs,-794.8751831054688,0.2136276811361313,0.0011245924511520961,0.41230644722782483,0.3566285831104592,,steatosis,,
+m_all,merlin,AC423c597,liver,85.5450439453125,1.0391175746917725,,,,0.02185613125481868,steatosis,,
+m_all,merlin,AC423c597,spleen,132.33926391601562,1.060787320137024,,,,0.014595469327700228,steatosis,,
+m_all,merlin,AC423c597,aorta,166.47569274902344,1.0546600818634033,,,,,steatosis,,
+m_all,merlin,AC423c597,muscle,37.57374954223633,0.998497486114502,,,,,steatosis,,
+m_all,merlin,AC423c597,vertebrae,360.146240234375,0.9499557018280029,,,,,steatosis,,
+m_all,merlin,AC423c691,lungs,-738.4093017578125,0.22882841527462006,0.0001008956501496999,0.3612622421509021,0.3334720648522892,,steatosis,,
+m_all,merlin,AC423c691,liver,108.05946350097656,1.035538673400879,,,,0.007608549804816386,steatosis,,
+m_all,merlin,AC423c691,spleen,133.17100524902344,1.0594969987869263,,,,0.0008742135051968553,steatosis,,
+m_all,merlin,AC423c691,aorta,196.5290985107422,1.0616031885147095,,,,,steatosis,,
+m_all,merlin,AC423c691,muscle,33.289283752441406,1.0050783157348633,,,,,steatosis,,
+m_all,merlin,AC423c691,vertebrae,315.02557373046875,0.9817551970481873,,,,,steatosis,,
+m_all,merlin,AC423c77c,lungs,-709.2235107421875,0.25889256596565247,0.0003557858590616923,0.2757949617959659,0.2939170181284318,,control,,
+m_all,merlin,AC423c77c,liver,113.14014434814453,1.0441241264343262,,,,1.1861119721140788e-05,control,,
+m_all,merlin,AC423c77c,spleen,113.70039367675781,1.0536410808563232,,,,0.00548278455351012,control,,
+m_all,merlin,AC423c77c,aorta,138.17453002929688,1.045705795288086,,,,,control,,
+m_all,merlin,AC423c77c,muscle,38.31037139892578,1.0037829875946045,,,,,control,,
+m_all,merlin,AC423c77c,vertebrae,271.10906982421875,0.9726154208183289,,,,,control,,
+m_all,merlin,AC423cc38,lungs,-665.8002319335938,0.27904012799263,0.0026634419389060223,0.11990182130344516,0.12292828109669411,,steatosis,,
+m_all,merlin,AC423cc38,liver,44.93441390991211,1.0310043096542358,,,,5.381579476581915e-06,steatosis,,
+m_all,merlin,AC423cc38,spleen,106.29685974121094,1.0394238233566284,,,,0.0,steatosis,,
+m_all,merlin,AC423cc38,aorta,118.83971405029297,1.047276496887207,,,,,steatosis,,
+m_all,merlin,AC423cc38,muscle,35.360050201416016,0.9970062971115112,,,,,steatosis,,
+m_all,merlin,AC423cc38,vertebrae,363.89166259765625,0.978520393371582,,,,,steatosis,,
+m_all,merlin,AC423d4ae,lungs,-608.7716674804688,0.29819074273109436,4.811487426230125e-06,0.11752629402698944,0.1393665376085404,,steatosis,,
+m_all,merlin,AC423d4ae,liver,78.99049377441406,1.0214678049087524,,,,3.0836570581144304e-05,steatosis,,
+m_all,merlin,AC423d4ae,spleen,98.30078887939453,1.0284920930862427,,,,0.004879714044740753,steatosis,,
+m_all,merlin,AC423d4ae,aorta,130.0610809326172,1.0441259145736694,,,,,steatosis,,
+m_all,merlin,AC423d4ae,muscle,41.031436920166016,0.9592605233192444,,,,,steatosis,,
+m_all,merlin,AC423d4ae,vertebrae,446.9190673828125,0.9713069796562195,,,,,steatosis,,
+m_all,merlin,AC423d99a,lungs,-779.144775390625,0.2359212338924408,0.0006139621745325792,0.43264497603523466,0.17285666479554385,,control,,
+m_all,merlin,AC423d99a,liver,116.68134307861328,1.050565242767334,,,,0.07381295157924998,control,,
+m_all,merlin,AC423d99a,spleen,117.7109375,1.0558927059173584,,,,0.022043153786447178,control,,
+m_all,merlin,AC423d99a,aorta,197.91592407226562,1.0294482707977295,,,,,control,,
+m_all,merlin,AC423d99a,muscle,16.742919921875,0.9903386831283569,,,,,control,,
+m_all,merlin,AC423d99a,vertebrae,415.9190673828125,0.9132588505744934,,,,,control,,
+m_all,merlin,AC423e812,lungs,-769.6639404296875,0.2471126765012741,0.0012262375428180887,0.21145140578789046,0.21927527199363483,,steatosis,,
+m_all,merlin,AC423e812,liver,110.95114135742188,1.0458539724349976,,,,0.02840459698156101,steatosis,,
+m_all,merlin,AC423e812,spleen,123.42915344238281,1.0570738315582275,,,,0.05479598826691023,steatosis,,
+m_all,merlin,AC423e812,aorta,151.64019775390625,1.0566952228546143,,,,,steatosis,,
+m_all,merlin,AC423e812,muscle,47.152957916259766,1.0171306133270264,,,,,steatosis,,
+m_all,merlin,AC423e812,vertebrae,271.757568359375,0.977788507938385,,,,,steatosis,,
+m_all,merlin,AC423eeeb,lungs,-497.9025573730469,0.33151692152023315,5.6106330162489404e-05,0.1539425416441253,0.1147057428250039,,control,,
+m_all,merlin,AC423eeeb,liver,114.50355529785156,1.0444411039352417,,,,0.00042030655334540916,control,,
+m_all,merlin,AC423eeeb,spleen,105.56136322021484,1.0389102697372437,,,,6.920065629902434e-07,control,,
+m_all,merlin,AC423eeeb,aorta,235.03213500976562,1.0189186334609985,,,,,control,,
+m_all,merlin,AC423eeeb,muscle,28.23771858215332,0.9459437131881714,,,,,control,,
+m_all,merlin,AC423eeeb,vertebrae,476.2695617675781,0.9592127203941345,,,,,control,,
+m_all,merlin,AC4240e92,lungs,-559.12841796875,0.3697635531425476,7.541488107602482e-05,0.07271119143604488,0.04139946204051499,,control,,
+m_all,merlin,AC4240e92,liver,86.40260314941406,1.0490503311157227,,,,0.005412970162098128,control,,
+m_all,merlin,AC4240e92,spleen,106.4823226928711,1.054436445236206,,,,0.012365118502234606,control,,
+m_all,merlin,AC4240e92,aorta,141.0814208984375,1.0506811141967773,,,,,control,,
+m_all,merlin,AC4240e92,muscle,33.845733642578125,1.0160061120986938,,,,,control,,
+m_all,merlin,AC4240e92,vertebrae,229.0040283203125,0.9797037839889526,,,,,control,,
+m_all,merlin,AC4241514,lungs,-738.3453979492188,0.24565070867538452,0.0008054037855000725,0.18229729980056397,0.19845435660715785,,control,,
+m_all,merlin,AC4241514,liver,120.69137573242188,1.0375269651412964,,,,0.02968992613391143,control,,
+m_all,merlin,AC4241514,spleen,114.15766143798828,1.0479378700256348,,,,2.6236318664517097e-05,control,,
+m_all,merlin,AC4241514,aorta,147.64639282226562,1.0422275066375732,,,,,control,,
+m_all,merlin,AC4241514,muscle,58.18235778808594,1.0059916973114014,,,,,control,,
+m_all,merlin,AC4241514,vertebrae,463.01141357421875,0.9747338891029358,,,,,control,,
+m_all,merlin,AC4241c7f,lungs,-750.9183349609375,0.24398960173130035,7.272870667154749e-05,0.17555221735132095,0.14569624623149977,,steatosis,,
+m_all,merlin,AC4241c7f,liver,89.87091827392578,1.0378676652908325,,,,0.0007177134968698244,steatosis,,
+m_all,merlin,AC4241c7f,spleen,120.95294189453125,1.0478236675262451,,,,0.0,steatosis,,
+m_all,merlin,AC4241c7f,aorta,180.26144409179688,1.0540902614593506,,,,,steatosis,,
+m_all,merlin,AC4241c7f,muscle,63.321678161621094,0.987215518951416,,,,,steatosis,,
+m_all,merlin,AC4241c7f,vertebrae,465.7118225097656,0.9709990620613098,,,,,steatosis,,
+m_all,merlin,AC4241d52,lungs,-724.2319946289062,0.274372935295105,0.00028182976174595824,0.16378984523557305,0.09115754218291863,,steatosis,,
+m_all,merlin,AC4241d52,liver,110.52291107177734,1.0398281812667847,,,,0.003908746780983729,steatosis,,
+m_all,merlin,AC4241d52,spleen,121.64408111572266,1.0497723817825317,,,,0.005968546789757476,steatosis,,
+m_all,merlin,AC4241d52,aorta,138.2182159423828,1.056403398513794,,,,,steatosis,,
+m_all,merlin,AC4241d52,muscle,37.806697845458984,0.9989022016525269,,,,,steatosis,,
+m_all,merlin,AC4241d52,vertebrae,222.8985595703125,0.9767891764640808,,,,,steatosis,,
+m_all,merlin,AC4241dac,lungs,-559.0491333007812,0.37511804699897766,0.0007780693024518231,0.06878566904912693,0.0596087939925812,,control,,
+m_all,merlin,AC4241dac,liver,120.47492218017578,1.042328953742981,,,,0.0036763604793286463,control,,
+m_all,merlin,AC4241dac,spleen,120.13111877441406,1.047570824623108,,,,0.0067914441144935195,control,,
+m_all,merlin,AC4241dac,aorta,151.58395385742188,1.0457704067230225,,,,,control,,
+m_all,merlin,AC4241dac,muscle,45.10865783691406,1.0085813999176025,,,,,control,,
+m_all,merlin,AC4241dac,vertebrae,287.80145263671875,0.9703036546707153,,,,,control,,
+m_all,merlin,AC42423d7,lungs,-839.9138793945312,0.17331764101982117,0.011215944787265588,0.6871846725743432,0.6515004313681422,,steatosis,,
+m_all,merlin,AC42423d7,liver,79.76744079589844,1.0360026359558105,,,,0.010009870116257742,steatosis,,
+m_all,merlin,AC42423d7,spleen,105.10607147216797,1.0615702867507935,,,,0.0027895658954541157,steatosis,,
+m_all,merlin,AC42423d7,aorta,177.1846160888672,1.0604579448699951,,,,,steatosis,,
+m_all,merlin,AC42423d7,muscle,47.4254150390625,1.0113006830215454,,,,,steatosis,,
+m_all,merlin,AC42423d7,vertebrae,347.3746643066406,0.9876208901405334,,,,,steatosis,,
+m_all,merlin,AC424270f,lungs,-647.5150756835938,0.3180650770664215,0.0006854048395503849,0.18195016401380737,0.15085917281999675,,steatosis,,
+m_all,merlin,AC424270f,liver,133.4933319091797,1.0509109497070312,,,,0.028339272175710414,steatosis,,
+m_all,merlin,AC424270f,spleen,157.8817901611328,1.061972975730896,,,,0.062046431798060395,steatosis,,
+m_all,merlin,AC424270f,aorta,175.5679168701172,1.059470534324646,,,,,steatosis,,
+m_all,merlin,AC424270f,muscle,-0.015057100914418697,0.9674908518791199,,,,,steatosis,,
+m_all,merlin,AC424270f,vertebrae,275.6575927734375,0.9650717973709106,,,,,steatosis,,
+m_all,merlin,AC4243ac4,lungs,-746.8734741210938,0.24609415233135223,0.0002648658813771664,0.19261236083662808,0.1512773913889075,,control,,
+m_all,merlin,AC4243ac4,liver,121.45498657226562,1.0406540632247925,,,,0.02152758048728443,control,,
+m_all,merlin,AC4243ac4,spleen,112.81109619140625,1.0437766313552856,,,,0.022299547274291915,control,,
+m_all,merlin,AC4243ac4,aorta,146.76405334472656,1.0511062145233154,,,,,control,,
+m_all,merlin,AC4243ac4,muscle,45.4329833984375,0.9982685446739197,,,,,control,,
+m_all,merlin,AC4243ac4,vertebrae,298.3178405761719,0.9812543988227844,,,,,control,,
+m_all,merlin,AC4244cac,lungs,-844.3699951171875,0.18830184638500214,0.0021939158392251324,0.6578313402292468,0.5503132228009188,,control,,
+m_all,merlin,AC4244cac,liver,111.38247680664062,1.0469332933425903,,,,0.04011432308322406,control,,
+m_all,merlin,AC4244cac,spleen,104.69975280761719,1.0505831241607666,,,,0.010056355168354668,control,,
+m_all,merlin,AC4244cac,aorta,145.65155029296875,1.0579216480255127,,,,,control,,
+m_all,merlin,AC4244cac,muscle,48.38029098510742,0.9930856823921204,,,,,control,,
+m_all,merlin,AC4244cac,vertebrae,456.69549560546875,0.9707438349723816,,,,,control,,
