@@ -17,6 +17,7 @@ known exactly.
 ## Start here (handover, 2026-12-15)
 - Findings on one page: `docs/report/chapters/findings.qmd`
 - Main report (what the wide 3D U-Net recovers, by question): `docs/report/chapters/report.qmd`; supplement with full tables, earlier analyses, reproduction steps and known discrepancies: `docs/report/chapters/supplement.qmd`; slide images: `docs/report/chapters/assets.qmd`
+- Phase III (patient-specific physics of phantoms; 7 multi-cohort models, personalisation, clinical transfer, final assessment and recommended E04 protocol): `docs/report/chapters/phantoms.qmd`; code and evidence on branch `experiment/e11-multicohort` (`experiments/e06`–`e11`, `reports/e06`–`e11`).
 - Registries: `reports/registry/` (`experiments.tsv`, `results.csv`, `runs.csv`, `figures.tsv`, environment lists).
   `python3 scripts/build_registry.py` recomputes every registered value from the saved evidence.
 - **No held-out test result exists** (E04 not started). All COPD numbers are from 10 validation subjects.
