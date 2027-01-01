@@ -13,6 +13,8 @@ phase 2. Classes: common.CLASSES_EXT (30). Erosion: per class, Euclidean distanc
       <out>/pred/<model>/<cohort>__<sid>.npz: per true class x erosion: s_pred and voxel sum |est - rho| for every
       estimator R0..R7 (consts.json: per-cohort constant tables, fitted on TRAIN only by fit.py); 30x30 confusion;
       per predicted class: n, s_pred, s_rho (organ means on the predicted mask).
+  python subj.py within <out> <workers> <model,model,...>
+      VAL subjects -> <out>/within/<cohort>__<sid>.npz: within-subject sums (pred, HU, truth) per class x erosion
   python subj.py test
 """
 import json, sys
@@ -184,6 +186,39 @@ def pred_one(args):
     return f.name, "ok"
 
 
+def within_one(args):
+    """Within-subject sums per true class x erosion for several models at once (one prepare() per subject): pred p,
+    smoothed HU h, truth rho -> n, s_p, ss_p, s_pr, s_h, ss_h, s_hr, s_r, ss_r. Gives within-subject SD, correlation and
+    slope of local heterogeneity (voxel deviations from the subject's own class mean) for the model and for HU."""
+    out, models, cohort, sid = args
+    f = out / "within" / f"{cohort}__{sid}.npz"
+    if f.exists():
+        return f.name, "cached"
+    P = prepare(cohort, sid)
+    rho, h = P["rho"].astype(np.float64), P["hus"].astype(np.float64)
+    res = {}
+    for e in range(len(EROS)):
+        for k, mk in masks(P, e):
+            for key, v in (("n", mk.sum()), ("s_r", rho[mk].sum()), ("ss_r", (rho[mk] ** 2).sum()), ("s_h", h[mk].sum()),
+                           ("ss_h", (h[mk] ** 2).sum()), ("s_hr", (h[mk] * rho[mk]).sum())):
+                res.setdefault(key, np.full((K, len(EROS)), np.nan))[k, e] = v
+    for model in models:
+        src = PRED / model / cohort / f"{sid}_density.npy"
+        if not src.exists():
+            continue
+        p = np.load(src, mmap_mode="r")[P["z"]][P["m"]].astype(np.float64)
+        for key in ("s_p", "ss_p", "s_pr"):
+            res[f"{model}|{key}"] = np.full((K, len(EROS)), np.nan)
+        for e in range(len(EROS)):
+            for k, mk in masks(P, e):
+                res[f"{model}|s_p"][k, e], res[f"{model}|ss_p"][k, e] = p[mk].sum(), (p[mk] ** 2).sum()
+                res[f"{model}|s_pr"][k, e] = (p[mk] * rho[mk]).sum()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(str(f)[:-4] + ".tmp.npz", **res)
+    Path(str(f)[:-4] + ".tmp.npz").rename(f)
+    return f.name, "ok"
+
+
 def run(fn, jobs, workers):
     with Pool(workers) as p:
         for r in p.imap_unordered(fn, jobs):
@@ -213,3 +248,6 @@ if __name__ == "__main__":
         jobs = [(out, model, c, s, C) for c in COHORTS for s in subjects(c, "val")
                 if (PRED / model / c / f"{s}_cls.npy").exists()]
         run(pred_one, jobs, int(sys.argv[4]))
+    elif cmd == "within":
+        models = sys.argv[4].split(",")
+        run(within_one, [(out, models, c, s) for c in COHORTS for s in subjects(c, "val")], int(sys.argv[3]))
