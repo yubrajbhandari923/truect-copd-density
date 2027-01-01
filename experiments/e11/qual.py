@@ -55,7 +55,7 @@ def fig(npz, fd):
     fd = Path(fd); fd.mkdir(parents=True, exist_ok=True)
     names = dict(copd="COPD", lunglesions="LungLesions", liverlesions="LiverLesions")
     for kind in ("median", "worst"):
-        fig, ax = plt.subplots(6, 2 + len(MODELS), figsize=(2.0 * (2 + len(MODELS)), 12.4))
+        fig, ax = plt.subplots(6, 2 + len(MODELS), figsize=(2.0 * (2 + len(MODELS)), 10.5))
         for i, c in enumerate(names):
             k = f"{c}_{kind}"
             meta = json.loads(str(z[f"{k}_meta"]))
@@ -67,23 +67,24 @@ def fig(npz, fd):
             r0[0].imshow(z[f"{k}_ct"][sl], cmap="gray", vmin=win[0], vmax=win[1]); r0[0].set_ylabel(f"{names[c]} {meta['sid']}\n({kind} M-ALL MAE)", fontsize=8)
             h = r0[1].imshow(rho[sl], cmap="viridis", vmin=0, vmax=1.4)
             r1[0].axis("off"); r1[1].axis("off")
-            ev = cls[sl] < 255
+            ev = (cls[sl] > 0) & (cls[sl] < 255)  # tissue only (air, incl. outside the body, excluded)
             for j, m in enumerate(MODELS):
                 p = z[f"{k}_{m}"]
                 r0[2 + j].imshow(p[sl], cmap="viridis", vmin=0, vmax=1.4)
                 d = np.where(ev, p[sl] - rho[sl], np.nan)
                 he = r1[2 + j].imshow(d, cmap="RdBu_r", vmin=-0.15, vmax=0.15)
                 mae = np.nanmean(np.abs(d))
-                r1[2 + j].set_xlabel(f"slice MAE {mae:.3f}", fontsize=7)
+                r1[2 + j].set_xlabel(f"tissue MAE {mae:.3f}", fontsize=7)
                 if i == 0:
                     r0[2 + j].set_title(LABEL[m], fontsize=8, color=COLOR[m])
             if i == 0:
                 r0[0].set_title("Recon CT", fontsize=8); r0[1].set_title("True density", fontsize=8)
             for a in (*r0, *r1):
                 a.set_xticks([]); a.set_yticks([])
-        fig.colorbar(h, ax=ax[:, 1], fraction=0.02, pad=0.01, label="density (g/cm³)")
-        fig.colorbar(he, ax=ax[:, -1], fraction=0.02, pad=0.01, label="prediction − truth (g/cm³)")
-        fig.suptitle(f"F19 · Matched views, every model on the same slice ({kind}-error case per cohort; error rows: white = outside evaluation mask)", fontsize=10)
+        fig.subplots_adjust(left=0.04, right=0.93, top=0.95, bottom=0.03, wspace=0.04, hspace=0.12)
+        fig.colorbar(h, cax=fig.add_axes([0.94, 0.55, 0.008, 0.35]), label="density (g/cm³)")
+        fig.colorbar(he, cax=fig.add_axes([0.94, 0.10, 0.008, 0.35]), label="prediction − truth (g/cm³)")
+        fig.suptitle(f"F19 · Matched views, every model on the same slice ({kind}-error case per cohort; error rows: tissue voxels only, air white)", fontsize=10)
         for ext in ("png", "pdf"):
             fig.savefig(fd / f"f19_models_{kind}.{ext}", dpi=150 if ext == "png" else None, bbox_inches="tight")
         plt.close(fig)
