@@ -27,14 +27,14 @@ def infer(ext, out, rank, world, models):
     import train as t2d
     import train3d as t3d
     t3d.C = len(CLASSES_EXT)
-    from functools import partial
-    t3d.predict_volume = partial(t3d.predict_volume, slab=48)   # GPU shared with training: bounded memory
+    # default slab 96 (+2x32 halo = 160 slices >= the 128 patch). The 2026-12-31 run used slab 48 (112 < 128: MONAI pads
+    # every block) and is superseded (results/e11/clin, kept for the record).
     dev = torch.device("cuda")
     norm = json.load(open(t2d.NORM_PATH))
     M = {}
-    for name in models.split(","):
-        s = torch.load(WORK / "checkpoints/e11" / name / "last.pt", map_location="cpu", weights_only=False)
-        s["cfg"]["sw_batch"] = 1
+    for spec in models.split(","):
+        name, _, step = spec.partition("@")
+        s = torch.load(WORK / "checkpoints/e11" / name / (f"step_{step}.pt" if step else "last.pt"), map_location="cpu", weights_only=False)
         m = t3d.build(s["cfg"]).to(dev).eval(); m.load_state_dict(s["model"])
         M[name] = (m, s["cfg"], True, s["step"])
     from external import rows

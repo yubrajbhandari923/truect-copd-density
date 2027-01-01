@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from style import COLOR, LABEL  # noqa: E402
+from style import COLOR, LABEL, PRED_DIR  # noqa: E402
 
 CLASSES_EXT = None  # filled in main (imports truect only when run on real data)
 GROUPS = {"lungs": ["lung", "lung_parenchyma", "emphysema", "fissure", "vessel"]}
@@ -65,8 +65,9 @@ def subject_table(subj, models, tissues):
                             s_h=sums(w, "s_h", ii, e), ss_h=sums(w, "ss_h", ii, e), s_hr=sums(w, "s_hr", ii, e))
                 for m in models:
                     z = zp[m]
-                    r = dict(base, model=m, s_p=sums(w, f"{m}|s_p", ii, e), ss_p=sums(w, f"{m}|ss_p", ii, e),
-                             s_pr=sums(w, f"{m}|s_pr", ii, e), ae=sums(z, "ae_R7", ii, e), se=sums(z, "se_R7", ii, e),
+                    wk = PRED_DIR.get(m, m)
+                    r = dict(base, model=m, s_p=sums(w, f"{wk}|s_p", ii, e), ss_p=sums(w, f"{wk}|ss_p", ii, e),
+                             s_pr=sums(w, f"{wk}|s_pr", ii, e), ae=sums(z, "ae_R7", ii, e), se=sums(z, "se_R7", ii, e),
                              **{f"ae_{h}": sums(z, f"ae_{h}", ii, e) for h in HU_EST})
                     conf = z["conf"]
                     r["dice"] = 2 * conf[np.ix_(ii, ii)].sum() / (conf[ii].sum() + conf[:, ii].sum()) if conf[ii].sum() else np.nan

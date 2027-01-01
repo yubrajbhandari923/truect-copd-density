@@ -75,9 +75,16 @@ def effects(D, T):
         for q, lab in (("rho", "lung density, pred (g/cm3)"), ("hu", "lung HU")):
             d = (P[q]["emphysema"] - P[q]["control"]).values
             add(model=m, cohort="ctrate", quantity=f"paired emph-control: {lab}", est=d.mean(), lo=boot(np.mean, d)[0], hi=boot(np.mean, d)[1], n=len(d))
-        d_r, d_h = (P["rho"]["emphysema"] - P["rho"]["control"]).values, (P["hu"]["emphysema"] - P["hu"]["control"]).values / 1000
-        ratio = lambda a, b: a.mean() / b.mean()
-        add(model=m, cohort="ctrate", quantity="preserved fraction: d rho / d(HU/1000)", est=ratio(d_r, d_h), lo=boot(ratio, d_r, d_h)[0], hi=boot(ratio, d_r, d_h)[1], n=len(d_r))
+        x, y = 1 + L.hu.values / 1000, L.rho.values  # individual level: does predicted lung density follow the CT?
+        sl = lambda a_, b_: np.polyfit(a_, b_, 1)[0]
+        r_ = lambda a_, b_: np.corrcoef(a_, b_)[0, 1]
+        add(model=m, cohort="ctrate", quantity="lungs, 30 cases: r(pred density, 1+HU/1000)", est=r_(x, y), lo=boot(r_, x, y)[0], hi=boot(r_, x, y)[1], n=len(x))
+        add(model=m, cohort="ctrate", quantity="lungs, 30 cases: slope(pred density on 1+HU/1000)", est=sl(x, y), lo=boot(sl, x, y)[0], hi=boot(sl, x, y)[1], n=len(x))
+        d = (P["laa950"]["emphysema"] - P["laa950"]["control"]).values * 100
+        add(model=m, cohort="ctrate", quantity="paired emph-control: LAA-950 of raw CT (pp)", est=d.mean(), lo=boot(np.mean, d)[0], hi=boot(np.mean, d)[1], n=len(d))
+        LM = D[(D.model == m) & (D.cohort == "merlin") & (D.organ == "lungs")]
+        x = LM.pred_emph.values
+        add(model=m, cohort="merlin", quantity="emphysema-class fraction of lung bases, all 30", est=x.mean(), lo=boot(np.mean, x)[0], hi=boot(np.mean, x)[1], n=len(x))
         for g in ("control", "emphysema"):
             x = L[L.group == g].pred_emph.values
             add(model=m, cohort="ctrate", quantity=f"emphysema-class fraction of lung, {g}", est=x.mean(), lo=boot(np.mean, x)[0], hi=boot(np.mean, x)[1], n=len(x))
@@ -88,6 +95,14 @@ def effects(D, T):
         st, ct = M.group == "steatosis", M.group == "control"
         for q, lab, sc in (("rho", "pred", 1.0), ("hu", "HU", 1.0)):
             liv = M[(q, "liver")].values; ls = liv - M[(q, "spleen")].values
+            if q == "rho":
+                lh = M[("hu", "liver")].values
+                def frac(idx):
+                    a_, b_ = idx[st.values[idx]], idx[ct.values[idx]]
+                    return (liv[a_].mean() - liv[b_].mean()) / ((lh[a_].mean() - lh[b_].mean()) * 0.00105)
+                allj = np.arange(len(M))
+                bs = [frac(RNG.integers(0, len(M), len(M))) for _ in range(B)]
+                add(model=m, cohort="merlin", quantity="steatosis: pred liver effect / HU-implied effect (0.00105 g/cm3 per HU)", est=frac(allj), lo=np.percentile(bs, 2.5), hi=np.percentile(bs, 97.5), n=len(M))
             for v, nm in ((liv, "liver"), (ls, "liver - spleen")):
                 e, lo, hi = diff2(v[st], v[ct])
                 add(model=m, cohort="merlin", quantity=f"steatosis-control: {nm} {lab}", est=e, lo=lo, hi=hi, n=int(st.sum() + ct.sum()), g=hedges(v[st], v[ct]))
@@ -101,7 +116,7 @@ def effects(D, T):
         if m != "m_copd":
             for g, sel in (("steatosis", st), ("control", ct)):
                 x = M[("own_class", "liver")].values[sel]
-                add(model=m, cohort="merlin", quantity=f"liver voxels classed as liver, {g}", est=np.nanmean(x), lo=boot(np.nanmean, x)[0], hi=boot(np.nanmean, x)[1], n=len(x))
+                add(model=m, cohort="merlin", quantity=f"TotalSeg liver voxels classed as liver, {g}", est=np.nanmean(x), lo=boot(np.nanmean, x)[0], hi=boot(np.nanmean, x)[1], n=len(x))
         # phantom-range check: fraction of cases whose organ mean density lies outside the TRAIN phantom range
         for org, tis in (("lungs", "lungs"), ("liver", "liver")):
             tr = T[(T.split == "train") & (T.region == "whole") & (T.tissue == tis)].truth
@@ -109,6 +124,12 @@ def effects(D, T):
                 continue
             v = D[(D.model == m) & (D.organ == org)].rho.values
             add(model=m, cohort="both", quantity=f"{org}: cases outside phantom TRAIN range [{tr.min():.3f}, {tr.max():.3f}]", est=np.mean((v < tr.min()) | (v > tr.max())), lo=np.nan, hi=np.nan, n=len(v))
+    for m in MODELS[1:]:
+        for coh, sel in (("ctrate", "control"), ("merlin", None)):
+            q = lambda mm: D[(D.model == mm) & (D.cohort == coh) & (D.organ == "lungs") & ((D.group == sel) if sel else True)].set_index("case").pred_emph
+            a_, b_ = q(m), q("m_copd")
+            d = (a_ - b_.reindex(a_.index)).values
+            add(model=m, cohort=coh, quantity=f"emphysema-class fraction minus u5a_wide, {'CT-RATE controls' if sel else 'Merlin lung bases'}", est=d.mean(), lo=boot(np.mean, d)[0], hi=boot(np.mean, d)[1], n=len(d))
     return pd.DataFrame(E)
 
 
