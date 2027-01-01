@@ -180,8 +180,91 @@ def f01(rep07, consts, fd):
 RNG = np.random.default_rng(1)
 
 
+KEY = [("copd", "lungs"), ("copd", "emphysema"), ("copd", "lung_parenchyma"), ("copd", "body"), ("copd", "muscle"),
+       ("copd", "aorta"), ("copd", "spine_trabecular"), ("liverlesions", "liver"), ("liverlesions", "spleen"),
+       ("liverlesions", "kidney"), ("liverlesions", "aorta")]
+IN_DIST = {"copd": ["m_copd", "m_chest", "m_all", "m_mix46", "m_all_long"], "lunglesions": ["m_lung", "m_chest", "m_all", "m_mix46", "m_all_long"],
+           "liverlesions": ["m_liver", "m_all", "m_mix46", "m_all_long"]}
+
+
+def f09_f20(rep11, rep07, fd):
+    """F09: reference assignment vs HU-based vs learned gain (interior, VAL); F20: which tissues benefit."""
+    fd = Path(fd)
+    E = pd.read_csv(Path(rep07) / "personalization.csv")
+    E = E[E.region == "interior"]
+    P = pd.read_csv(Path(rep11) / "pers_summary.csv")
+    P = P[P.region == "interior"]
+    est = [("R0", "documented reference", COLOR["ref"], "s"), ("R4", "HU→density LUT", COLOR["hu"], "v"),
+           ("R6o", "linear HU fit (true mask)", "#555555", "D"), ("R8", "reference-informed (E09)", "#882255", "P")]
+    fig, ax = plt.subplots(figsize=(13, 5.2))
+    x = np.arange(len(KEY))
+    items = [(m, LABEL[m], COLOR[m], "o") for m in ("m_copd", "m_chest", "m_all", "m_mix46", "m_all_long")]
+    allk = est + items
+    for k, (key, lab, col, mk) in enumerate(allk):
+        off = (k - len(allk) / 2) * 0.08
+        ys, lo, hi = [], [], []
+        for c, t in KEY:
+            if key.startswith("m_"):
+                g = E[(E.model == key) & (E.cohort == c) & (E.tissue == t) & (E.method == "R7")]
+            else:
+                g = E[(E.model == "m_all") & (E.cohort == c) & (E.tissue == t) & (E.method == key)]
+            ys.append(g.G_train.iloc[0] if len(g) else np.nan)
+            lo.append(g.G_train_lo.iloc[0] if len(g) else np.nan); hi.append(g.G_train_hi.iloc[0] if len(g) else np.nan)
+        ys, lo, hi = (np.clip(np.array(v, float), -1.05, 1) for v in (ys, lo, hi))
+        ax.errorbar(x + off, ys, yerr=[ys - lo, hi - ys], fmt=mk, ms=5, lw=0.8, color=col, label=lab, capsize=1.5)
+    ax.axhline(0, color="k", lw=0.8); ax.axhline(1, color="#bbb", lw=0.6, ls=":")
+    ax.set_ylim(-1.1, 1.05)
+    ax.set_xticks(x, [f"{COH[c]} · {t}" for c, t in KEY], rotation=25, ha="right", fontsize=8)
+    ax.set_ylabel("gain G over the training-mean reference\n(1 = perfect, 0 = as good as the mean; clipped at −1)")
+    ax.legend(fontsize=7, frameon=False, ncol=3, loc="lower left")
+    ax.set_title("F09 · Reference assignment vs HU-based vs learned personalisation (subject means, 3 mm interior, VAL; 95% bootstrap CI)", fontsize=9.5)
+    fig.tight_layout(); save(fig, fd, "f09_reference_vs_learned")
+
+    # F20: summary per tissue
+    rows = []
+    for c, t in KEY:
+        p = P[(P.cohort == c) & (P.tissue == t)]
+        if p.empty:
+            continue
+        ind = p[p.model.isin(IN_DIST[c])]
+        e8 = E[(E.model == "m_all") & (E.cohort == c) & (E.tissue == t) & (E.method == "R8")]
+        e0 = E[(E.model == "m_all") & (E.cohort == c) & (E.tissue == t) & (E.method == "R0")]
+        rows.append(dict(cohort=c, tissue=t, between=p.sd_between_truth.iloc[0] * 1000, within=p.sd_within_truth.iloc[0] * 1000,
+                         doc=e0.G_train.iloc[0] if len(e0) else np.nan, best_model=ind.G_train.max(),
+                         best_which=LABEL[ind.loc[ind.G_train.idxmax(), "model"]].split(" (")[0],
+                         r8=e8.G_train.iloc[0] if len(e8) else np.nan, slope=ind.slope.max()))
+    R = pd.DataFrame(rows)
+    R.to_csv(Path(fd) / "f20_table.csv", index=False)
+    fig, ax = plt.subplots(figsize=(11, 0.42 * len(R) + 1.4))
+    cols = ["between-subject SD\n(mg/cm³)", "within-subject SD\n(mg/cm³)", "G, documented\nreference", "G, reference-\ninformed (HU)", "G, best learned\n(in-distribution)", "best slope"]
+    vals = R[["between", "within", "doc", "r8", "best_model", "slope"]].to_numpy(float)
+    for j in range(vals.shape[1]):
+        for i in range(len(R)):
+            v = vals[i, j]
+            if j >= 2:
+                col = plt.get_cmap("RdBu")((np.clip(v, -1, 1) + 1) / 2) if np.isfinite(v) else "#eee"
+            else:
+                col = "#f4f4f4"
+            ax.add_patch(plt.Rectangle((j, i), 1, 1, color=col, ec="w"))
+            txt = "—" if not np.isfinite(v) else (f"{v:.1f}" if j < 2 else (f"{v:.2f}" if v > -10 else "< −10"))
+            ax.text(j + 0.5, i + 0.5, txt, ha="center", va="center", fontsize=8, color="w" if j >= 2 and np.isfinite(v) and abs(v) > 0.7 else "k")
+    for i, r in R.iterrows():
+        ax.text(len(cols) + 0.1, i + 0.5, r.best_which, va="center", fontsize=7.5)
+    ax.set_xlim(0, len(cols) + 1.3); ax.set_ylim(len(R), 0)
+    ax.set_xticks(np.arange(len(cols)) + 0.5, cols, fontsize=7.5); ax.xaxis.tick_top()
+    ax.set_yticks(np.arange(len(R)) + 0.5, [f"{COH[c]} · {t}" for c, t in zip(R.cohort, R.tissue)], fontsize=8)
+    for s_ in ax.spines.values():
+        s_.set_visible(False)
+    ax.set_title("F20 · Which tissues benefit from personalisation? G = 1 − SSE/SSE(training mean); blue = beats the mean. Best learned = max over the in-distribution models (optimistic with n = 9–10)", fontsize=9, pad=40)
+    save(fig, fd, "f20_summary")
+    print(R.round(3).to_string())
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "f01":
         f01(*sys.argv[2:5])
+    elif sys.argv[1] == "f09":
+        f09_f20(*sys.argv[2:5])
     else:
         main(*sys.argv[1:3])
+
